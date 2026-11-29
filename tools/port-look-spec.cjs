@@ -77,11 +77,16 @@ const EXTRA = {
     /* 2026-11-16 삼국지 공방에서 옮김 — 굴곡 다섯 */ tall_curvy: 'tall and statuesque with long legs and a full, curvaceous figure — full bust and hips, narrow waist', strong_curvy: 'strong and broad-shouldered with firm muscle, yet full-busted with wide rounded hips and a defined waist', petite_curvy: 'petite and compact yet curvaceous — full bust and rounded hips on a small frame', pear_curvy: 'pear-shaped and curvaceous — slimmer shoulders over a narrow waist, full rounded hips and thick thighs, a full bust', willowy_curvy: 'willowy and long-limbed with soft curves — a full bust, rounded hips and a slender waist'
   },
   /* 얼굴 낱말 — 2026-11-16 삼국지 공방에서 옮김(사용자 「원소공방은 외형정보나 실루엣이 삼국지나 pkm에 비해 적은거 같은데」 → 「응 다 옮겨주고」) */
-  face_shape: { v_line: 'delicate V-line face with a small, soft chin', inverted_triangle: 'softly tapered face narrowing to a small, soft chin', angular: 'refined face with a clean, softly tapered outline' },
-  eyes: { phoenix: 'long phoenix eyes with lifted outer corners', hooded: 'hooded eyes', cat: 'feline cat eyes', peach_blossom: 'peach-blossom eyes with a soft, curved lower lid' },
-  brows: { feathered: 'soft feathered brows', straight_thin: 'thin straight brows', high_arched: 'gracefully arched brows' },
-  nose: { high_bridge: 'slim, delicate nose with a refined bridge', petite_straight: 'petite straight nose' },
-  lips: { plush_pout: 'soft, full lips', thin_bow: 'thin lips with a defined cupid\'s bow', soft_medium: 'soft medium lips' }
+  face_shape: { v_line: 'delicate V-line face with a small, soft chin', inverted_triangle: 'softly tapered face narrowing to a small, soft chin', angular: 'refined face with a clean, softly tapered outline',
+    /* 2026-11-29 core v9 */ baby_face: 'youthful round face with full baby cheeks and a short chin' },
+  eyes: { phoenix: 'long phoenix eyes with lifted outer corners', hooded: 'hooded eyes', cat: 'feline cat eyes', peach_blossom: 'peach-blossom eyes with a soft, curved lower lid',
+    /* 2026-11-29 core v9 */ fox: 'fox eyes — long and narrow, slanting upward at the outer corners', doe: 'large, round doe eyes with a soft lower lid', sleepy: 'sleepy, half-lidded eyes', double_lid: 'bright eyes with a pronounced double-eyelid crease' },
+  brows: { feathered: 'soft feathered brows', straight_thin: 'thin straight brows', high_arched: 'gracefully arched brows',
+    /* 2026-11-29 core v9 */ straight_short: 'short, straight brows', thick_arched: 'thick, boldly arched brows', faint: 'faint, pale brows' },
+  nose: { high_bridge: 'slim, delicate nose with a refined bridge', petite_straight: 'petite straight nose',
+    /* 2026-11-29 core v9 */ snub: 'a short snub nose', pointed_tip: 'a slim nose with a delicately pointed tip' },
+  lips: { plush_pout: 'soft, full lips', thin_bow: 'thin lips with a defined cupid\'s bow', soft_medium: 'soft medium lips',
+    /* 2026-11-29 core v9 */ m_lip: 'an M-shaped upper lip with a sharp cupid\'s bow over a fuller lower lip', downturned: 'lips with softly downturned corners', cat_mouth: 'a cat-like mouth with upturned corners' }
 };
 const KO = {   // 설계표의 얼굴·실루엣 열쇠 → 화면 이름(lib/words.js 의 look.* 와 같다 — 검사가 맞춰 본다)
   face: { face_shape: '윤곽', eyes: '눈', brows: '눈썹', nose: '코', lips: '입', eye_color: '눈 색' },

@@ -11,6 +11,16 @@ Total output lines: 1252
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-29 · claude · 외형 문구 늘리기(core v9) — 새 값 · 광대 · 눈 간격 · 눈매 디테일
+- lib/look-spec.js · lib/prompt-spec.js — 사용자 「e넣고 2번만 먼저하자」 → 시험 H → 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」(삼국지 공방과 같이). 어휘 새 열쇠(눈 fox · doe · sleepy · double_lid, 눈썹 straight_short · thick_arched · faint, 코 snub · pointed_tip, 입 m_lip · downturned · cat_mouth, 얼굴형 baby_face, 표식 sun_kissed · mole_cheek)와 FACE_DESIGN 새 칸 cheeks · eye_spacing · eye_detail(param 셋). 글은 core v9 블록. 구조판 한글 표(STRUCT.ko)에 새 열쇠 · 새 칸의 한글
+- tools/port-look-spec.cjs — EXTRA 에 새 얼굴 열쇠(다시 옮겨도 남게)
+- lib/prompt-element.js — 얼굴 줄에 광대(얼굴형 뒤) · 눈 간격 · 눈매 디테일(눈 뒤). 구조판 2절은 얼굴형 칸 · 눈 형태 칸에. 새 칸 셋은 물려받지 않는다(OWN_FACE). 비면 그대로라 그린 카드 지시문은 안 바뀐다(18화풍 × 카드 × 세계 9882장 견줌 — 그린 카드 바뀐 것 0)
+- tools/element-design.py — 새 칸 셋은 있으면 본다(비어도 됨) · look.reface 칸. reface — 그림이 하나도 없는 카드 13(주민)만 비슷한 옛 값을 새 값으로 다듬고(카드 열쇠로 정한 몫) 광대는 세계마다 얼굴형에 맞춰 · 눈 간격 · 눈매 디테일은 인상에 맞춰 더했다(look.reface · why 에 적음). 웃는 표정엔 처진 입 대신 고양이 입, 큰 눈 · 덮인 눈엔 무거운 눈꺼풀을 두지 않는다, 눈 부딪침은 그 세계 eye_size · eye_tilt 만 덮는다
+- data/element-design.json — reface 결과(주민 13). 그림 있는 185 카드는 그대로
+- tests/look-spec.cjs — 새 칸 셋 · 눈 크기 보통 빈 글(core v8)도 어휘로 본다, 눈 부딪침 짝에 doe · double_lid · fox · sleepy
+- tests/prompt-element.cjs — 한글 표에 새 칸 셋, 구조판 얼굴형 칸 끝 광대
+- index.html · prompt.html — ?v=face9
+
 ## 2026-11-29 · claude · 얼굴 틀 줄 · 화풍 얼굴 말 순화 · core v8
 - lib/prompt-spec.js — 얼굴 틀 줄 「짧은 중안부 · 둥근 턱 · 작은 턱」 → 「윤곽은 Face 줄대로, 길거나 무겁지 않게」(사용자 2026-11-29 「얼굴이 다 비슷비슷한 느낌」 → 네 공방 시험 A~G(72장) → 「e로 할건데」 → 「e넣고 2번만 먼저하자」)
 - data/style.json — jp_paint_anime 화풍 글 「large expressive eyes, a small nose and mouth」 → 「eyes, nose, mouth and jaw are drawn to her own Face line below」(세계 · 일상)

@@ -4,6 +4,7 @@
 
     python3 tools/element-design.py check     # 빈칸·열쇠 꼴·세계·가문의 원소·겹치는 가문·사실 칸
     python3 tools/element-design.py rehair    # 기본 화풍 세계 그림이 없는 세계의 머리를 마흔일곱 가지에서 고르게 다시 고른다(2026-11-16)
+    python3 tools/element-design.py reface    # 외형 문구 늘리기(2026-11-29, core v9) — 그림이 하나도 없는 카드만: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다(한 번만)
 
 규칙(docs/ELEMENT_CONCEPT.md):
 - 나라 열쇠는 elements 의 key(기호 소문자)와 같다. 가문·주민 열쇠는 소문자·숫자만(하이픈·밑줄 없음 — 카드 열쇠를 하이픈으로 잇는다).
@@ -68,6 +69,8 @@ def check_struct(where, st, lives, errs):
 # 위로 올려 묶는 머리 — 스팀펑크엔 두지 않는다(2026-11-16 삼국지에서 옮긴 올림머리 일곱도. lib/prompt-element.js UPDO 와 같다)
 UPDO = ("updo_bun", "double_buns", "chignon", "messy_bun", "topknot_tails", "twin_loops", "cloud_updo", "tilted_bun")
 FACE_DESIGN = {"face": ("age", "impression", "skin_tone", "eye_size", "eye_tilt", "mark", "expr"), "silhouette": ("bangs",)}
+# 광대 · 눈 간격 · 눈매 디테일(2026-11-29 core v9 — 사용자 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」) — 있으면 본다, 비어도 된다(그린 카드는 비어 있다). 광대는 세계마다(얼굴형 따라)
+FACE_OPT = ("cheeks", "eye_spacing", "eye_detail")
 
 
 def check_scenes(where, scenes, need, errs):
@@ -104,7 +107,7 @@ def check_look(where, look, full, errs):
                 errs.append("%s look.%s 가 없다" % (where, grp))
             continue
         for k, v in box.items():
-            if k not in keys and k not in FACE_DESIGN[grp]:
+            if k not in keys and k not in FACE_DESIGN[grp] and not (grp == "face" and k in FACE_OPT):
                 errs.append("%s look.%s 의 %r 는 모르는 칸" % (where, grp, k))
             elif not isinstance(v, str) or not KEY.match(v.replace("_", "")):
                 errs.append("%s look.%s.%s 값은 소문자 열쇠 — %r" % (where, grp, k, v))
@@ -113,7 +116,7 @@ def check_look(where, look, full, errs):
                 if not box.get(k):
                     errs.append("%s look.%s.%s 가 비었다" % (where, grp, k))
     for k in look:
-        if k not in ("face", "silhouette", "why", "worlds"):
+        if k not in ("face", "silhouette", "why", "worlds", "reface"):   # reface — 외형 문구 늘리기를 한 날(2026-11-29)
             errs.append("%s look 의 %r 는 모르는 칸" % (where, k))
     # 세계마다 다른 사람(2026-10-30) — 나라는 세 세계 다, 머리·얼굴형·눈이 차고 세 세계가 서로 다르다. 가문은 있으면 본다
     ws = look.get("worlds")
@@ -416,9 +419,113 @@ def rehair(dry=False):
         " ".join("%s %d" % x for x in sorted(cnt.items(), key=lambda x: x[1])[:5])))
 
 
+# ── 외형 문구 늘리기(2026-11-29) ─────────────────────────────────────────────────────
+# 사용자 「얼굴이 다 비슷비슷한 느낌」 → 시험 → 「e넣고 2번만 먼저하자」 → 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」(core v9). 삼국지 공방 tools/sam-design.py reface 를 옮겼다.
+# 그림이 하나도 없는 카드만(data/img.json 에 그 카드 열쇠의 그림이 하나라도 있으면 그 지시문이 기록과 맞아야 해 그대로). 설계 의도(why)를 해치지 않게
+# 비슷한 옛 값만 새 값으로 다듬고(REFINE — 카드 열쇠로 정한 몫만), 새 칸 셋(광대 · 눈 간격 · 눈매 디테일)은 얼굴형 · 인상에 맞춰 더한다.
+REFINE = {   # 칸: {옛 값: [(새 값, 몫 %)]}
+    "eyes": {"narrow_upturned": [("fox", 50)], "cat": [("fox", 30)], "round_large": [("doe", 60)], "hooded": [("sleepy", 60)],
+             "almond_wide": [("double_lid", 40)], "droopy_soft": [("sleepy", 25)]},
+    "face_shape": {"round": [("baby_face", 50)]},
+    "brows": {"straight_thin": [("straight_short", 50)], "high_arched": [("thick_arched", 40)], "arched_thin": [("faint", 30)], "soft_round": [("faint", 20)]},
+    "nose": {"small_button": [("snub", 50)], "petite_straight": [("pointed_tip", 40)], "high_bridge": [("pointed_tip", 40)]},
+    "lips": {"soft_medium": [("downturned", 35), ("cat_mouth", 35)], "heart_full": [("m_lip", 40)], "small_bow": [("m_lip", 30)], "thin_bow": [("cat_mouth", 30)]},
+    "mark": {"bare": [("sun_kissed", 30)], "blush": [("sun_kissed", 30)], "mole_eye": [("mole_cheek", 30)]},
+}
+# 광대는 세계마다(얼굴형이 세계마다 다르다) — 얼굴형 글에 이미 광대 · 볼이 있는 것(round · baby_face · diamond · inverted_triangle · angular)은 더하지 않는다.
+# 계란형은 구조판 한글(「매끈한 볼」)에 볼이 있어 광대(high)만
+CHEEK_OF = {"heart": ["high"], "v_line": ["lean"], "long": ["lean", "high"], "square_soft": ["high"], "oval": ["high"]}
+SOFT_IMP = {"cute", "innocent", "cheerful", "soft", "shy", "coquettish", "boyish", "dreamy", "wistful"}
+SHARP_IMP = {"sharp", "fierce", "icy", "cool", "stoic", "haughty", "femme_fatale", "rugged", "regal"}
+LIDS_IMP = {"languid", "decadent", "seductive", "mature", "femme_fatale", "mysterious", "provocative", "glamorous"}
+SMILE_EXPR = {"soft_smile", "half_smile", "cold_smile", "proud", "playful", "amused", "gentle", "smug"}   # 웃는 표정엔 처진 입꼬리(downturned) 대신 고양이 입
+# 눈 크기 · 눈꼬리가 눈 모양과 부딪치지 않게(tests/look-spec.cjs CLASH 와 같은 짝) — 그 세계 look.worlds.<세계>.face 만 덮는다
+EYE_SIZE_FIX = {("small", "round_large"): "large", ("small", "almond_wide"): "medium", ("large", "narrow_upturned"): "medium", ("large", "phoenix"): "medium",
+                ("large", "monolid_long"): "medium", ("small", "doe"): "large", ("large", "fox"): "medium", ("small", "double_lid"): "medium", ("large", "sleepy"): "medium"}
+EYE_TILT_FIX = {("down", "narrow_upturned"): "up", ("down", "phoenix"): "up", ("down", "cat"): "up", ("up", "droopy_soft"): "down", ("down", "fox"): "up"}
+
+
+def refine(axis, v, key):
+    r = hkey(key + "|" + axis) % 100
+    for new, pct in REFINE.get(axis, {}).get(v, []):
+        if r < pct:
+            return new
+        r -= pct
+    return v
+
+
+def reface(dry=False):
+    """그림이 없는 카드 — 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다(한 번만 — look.reface 가 있으면 건너뛴다)"""
+    import json
+    d = roster.design()
+    img = roster.read("img").get("img", {})
+    todo = []   # (카드 열쇠, look, 사는 세계)
+    for n in d["nations"]:
+        todo.append((n["key"], n["look"], list(WORLDS)))
+        for f in n.get("families") or []:
+            fk = n["key"] + roster.SEP + f["key"]
+            todo.append((fk, f["look"], list(WORLDS)))
+            for c in f.get("citizens") or []:
+                todo.append((fk + roster.SEP + c["key"], c["look"], [w for w in WORLDS if w in (c.get("worlds") or [])]))
+    todo = [t for t in todo if not img.get(t[0]) and not t[1].get("reface")]
+    cnt = {}
+
+    def bump(x):
+        cnt[x] = cnt.get(x, 0) + 1
+    for k, lk, lived in todo:
+        f = lk["face"]; imp = f.get("impression"); notes = []
+        for axis in ("brows", "nose", "lips", "mark"):
+            nv = refine(axis, f.get(axis), k)
+            if axis == "lips" and nv == "downturned" and f.get("expr") in SMILE_EXPR:
+                nv = "cat_mouth"
+            if nv != f.get(axis):
+                notes.append("%s %s→%s" % (axis, f.get(axis), nv)); f[axis] = nv; bump(nv)
+        ws = lk["worlds"]
+        for w in lived:
+            fw = ws[w].setdefault("face", {})
+            for axis in ("face_shape", "eyes"):
+                nv = refine(axis, fw.get(axis), k + "|" + w)
+                others = [(ws[o]["silhouette"].get("hair"), ws[o]["face"].get("face_shape"), ws[o]["face"].get("eyes")) for o in lived if o != w]
+                trial = dict(fw, **{axis: nv})
+                if nv != fw.get(axis) and (ws[w]["silhouette"].get("hair"), trial.get("face_shape"), trial.get("eyes")) not in others:
+                    notes.append("%s %s %s→%s" % (w, axis, fw.get(axis), nv)); fw[axis] = nv; bump(nv)
+        if hkey(k + "|v9") % 100 < 65:
+            for w in lived:
+                fw = ws[w]["face"]; opts = CHEEK_OF.get(fw.get("face_shape"))
+                if opts:
+                    fw["cheeks"] = opts[hkey(k + "|ck|" + w) % len(opts)]; notes.append("%s cheeks %s" % (w, fw["cheeks"])); bump("cheeks:" + fw["cheeks"])
+        if hkey(k + "|sp") % 100 < 40:
+            f["eye_spacing"] = "wide" if imp in SOFT_IMP else "close" if imp in SHARP_IMP else ["close", "wide"][hkey(k + "|sp2") % 2]
+        eyes_all = {ws[w]["face"].get("eyes") for w in lived}
+        if hkey(k + "|dt") % 100 < 55:
+            det = "aegyo_sal" if imp in SOFT_IMP else "heavy_lids" if imp in LIDS_IMP else "long_lashes"
+            if det == "heavy_lids" and eyes_all & {"doe", "round_large", "hooded", "sleepy"}:   # 큰 눈과 부딪치고, 덮인 눈 · 졸린 눈엔 이미 무거운 눈꺼풀이 있다
+                det = "long_lashes"
+            f["eye_detail"] = det
+        for a in ("eye_spacing", "eye_detail"):
+            if f.get(a):
+                notes.append("%s %s" % (a, f[a])); bump(a + ":" + f[a])
+        for w in lived:   # 눈 부딪침 — 그 세계만 덮는다
+            fw = ws[w]["face"]
+            size, tilt = fw.get("eye_size") or f.get("eye_size"), fw.get("eye_tilt") or f.get("eye_tilt")
+            fs, ft = EYE_SIZE_FIX.get((size, fw.get("eyes"))), EYE_TILT_FIX.get((tilt, fw.get("eyes")))
+            if fs:
+                fw["eye_size"] = fs; notes.append("%s eye_size %s→%s" % (w, size, fs))
+            if ft:
+                fw["eye_tilt"] = ft; notes.append("%s eye_tilt %s→%s" % (w, tilt, ft))
+        lk["reface"] = "2026-11-29"   # 다시 돌려도 두 번 다듬지 않는다
+        lk["why"] = (lk.get("why") or "").rstrip() + " · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — " + (", ".join(notes) or "그대로")
+    if not dry:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    print("외형 문구 늘리기%s — 그림 없는 카드 %d · %s" % (" (보기만)" if dry else "", len(todo), " ".join("%s %d" % x for x in sorted(cnt.items(), key=lambda x: -x[1]))))
+
+
 def main(argv):
     if len(argv) >= 2 and argv[1] == "rehair":
         rehair(dry="--dry" in argv); return 0
+    if len(argv) >= 2 and argv[1] == "reface":
+        reface(dry="--dry" in argv); return 0
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__); return 2
     doc = roster.design()

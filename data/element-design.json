@@ -5901,7 +5901,8 @@
          "eye_size": "medium",
          "eye_tilt": "down",
          "mark": "smoky",
-         "expr": "sleepy"
+         "expr": "sleepy",
+         "eye_detail": "heavy_lids"
         },
         "silhouette": {
          "body": "curvy",
@@ -5914,7 +5915,7 @@
            "bangs": "choppy"
           },
           "face": {
-           "face_shape": "round",
+           "face_shape": "baby_face",
            "eyes": "droopy_soft"
           }
          },
@@ -5925,11 +5926,13 @@
           },
           "face": {
            "face_shape": "oval",
-           "eyes": "deep_set"
+           "eyes": "deep_set",
+           "cheeks": "high"
           }
          }
         },
-        "why": "외형 — 숯 — 속이 타는 검은 나무: 굴곡진 몸, 그을음 머리, 나른한 인상, 스모키 · 얼굴 — 20대 중반(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」)"
+        "why": "외형 — 숯 — 속이 타는 검은 나무: 굴곡진 몸, 그을음 머리, 나른한 인상, 스모키 · 얼굴 — 20대 중반(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — fantasy face_shape round→baby_face, steampunk cheeks high, eye_detail heavy_lids",
+        "reface": "2026-11-29"
        }
       },
       {
@@ -5954,8 +5957,9 @@
          "skin_tone": "bronze",
          "eye_size": "medium",
          "eye_tilt": "level",
-         "mark": "bare",
-         "expr": "amused"
+         "mark": "sun_kissed",
+         "expr": "amused",
+         "eye_detail": "aegyo_sal"
         },
         "silhouette": {
          "body": "broad_strong",
@@ -5969,7 +5973,8 @@
           },
           "face": {
            "face_shape": "square_soft",
-           "eyes": "almond_wide"
+           "eyes": "double_lid",
+           "cheeks": "high"
           }
          },
          "steampunk": {
@@ -5989,11 +5994,13 @@
           },
           "face": {
            "face_shape": "heart",
-           "eyes": "narrow_upturned"
+           "eyes": "narrow_upturned",
+           "cheeks": "high"
           }
          }
         },
-        "why": "외형 — 무쇠솥 — 탄소가 많은 무겁고 든든한 쇠: 건장한 몸, 명랑한 인상, 맨얼굴 · 얼굴 — 20대 후반 · 구릿빛 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 입 wide_smile → thin_bow(큐피드 활이 또렷한 얇은 입술)"
+        "why": "외형 — 무쇠솥 — 탄소가 많은 무겁고 든든한 쇠: 건장한 몸, 명랑한 인상, 맨얼굴 · 얼굴 — 20대 후반 · 구릿빛 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 입 wide_smile → thin_bow(큐피드 활이 또렷한 얇은 입술) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — mark bare→sun_kissed, fantasy eyes almond_wide→double_lid, fantasy cheeks high, mecha cheeks high, eye_detail aegyo_sal",
+        "reface": "2026-11-29"
        },
        "notes": {
         "mecha": {
@@ -6023,7 +6030,8 @@
          "eye_size": "small",
          "eye_tilt": "up",
          "mark": "scar",
-         "expr": "focused"
+         "expr": "focused",
+         "eye_detail": "long_lashes"
         },
         "silhouette": {
          "body": "busty_slender",
@@ -6047,11 +6055,13 @@
           },
           "face": {
            "face_shape": "long",
-           "eyes": "monolid_long"
+           "eyes": "monolid_long",
+           "cheeks": "high"
           }
          }
         },
-        "why": "외형 — 물결무늬 단검 — 접어 두드린 강철의 물결: 가늘고 풍만한 몸, 거울빛 머리, 흉터 · 얼굴 — 차가운 미인(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-23 인상 cool → icy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔)"
+        "why": "외형 — 물결무늬 단검 — 접어 두드린 강철의 물결: 가늘고 풍만한 몸, 거울빛 머리, 흉터 · 얼굴 — 차가운 미인(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-23 인상 cool → icy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — mecha cheeks high, eye_detail long_lashes",
+        "reface": "2026-11-29"
        }
       }
      ],
@@ -6155,7 +6165,8 @@
          "eye_size": "large",
          "eye_tilt": "up",
          "mark": "freckles",
-         "expr": "confident"
+         "expr": "confident",
+         "eye_spacing": "wide"
         },
         "silhouette": {
          "body": "curvy_athletic",
@@ -6168,8 +6179,8 @@
            "bangs": "choppy"
           },
           "face": {
-           "face_shape": "round",
-           "eyes": "round_large"
+           "face_shape": "baby_face",
+           "eyes": "doe"
           }
          },
          "steampunk": {
@@ -6179,11 +6190,13 @@
           },
           "face": {
            "face_shape": "heart",
-           "eyes": "almond_wide"
+           "eyes": "double_lid",
+           "cheeks": "high"
           }
          }
         },
-        "why": "외형 — 모닥불 — 둘러앉는 불: 탄탄하고 굴곡진 몸, 말괄량이, 주근깨, 활짝 웃음 · 얼굴 — 스물 남짓(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 표정 laughing_open → confident(침착하고 자신 있는 얼굴) · 입 wide_smile → plush_pout(부드럽고 도톰한 입술)"
+        "why": "외형 — 모닥불 — 둘러앉는 불: 탄탄하고 굴곡진 몸, 말괄량이, 주근깨, 활짝 웃음 · 얼굴 — 스물 남짓(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 표정 laughing_open → confident(침착하고 자신 있는 얼굴) · 입 wide_smile → plush_pout(부드럽고 도톰한 입술) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — fantasy face_shape round→baby_face, fantasy eyes round_large→doe, steampunk eyes almond_wide→double_lid, steampunk cheeks high, eye_spacing wide",
+        "reface": "2026-11-29"
        }
       },
       {
@@ -6208,7 +6221,8 @@
          "eye_size": "small",
          "eye_tilt": "level",
          "mark": "smoky",
-         "expr": "determined"
+         "expr": "determined",
+         "eye_detail": "heavy_lids"
         },
         "silhouette": {
          "body": "hourglass",
@@ -6222,7 +6236,8 @@
           },
           "face": {
            "face_shape": "long",
-           "eyes": "monolid_long"
+           "eyes": "monolid_long",
+           "cheeks": "lean"
           }
          },
          "mecha": {
@@ -6232,11 +6247,12 @@
           },
           "face": {
            "face_shape": "diamond",
-           "eyes": "narrow_upturned"
+           "eyes": "fox"
           }
          }
         },
-        "why": "외형 — 석탄 — 땅속에서 눌린 검은 불씨: 모래시계 몸, 그을음 머리, 성숙 · 얼굴 — 30대 초반 · 짙은 갈색 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」)"
+        "why": "외형 — 석탄 — 땅속에서 눌린 검은 불씨: 모래시계 몸, 그을음 머리, 성숙 · 얼굴 — 30대 초반 · 짙은 갈색 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — mecha eyes narrow_upturned→fox, steampunk cheeks lean, eye_detail heavy_lids",
+        "reface": "2026-11-29"
        }
       }
      ],
@@ -6332,7 +6348,7 @@
        "look": {
         "face": {
          "brows": "soft_round",
-         "nose": "small_button",
+         "nose": "snub",
          "lips": "small_bow",
          "age": "mid_20s",
          "impression": "soft",
@@ -6364,11 +6380,12 @@
           },
           "face": {
            "face_shape": "heart",
-           "eyes": "almond_wide"
+           "eyes": "double_lid"
           }
          }
         },
-        "why": "외형 — 석유등 — 밤을 지키는 따뜻한 불: 가늘고 풍만한 몸, 황동빛 머리, 온화 · 얼굴 — 20대 중반(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」)"
+        "why": "외형 — 석유등 — 밤을 지키는 따뜻한 불: 가늘고 풍만한 몸, 황동빛 머리, 온화 · 얼굴 — 20대 중반(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — nose small_button→snub, steampunk eyes almond_wide→double_lid",
+        "reface": "2026-11-29"
        }
       },
       {
@@ -6393,7 +6410,8 @@
          "eye_size": "medium",
          "eye_tilt": "up",
          "mark": "bare",
-         "expr": "mischievous"
+         "expr": "mischievous",
+         "eye_detail": "long_lashes"
         },
         "silhouette": {
          "body": "curvy_athletic",
@@ -6407,7 +6425,8 @@
           },
           "face": {
            "face_shape": "square_soft",
-           "eyes": "round_large"
+           "eyes": "doe",
+           "cheeks": "high"
           }
          },
          "mecha": {
@@ -6421,7 +6440,8 @@
           }
          }
         },
-        "why": "외형 — 석유 드럼통 — 작업장의 든든한 통: 탄탄하고 굴곡진 몸, 말괄량이, 맨얼굴 · 얼굴 — 짙은 갈색 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 입 wide_smile → soft_medium(부드러운 보통 두께의 입술) · 2026-11-23 인상 boyish → mischievous(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔)"
+        "why": "외형 — 석유 드럼통 — 작업장의 든든한 통: 탄탄하고 굴곡진 몸, 말괄량이, 맨얼굴 · 얼굴 — 짙은 갈색 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 입 wide_smile → soft_medium(부드러운 보통 두께의 입술) · 2026-11-23 인상 boyish → mischievous(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — steampunk eyes round_large→doe, steampunk cheeks high, eye_detail long_lashes",
+        "reface": "2026-11-29"
        }
       }
      ],
@@ -6517,7 +6537,7 @@
        ],
        "look": {
         "face": {
-         "brows": "arched_thin",
+         "brows": "faint",
          "nose": "small_button",
          "lips": "small_bow",
          "age": "early_20s",
@@ -6525,8 +6545,9 @@
          "skin_tone": "porcelain",
          "eye_size": "medium",
          "eye_tilt": "level",
-         "mark": "bare",
-         "expr": "pensive"
+         "mark": "sun_kissed",
+         "expr": "pensive",
+         "eye_detail": "long_lashes"
         },
         "silhouette": {
          "body": "slender",
@@ -6540,7 +6561,8 @@
           },
           "face": {
            "face_shape": "long",
-           "eyes": "monolid_long"
+           "eyes": "monolid_long",
+           "cheeks": "lean"
           }
          },
          "steampunk": {
@@ -6550,11 +6572,13 @@
           },
           "face": {
            "face_shape": "oval",
-           "eyes": "almond_wide"
+           "eyes": "almond_wide",
+           "cheeks": "high"
           }
          }
         },
-        "why": "외형 — 종이 두루마리 — 얇고 흰 종이: 슬렌더, 흰 머리, 우아, 맨얼굴 · 얼굴 — 스물 남짓(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」)"
+        "why": "외형 — 종이 두루마리 — 얇고 흰 종이: 슬렌더, 흰 머리, 우아, 맨얼굴 · 얼굴 — 스물 남짓(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — brows arched_thin→faint, mark bare→sun_kissed, fantasy cheeks lean, steampunk cheeks high, eye_detail long_lashes",
+        "reface": "2026-11-29"
        }
       },
       {
@@ -6579,7 +6603,8 @@
          "eye_size": "large",
          "eye_tilt": "level",
          "mark": "blush",
-         "expr": "calm"
+         "expr": "calm",
+         "eye_spacing": "wide"
         },
         "silhouette": {
          "body": "voluptuous",
@@ -6592,7 +6617,7 @@
            "bangs": "choppy"
           },
           "face": {
-           "face_shape": "round",
+           "face_shape": "baby_face",
            "eyes": "round_large"
           }
          },
@@ -6603,11 +6628,14 @@
           },
           "face": {
            "face_shape": "heart",
-           "eyes": "droopy_soft"
+           "eyes": "sleepy",
+           "cheeks": "high",
+           "eye_size": "medium"
           }
          }
         },
-        "why": "외형 — 나무통 — 둥글고 넉넉한 통(술창고): 풍만한 몸, 명랑한 인상, 발그레한 볼 · 얼굴 — 그은 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 표정 laughing_open → calm(힘을 뺀 편안한 얼굴, 살며시 다문 입술) · 입 wide_smile → thin_bow(큐피드 활이 또렷한 얇은 입술)"
+        "why": "외형 — 나무통 — 둥글고 넉넉한 통(술창고): 풍만한 몸, 명랑한 인상, 발그레한 볼 · 얼굴 — 그은 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 표정 laughing_open → calm(힘을 뺀 편안한 얼굴, 살며시 다문 입술) · 입 wide_smile → thin_bow(큐피드 활이 또렷한 얇은 입술) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — fantasy face_shape round→baby_face, steampunk eyes droopy_soft→sleepy, steampunk cheeks high, eye_spacing wide, steampunk eye_size large→medium",
+        "reface": "2026-11-29"
        }
       }
      ],
@@ -6925,7 +6953,8 @@
          "eye_size": "medium",
          "eye_tilt": "down",
          "mark": "gloss",
-         "expr": "gentle"
+         "expr": "gentle",
+         "eye_detail": "aegyo_sal"
         },
         "silhouette": {
          "body": "voluptuous",
@@ -6938,8 +6967,8 @@
            "bangs": "side_swept"
           },
           "face": {
-           "face_shape": "round",
-           "eyes": "droopy_soft"
+           "face_shape": "baby_face",
+           "eyes": "sleepy"
           }
          },
          "steampunk": {
@@ -6949,11 +6978,13 @@
           },
           "face": {
            "face_shape": "long",
-           "eyes": "monolid_long"
+           "eyes": "monolid_long",
+           "cheeks": "high"
           }
          }
         },
-        "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 소금 항아리 — 둥근 질그릇, 나무 뚜껑: 둥글고 풍만한 몸, 뚜껑처럼 올린 머리(판타지)(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 30대 초반 · 온화 · 구릿빛 피부 · 윤기 나는 입술 · 표정 gentle(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 입 wide_smile → plush_pout(부드럽고 도톰한 입술)"
+        "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 소금 항아리 — 둥근 질그릇, 나무 뚜껑: 둥글고 풍만한 몸, 뚜껑처럼 올린 머리(판타지)(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 30대 초반 · 온화 · 구릿빛 피부 · 윤기 나는 입술 · 표정 gentle(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 입 wide_smile → plush_pout(부드럽고 도톰한 입술) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — fantasy face_shape round→baby_face, fantasy eyes droopy_soft→sleepy, steampunk cheeks high, eye_detail aegyo_sal",
+        "reface": "2026-11-29"
        }
       },
       {
@@ -7404,8 +7435,10 @@
          "skin_tone": "deep_brown",
          "eye_size": "small",
          "eye_tilt": "level",
-         "mark": "bare",
-         "expr": "serious"
+         "mark": "sun_kissed",
+         "expr": "serious",
+         "eye_spacing": "close",
+         "eye_detail": "long_lashes"
         },
         "silhouette": {
          "body": "broad_strong",
@@ -7419,7 +7452,8 @@
           },
           "face": {
            "face_shape": "square_soft",
-           "eyes": "narrow_upturned"
+           "eyes": "fox",
+           "cheeks": "high"
           }
          },
          "mecha": {
@@ -7429,11 +7463,13 @@
           },
           "face": {
            "face_shape": "oval",
-           "eyes": "deep_set"
+           "eyes": "deep_set",
+           "cheeks": "high"
           }
          }
         },
-        "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 금괴 — 사다리꼴로 부은 덩어리: 넓고 묵직한 몸, 반듯한 단발(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 20대 후반 · 무표정 · 짙은 갈색 피부 · 맨얼굴 · 표정 serious(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」)"
+        "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 금괴 — 사다리꼴로 부은 덩어리: 넓고 묵직한 몸, 반듯한 단발(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 20대 후반 · 무표정 · 짙은 갈색 피부 · 맨얼굴 · 표정 serious(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — mark bare→sun_kissed, steampunk eyes narrow_upturned→fox, steampunk cheeks high, mecha cheeks high, eye_spacing close, eye_detail long_lashes",
+        "reface": "2026-11-29"
        }
       }
      ],
@@ -7579,7 +7615,8 @@
           }
          }
         },
-        "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 금관 — 나뭇가지 · 사슴뿔 세움 장식, 늘어진 곱은옥: 큰 키의 위엄 있는 몸, 길게 늘어뜨린 머리(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 30대 초반 · 도도 · 창백한 피부 · 짙은 입술 · 표정 cold_smile(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-23 인상 regal → haughty(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔)"
+        "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 금관 — 나뭇가지 · 사슴뿔 세움 장식, 늘어진 곱은옥: 큰 키의 위엄 있는 몸, 길게 늘어뜨린 머리(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 30대 초반 · 도도 · 창백한 피부 · 짙은 입술 · 표정 cold_smile(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-23 인상 regal → haughty(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — 그대로",
+        "reface": "2026-11-29"
        }
       },
       {
@@ -7597,8 +7634,8 @@
        "look": {
         "face": {
          "brows": "soft_round",
-         "nose": "small_button",
-         "lips": "heart_full",
+         "nose": "snub",
+         "lips": "m_lip",
          "age": "early_20s",
          "impression": "shy",
          "skin_tone": "warm_beige",
@@ -7619,7 +7656,7 @@
           },
           "face": {
            "face_shape": "oval",
-           "eyes": "round_large"
+           "eyes": "doe"
           }
          },
          "steampunk": {
@@ -7644,7 +7681,8 @@
           }
          }
         },
-        "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 금반지 — 매끈한 고리: 가늘고 풍만한 몸, 고리처럼 묶은 머리(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 스물 남짓 · 수줍은 · 따뜻한 베이지 피부 · 윤기 나는 입술 · 표정 flustered(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-23 인상 cute → shy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔)"
+        "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 금반지 — 매끈한 고리: 가늘고 풍만한 몸, 고리처럼 묶은 머리(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 스물 남짓 · 수줍은 · 따뜻한 베이지 피부 · 윤기 나는 입술 · 표정 flustered(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-23 인상 cute → shy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — nose small_button→snub, lips heart_full→m_lip, fantasy eyes round_large→doe",
+        "reface": "2026-11-29"
        }
       }
      ],

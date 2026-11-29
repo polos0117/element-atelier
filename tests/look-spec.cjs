@@ -34,9 +34,9 @@ let nLook = 0;
 const checkBox = (where, grp, box, full) => {
   const keys = grp === 'face' ? Object.keys(S.FACE_PARAM) : Object.keys(S.SIL_PARAM);
   /* 얼굴 설계 칸(2026-11-01)은 lib/prompt-spec.js FACE_DESIGN 어휘 — 표정은 EXPRESSION_DETAIL */
-  const FD = S.FACE_DESIGN || null, own = grp === 'face' ? ['age', 'impression', 'skin_tone', 'eye_size', 'eye_tilt', 'mark', 'expr'] : ['bangs'];
+  const FD = S.FACE_DESIGN || null, own = grp === 'face' ? ['age', 'impression', 'skin_tone', 'eye_size', 'eye_tilt', 'mark', 'expr', 'cheeks', 'eye_spacing', 'eye_detail'] : ['bangs'];   /* 광대 · 눈 간격 · 눈매 디테일(2026-11-29 core v9) */
   for (const k of Object.keys(box)) {
-    if (own.includes(k)) { assert(FD && (k === 'expr' ? S.EXPRESSION_DETAIL[box[k]] : FD[k][box[k]]), where + ' look.' + grp + '.' + k + ' = ' + box[k] + ' 는 얼굴 설계 어휘에 없다'); nLook++; continue; }
+    if (own.includes(k)) { assert(FD && (k === 'expr' ? S.EXPRESSION_DETAIL[box[k]] : FD[k] && box[k] in FD[k]), where + ' look.' + grp + '.' + k + ' = ' + box[k] + ' 는 얼굴 설계 어휘에 없다'); nLook++; continue; }
     assert(keys.includes(k), where + ' look.' + grp + '.' + k + ' 는 모르는 칸'); assert(S.VOCAB_EN[k] && S.VOCAB_EN[k][box[k]], where + ' look.' + grp + '.' + k + ' = ' + box[k] + ' 는 어휘에 없다'); nLook++; }
   if (full) for (const k of keys) assert(box[k], where + ' look.' + grp + '.' + k + ' 가 비었다');
 };
@@ -64,8 +64,8 @@ for (const n of D.nations) {
 /* 눈 크기 · 눈꼬리가 그 세계 눈 모양과 부딪치지 않는다 — 삼국지 tests/look-spec.cjs 와 같은 짝(사용자 2026-11-11 「설계값 모순만 바꿔줘」 — 감사 E7 「smaller, narrower eyes … — large round eyes」 ·
    「large eyes — narrow upturned eyes」). 생성기가 실제로 쓰는 외형(lookOf — 나라 · 가문주 · 주민 · 세계 덮기)으로 본다. 고칠 땐 모양을 살리고 그 세계 look.worlds.<세계>.face.eye_size · eye_tilt 만 덮는다 */
 { const W = load(['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/prompt-element.js']), P = W.AtelierPrompt;
-  const CLASH = [['eye_size', 'small', ['round_large', 'almond_wide']], ['eye_size', 'large', ['narrow_upturned', 'phoenix', 'monolid_long']],
-    ['eye_tilt', 'down', ['narrow_upturned', 'phoenix', 'cat']], ['eye_tilt', 'up', ['droopy_soft']]];   /* 눈꼬리(2026-11-11 「정리하는 김에 깔끔하게」 — 감사 E7) */
+  const CLASH = [['eye_size', 'small', ['round_large', 'almond_wide', 'doe', 'double_lid']], ['eye_size', 'large', ['narrow_upturned', 'phoenix', 'monolid_long', 'fox', 'sleepy']],
+    ['eye_tilt', 'down', ['narrow_upturned', 'phoenix', 'cat', 'fox']], ['eye_tilt', 'up', ['droopy_soft']]];   /* 새 눈 doe · double_lid · fox · sleepy(2026-11-29 core v9 — 삼국지 EYE_SIZE_FIX 와 같은 짝) */   /* 눈꼬리(2026-11-11 「정리하는 김에 깔끔하게」 — 감사 E7) */
   let n = 0;
   for (const k of P.cards(D)) for (const w of P.worldsOf(D, k)) {
     const f = P.lookOf(P.card(D, k), w).face; n++;

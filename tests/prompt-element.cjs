@@ -421,8 +421,8 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
     const own = (((c.citizen || c.family || c.nation).struct || {})[w]) || {};
     for (const s of ['2', '3', '4']) for (const [k, v] of Object.entries(own[s] || {})) assert.equal(fieldOf(t, k), v, lab + ' 손글 칸 ' + k);
     if (!Object.keys(own).length) {
-      const dz = P.lookOf(c, w);
-      assert(fieldOf(t, '얼굴형') === ST.ko.face_shape[dz.face.face_shape] && fieldOf(t, '헤어스타일').startsWith(ST.ko.hair[dz.silhouette.hair]) && fieldOf(t, '머리색') === ST.ko.hair_color[dz.silhouette.hair_color] && fieldOf(t, '눈색') === ST.ko.eye_color[dz.face.eye_color], lab + ' 설계 외형(한글)');
+      const dz = P.lookOf(c, w);   /* 얼굴형 칸 끝에 광대(2026-11-29 core v9 — 있을 때만) */
+      assert(fieldOf(t, '얼굴형') === [ST.ko.face_shape[dz.face.face_shape], dz.face.cheeks && ST.ko.cheeks[dz.face.cheeks]].filter(Boolean).join(', ') && fieldOf(t, '헤어스타일').startsWith(ST.ko.hair[dz.silhouette.hair]) && fieldOf(t, '머리색') === ST.ko.hair_color[dz.silhouette.hair_color] && fieldOf(t, '눈색') === ST.ko.eye_color[dz.face.eye_color], lab + ' 설계 외형(한글)');
       assert(!/[A-Za-z]/.test(['성별·나이대', '얼굴형', '눈 형태', '눈색', '코', '입술', '피부색', '머리색', '헤어스타일', '전체 골격·비례'].map(k => fieldOf(t, k)).join(' ').replace(/\([^)]*\)/g, '')), lab + ' 2절은 한글(괄호 밖)');
       if (ST.body[dz.silhouette.body]) assert(fieldOf(t, '전체 실루엣') === ST.body[dz.silhouette.body][7] && fieldOf(t, '전체 골격·비례').startsWith(ST.body[dz.silhouette.body][0]), lab + ' 체형 여덟 칸');
       assert(fieldOf(t, '장비·소품').startsWith('없음'), lab + ' 세계 그림은 손에 든 것이 없다');
@@ -471,7 +471,8 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
   assert(fieldOf(hh, '헤어스타일').includes(ST.ko.chair.tied), '머리를 바꾸는 장면이면 그 줄(한글)');
   /* 한글 낱말 표 — 외형 · 얼굴 설계 · 표정 · 자세 · 시간대 열쇠가 다 있고, 괄호 밖은 한글 */
   const need = { face_shape: T.VOCAB_EN.face_shape, eyes: T.VOCAB_EN.eyes, brows: T.VOCAB_EN.brows, nose: T.VOCAB_EN.nose, lips: T.VOCAB_EN.lips, eye_color: T.VOCAB_EN.eye_color, hair_color: T.VOCAB_EN.hair_color, hair: T.VOCAB_EN.hair,
-    bangs: T.FACE_DESIGN.bangs, impression: T.FACE_DESIGN.impression, skin_tone: T.FACE_DESIGN.skin_tone, eye_size: T.FACE_DESIGN.eye_size, eye_tilt: T.FACE_DESIGN.eye_tilt, mark: T.FACE_DESIGN.mark, age: T.FACE_DESIGN.age,
+    bangs: T.FACE_DESIGN.bangs, impression: T.FACE_DESIGN.impression, skin_tone: T.FACE_DESIGN.skin_tone, eye_size: T.FACE_DESIGN.eye_size, eye_tilt: T.FACE_DESIGN.eye_tilt, mark: T.FACE_DESIGN.mark, age: T.FACE_DESIGN.age, cheeks: T.FACE_DESIGN.cheeks, eye_spacing: T.FACE_DESIGN.eye_spacing, eye_detail: T.FACE_DESIGN.eye_detail,   /* 2026-11-29 core v9 */
+   
     expr: T.EXPRESSION_DETAIL, pose: Object.fromEntries(T.WORLD_POSES.map(x => [x.key, 1])), time: Object.fromEntries(T.WORLD_TIMES.map(x => [x.key, 1])),
     ctime: Object.fromEntries(T.CASUAL.times.map(x => [x.key, 1])), chair: Object.fromEntries(T.CASUAL.hairs.map(x => [x.key, 1])) };
   for (const [axis, keys] of Object.entries(need)) {
