@@ -11,6 +11,13 @@ Total output lines: 1252
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-29 · claude · 일상컷 사건 — 「무슨 일이 일어나고 있나」 층(포켓몬공방에서)
+- data/casual-tree-v2.json — 사건 표를 옮겼다(사용자 「다른 공방에도 적용해줘」): event_kinds 아홉 · events 107(포켓몬공방 손글 사건 77 — 이 표에 없는 장소 묶음 · 시대를 고치고, 지금 기계 사건은 시대로 나라 안에서 빼고, 동물이 몸에 닿는 글을 고치고, 떨어지고 흘러야 사는 사건은 무중력 빼기 · 나라 갈래 사건 30 — 갈래 열마다 셋) · event_templates 열둘 · event_prop_skip · 풀이 두 줄. 원래 줄은 그대로, 끝에 더함.
+- tools/casual-plan.cjs — 사건 단계(eventize · kindize · eventAmbience): 세계마다 장면 컷 두세 장(씨앗)에 사건(넓은 컷 — 좁으면 넓히거나 맞바꿔 자세 추천을 다시, 필수 갈래 컷 먼저 · 상황 노출 · 코스프레 · 놀이터 · 동물 돌봄 · 그 원소의 물건 컷 빼고), 자유 설계 칸 둘에 사건 종류. 묶음 안 종류 안 겹침 · 쓴 수 · 최근 사건(sceneUsage) · 다른 세계 사건 뒤로 · 나라 갈래 사건은 subjectOf(갈래 · 원소 열쇠) 카드에만 두 장까지. check 가 사건 칸을 본다(--check 도). 사건을 얹은 시도가 끝 검사에 걸리면 사건 없이 그 시도를 그대로. 카드 열둘 × 세계 표본에서 일곱에 54 %.
+- lib/prompt-element.js · lib/prompt-spec.js — 사건 컷 지시문(짧은 판 · 긴 판 · 구조판): 자세 · 받침 · 손 · 소품 · 다리 · 시선 · 돌아보기 · 순간 줄 대신 EVENT · ACTION · 사건 시선, 구도는 프레이밍 · 카메라 · 화면 자리만(환경 컷은 삼분의 일), 표정은 분명하게, 주변의 반응(world). 자유 설계 칸엔 사건 종류 주문. 사건이 없는 컷은 글자 하나 다르지 않다(검사가 사건 전 조립기와 견준다).
+- index.html · prompt.html — 캐시 글(?v=event1 — prompt-spec · prompt-element · casual-tree-v2).
+- tests/casual-events.cjs — 새 검사. IMAGE_RULES.md · AGENTS.md — 사건 컷 규칙 · 검사 줄.
+
 ## 2026-11-29 · claude · 일상컷 사건 — 풀이를 공용 모듈로
 - lib/casual-tree-v2.js(공용 모듈 sync) · tools/casual-detail.cjs(네 공방 같은 글) — 사건 풀이 · 조건 · 후보(eventRowOf · eventOk · eventCands)가 공용 모듈로 갔다(사용자 「다른 공방에도 적용해줘」 — 이 공방 사건은 다음 커밋에서). 지금은 이 공방 표에 사건이 없어 보이는 것은 그대로다.
 
