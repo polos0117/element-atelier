@@ -246,6 +246,11 @@
   "glass_wall": {
    "ko": "유리벽 · 관찰창(밖에서 들여다볼 수 있는 곳)",
    "en": "a glass wall or observation pane someone could look in through"
+  },
+  "aboard": {
+   "ko": "배 · 탈것 위(물 위에 앉아 있다)",
+   "en": "aboard a boat or water craft, seated above the water",
+   "note": "2026-11-29 배 위(카약 · 래프트 · 바나나보트 · 오리배 · 운하 곤돌라 · 뱃놀이) — 물 특징(water)은 배 옆 물에 손 담그기 때문에 두고, 물에 몸 담그기 · 물에 뜨기 자세는 안 받는다(새 도시 설계 에이전트 보고 — 암스테르담 운하 배에서 「물에 몸 담그기」, 사용자 「고쳐줘」)"
   }
  },
  "frames": {
@@ -983,6 +988,9 @@
     "detail",
     "chest_up",
     "waist_up"
+   ],
+   "not_has": [
+    "aboard"
    ]
   },
   {
@@ -1003,6 +1011,9 @@
    "hands": [
     "out",
     "natural"
+   ],
+   "not_has": [
+    "aboard"
    ]
   },
   {
@@ -1311,7 +1322,10 @@
    "hands": [
     "swim_arms"
    ],
-   "outfit": "swimsuit"
+   "outfit": "swimsuit",
+   "not_has": [
+    "aboard"
+   ]
   },
   {
    "key": "float_back",
@@ -1332,7 +1346,10 @@
    "hands": [
     "swim_arms"
    ],
-   "outfit": "swimsuit"
+   "outfit": "swimsuit",
+   "not_has": [
+    "aboard"
+   ]
   },
   {
    "key": "slide_splash",
@@ -1373,7 +1390,10 @@
     "full_body",
     "environmental"
    ],
-   "outfit": "swimsuit"
+   "outfit": "swimsuit",
+   "not_has": [
+    "aboard"
+   ]
   },
   {
    "key": "float_front",
@@ -1393,7 +1413,10 @@
     "full_body",
     "environmental"
    ],
-   "outfit": "swimsuit"
+   "outfit": "swimsuit",
+   "not_has": [
+    "aboard"
+   ]
   },
   {
    "key": "yoga_tree",
@@ -1718,7 +1741,10 @@
     "full_body",
     "environmental"
    ],
-   "note": "2026-11-27 사용자 「응 만들어줘. 우주공간이나 다른 장면에서도 될 거 같은데. 우주 엘리베이터나 우주공간 밖에서 안에 떠 있는 사람을 본다거나 그런거」(앞서 「유리나 건물 밖에서 안쪽의 사람을 보는거」 — 베이징 이화원 사이버펑크 일상10 수중 관찰창)"
+   "note": "2026-11-27 사용자 「응 만들어줘. 우주공간이나 다른 장면에서도 될 거 같은데. 우주 엘리베이터나 우주공간 밖에서 안에 떠 있는 사람을 본다거나 그런거」(앞서 「유리나 건물 밖에서 안쪽의 사람을 보는거」 — 베이징 이화원 사이버펑크 일상10 수중 관찰창)",
+   "not_has": [
+    "aboard"
+   ]
   },
   {
    "key": "stand_arch",
@@ -1790,7 +1816,10 @@
     "finger_bite",
     "prop"
    ],
-   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」",
+   "not_has": [
+    "aboard"
+   ]
   },
   {
    "key": "kneel_arch",
@@ -5819,13 +5848,15 @@
    "water",
    "deep_water",
    "sky",
-   "k_water"
+   "k_water",
+   "aboard"
   ],
   "raft_river": [
    "boat",
    "water",
    "sky",
-   "k_water"
+   "k_water",
+   "aboard"
   ],
   "jetski_jetty": [
    "saddle",
@@ -5842,19 +5873,22 @@
    "water",
    "deep_water",
    "sky",
-   "k_water"
+   "k_water",
+   "aboard"
   ],
   "swan_boat": [
    "chair",
    "water",
    "sky",
-   "k_nature"
+   "k_nature",
+   "aboard"
   ],
   "canal_gondola": [
    "chair",
    "water",
    "sky",
-   "k_vehicle"
+   "k_vehicle",
+   "aboard"
   ],
   "yacht_helm": [
    "wheel",
@@ -6054,7 +6088,8 @@
    "chair",
    "water",
    "sky",
-   "k_nature"
+   "k_nature",
+   "aboard"
   ],
   "nation_horse_ride": [
    "saddle",

@@ -75,8 +75,8 @@ def expand(v1, refs):
 
 
 def place_ok(row, has):
-    """needs 는 다, needs_any 는 하나 이상 — 장소의 받침(has)으로"""
-    return set(row.get("needs", [])) <= has and (not row.get("needs_any") or bool(set(row["needs_any"]) & has))
+    """needs 는 다, needs_any 는 하나 이상, not_has 는 하나도 없게(2026-11-29) — 장소의 받침(has)으로"""
+    return set(row.get("needs", [])) <= has and not (set(row.get("not_has", [])) & has) and (not row.get("needs_any") or bool(set(row["needs_any"]) & has))
 
 
 def banned(doc, v1, kind):
@@ -337,6 +337,8 @@ def check(doc, v1):
     for r in doc["postures"]:
         if r.get("outfit"):
             ref(f"자세 {r['key']}", r["outfit"], FEATURES, "의상 특징")
+        for x in r.get("not_has", []):   # 그 장소 특징이면 안 되는 자세(배 위 aboard — 2026-11-29)
+            ref(f"자세 {r['key']}", x, doc["has"], "장소 특징")
     # 손 자세
     for r in doc["hands"]:
         w = f"손 {r['key']}"
