@@ -11,6 +11,20 @@ Total output lines: 1252
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-29 · claude · 우리 2안 · 세계컷 6장
+- data/element-design.json — 그림이 하나도 없는 주민 13(c-steel-charcoal · castpot · damascus · c-fire-campfire · coal · c-oil-oillamp · drum · c-wood-scroll · barrel · na-salt-jar · au-coin-bar · au-jewel-crown · ring)에 우리 2안 look.alt(사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안) — 1안은 그대로(사용자 「A1 · A2 원소는 팔렛트 안에서 · A3 · A4 · A5 1안도 남기는식으로 … 세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장」)
+- tools/element-design.py — alt(그림 없는 카드에 2안, 이름 준 카드는 그린 카드도 — 카드 열쇠 해시 · 설계 규칙 · 조립기 다리로 1안 견줌) · pick(<카드> <세계> <1|2> · --records 그림 기록의 generation.design) · check 가 2안(1안과 같은 칸 · 꼴 · 스팀펑크 올림머리 · 웃는 입 · 눈 부딪침 · 세계끼리 같은 사람)과 고른 안을 본다
+- lib/prompt-element.js — lookOf · silOf 가 고른 안(look.pick)이나 박은 안(card(D, key, { variant }))을 쓴다(2안은 그 카드 층에만 — 아래 층으로 안 내려감) · lookFor · paletteColors(팔레트 안 머리 · 눈 색) · 기록 variant · GPT 칸 채우기: 1안 틀 · 우리 1안 · 2안 둘 다 뺀 목록(B6) · [HAIR COLOUR: …] 칸(B7) · 얼굴 칸 열하나(광대 · 눈 간격 · 눈매 디테일 — B8) · 체형 반드시 다르게 · 피부 · 눈 색은 그대로도(B9) · 다른 세계 우리 1안 · 2안과 겹침 검사 · 머리 갈래는 2안 갈래도 뺀다
+- lib/prompt-spec.js — WORLD_FREE.fill 글(hair · hcol · body · face · plain · two · worlds · ours)과 검사 말(hcol_* · two_hcol · two_body · ours_*)
+- lib/studio.js — 생성기가 저장값 variants(카드 × 세계의 박은 안)를 읽어 그 안을 짓는다(지시문 묶음의 2안 기록이 화면과 같게)
+- tools/prompt-pack.cjs — 세계마다 <세계>-prompt.txt(1안) · -prompt2.txt · -ui2.json(2안) · -free.txt, INDEX 여섯 장(1 · 2 우리 1안 · 3 · 4 우리 2안 · 5 GPT 1 · 6 GPT 2) · 기록 generation.design ours1 · ours2 · gpt1 · gpt2 · 2안 고르면 pick 뒤 다시 짓기
+- tools/casual-plan.cjs · tools/design-near.cjs — 고른 세계 그림 기록의 gpt1 · gpt2(옛 gpt_free)는 GPT 설계, ours2 면 일상컷 체형 줄 · 머리 연출도 2안
+- tools/world-fill-check.cjs — 머리말(여섯 장 · B6~B9)
+- .github/workflows/register-images.yml — 고른 안 단계(element-design.py pick --records — 기록이 ours2 면 look.pick 적기, 같이 커밋)
+- index.html · prompt.html — 바뀐 스크립트 ?v=alt2
+- docs/IMAGE_AUTOMATION.md · IMAGE_RULES.md · AGENTS.md — 세계컷 여섯 장 차례 · 우리 2안 · 고른 안 · 기록 값 · 시트 6열
+- tests/prompt-element.cjs · tests/element-design.py · tests/look-spec.cjs · tests/casual-plan.cjs · tests/prompt-pack-screen.cjs — 2안이 1안과 다 다름 · 팔레트 안 · 고른 안 · 아래 층 안 내려감 · GPT 칸(열하나 · 머리색 · 체형 · 2안 · 다른 세계 우리 설계) · 검사기 2안 규칙 · 고른 안 적기 · 기록에서 · 다시 지어도 같음 · 2안 어휘 · ref 설계 · 묶음 2안 기록 = 화면
+
 ## 2026-11-29 · claude · 외형 문구 늘리기(core v9) — 새 값 · 광대 · 눈 간격 · 눈매 디테일
 - lib/look-spec.js · lib/prompt-spec.js — 사용자 「e넣고 2번만 먼저하자」 → 시험 H → 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」(삼국지 공방과 같이). 어휘 새 열쇠(눈 fox · doe · sleepy · double_lid, 눈썹 straight_short · thick_arched · faint, 코 snub · pointed_tip, 입 m_lip · downturned · cat_mouth, 얼굴형 baby_face, 표식 sun_kissed · mole_cheek)와 FACE_DESIGN 새 칸 cheeks · eye_spacing · eye_detail(param 셋). 글은 core v9 블록. 구조판 한글 표(STRUCT.ko)에 새 열쇠 · 새 칸의 한글
 - tools/port-look-spec.cjs — EXTRA 에 새 얼굴 열쇠(다시 옮겨도 남게)

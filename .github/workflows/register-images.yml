@@ -94,16 +94,24 @@ jobs:
           node tests/casual-index.cjs
           node tools/casual-index.cjs --img img-repo
 
+      # 고른 안(2026-11-29 세계컷 여섯 장) — 기본 화풍 세계 그림 기록의 generation.design 이 ours2(우리 2안)면 설계표 look.pick.<세계> = 2,
+      # GPT · 1안으로 바뀌었으면 지운다. 그리는 세션이 element-design.py pick 으로 먼저 적었으면 달라질 것이 없다. 깨져도 그림 등록은 막지 않는다
+      - name: 고른 안
+        continue-on-error: true
+        run: |
+          python3 tools/element-design.py pick --records img-repo/records
+          python3 tools/element-design.py check > /dev/null || git checkout -- data/element-design.json
+
       - name: 되커밋
         run: |
-          if git diff --quiet -- data/img.json data/casual-index.json; then
+          if git diff --quiet -- data/img.json data/casual-index.json data/element-design.json; then
             echo "달라진 것 없음 — 커밋하지 않는다"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/img.json data/casual-index.json
-          git commit -m "자동 등록: 그림 저장소의 새 그림을 data/img.json 에 · 일상컷 색인 [skip actions]"
+          git add data/img.json data/casual-index.json data/element-design.json
+          git commit -m "자동 등록: 그림 저장소의 새 그림을 data/img.json 에 · 일상컷 색인 · 고른 안 [skip actions]"
           for i in 1 2 3; do
             git push && exit 0
             git pull --rebase origin main || exit 1

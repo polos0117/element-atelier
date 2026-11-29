@@ -820,7 +820,7 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
     if (cuts.length === slots.length && !check(cuts, card, old, others).filter(e => !/^갈래 자유 컷이 없다/.test(e)).length) { colorize(cuts, old, others, rng((seed ^ mix ^ 0x27d4eb2f) >>> 0)); shadeize(cuts, card, old, shadeUsed, rng((seed ^ mix ^ 0x4cf5ad43) >>> 0)); denierize(cuts, rng((seed ^ mix ^ 0x165667b1) >>> 0));
       /* 상황 노출 — 필수가 아니다(2026-11-15). 이미 없으면 장면 컷 한 장(정해 둔 칸 · 코스프레 · 얼굴 클로즈업이 아닌, 맞는 상황이 있는 컷)에 SITU_RATE 로 */
       const rs = rng((seed ^ mix ^ 0x3c6ef372) >>> 0), sPool = old.some(c => c.situ) ? [] : cuts.map((c, i) => i).filter(i => i >= wants.length && !requiredType(cuts[i]) && !isCosplay(cuts[i]) && !SITU_NO_FRAME.includes(cuts[i].frame) && P.situsFor(outfitEn(cuts[i])).some(k => situAtPlace(k, cuts[i])));
-      situate(cuts, sPool.length && rs() < SITU_RATE ? sPool[Math.floor(rs() * sPool.length)] : -1, old, others, rs); ambient(cuts, old, rng((seed ^ mix ^ 0x7f4a7c15) >>> 0), usage, card.c ? P.hairKey(card.c, card.world || '') : ''); momentize(cuts, old, rng((seed ^ mix ^ 0x2545f491) >>> 0), usage);
+      situate(cuts, sPool.length && rs() < SITU_RATE ? sPool[Math.floor(rs() * sPool.length)] : -1, old, others, rs); ambient(cuts, old, rng((seed ^ mix ^ 0x7f4a7c15) >>> 0), usage, card.c ? P.hairKey(refVariant(card.key, card.world || '') === 2 ? P.card(D, card.key, { variant: 2 }) : card.c, card.world || '') : ''); momentize(cuts, old, rng((seed ^ mix ^ 0x2545f491) >>> 0), usage);
       /* 상황 노출 늘 한 장(2026-11-16 「늘 1장은 나오게」) — 장면 컷이 있는데 맞는 옷이 없어 못 얹었으면 다른 묶음으로(그 세계에 이미 상황 컷이 있으면 그대로) */
       if (SITU_RATE >= 1 && !old.some(c => c.situ) && cuts.some((c, i) => i >= wants.length && !requiredType(c) && !isCosplay(c)) && !cuts.some(c => c.situ)) continue;
       const free = makeFree(card.key, freeNums, freeKinds, cuts, old, others, recent, rng((seed ^ mix ^ 0x1b873593) >>> 0));
@@ -835,14 +835,17 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
 /* 기록 — 생성기 「기록 내보내기」 와 같은 꼴(P.casualRecord) + 그 기록이 놓일 자리 */
 const recordRel = (key, world, n, style = STYLE) => `records/${key}/${world}-casual${n}.${style}-ui.json`;
 /* 고른 세계 그림이 GPT 임의 설계인가 — 그림 저장소의 그 세계 기록(<세계>.<화풍>-ui.json)의 generation.design(2026-11-15, 삼국지와 같이). 그러면 일상컷 체형 줄은 체형 글 없이 그림의 몸만 */
-function refFree(key, world, style = STYLE, dir) {
+/* 2026-11-29 세계컷 여섯 장 — generation.design 이 ours1 · ours2 · gpt1 · gpt2(옛 기록은 gpt_free). GPT 설계면 refFree, 우리 2안이면 일상컷도 2안(설계표 look.pick 이 아직 안 적혀도) */
+function refDesign(key, world, style = STYLE, dir) {
   const f = path.join(dir || path.join(ROOT, '..', 'element-atelier-img', 'records', key), `${world}.${style}-ui.json`);
-  if (!fs.existsSync(f)) return false;
-  try { const r = JSON.parse(fs.readFileSync(f, 'utf8')); return ((r.generation || {}).design || r.design) === 'gpt_free'; } catch (e) { return false; }
+  if (!fs.existsSync(f)) return '';
+  try { const g = (JSON.parse(fs.readFileSync(f, 'utf8')).generation || {}).design; return typeof g === 'string' ? g : ''; } catch (e) { return ''; }
 }
+function refFree(key, world, style = STYLE, dir) { return /^gpt(_free|1|2)$/.test(refDesign(key, world, style, dir)); }
+function refVariant(key, world, style = STYLE, dir) { return refDesign(key, world, style, dir) === 'ours2' ? 2 : undefined; }
 function record(card, world, cut) {
   const { n, ...scene } = cut;
-  return { ...P.casualRecord(D, S, card.key, scene, { world, style: STYLE, tree, tree2, refFree: refFree(card.key, world), cosplay: COSPLAY }, n), record: recordRel(card.key, world, n) };
+  return { ...P.casualRecord(D, S, card.key, scene, { world, style: STYLE, tree, tree2, refFree: refFree(card.key, world), variant: refVariant(card.key, world), cosplay: COSPLAY }, n), record: recordRel(card.key, world, n) };
 }
 /* 게임 코스프레 1회차 칸의 2회차 몫 지시문(그리는 쪽이 더 고를 캐릭터가 없을 때) — 없으면 '' */
 function againPrompt(card, world, cut) { const a = againScene(cut); return a ? record(card, world, a).prompt : ''; }
@@ -1084,5 +1087,5 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { aspectOf, shadeUsage, shadeize, shadeRow, cosplayReposOk, cosplayOpen, recosplayList, pendingCosplay, recosplayCut, planFilesOf, COSPLAY, COS_FAM, cosPlace, cosplayPaths, COS_SWIM, COSPLAY_ROOTS, isCosplay, cosItem, cutOfItem, cosplayRow, cosplayUsage, cosplayTally, cosplayFull, pickCosplay, cosplayAgain, withAgain, againScene, againPrompt, SITU_RATE, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
+module.exports = { aspectOf, shadeUsage, shadeize, shadeRow, cosplayReposOk, cosplayOpen, recosplayList, pendingCosplay, recosplayCut, planFilesOf, COSPLAY, COS_FAM, cosPlace, cosplayPaths, COS_SWIM, COSPLAY_ROOTS, isCosplay, cosItem, cutOfItem, cosplayRow, cosplayUsage, cosplayTally, cosplayFull, pickCosplay, cosplayAgain, withAgain, againScene, againPrompt, SITU_RATE, refFree, refDesign, refVariant, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

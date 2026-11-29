@@ -267,4 +267,10 @@ try {
   const img = path.join(R, '../element-atelier-img/records');
   if (fs.existsSync(img)) { const u = C.sceneUsage(img, 'fe'); assert(Object.keys(u.place).length > 10 && Object.keys(u.preset).length > 10, '그림 저장소 기록에서 센다');
     const rc = C.recentScenes(img); assert(rc.length === 8 && rc.every(x => typeof x === 'string' && x.length < 300), '최근 장면 여덟 — ' + rc.join(' | ')); } }
+/* 고른 세계 그림의 설계(2026-11-29 세계컷 여섯 장) — 기록 generation.design 이 gpt1 · gpt2 · gpt_free 면 그림의 몸만, ours2 면 일상컷도 우리 2안(체형 줄) */
+{ const os = require('node:os'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ref-design-')), key = 'c-steel-charcoal', w = 'fantasy';
+  const put = g => fs.writeFileSync(path.join(tmp, `${w}.${C.STYLE}-ui.json`), JSON.stringify({ generation: g ? { design: g } : {}, design: { face: {} } }));
+  for (const [g, free, v] of [['gpt1', true, undefined], ['gpt2', true, undefined], ['gpt_free', true, undefined], ['ours2', false, 2], ['ours1', false, undefined], ['', false, undefined]]) {
+    put(g); assert.equal(C.refFree(key, w, C.STYLE, tmp), free, 'refFree ' + g); assert.equal(C.refVariant(key, w, C.STYLE, tmp), v, 'refVariant ' + g); }
+  fs.rmSync(tmp, { recursive: true }); }
 console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(카드 ${pickKeys.length} × 세계 × 씨앗 하나)이 일곱 장 · 묶음 규칙 · 정해 둔 세 갈래(노출 · 나라 안 · 게임 코스프레 — 옛 묶음은 상황 노출) · 자유 설계 칸 둘(옷 자유 · 갈래 자유) · 옛 여섯 장 + 일곱째 · 새 계열 · 네 시대 · 옷 색 · 데니어 · 상황 줄 · 짧은 일상컷 · 기록 꼴, 있는 두 장 위에 세 장 · 같은 씨앗 같은 답`);

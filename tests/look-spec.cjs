@@ -66,12 +66,22 @@ for (const n of D.nations) {
 { const W = load(['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/prompt-element.js']), P = W.AtelierPrompt;
   const CLASH = [['eye_size', 'small', ['round_large', 'almond_wide', 'doe', 'double_lid']], ['eye_size', 'large', ['narrow_upturned', 'phoenix', 'monolid_long', 'fox', 'sleepy']],
     ['eye_tilt', 'down', ['narrow_upturned', 'phoenix', 'cat', 'fox']], ['eye_tilt', 'up', ['droopy_soft']]];   /* 새 눈 doe · double_lid · fox · sleepy(2026-11-29 core v9 — 삼국지 EYE_SIZE_FIX 와 같은 짝) */   /* 눈꼬리(2026-11-11 「정리하는 김에 깔끔하게」 — 감사 E7) */
-  let n = 0;
+  let n = 0, n2 = 0;
   for (const k of P.cards(D)) for (const w of P.worldsOf(D, k)) {
     const f = P.lookOf(P.card(D, k), w).face; n++;
     for (const [a, v, shapes] of CLASH) assert(!(f[a] === v && shapes.includes(f.eyes)), k + ' ' + w + ' ' + a + ' ' + v + ' 가 눈 모양 ' + f.eyes + ' 와 부딪친다');
+    /* 우리 2안(2026-11-29) — 그 안의 외형도 어휘 안 · 눈 부딪침 없음 · 실루엣은 그 세계 표 */
+    if (!P.altOf(P.card(D, k))) continue;
+    const L2 = P.lookFor(D, k, w, 2); n2++;
+    for (const [a, v, shapes] of CLASH) assert(!(L2.face[a] === v && shapes.includes(L2.face.eyes)), k + ' ' + w + ' 2안 ' + a + ' ' + v + ' 가 눈 모양 ' + L2.face.eyes + ' 와 부딪친다');
+    for (const [g, box] of Object.entries(L2)) for (const [x, v] of Object.entries(box)) {
+      const ok = x === 'expr' ? S.EXPRESSION_DETAIL[v] : (S.FACE_DESIGN[x] && v in S.FACE_DESIGN[x]) || (S.VOCAB_EN[x] && S.VOCAB_EN[x][v]);
+      assert(ok, k + ' ' + w + ' 2안 ' + g + '.' + x + ' = ' + v + ' 는 어휘에 없다');
+    }
+    assert(P.silOf(P.card(D, k, { variant: 2 }), w), k + ' ' + w + ' 2안 실루엣이 표에 없다');
   }
   assert(n > 200, '카드 × 세계 ' + n);
+  console.log('  2안 ' + n2 + ' 카드 × 세계 — 어휘 · 눈 부딪침 · 실루엣');
 }
 /* 화면 이름(LOOK_KO)은 설계 칸과 같은 열쇠 */
 assert(same(Object.keys(S.LOOK_KO.face), Object.keys(S.FACE_PARAM)) && same(Object.keys(S.LOOK_KO.sil), Object.keys(S.SIL_PARAM)), 'LOOK_KO 열쇠');

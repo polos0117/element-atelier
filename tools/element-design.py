@@ -5,6 +5,10 @@
     python3 tools/element-design.py check     # 빈칸·열쇠 꼴·세계·가문의 원소·겹치는 가문·사실 칸
     python3 tools/element-design.py rehair    # 기본 화풍 세계 그림이 없는 세계의 머리를 마흔일곱 가지에서 고르게 다시 고른다(2026-11-16)
     python3 tools/element-design.py reface    # 외형 문구 늘리기(2026-11-29, core v9) — 그림이 하나도 없는 카드만: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다(한 번만)
+    python3 tools/element-design.py alt       # 우리 2안(2026-11-29) — 그림이 하나도 없는 카드에 look.alt 를 짓는다(이미 있으면 건너뛴다, 1안은 안 건드린다)
+    python3 tools/element-design.py alt <카드> …   # 그린 카드라도 이름을 준 카드에 2안을 더한다(다시 그릴 때 — 사용자가 시킬 때만)
+    python3 tools/element-design.py pick <카드> <세계> <1|2>   # 그 세계에서 고른 안을 적는다(2 → look.pick.<세계> = 2, 1 → 지운다)
+    python3 tools/element-design.py pick --records <그림 저장소 records>   # 기본 화풍 세계 그림 기록의 generation.design(ours2 · ours1 …)으로 look.pick 을 맞춘다(그림 등록 워크플로)
 
 규칙(docs/ELEMENT_CONCEPT.md):
 - 나라 열쇠는 elements 의 key(기호 소문자)와 같다. 가문·주민 열쇠는 소문자·숫자만(하이픈·밑줄 없음 — 카드 열쇠를 하이픈으로 잇는다).
@@ -19,6 +23,8 @@
 - 성질·세계 문장에 한국어가 섞이지 않는다(en 칸). 시각 언어 한 줄이 비어 있으면 그림이 흔들린다 — en 칸은 40자 이상.
 - 구조판 손글 칸(2026-11-04, 화풍 semireal) — 나라 · 가문 · 주민의 struct.<사는 세계>."2"·"3"·"4"(세계 그림 2~4절) · "c2"(일상컷 2절)에 칸 이름 → 글.
   칸 이름은 lib/prompt-spec.js 의 STRUCT 와 같다(여기 STRUCT_FIELDS — tests/prompt-element.cjs 가 둘을 견준다). 빈 글 · 모르는 칸 · 모르는 절 · 안 사는 세계는 오류.
+- 우리 2안(2026-11-29) — look.alt(1안과 다른 값만, 꼴은 look 과 같고 세계 실루엣은 alt.worlds.<세계>.sil — 빈 글은 「2안엔 없음」) · look.pick({세계: 2}).
+  2안은 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르다(광대 · 눈 간격 · 눈매 디테일은 1안에 있을 때만). 나이 · 표정은 같아도 된다.
 - 가문이 여러 나라에 걸치면(elements 둘 이상) 그 나라들 모두에 같은 열쇠의 가문이 있어야 하는 것은 아니다 — 있으면 도감이 잇는다. 다만 elements 에 적힌 원소는 전부 있어야 한다.
 """
 import re
@@ -116,7 +122,7 @@ def check_look(where, look, full, errs):
                 if not box.get(k):
                     errs.append("%s look.%s.%s 가 비었다" % (where, grp, k))
     for k in look:
-        if k not in ("face", "silhouette", "why", "worlds", "reface"):   # reface — 외형 문구 늘리기를 한 날(2026-11-29)
+        if k not in ("face", "silhouette", "why", "worlds", "reface", "alt", "pick"):   # reface — 외형 문구 늘리기를 한 날(2026-11-29) · alt · pick — 우리 2안(2026-11-29, check_alt)
             errs.append("%s look 의 %r 는 모르는 칸" % (where, k))
     # 세계마다 다른 사람(2026-10-30) — 나라는 세 세계 다, 머리·얼굴형·눈이 차고 세 세계가 서로 다르다. 가문은 있으면 본다
     ws = look.get("worlds")
@@ -229,6 +235,7 @@ def check(doc):
         en(here + " palette.en", (n.get("palette") or {}).get("en"), 10)
         check_look(here, n.get("look"), True, errs)
         check_face_design(here, n.get("look"), ("fantasy", "steampunk", "mecha"), errs)
+        check_alt(here, n.get("look"), list(WORLDS), [n.get("look")], n.get("sil") or {}, errs)
         ws = n.get("worlds") or {}
         for w in worlds:
             if w not in ws:
@@ -253,6 +260,7 @@ def check(doc):
                     errs.append(fhere + " %s 가 비었다" % c)
             en(fhere + " traits.en", (f.get("traits") or {}).get("en"))
             check_designed(fhere, f.get("look"), ("fantasy", "steampunk", "mecha"), True, errs)
+            check_alt(fhere, f.get("look"), list(WORLDS), [f.get("look")], f.get("sil") or {}, errs)
             fe = f.get("elements") or []
             if k not in fe:
                 errs.append(fhere + " elements 에 제 나라 %s 가 없다" % k)
@@ -281,6 +289,7 @@ def check(doc):
                         errs.append(chere + " %s 가 비었다" % col)
                 # 주민도 제 물건에서 떠오르는 외형을 다 적는다(2026-11-01) — 눈 색만 가문 핏줄
                 check_designed(chere, c.get("look"), [w for w in ("fantasy", "steampunk", "mecha") if w in (c.get("worlds") or [])], False, errs)
+                check_alt(chere, c.get("look"), [w for w in WORLDS if w in (c.get("worlds") or [])], [c.get("look"), f.get("look")], {}, errs)
                 en(chere + " object.en", (c.get("object") or {}).get("en"), 12)
                 cw = c.get("worlds") or []
                 check_struct(chere, c.get("struct"), cw, errs)
@@ -521,11 +530,319 @@ def reface(dry=False):
     print("외형 문구 늘리기%s — 그림 없는 카드 %d · %s" % (" (보기만)" if dry else "", len(todo), " ".join("%s %d" % x for x in sorted(cnt.items(), key=lambda x: -x[1]))))
 
 
+# ── 우리 2안(2026-11-29) ─────────────────────────────────────────────────────────
+# 사용자 「A1 추천대로 · A2 … 원소랑 포켓몬은 팔렛트 안에서 · A3 추천대로 · A4 추천대로 · A5 1안도 남기는식으로 … 세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」.
+# 같은 사람의 둘째 설계 — 사는 세계마다 1안과 얼굴 칸(인상 · 피부 · 얼굴형 · 눈 모양 · 눈 색 · 눈썹 · 코 · 입 · 눈 크기 · 눈꼬리 · 표식, 광대 · 눈 간격 · 눈매 디테일은 1안에 있을 때),
+# 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르다. 화풍 · 세계 · 팔레트 · 노출 · 구도 · 나이 · 표정 · 이름 · 성질은 그대로. 머리 · 눈 색은 팔레트 안(lib/prompt-element.js paletteColors).
+# 1안은 안 건드리고 look.alt 에 다른 값만 적는다(세계 실루엣은 alt.worlds.<세계>.sil — 1안 sil.<세계> 의 2안 자리, 주민은 가문 실루엣 묶음에서 가문주 것 말고).
+# 빈 글('')은 「2안엔 없음」(1안의 광대 · 눈 간격 · 눈매 디테일을 뺀다). 고른 안은 look.pick = {세계: 2}. 조립기(lookOf · silOf)가 고른 안을 쓴다.
+ALT_FACE = ("impression", "skin_tone", "face_shape", "eyes", "eye_color", "brows", "nose", "lips", "eye_size", "eye_tilt", "mark")
+ALT_OPT = ("cheeks", "eye_spacing", "eye_detail")   # 1안에 있을 때만 달라야 한다(비우는 것도 다른 것)
+ALT_GLAM = ("curvy", "hourglass", "voluptuous", "busty_slender", "curvy_athletic", "tall_curvy", "strong_curvy", "petite_curvy", "pear_curvy", "willowy_curvy", "petite_voluptuous", "lean_toned")
+ALT_MARK_NO = ("freckles", "scar")   # 2안 표식엔 주근깨 · 흉터를 두지 않는다(철 근본 「흉터 뺌」)
+EYE_CLASH = (("eye_size", "small", ("round_large", "almond_wide", "doe", "double_lid")), ("eye_size", "large", ("narrow_upturned", "phoenix", "monolid_long", "fox", "sleepy")),
+             ("eye_tilt", "down", ("narrow_upturned", "phoenix", "cat", "fox")), ("eye_tilt", "up", ("droopy_soft",)))   # tests/look-spec.cjs CLASH 와 같은 짝
+BRIDGE = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path'), R = process.argv[1], keys = JSON.parse(process.argv[2]);
+const ctx = { window: {}, console }; vm.createContext(ctx);
+for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/prompt-element.js']) vm.runInContext(fs.readFileSync(path.join(R, f), 'utf8'), ctx);
+const T = ctx.window.AtelierSpec, P = ctx.window.AtelierPrompt, D = JSON.parse(fs.readFileSync(path.join(R, 'data/element-design.json'), 'utf8'));
+const out = { vocab: {}, fd: {}, families: (T.WORLD_FREE.hairFamilies || []).map(f => ({ key: f.key, keys: f.keys })), cards: {} };
+for (const a of Object.keys(T.VOCAB_EN)) out.vocab[a] = Object.keys(T.VOCAB_EN[a]);
+for (const a of Object.keys(T.FACE_DESIGN)) if (a !== 'head' && a !== 'param') out.fd[a] = Object.keys(T.FACE_DESIGN[a]);
+for (const k of keys) {
+  const c = P.card(D, k, { variant: 1 }); if (!c) continue;
+  const o = { worlds: {}, hair_pal: P.paletteColors(D, c, 'hair_color'), eye_pal: P.paletteColors(D, c, 'eye_color') };
+  for (const w of P.worldsOf(D, k)) {
+    const s = P.silOf(c, w), lord = c.family ? P.silOf(P.card(D, c.nation.key + '-' + c.family.key, { variant: 1 }), w) : null;
+    o.worlds[w] = { look: P.lookOf(c, w), sil: s ? s.key : '', lordSil: lord ? lord.key : '', pool: P.silPool(c, w).map(x => x.key) };
+  }
+  out.cards[k] = o;
+}
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+def bridge(keys):
+    """조립기(lib/prompt-element.js)가 보는 1안 외형 · 실루엣 묶음 · 팔레트 안 색 · 어휘 — 2안을 1안과 같은 합치기로 견준다"""
+    import json, subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    r = subprocess.run(["node", "-e", BRIDGE, root, json.dumps(keys)], capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def eff_look(chain, w):
+    """설계표 사슬(제 look, 주민이면 가문 look)의 그 세계 값 — 조립기 lookOf 의 1안(빈칸 돌림 없이 — 가문주 · 주민은 다 적혀 있다). 주민 눈 색은 가문 핏줄"""
+    own = chain[0] or {}
+    out = {"face": {}, "silhouette": {}}
+    for g in out:
+        out[g].update(own.get(g) or {})
+        out[g].update((((own.get("worlds") or {}).get(w) or {}).get(g)) or {})
+    if len(chain) > 1 and not out["face"].get("eye_color"):
+        lord = chain[1] or {}
+        out["face"]["eye_color"] = ((((lord.get("worlds") or {}).get(w) or {}).get("face") or {}).get("eye_color")) or (lord.get("face") or {}).get("eye_color")
+    return out
+
+
+def alt_look(chain, w):
+    """그 세계 2안 — 1안에 alt(공통 → 그 세계)를 얹고 빈 글을 뺀다(lookOf 와 같은 차례)"""
+    out = eff_look(chain, w)
+    a = (chain[0] or {}).get("alt") or {}
+    for g in ("face", "silhouette"):
+        out[g].update(a.get(g) or {})
+        out[g].update((((a.get("worlds") or {}).get(w) or {}).get(g)) or {})
+        for k in [k for k, v in out[g].items() if v == ""]:
+            del out[g][k]
+    return out
+
+
+def check_alt(where, look, lived, chain, sil1, errs):
+    """우리 2안 — 꼴 · 열쇠 꼴 · 사는 세계 · 1안과 다 다른지 · 2안끼리 세계가 같은 사람이 아닌지 · 스팀펑크 올림머리 · 웃는 입. pick 은 2안이 있을 때 사는 세계에 1 · 2"""
+    if not isinstance(look, dict):
+        return
+    a, pk = look.get("alt"), look.get("pick")
+    if pk is not None:
+        if not isinstance(pk, dict) or any(w not in lived or v not in (1, 2) for w, v in pk.items()):
+            errs.append("%s look.pick 은 {사는 세계: 1 · 2} — %r" % (where, pk))
+        elif any(v == 2 for v in pk.values()) and not a:
+            errs.append(where + " look.pick 이 2안인데 look.alt 가 없다")
+    if a is None:
+        return
+    if not isinstance(a, dict):
+        errs.append(where + " look.alt 는 dict"); return
+    for k in a:
+        if k not in ("face", "silhouette", "worlds", "why"):
+            errs.append("%s look.alt 의 %r 는 모르는 칸" % (where, k))
+
+    def vals(box, w_):
+        for g in ("face", "silhouette"):
+            for k, v in ((box or {}).get(g) or {}).items():
+                if not isinstance(v, str) or (v and not KEY.match(v.replace("_", ""))):
+                    errs.append("%s look.alt%s.%s.%s 값은 소문자 열쇠 · 빈 글 — %r" % (where, w_, g, k, v))
+    vals(a, "")
+    for w, sub in (a.get("worlds") or {}).items():
+        if w not in lived:
+            errs.append("%s look.alt.worlds 의 %r 는 사는 세계가 아니다" % (where, w)); continue
+        vals(sub, ".worlds." + w)
+        for k in sub:
+            if k not in ("face", "silhouette", "sil"):
+                errs.append("%s look.alt.worlds.%s 의 %r 는 모르는 칸" % (where, w, k))
+    sig = []
+    for w in lived:
+        one, two = eff_look(chain, w), alt_look(chain, w)
+        f1, f2, s1, s2 = one["face"], two["face"], one["silhouette"], two["silhouette"]
+        same = [k for k in ALT_FACE if f1.get(k) and f1.get(k) == f2.get(k)] + [k for k in ALT_OPT if f1.get(k) and f1.get(k) == f2.get(k)]
+        same += [k for k in ("hair", "bangs", "hair_color", "body") if s1.get(k) and s1.get(k) == s2.get(k)]
+        sl2 = (((a.get("worlds") or {}).get(w) or {}).get("sil"))
+        if not sl2 or sl2 == sil1.get(w):
+            same.append("sil")
+        if same:
+            errs.append("%s look.alt %s — 2안이 1안과 같은 칸: %s" % (where, w, ", ".join(same)))
+        if w == "steampunk" and s2.get("hair") in UPDO:
+            errs.append(where + " look.alt 스팀펑크는 올림머리로 두지 않는다 — %s" % s2.get("hair"))
+        if f2.get("lips") in NO_LAUGH_LIPS:
+            errs.append(where + " look.alt 웃는 입(%s)은 세계컷 설계에 두지 않는다" % f2.get("lips"))
+        for axis, v, shapes in EYE_CLASH:
+            if f2.get(axis) == v and f2.get("eyes") in shapes:
+                errs.append("%s look.alt %s %s %s 가 눈 모양 %s 와 부딪친다" % (where, w, axis, v, f2.get("eyes")))
+        sig.append("%s/%s/%s" % (s2.get("hair"), f2.get("face_shape"), f2.get("eyes")))
+    if len(set(sig)) < len(sig):
+        errs.append(where + " look.alt — 두 세계가 같은 사람(머리 · 얼굴형 · 눈): %s" % sig)
+
+
+def todo_cards(d):
+    """(카드 열쇠, 제 look, 사슬, 사는 세계, 층)"""
+    out = []
+    for n in d["nations"]:
+        out.append((n["key"], n["look"], [n["look"]], list(WORLDS), "root"))
+        for f in n.get("families") or []:
+            fk = n["key"] + roster.SEP + f["key"]
+            out.append((fk, f["look"], [f["look"]], list(WORLDS), "lord"))
+            for c in f.get("citizens") or []:
+                out.append((fk + roster.SEP + c["key"], c["look"], [c["look"], f["look"]], [w for w in WORLDS if w in (c.get("worlds") or [])], "citizen"))
+    return out
+
+
+def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
+    """한 카드의 2안 — 카드 열쇠 해시로 정한다(다시 돌려도 같다). d1 = {세계: 1안 외형}(조립기의 1안)"""
+    def pick(salt, pool, avoid=(), top=None):
+        xs = [x for x in pool if x and x not in avoid]
+        if top:
+            xs = xs[:top]
+        return xs[hkey(key + "|alt|" + salt) % len(xs)] if xs else None
+
+    def all1(g, k):
+        return {d1[w][g].get(k) for w in lived if d1[w][g].get(k)}
+    f1c = lk.get("face") or {}
+    imp = pick("imp", FD["impression"], all1("face", "impression"))
+    face = {"impression": imp, "skin_tone": pick("skin", FD["skin_tone"], all1("face", "skin_tone"))}
+    for ax in ("brows", "nose"):
+        face[ax] = pick(ax, V[ax], all1("face", ax))
+    expr = f1c.get("expr")
+    face["lips"] = pick("lips", V["lips"], all1("face", "lips") | set(NO_LAUGH_LIPS) | ({"downturned"} if expr in SMILE_EXPR else set()))
+    face["mark"] = pick("mark", FD["mark"], all1("face", "mark") | set(ALT_MARK_NO))
+    face["eye_color"] = pick("eye", info["eye_pal"], all1("face", "eye_color"), top=4) or pick("eye", V["eye_color"], all1("face", "eye_color"))
+    face["eye_size"] = pick("size", [x for x in FD["eye_size"]], {f1c.get("eye_size")})
+    face["eye_tilt"] = pick("tilt", [x for x in FD["eye_tilt"]], {f1c.get("eye_tilt")})
+    sil = {"hair_color": pick("hc", info["hair_pal"], all1("silhouette", "hair_color"), top=4) or pick("hc", V["hair_color"], all1("silhouette", "hair_color")),
+           "body": pick("body", ALT_GLAM if hkey(key + "|alt|glam") % 100 < 80 else V["body"], all1("silhouette", "body")) or pick("body2", V["body"], all1("silhouette", "body"))}
+    fam_of = {h: f["key"] for f in fams for h in f["keys"]}
+    worlds, used_h = {}, set()
+    hairs1 = all1("silhouette", "hair")
+    for w in lived:
+        one = d1[w]
+        hpool = [h for h in HAIR_POOL if h != one["silhouette"].get("hair") and h not in used_h and not (w == "steampunk" and h in UPDO)]
+        strict = [h for h in hpool if h not in hairs1 and fam_of.get(h) != fam_of.get(one["silhouette"].get("hair"))]
+        hair = pick("hair|" + w, strict or hpool)
+        used_h.add(hair)
+        bangs = "swept_back" if hair == "slicked_back" and one["silhouette"].get("bangs") != "swept_back" else pick("bangs|" + w, FD["bangs"], {one["silhouette"].get("bangs")})
+        fs = pick("fs|" + w, V["face_shape"], {one["face"].get("face_shape")})
+        eyes = pick("eyes|" + w, V["eyes"], {one["face"].get("eyes")})
+        wf = {"face_shape": fs, "eyes": eyes}
+        ck_opts = [x for x in CHEEK_OF.get(fs, []) if x != one["face"].get("cheeks")]
+        if ck_opts and hkey(key + "|alt|ck|" + w) % 100 < 65:
+            wf["cheeks"] = ck_opts[hkey(key + "|alt|ck2|" + w) % len(ck_opts)]
+        elif one["face"].get("cheeks"):
+            wf["cheeks"] = ""
+        for axis, base in (("eye_size", face["eye_size"]), ("eye_tilt", face["eye_tilt"])):   # 그 세계 눈과 부딪치지 않고 1안 그 세계 값과도 다르게 — 그 세계만 덮는다
+            order = [base] + [x for x in FD[axis] if x != base]
+            ok = [x for x in order if x != one["face"].get(axis) and not any(a == axis and v == x and eyes in sh for a, v, sh in EYE_CLASH)]
+            if ok and ok[0] != base:
+                wf[axis] = ok[0]
+        rows = {"face": wf, "silhouette": {"hair": hair, "bangs": bangs}}
+        pool = info["worlds"][w]["pool"]
+        avoid = {info["worlds"][w]["sil"], info["worlds"][w]["lordSil"]}
+        rows["sil"] = pick("sil|" + w, pool, avoid)
+        worlds[w] = rows
+    eyes2 = {worlds[w]["face"]["eyes"] for w in lived}
+    for ax, salt in (("eye_spacing", "sp"), ("eye_detail", "dt")):
+        old = f1c.get(ax)
+        new = None
+        if hkey(key + "|alt|" + salt) % 100 < (40 if ax == "eye_spacing" else 55):
+            if ax == "eye_spacing":
+                new = "wide" if imp in SOFT_IMP else "close" if imp in SHARP_IMP else ["close", "wide"][hkey(key + "|alt|sp2") % 2]
+            else:
+                new = "aegyo_sal" if imp in SOFT_IMP else "heavy_lids" if imp in LIDS_IMP else "long_lashes"
+                if new == "heavy_lids" and eyes2 & {"doe", "round_large", "hooded", "sleepy"}:
+                    new = "long_lashes"
+        if new and new != old:
+            face[ax] = new
+        elif old:
+            face[ax] = ""
+    return {"face": face, "silhouette": sil, "worlds": worlds}
+
+
+def alt(keys=None, dry=False):
+    """우리 2안을 짓는다 — keys 가 없으면 그림이 하나도 없는 카드 전부(look.alt 가 이미 있으면 건너뛴다), 있으면 그 카드들(그린 카드도 — 다시 그릴 때)"""
+    import json
+    d = roster.design()
+    img = roster.read("img").get("img", {})
+    rows = todo_cards(d)
+    if keys:
+        known = {r[0] for r in rows}
+        bad = [k for k in keys if k not in known]
+        if bad:
+            print("모르는 카드: " + " ".join(bad)); return 1
+        rows = [r for r in rows if r[0] in keys]
+    else:
+        rows = [r for r in rows if not img.get(r[0])]
+    rows = [r for r in rows if not r[1].get("alt")]
+    if not rows:
+        print("2안 — 지을 카드가 없다(이미 있거나 그림이 있는 카드)"); return 0
+    info = bridge([r[0] for r in rows])
+    V, FD, fams = info["vocab"], info["fd"], info["families"]
+    made = []
+    for key, lk, chain, lived, tier in rows:
+        ci = info["cards"][key]
+        d1 = {w: ci["worlds"][w]["look"] for w in lived}
+        a = make_alt(key, lk, chain, lived, ci, V, FD, fams, d1)
+        a["why"] = "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        lk["alt"] = a
+        errs = []
+        check_alt(key, lk, lived, chain, {w: ci["worlds"][w]["sil"] for w in lived}, errs)
+        if errs:
+            print("2안이 규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs)); return 1
+        made.append(key)
+    if not dry:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    print("우리 2안%s — %d 카드: %s" % (" (보기만)" if dry else "", len(made), " ".join(made)))
+    return 0
+
+
+def set_pick(d, key, world, v):
+    """look.pick.<세계> — 2 면 적고 1 이면 지운다. 바뀌었으면 True"""
+    rows = {r[0]: r for r in todo_cards(d)}
+    if key not in rows:
+        raise SystemExit("모르는 카드: " + key)
+    lk, lived = rows[key][1], rows[key][3]
+    if world not in lived:
+        raise SystemExit("%s 는 %s 에 안 산다" % (key, world))
+    if v == 2 and not lk.get("alt"):
+        raise SystemExit("%s 에 2안(look.alt)이 없다 — 먼저 python3 tools/element-design.py alt %s" % (key, key))
+    pk = dict(lk.get("pick") or {})
+    before = pk.get(world)
+    if v == 2:
+        pk[world] = 2
+    else:
+        pk.pop(world, None)
+    if pk:
+        lk["pick"] = pk
+    else:
+        lk.pop("pick", None)
+    return before != pk.get(world)
+
+
+def picks_from_records(d, rec_dir):
+    """그림 저장소 records 의 기본 화풍 세계 그림 기록(<카드>/<세계>.<화풍>-ui.json)의 generation.design 으로 look.pick 을 맞춘다 — ours2 면 2, ours1 · gpt1 · gpt2 · gpt_free 면 1.
+    기록이 없거나 design 칸이 없으면(옛 기록) 그대로. 바뀐 것 목록"""
+    import json
+    style = roster.read("style").get("default")
+    changed = []
+    for key, lk, chain, lived, tier in todo_cards(d):
+        for w in lived:
+            f = os.path.join(rec_dir, key, "%s.%s-ui.json" % (w, style))
+            if not os.path.exists(f):
+                continue
+            try:
+                with open(f, encoding="utf-8") as fi:
+                    g = (json.load(fi).get("generation") or {}).get("design")
+            except ValueError:
+                continue
+            if g == "ours2" and lk.get("alt"):
+                if set_pick(d, key, w, 2):
+                    changed.append("%s %s 2" % (key, w))
+            elif g in ("ours1", "gpt1", "gpt2", "gpt_free") and (lk.get("pick") or {}).get(w) == 2:
+                if set_pick(d, key, w, 1):
+                    changed.append("%s %s 1" % (key, w))
+    return changed
+
+
+def pick_cmd(argv):
+    """pick <카드> <세계> <1|2> · pick --records <records 폴더>"""
+    import json
+    d = roster.design()
+    if len(argv) >= 2 and argv[0] == "--records":
+        changed = picks_from_records(d, argv[1])
+    elif len(argv) == 3 and argv[2] in ("1", "2"):
+        changed = [" ".join(argv)] if set_pick(d, argv[0], argv[1], int(argv[2])) else []
+    else:
+        print(__doc__); return 2
+    if changed:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    print("고른 안 — " + (" · ".join(changed) if changed else "달라진 것 없음"))
+    return 0
+
 def main(argv):
     if len(argv) >= 2 and argv[1] == "rehair":
         rehair(dry="--dry" in argv); return 0
     if len(argv) >= 2 and argv[1] == "reface":
         reface(dry="--dry" in argv); return 0
+    if len(argv) >= 2 and argv[1] == "alt":
+        return alt([a for a in argv[2:] if not a.startswith("--")] or None, dry="--dry" in argv)
+    if len(argv) >= 2 and argv[1] == "pick":
+        return pick_cmd(argv[2:])
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__); return 2
     doc = roster.design()

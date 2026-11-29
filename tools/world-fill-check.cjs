@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 /* 세계컷 GPT 설계 칸 채우기 검사(2026-11-18 사용자 「세계컷은 gpt한테 너무 위임하면 안되겠다」 → 「응 이대로 진행해줘」).
-   설계 주문(lib/prompt-element.js buildWorldFree)의 우리 설계 지시문에서 표시한 칸([HAIRSTYLE: …] · [COSTUME SILHOUETTE: …] · [BUILD: …](우리 체형 목록 글 그대로) · 얼굴 칸 여덟(우리 것 뺀 목록 글 그대로, 두 장도 칸마다 다르게 — 2026-11-19) 또는 Costume variation(주민) · Design idea · Stance and hands · Setting detail)과
+   설계 주문(lib/prompt-element.js buildWorldFree)의 우리 1안 지시문에서 표시한 칸([HAIRSTYLE: …] · [HAIR COLOUR: …] · [COSTUME SILHOUETTE: …] · [BUILD: …](우리 체형 목록 글 그대로) · 얼굴 칸(우리 것 뺀 목록 글 그대로, 두 장도 칸마다 다르게 — 2026-11-19) 또는 Costume variation(주민) · Design idea · Stance and hands · Setting detail)과
    얼굴 · 표정 줄만 바뀌었는지, 헤어스타일이 우리와 다른지, 실루엣이 목록 글 그대로인지, 첫 줄이 SUMMARY 인지 본다. 틀리면 1.
 
    다른 세계 GPT 설계(2026-11-27 「3가지 세계에서 겹치지 않게」 → 「얼굴 조합만 다르게」) — 채운 글과 같은 폴더(--prior-dir 이면 거기)의 <세계>-gpt1.txt · <세계>.<화풍>-gpt1.txt 꼴과
-   헤어스타일 · 실루엣이 같거나 얼굴 여덟 칸 중 넷 이상 같으면 틀린다.
+   헤어스타일 · 실루엣이 같거나 얼굴 칸 넷 이상 같으면 틀린다.
+
+   2026-11-29 세계컷 여섯 장(우리 1안 ×2 · 2안 ×2 · GPT 1 · 2) — 우리 1안 · 2안 둘 다와 다르게(B6): 목록이 둘의 값을 다 빼고, 헤어스타일은 둘 다와, [HAIR COLOUR: …](팔레트 안 목록 — B7),
+   [BUILD: …](우리 것 말고 — B9), 얼굴 칸 열하나(광대 · 눈 간격 · 눈매 디테일 — B8, 수수한 값도 된다 · 피부 · 눈 색은 우리 것도 된다). 사는 세계 전부의 우리 1안 · 2안과도
+   헤어스타일 · 실루엣이 같거나 얼굴 칸 넷 이상 같으면 틀린다(설계표에서 바로 — 파일 없이).
 
    node tools/world-fill-check.cjs <카드> <세계> <채운 글> [--style <화풍>] [--other <다른 GPT 설계 글>] [--prior-dir <폴더>] */
 'use strict';

@@ -56,6 +56,28 @@ const server = http.createServer((q, s) => {
         await ctx.close(); n++;
       }
     }
+    /* 세계컷 여섯 장(2026-11-29) — 2안이 없는 카드는 prompt2 없이 INDEX 에 「1 · 2 1안 / 3 · 4 GPT」, 2안이 있는 카드는 <세계>-prompt2.txt · -ui2.json(2안 기록)을 쓰고
+       그 저장값을 생성기에 넣으면 2안 지시문이 · 1안 저장값은 1안 지시문이 나온다. INDEX 는 여섯 장 번호 */
+    { const one = path.join(tmp, 'fe-steel-sword');
+      assert(!fs.readdirSync(one).some(f => /-prompt2\.txt$/.test(f)) && /시트 3 · 4번, 설계마다 한 장/.test(fs.readFileSync(path.join(one, 'INDEX.md'), 'utf8')), '2안 없는 카드 — prompt2 없음 · GPT 3 · 4번');
+      const key = 'c-steel-charcoal', card = C.cardOf(key), dir = path.join(tmp, key); fs.mkdirSync(dir);
+      fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify(K.initSettings(card, [])));
+      const log = console.log; console.log = () => {};
+      try { assert.equal(K.build(dir), 0, key + ' build'); } finally { console.log = log; }
+      const idx = fs.readFileSync(path.join(dir, 'INDEX.md'), 'utf8');
+      assert(/1 · 2번 = 우리 1안/.test(idx) && /3 · 4번 = 우리 2안/.test(idx) && /시트 5 · 6번/.test(idx) && /"ours2"/.test(idx), 'INDEX — 여섯 장 번호 · 기록 design');
+      for (const w of card.worlds) for (const [ui, txt, v] of [['-ui.json', '-prompt.txt', 1], ['-ui2.json', '-prompt2.txt', 2]]) {
+        const rec = JSON.parse(fs.readFileSync(path.join(dir, w + ui), 'utf8'));
+        assert.equal(fs.readFileSync(path.join(dir, w + txt), 'utf8'), rec.prompt); assert.equal(rec.variant, v === 2 ? 2 : undefined, w + ui + ' 기록 안');
+        const ctx = await br.newContext({ viewport: { width: 1280, height: 900 } });
+        await ctx.addInitScript(x => { if (!sessionStorage.getItem('__seeded')) { localStorage.setItem('element_studio_v1', x); sessionStorage.setItem('__seeded', '1'); } }, JSON.stringify(rec.storage));
+        await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+        const page = await ctx.newPage();
+        await page.goto(BASE + '/prompt.html?card=' + key + '&o=world&world=' + w);
+        await page.waitForFunction(() => window.AtelierStudio && window.AtelierStudio.prompt && window.AtelierStudio.prompt().length > 0);
+        assert.equal(await page.evaluate(() => window.AtelierStudio.prompt()), rec.prompt, key + ' ' + w + ' ' + v + '안 화면과 묶음 지시문이 다르다');
+        await ctx.close(); n++;
+      } }
     /* 틀린 칸은 아무것도 안 쓴다 */
     const card = C.cardOf('fe'), bad = path.join(tmp, 'bad');
     fs.mkdirSync(bad);

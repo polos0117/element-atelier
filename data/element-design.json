@@ -5932,7 +5932,51 @@
          }
         },
         "why": "외형 — 숯 — 속이 타는 검은 나무: 굴곡진 몸, 그을음 머리, 나른한 인상, 스모키 · 얼굴 — 20대 중반(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — fantasy face_shape round→baby_face, steampunk cheeks high, eye_detail heavy_lids",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "seductive",
+          "skin_tone": "fair",
+          "brows": "arched_thin",
+          "nose": "snub",
+          "lips": "plush_pout",
+          "mark": "mole_eye",
+          "eye_color": "graphite_grey",
+          "eye_size": "small",
+          "eye_tilt": "up",
+          "eye_detail": ""
+         },
+         "silhouette": {
+          "hair_color": "dark_iron",
+          "body": "hourglass"
+         },
+         "worlds": {
+          "fantasy": {
+           "face": {
+            "face_shape": "heart",
+            "eyes": "deep_set"
+           },
+           "silhouette": {
+            "hair": "side_ponytail",
+            "bangs": "straight"
+           },
+           "sil": "dragon_scale"
+          },
+          "steampunk": {
+           "face": {
+            "face_shape": "diamond",
+            "eyes": "cat",
+            "cheeks": ""
+           },
+           "silhouette": {
+            "hair": "short_crop",
+            "bangs": "side_swept"
+           },
+           "sil": "mech_gauntlet"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       },
       {
@@ -6000,7 +6044,63 @@
          }
         },
         "why": "외형 — 무쇠솥 — 탄소가 많은 무겁고 든든한 쇠: 건장한 몸, 명랑한 인상, 맨얼굴 · 얼굴 — 20대 후반 · 구릿빛 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 입 wide_smile → thin_bow(큐피드 활이 또렷한 얇은 입술) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — mark bare→sun_kissed, fantasy eyes almond_wide→double_lid, fantasy cheeks high, mecha cheeks high, eye_detail aegyo_sal",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "sassy",
+          "skin_tone": "golden_tan",
+          "brows": "high_arched",
+          "nose": "straight_narrow",
+          "lips": "m_lip",
+          "mark": "mole_cheek",
+          "eye_color": "storm_grey",
+          "eye_size": "large",
+          "eye_tilt": "down",
+          "eye_detail": "long_lashes"
+         },
+         "silhouette": {
+          "hair_color": "prism_white",
+          "body": "lean_toned"
+         },
+         "worlds": {
+          "fantasy": {
+           "face": {
+            "face_shape": "oval",
+            "eyes": "deep_set",
+            "cheeks": ""
+           },
+           "silhouette": {
+            "hair": "pixie_cut",
+            "bangs": "choppy"
+           },
+           "sil": "paladin_cape"
+          },
+          "steampunk": {
+           "face": {
+            "face_shape": "angular",
+            "eyes": "hooded"
+           },
+           "silhouette": {
+            "hair": "long_straight",
+            "bangs": "side_locks"
+           },
+           "sil": "ironclad"
+          },
+          "mecha": {
+           "face": {
+            "face_shape": "long",
+            "eyes": "deep_set",
+            "cheeks": "lean"
+           },
+           "silhouette": {
+            "hair": "spiky_wild",
+            "bangs": "wispy"
+           },
+           "sil": "heavy_assault"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        },
        "notes": {
         "mecha": {
@@ -6061,7 +6161,54 @@
          }
         },
         "why": "외형 — 물결무늬 단검 — 접어 두드린 강철의 물결: 가늘고 풍만한 몸, 거울빛 머리, 흉터 · 얼굴 — 차가운 미인(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-23 인상 cool → icy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — mecha cheeks high, eye_detail long_lashes",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "fierce",
+          "skin_tone": "golden_tan",
+          "brows": "straight_thick",
+          "nose": "high_bridge",
+          "lips": "small_bow",
+          "mark": "mole_lip",
+          "eye_color": "leaf_green",
+          "eye_size": "large",
+          "eye_tilt": "down",
+          "eye_spacing": "close",
+          "eye_detail": ""
+         },
+         "silhouette": {
+          "hair_color": "prism_white",
+          "body": "curvy"
+         },
+         "worlds": {
+          "fantasy": {
+           "face": {
+            "face_shape": "square_soft",
+            "eyes": "almond_wide"
+           },
+           "silhouette": {
+            "hair": "twin_loops",
+            "bangs": "none"
+           },
+           "sil": "dark_spiked"
+          },
+          "mecha": {
+           "face": {
+            "face_shape": "square_soft",
+            "eyes": "narrow_upturned",
+            "cheeks": "",
+            "eye_size": "medium",
+            "eye_tilt": "level"
+           },
+           "silhouette": {
+            "hair": "half_up",
+            "bangs": "wispy"
+           },
+           "sil": "heavy_assault"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       }
      ],
@@ -6196,7 +6343,52 @@
          }
         },
         "why": "외형 — 모닥불 — 둘러앉는 불: 탄탄하고 굴곡진 몸, 말괄량이, 주근깨, 활짝 웃음 · 얼굴 — 스물 남짓(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 표정 laughing_open → confident(침착하고 자신 있는 얼굴) · 입 wide_smile → plush_pout(부드럽고 도톰한 입술) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — fantasy face_shape round→baby_face, fantasy eyes round_large→doe, steampunk eyes almond_wide→double_lid, steampunk cheeks high, eye_spacing wide",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "cheerful",
+          "skin_tone": "deep_brown",
+          "brows": "angled_sharp",
+          "nose": "aquiline",
+          "lips": "small_bow",
+          "mark": "smoky",
+          "eye_color": "forest_green",
+          "eye_size": "medium",
+          "eye_tilt": "down",
+          "eye_spacing": ""
+         },
+         "silhouette": {
+          "hair_color": "flame_orange",
+          "body": "voluptuous"
+         },
+         "worlds": {
+          "fantasy": {
+           "face": {
+            "face_shape": "square_soft",
+            "eyes": "narrow_upturned",
+            "eye_tilt": "level"
+           },
+           "silhouette": {
+            "hair": "double_buns",
+            "bangs": "baby"
+           },
+           "sil": "wild_warrior"
+          },
+          "steampunk": {
+           "face": {
+            "face_shape": "inverted_triangle",
+            "eyes": "peach_blossom",
+            "cheeks": ""
+           },
+           "silhouette": {
+            "hair": "drill_curls",
+            "bangs": "swept_back"
+           },
+           "sil": "boiler_engineer"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       },
       {
@@ -6252,7 +6444,53 @@
          }
         },
         "why": "외형 — 석탄 — 땅속에서 눌린 검은 불씨: 모래시계 몸, 그을음 머리, 성숙 · 얼굴 — 30대 초반 · 짙은 갈색 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — mecha eyes narrow_upturned→fox, steampunk cheeks lean, eye_detail heavy_lids",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "androgynous",
+          "skin_tone": "porcelain",
+          "brows": "high_arched",
+          "nose": "pointed_tip",
+          "lips": "heart_full",
+          "mark": "mole_cheek",
+          "eye_color": "ember",
+          "eye_size": "large",
+          "eye_tilt": "down",
+          "eye_detail": ""
+         },
+         "silhouette": {
+          "hair_color": "ash_gray",
+          "body": "lean_toned"
+         },
+         "worlds": {
+          "steampunk": {
+           "face": {
+            "face_shape": "inverted_triangle",
+            "eyes": "almond_wide",
+            "cheeks": ""
+           },
+           "silhouette": {
+            "hair": "triple_tails",
+            "bangs": "none"
+           },
+           "sil": "alchemist_coat"
+          },
+          "mecha": {
+           "face": {
+            "face_shape": "oval",
+            "eyes": "sleepy",
+            "cheeks": "high",
+            "eye_size": "medium"
+           },
+           "silhouette": {
+            "hair": "segmented_tail",
+            "bangs": "straight"
+           },
+           "sil": "heavy_assault"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       }
      ],
@@ -6385,7 +6623,50 @@
          }
         },
         "why": "외형 — 석유등 — 밤을 지키는 따뜻한 불: 가늘고 풍만한 몸, 황동빛 머리, 온화 · 얼굴 — 20대 중반(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — nose small_button→snub, steampunk eyes almond_wide→double_lid",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "mischievous",
+          "skin_tone": "bronze",
+          "brows": "high_arched",
+          "nose": "high_bridge",
+          "lips": "heart_full",
+          "mark": "mole_cheek",
+          "eye_color": "graphite_grey",
+          "eye_size": "large",
+          "eye_tilt": "level"
+         },
+         "silhouette": {
+          "hair_color": "prism_white",
+          "body": "petite_voluptuous"
+         },
+         "worlds": {
+          "fantasy": {
+           "face": {
+            "face_shape": "heart",
+            "eyes": "peach_blossom",
+            "cheeks": "high"
+           },
+           "silhouette": {
+            "hair": "segmented_tail",
+            "bangs": "asymmetric"
+           },
+           "sil": "mage_robe"
+          },
+          "steampunk": {
+           "face": {
+            "face_shape": "diamond",
+            "eyes": "round_large"
+           },
+           "silhouette": {
+            "hair": "ponytail",
+            "bangs": "asymmetric"
+           },
+           "sil": "boiler_engineer"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       },
       {
@@ -6441,7 +6722,54 @@
          }
         },
         "why": "외형 — 석유 드럼통 — 작업장의 든든한 통: 탄탄하고 굴곡진 몸, 말괄량이, 맨얼굴 · 얼굴 — 짙은 갈색 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 입 wide_smile → soft_medium(부드러운 보통 두께의 입술) · 2026-11-23 인상 boyish → mischievous(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — steampunk eyes round_large→doe, steampunk cheeks high, eye_detail long_lashes",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "shy",
+          "skin_tone": "fair",
+          "brows": "straight_short",
+          "nose": "high_bridge",
+          "lips": "small_bow",
+          "mark": "mole_eye",
+          "eye_color": "leaf_green",
+          "eye_size": "small",
+          "eye_tilt": "level",
+          "eye_spacing": "wide",
+          "eye_detail": ""
+         },
+         "silhouette": {
+          "hair_color": "prism_white",
+          "body": "curvy"
+         },
+         "worlds": {
+          "steampunk": {
+           "face": {
+            "face_shape": "heart",
+            "eyes": "cat",
+            "cheeks": ""
+           },
+           "silhouette": {
+            "hair": "long_layered",
+            "bangs": "parted"
+           },
+           "sil": "boiler_engineer"
+          },
+          "mecha": {
+           "face": {
+            "face_shape": "oval",
+            "eyes": "round_large",
+            "cheeks": "high",
+            "eye_size": "large"
+           },
+           "silhouette": {
+            "hair": "windswept_long",
+            "bangs": "choppy"
+           },
+           "sil": "tail_unit"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       }
      ],
@@ -6578,7 +6906,56 @@
          }
         },
         "why": "외형 — 종이 두루마리 — 얇고 흰 종이: 슬렌더, 흰 머리, 우아, 맨얼굴 · 얼굴 — 스물 남짓(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — brows arched_thin→faint, mark bare→sun_kissed, fantasy cheeks lean, steampunk cheeks high, eye_detail long_lashes",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "dreamy",
+          "skin_tone": "olive",
+          "brows": "soft_round",
+          "nose": "petite_straight",
+          "lips": "heart_full",
+          "mark": "mole_lip",
+          "eye_color": "leaf_green",
+          "eye_size": "large",
+          "eye_tilt": "down",
+          "eye_detail": ""
+         },
+         "silhouette": {
+          "hair_color": "soot_black",
+          "body": "lean_toned"
+         },
+         "worlds": {
+          "fantasy": {
+           "face": {
+            "face_shape": "inverted_triangle",
+            "eyes": "narrow_upturned",
+            "cheeks": "",
+            "eye_size": "small",
+            "eye_tilt": "up"
+           },
+           "silhouette": {
+            "hair": "undercut_sweep",
+            "bangs": "baby"
+           },
+           "sil": "wild_warrior"
+          },
+          "steampunk": {
+           "face": {
+            "face_shape": "round",
+            "eyes": "fox",
+            "cheeks": "",
+            "eye_size": "small",
+            "eye_tilt": "up"
+           },
+           "silhouette": {
+            "hair": "voluminous",
+            "bangs": "choppy"
+           },
+           "sil": "naval_officer"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       },
       {
@@ -6635,7 +7012,52 @@
          }
         },
         "why": "외형 — 나무통 — 둥글고 넉넉한 통(술창고): 풍만한 몸, 명랑한 인상, 발그레한 볼 · 얼굴 — 그은 피부(사용자 2026-11-01 「여러 나라에 공통으로 걸칠 수 있는 가문주가 더 있음 좋겠어 … 각 원소의 특징을 살려서」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 표정 laughing_open → calm(힘을 뺀 편안한 얼굴, 살며시 다문 입술) · 입 wide_smile → thin_bow(큐피드 활이 또렷한 얇은 입술) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — fantasy face_shape round→baby_face, steampunk eyes droopy_soft→sleepy, steampunk cheeks high, eye_spacing wide, steampunk eye_size large→medium",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "cute",
+          "skin_tone": "porcelain",
+          "brows": "arched_thin",
+          "nose": "pointed_tip",
+          "lips": "soft_medium",
+          "mark": "dark_lip",
+          "eye_color": "chlorophyll_green",
+          "eye_size": "small",
+          "eye_tilt": "up",
+          "eye_spacing": ""
+         },
+         "silhouette": {
+          "hair_color": "cedar",
+          "body": "tall_curvy"
+         },
+         "worlds": {
+          "fantasy": {
+           "face": {
+            "face_shape": "diamond",
+            "eyes": "phoenix"
+           },
+           "silhouette": {
+            "hair": "side_braid",
+            "bangs": "side_locks"
+           },
+           "sil": "elven_leaf"
+          },
+          "steampunk": {
+           "face": {
+            "face_shape": "long",
+            "eyes": "round_large",
+            "cheeks": "lean",
+            "eye_size": "large"
+           },
+           "silhouette": {
+            "hair": "lob",
+            "bangs": "asymmetric"
+           },
+           "sil": "naval_officer"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       }
      ],
@@ -6984,7 +7406,52 @@
          }
         },
         "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 소금 항아리 — 둥근 질그릇, 나무 뚜껑: 둥글고 풍만한 몸, 뚜껑처럼 올린 머리(판타지)(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 30대 초반 · 온화 · 구릿빛 피부 · 윤기 나는 입술 · 표정 gentle(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) / 2026-11-18 사용자 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」 — 입 wide_smile → plush_pout(부드럽고 도톰한 입술) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — fantasy face_shape round→baby_face, fantasy eyes droopy_soft→sleepy, steampunk cheeks high, eye_detail aegyo_sal",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "sassy",
+          "skin_tone": "golden_tan",
+          "brows": "straight_thin",
+          "nose": "high_bridge",
+          "lips": "thin_long",
+          "mark": "red_lip",
+          "eye_color": "ember",
+          "eye_size": "small",
+          "eye_tilt": "up",
+          "eye_detail": "long_lashes"
+         },
+         "silhouette": {
+          "hair_color": "salt_white",
+          "body": "strong_curvy"
+         },
+         "worlds": {
+          "fantasy": {
+           "face": {
+            "face_shape": "heart",
+            "eyes": "doe",
+            "eye_size": "large"
+           },
+           "silhouette": {
+            "hair": "flipped_shoulder",
+            "bangs": "swept_back"
+           },
+           "sil": "noble_coat"
+          },
+          "steampunk": {
+           "face": {
+            "face_shape": "v_line",
+            "eyes": "fox",
+            "cheeks": "lean"
+           },
+           "silhouette": {
+            "hair": "short_crop",
+            "bangs": "curtain"
+           },
+           "sil": "aeronaut"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       },
       {
@@ -7469,7 +7936,53 @@
          }
         },
         "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 금괴 — 사다리꼴로 부은 덩어리: 넓고 묵직한 몸, 반듯한 단발(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 20대 후반 · 무표정 · 짙은 갈색 피부 · 맨얼굴 · 표정 serious(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — mark bare→sun_kissed, steampunk eyes narrow_upturned→fox, steampunk cheeks high, mecha cheeks high, eye_spacing close, eye_detail long_lashes",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "seductive",
+          "skin_tone": "warm_beige",
+          "brows": "faint",
+          "nose": "broad_soft",
+          "lips": "heart_full",
+          "mark": "red_lip",
+          "eye_color": "rust_amber",
+          "eye_size": "medium",
+          "eye_tilt": "up",
+          "eye_spacing": "wide",
+          "eye_detail": ""
+         },
+         "silhouette": {
+          "hair_color": "brass_gold",
+          "body": "hourglass"
+         },
+         "worlds": {
+          "steampunk": {
+           "face": {
+            "face_shape": "heart",
+            "eyes": "hooded",
+            "cheeks": ""
+           },
+           "silhouette": {
+            "hair": "finger_waves",
+            "bangs": "side_swept"
+           },
+           "sil": "crinoline_cage"
+          },
+          "mecha": {
+           "face": {
+            "face_shape": "round",
+            "eyes": "cat",
+            "cheeks": ""
+           },
+           "silhouette": {
+            "hair": "updo_bun",
+            "bangs": "baby"
+           },
+           "sil": "sub_arms"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       }
      ],
@@ -7616,7 +8129,61 @@
          }
         },
         "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 금관 — 나뭇가지 · 사슴뿔 세움 장식, 늘어진 곱은옥: 큰 키의 위엄 있는 몸, 길게 늘어뜨린 머리(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 30대 초반 · 도도 · 창백한 피부 · 짙은 입술 · 표정 cold_smile(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-23 인상 regal → haughty(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — 그대로",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "confident",
+          "skin_tone": "golden_tan",
+          "brows": "straight_thin",
+          "nose": "high_bridge",
+          "lips": "thin_long",
+          "mark": "red_lip",
+          "eye_color": "gold",
+          "eye_size": "medium",
+          "eye_tilt": "level"
+         },
+         "silhouette": {
+          "hair_color": "pearl_white",
+          "body": "lean_toned"
+         },
+         "worlds": {
+          "fantasy": {
+           "face": {
+            "face_shape": "inverted_triangle",
+            "eyes": "round_large",
+            "eye_size": "large"
+           },
+           "silhouette": {
+            "hair": "chignon",
+            "bangs": "none"
+           },
+           "sil": "winged"
+          },
+          "steampunk": {
+           "face": {
+            "face_shape": "angular",
+            "eyes": "deep_set"
+           },
+           "silhouette": {
+            "hair": "triple_tails",
+            "bangs": "side_locks"
+           },
+           "sil": "officer_greatcoat"
+          },
+          "mecha": {
+           "face": {
+            "face_shape": "inverted_triangle",
+            "eyes": "sleepy"
+           },
+           "silhouette": {
+            "hair": "half_up",
+            "bangs": "side_swept"
+           },
+           "sil": "halo_crown"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       },
       {
@@ -7682,7 +8249,63 @@
          }
         },
         "why": "머리색은 물건의 재질 색, 눈 색은 가문 것(2026-10-31). 체형·헤어스타일·얼굴형·눈 모양·눈썹·코·입은 주민 열쇠로 가문주와도 근본과도 다르게 돌린다(2026-11-01, lib/prompt-element.js lookOf) · 외형 — 금반지 — 매끈한 고리: 가늘고 풍만한 몸, 고리처럼 묶은 머리(근본을 따라가지 않는다, 사용자 2026-11-01) · 얼굴 — 스물 남짓 · 수줍은 · 따뜻한 베이지 피부 · 윤기 나는 입술 · 표정 flustered(사용자 2026-11-01 「얼굴 느낌이 비슷하게 나온다」) · 2026-11-16 기본 화풍 그림이 없는 세계의 머리를 마흔일곱 가지에서 다시 나눔(tools/element-design.py rehair — 사용자 「응 다 옮겨주고」) · 2026-11-23 인상 cute → shy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 성질에 맞춰 나눔) · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 카드) — nose small_button→snub, lips heart_full→m_lip, fantasy eyes round_large→doe",
-        "reface": "2026-11-29"
+        "reface": "2026-11-29",
+        "alt": {
+         "face": {
+          "impression": "languid",
+          "skin_tone": "honey_tan",
+          "brows": "straight_thin",
+          "nose": "aquiline",
+          "lips": "small_bow",
+          "mark": "blush",
+          "eye_color": "ruby",
+          "eye_size": "medium",
+          "eye_tilt": "level",
+          "eye_spacing": "wide"
+         },
+         "silhouette": {
+          "hair_color": "antique_gold",
+          "body": "lanky"
+         },
+         "worlds": {
+          "fantasy": {
+           "face": {
+            "face_shape": "diamond",
+            "eyes": "fox"
+           },
+           "silhouette": {
+            "hair": "braided_crown",
+            "bangs": "swept_back"
+           },
+           "sil": "winged"
+          },
+          "steampunk": {
+           "face": {
+            "face_shape": "square_soft",
+            "eyes": "cat",
+            "cheeks": "high"
+           },
+           "silhouette": {
+            "hair": "half_up",
+            "bangs": "side_locks"
+           },
+           "sil": "officer_greatcoat"
+          },
+          "mecha": {
+           "face": {
+            "face_shape": "inverted_triangle",
+            "eyes": "doe",
+            "eye_size": "large"
+           },
+           "silhouette": {
+            "hair": "triple_tails",
+            "bangs": "one_eye"
+           },
+           "sil": "cape_plates"
+          }
+         },
+         "why": "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        }
        }
       }
      ],

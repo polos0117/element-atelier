@@ -50,6 +50,32 @@ cases = {
     "주민 object 빔": lambda d: fe(d)["families"][0]["citizens"][0].__setitem__("object", {"en": ""}),
     "주민 열쇠 겹침": lambda d: fe(d)["families"][0]["citizens"][1].__setitem__("key", fe(d)["families"][0]["citizens"][0]["key"]),
 }
+
+
+def alt_cit(d):
+    """2안이 있는 주민 하나(2026-11-29) — c-steel-charcoal"""
+    c = [n for n in d["nations"] if n["key"] == "c"][0]
+    return [x for x in [f for f in c["families"] if f["key"] == "steel"][0]["citizens"] if x["key"] == "charcoal"][0]
+
+
+def alt_same_hair(d):
+    lk = alt_cit(d)["look"]
+    lk["alt"]["worlds"]["fantasy"]["silhouette"]["hair"] = lk["worlds"]["fantasy"]["silhouette"]["hair"]
+
+
+cases.update({   # 우리 2안(2026-11-29) — 1안과 같은 칸 · 꼴 · 고른 안
+    "2안 헤어스타일이 1안과 같음": alt_same_hair,
+    "2안 체형이 1안과 같음": lambda d: alt_cit(d)["look"]["alt"]["silhouette"].__setitem__("body", alt_cit(d)["look"]["silhouette"]["body"]),
+    "2안 실루엣 없음": lambda d: alt_cit(d)["look"]["alt"]["worlds"]["fantasy"].pop("sil"),
+    "2안 모르는 칸": lambda d: alt_cit(d)["look"]["alt"].__setitem__("hat", {}),
+    "2안 안 사는 세계": lambda d: alt_cit(d)["look"]["alt"]["worlds"].__setitem__("mecha", {"face": {}}),
+    "2안 스팀펑크 올림머리": lambda d: alt_cit(d)["look"]["alt"]["worlds"]["steampunk"]["silhouette"].__setitem__("hair", "updo_bun"),
+    "2안 웃는 입": lambda d: alt_cit(d)["look"]["alt"]["face"].__setitem__("lips", "wide_smile"),
+    "2안 눈 부딪침": lambda d: (alt_cit(d)["look"]["alt"]["worlds"]["fantasy"]["face"].__setitem__("eyes", "round_large"), alt_cit(d)["look"]["alt"]["worlds"]["fantasy"]["face"].__setitem__("eye_size", "small")),
+    "고른 안 모르는 값": lambda d: alt_cit(d)["look"].__setitem__("pick", {"fantasy": 3}),
+    "고른 안 안 사는 세계": lambda d: alt_cit(d)["look"].__setitem__("pick", {"mecha": 2}),
+    "2안 없이 고른 안 2": lambda d: fe(d)["look"].__setitem__("pick", {"fantasy": 2}),
+})
 for name, mut in cases.items():
     got = broken(mut)
     assert got, "검사기가 못 걸었다: " + name
@@ -62,6 +88,38 @@ _, w = ed.check(d)
 assert any("가문 water" in x for x in w), "겹치는 가문 경고가 없다"
 
 print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림 · 겹치는 가문 경고" % len(cases))
+
+# 고른 안 적기(2026-11-29) — 2 면 적고 1 이면 지운다, 2안 없는 카드 · 안 사는 세계는 멈춘다
+d = copy.deepcopy(doc)
+assert ed.set_pick(d, "c-steel-charcoal", "fantasy", 2) and alt_cit(d)["look"]["pick"] == {"fantasy": 2}
+assert not ed.set_pick(d, "c-steel-charcoal", "fantasy", 2)
+assert ed.set_pick(d, "c-steel-charcoal", "fantasy", 1) and "pick" not in alt_cit(d)["look"]
+for args in (("fe", "fantasy", 2), ("c-steel-charcoal", "mecha", 2)):
+    try:
+        ed.set_pick(d, *args)
+        raise AssertionError("멈추지 않았다: %r" % (args,))
+    except SystemExit:
+        pass
+# 그림 등록(records)에서 고른 안 — ours2 기록이면 2, GPT · 1안 기록이면 지운다, 옛 기록(design 없음)은 그대로
+import json, tempfile
+st = roster.read("style")["default"]
+with tempfile.TemporaryDirectory() as td:
+    def rec(key, w, design):
+        os.makedirs(os.path.join(td, key), exist_ok=True)
+        with open(os.path.join(td, key, "%s.%s-ui.json" % (w, st)), "w", encoding="utf-8") as fo:
+            json.dump({"generation": {"design": design} if design else {}}, fo)
+    rec("c-steel-charcoal", "fantasy", "ours2"); rec("c-steel-castpot", "mecha", None); rec("fe", "fantasy", "ours2")
+    d = copy.deepcopy(doc)
+    assert ed.picks_from_records(d, td) == ["c-steel-charcoal fantasy 2"], "ours2 기록 → 2안(2안 없는 fe 는 그대로)"
+    rec("c-steel-charcoal", "fantasy", "gpt1")
+    assert ed.picks_from_records(d, td) == ["c-steel-charcoal fantasy 1"] and "pick" not in alt_cit(d)["look"], "GPT 기록 → 지움"
+# 2안은 결정적이다 — 1안만 보고 다시 지으면 설계표의 2안과 같다
+info = ed.bridge(["c-steel-charcoal"])
+ci, c0 = info["cards"]["c-steel-charcoal"], alt_cit(copy.deepcopy(doc))
+lived = [w for w in ed.WORLDS if w in c0["worlds"]]
+again = ed.make_alt("c-steel-charcoal", c0["look"], [c0["look"]], lived, ci, info["vocab"], info["fd"], info["families"], {w: ci["worlds"][w]["look"] for w in lived})
+assert again == {k: v for k, v in c0["look"]["alt"].items() if k != "why"}, "2안을 다시 지으면 다르다"
+print("PASS 고른 안 적기: 2 적기 · 같으면 그대로 · 1 지우기 · 2안 없는 카드 · 안 사는 세계 · 그림 기록에서 · 2안 다시 지어도 같다")
 
 # 세계 그림 실루엣(2026-11-09 「원소 특징에 맞게 분배」) — 근본 · 가문주 · 세계마다 표의 갈래가 있고, 모든 갈래가 어느 원소 성격 묶음에 들어 있다
 import subprocess

@@ -2,8 +2,8 @@
 /* 비슷한 등록작 찾기(2026-11-18 사용자 「응 허용하고 이순서대로 진행해줘」 — 세계컷 GPT 설계안 3단계, 삼국지 공방과 같은 꼴).
    GPT 설계 주문(lib/prompt-element.js buildWorldFree)에 「우리 설계와 가장 비슷한 등록작 — 이것들과도 다르게」 줄을 넣으려고,
    이 카드 · 세계의 우리 설계(designKeys — 얼굴형 · 눈 · 눈썹 · 표정 · 머리 · 실루엣)와 등록된 다른 카드의 그 세계 대표컷을 견준다.
-     - 우리 설계로 등록된 컷: 설계표 열쇠가 같은 칸 수(여섯 칸 중)
-     - GPT 설계로 등록된 컷(기록 generation.design gpt_free): 기록의 설계 요약(generation.summary — 없으면 free_prompt 의 SUMMARY: 줄)과 우리 요약의 낱말 겹침 × 6
+     - 우리 설계로 등록된 컷: 설계표 열쇠가 같은 칸 수(여섯 칸 중 — 그 세계에서 고른 안, 2안을 골랐으면 look.pick 의 2안)
+     - GPT 설계로 등록된 컷(기록 generation.design gpt1 · gpt2 — 옛 기록은 gpt_free): 기록의 설계 요약(generation.summary — 없으면 free_prompt 의 SUMMARY: 줄)과 우리 요약의 낱말 겹침 × 6
    점수 3 이상에서 높은 차례로 n 개(기본 3). 기록은 옆의 element-atelier-img/records/<카드>/<세계>.<화풍>-ui.json
 
    node tools/design-near.cjs <카드> <세계> [--n 3]
@@ -35,7 +35,7 @@ function registered(IMG, key, world) {
 function gptRecord(key, world, style) {
   const f = path.join(REC, key, `${world}.${style}-ui.json`);
   if (!fs.existsSync(f)) return null;
-  try { const r = JSON.parse(fs.readFileSync(f, 'utf8')); return ((r.generation || {}).design || r.design) === 'gpt_free' ? r : null; } catch (e) { return null; }
+  try { const r = JSON.parse(fs.readFileSync(f, 'utf8')); return /^gpt(_free|1|2)$/.test(String((r.generation || {}).design || '')) ? r : null; } catch (e) { return null; }   /* gpt1 · gpt2 — 2026-11-29 세계컷 여섯 장, 옛 기록은 gpt_free */
 }
 function near(key, world, o = {}) {
   const { P, D, IMG } = env(), n = o.n || 3, me = P.card(D, key); if (!me) return [];

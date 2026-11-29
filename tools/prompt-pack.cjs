@@ -9,6 +9,9 @@
      --plan 은 일상컷 계획기(tools/casual-plan.cjs <카드> --world <세계> --out)의 plan.json — 세계마다 하나, 여럿 준다. 일상 컷의 선택값은 계획에서만 온다.
    node tools/prompt-pack.cjs build --dir <작업 폴더>
      settings.json 을 읽어 자리마다 <자리>-prompt.txt · <자리>-ui.json 과 차례표 INDEX.md 를 쓴다.
+     세계 그림 자리는 여섯 장 몫(2026-11-29 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」) — <세계>-prompt.txt · -ui.json(우리 1안, 늘 1안),
+     카드에 2안(설계표 look.alt)이 있으면 <세계>-prompt2.txt · -ui2.json(우리 2안), GPT 설계 주문 <세계>-free.txt. 2안이 없으면(그린 카드) 1안 둘 + GPT 둘 — 2안은 python3 tools/element-design.py alt <카드>.
+     일상컷 자리는 설계표의 고른 안(look.pick)으로 짓는다 — 2안을 골랐으면 element-design.py pick 뒤에 다시 build.
      틀린 칸(없는 열쇠 · 표에 없는 값 · 사유 없는 직접 입력 · 그 카드가 안 사는 세계 · 계획에 없는 컷)이 하나라도 있으면 아무것도 쓰지 않고 1 로 끝난다.
 
    자리 — <세계>(세계 그림 — 첨부 없이 한 장씩) · <세계>-casualN(일상컷 — 그 세계 그림 첨부). 화풍은 늘 기본(data/style.json default). 고칠 수 있는 칸:
@@ -120,17 +123,17 @@ function validate(set, card, plans) {
 }
 
 /* 생성기 저장값(lib/studio.js 의 save() 꼴) — 그 카드 · 세계 · 자리 하나 */
-function storageOf(card, s, x, scene) {
+function storageOf(card, s, x, scene, variant) {
   const nk = card.key + '|' + (s.kind === 'casual' ? 'casual' : s.world);
-  const st = { card: card.key, out: s.kind === 'casual' ? 'casual' : 'world', world: s.world, style: STYLE, notes: {}, looks: {}, shots: {}, walked: {}, casualN: s.cut ? s.cut.n : 1, scenes: {} };
-  if (s.kind === 'world') { st.notes[nk] = x.notes || {}; st.looks[nk] = x.look; st.shots[nk] = P.normShot(D, card.key, s.world, x.shot); }
+  const st = { card: card.key, out: s.kind === 'casual' ? 'casual' : 'world', world: s.world, style: STYLE, notes: {}, looks: {}, shots: {}, variants: {}, walked: {}, casualN: s.cut ? s.cut.n : 1, scenes: {} };
+  if (s.kind === 'world') { st.notes[nk] = x.notes || {}; st.looks[nk] = x.look; st.shots[nk] = P.normShot(D, card.key, s.world, x.shot); st.variants[nk] = variant || 1; }   /* 우리 1안 · 2안(2026-11-29) — 생성기가 같은 안을 짓는다 */
   if (scene) st.scenes[card.key] = scene;
   return st;
 }
-function recordOf(card, set, s) {
+function recordOf(card, set, s, variant) {
   if (s.kind === 'world') {
-    const x = set.worlds[s.world], opts = { style: STYLE, notes: x.notes || {}, look: x.look, shot: P.normShot(D, card.key, s.world, x.shot) };
-    return { ...P.record(D, S, card.key, s.world, opts), record: `records/${card.key}/${s.world}.${STYLE}-ui.json`, storage: storageOf(card, s, x) };
+    const v = variant || 1, x = set.worlds[s.world], opts = { style: STYLE, notes: x.notes || {}, look: x.look, shot: P.normShot(D, card.key, s.world, x.shot), variant: v };   /* 세계 그림은 늘 안을 박는다 — <세계>-prompt.txt 는 1안(고른 안이 2안이어도) */
+    return { ...P.record(D, S, card.key, s.world, opts), record: `records/${card.key}/${s.world}.${STYLE}-ui.json`, storage: storageOf(card, s, x, null, v) };
   }
   const { n, ...cut } = s.cut, x = set.casual[s.slot];
   const scene = { ...cut, axes: { ...FIXED, ...(cut.axes || {}) }, aspect: cut.aspect || '2:3', unlocked: cut.unlocked || [] };   /* 화면비는 계획대로(2026-11-23 — 옛 계획은 2:3) */
@@ -142,6 +145,7 @@ function recordOf(card, set, s) {
   return { ...P.casualRecord(D, S, card.key, scene, { world: s.world, style: STYLE, tree, tree2, cosplay: PLAN.COSPLAY }, n), record: PLAN.recordRel(card.key, s.world, n), storage: storageOf(card, s, x, scene) };
 }
 
+const hasAlt = card => !!P.altOf(P.card(D, card.key));
 /* 그 자리의 그림 크기(2026-11-23) — 세계 그림은 2:3, 일상컷은 기록의 scene.aspect(계획) */
 const sizeOf = (s, rec) => { const a = s.kind === 'world' ? '2:3' : ((rec.scene || {}).aspect || '2:3'), wh = C2.aspectSize({ v2: tree2, v1: tree }, a); return a + ' ' + wh[0] + '×' + wh[1]; };
 function build(dir) {
@@ -154,7 +158,8 @@ function build(dir) {
   for (const { s, rec } of out) {
     fs.writeFileSync(path.join(dir, s.slot + '-prompt.txt'), rec.prompt);
     fs.writeFileSync(path.join(dir, s.slot + '-ui.json'), JSON.stringify(rec, null, 1) + '\n');
-    /* GPT 임의 설계 주문(2026-11-09) — 세계 그림 자리마다 <세계>-free.txt */
+    /* 우리 2안(2026-11-29) — 2안이 있으면 <세계>-prompt2.txt · -ui2.json. GPT 임의 설계 주문(2026-11-09) — 세계 그림 자리마다 <세계>-free.txt */
+    if (s.kind === 'world' && hasAlt(card)) { const r2 = recordOf(card, set, s, 2); fs.writeFileSync(path.join(dir, s.slot + '-prompt2.txt'), r2.prompt); fs.writeFileSync(path.join(dir, s.slot + '-ui2.json'), JSON.stringify(r2, null, 1) + '\n'); }
     if (s.kind === 'world') fs.writeFileSync(path.join(dir, s.slot + '-free.txt'), P.buildWorldFree(D, S, card.key, s.world, { style: STYLE, near: require('./design-near.cjs').near(card.key, s.world) }));
     /* 게임 코스프레 1회차 칸의 2회차 몫(2026-11-15) — 고를 캐릭터가 더 없을 때 이 지시문 */
     if (s.kind === 'casual' && rec.scene && rec.scene.cosplay && rec.scene.cosplay.again) {
@@ -163,9 +168,14 @@ function build(dir) {
   }
   /* 옷 목록(2026-11-09 「일상컷도 우리쪽 의상자료를 참고하라고해서 여기 없는걸 선택하라고 하자」) — 옷 자유 컷은 이 목록에 없는 옷을 짓는다 */
   fs.writeFileSync(path.join(dir, 'outfit-catalog.md'), '# Our outfit catalog — every outfit type we already use for casual cuts\n\nFor a free-design cut, design an outfit that is NOT on this list.\n\n' + (tree.outfits || []).map(f => '## ' + f.key + ' — ' + f.en + '\n' + (f.items || []).map(i => '- ' + i.en).join('\n')).join('\n\n') + '\n');
-  const rows = out.map(({ s, rec }, i) => `| ${i + 1} | ${s.slot} | ${s.kind === 'world' ? '세계 그림(첨부 없이)' : s.cut.sfree ? (s.cut.gfree ? '일상 — 갈래 자유(덩어리 채우기)' : '일상 — 옷 자유(덩어리 채우기)') : PLAN.isCosplay(s.cut) ? (s.cut.cosplay && !s.cut.cosplay.character ? '일상 — 게임 코스프레 옛 1회차(캐릭터 채우기)' : '일상 — 게임 코스프레') : '일상(버전2)'} | ${s.attach.join(' + ') || '없음'} | ${sizeOf(s, rec)} | ${rec.file} | ${rec.record} | ${sha(rec.prompt).slice(0, 12)} |`);
+  const alt = hasAlt(card);
+  const rows = out.map(({ s, rec }, i) => `| ${i + 1} | ${s.slot} | ${s.kind === 'world' ? '세계 그림 1안 `' + s.slot + '-prompt.txt`(첨부 없이 — 시트 1 · 2번)' : s.cut.sfree ? (s.cut.gfree ? '일상 — 갈래 자유(덩어리 채우기)' : '일상 — 옷 자유(덩어리 채우기)') : PLAN.isCosplay(s.cut) ? (s.cut.cosplay && !s.cut.cosplay.character ? '일상 — 게임 코스프레 옛 1회차(캐릭터 채우기)' : '일상 — 게임 코스프레') : '일상(버전2)'} | ${s.attach.join(' + ') || '없음'} | ${sizeOf(s, rec)} | ${rec.file} | ${rec.record} | ${sha(rec.prompt).slice(0, 12)} |` +
+    (s.kind !== 'world' ? '' : (alt ? `\n| ${i + 1} | ${s.slot} | 세계 그림 2안 \`${s.slot}-prompt2.txt\`(첨부 없이 — 시트 3 · 4번, 기록은 -ui2.json) | 없음 | ${sizeOf(s, rec)} | ${rec.file} | ${rec.record} | ${sha(recordOf(card, set, s, 2).prompt).slice(0, 12)} |` : '') +
+      `\n| ${i + 1} | ${s.slot} | GPT 설계 \`${s.slot}-free.txt\` 채우기(첨부 없이 — 시트 ${alt ? '5 · 6' : '3 · 4'}번, 설계마다 한 장) | 없음 | ${sizeOf(s, rec)} | ${rec.file} | ${rec.record} | — |`));
   fs.writeFileSync(path.join(dir, 'INDEX.md'), `# ${card.key}(${card.c.ko}) — 지시문 묶음\n\n만든 때 ${new Date().toISOString()} · 화풍 ${STYLE} · 사는 세계 ${card.worlds.join(' · ')} · 계획 ${plans.map(p => p.world).join(' · ') || '없음(일상 자리 없음)'}\n\n` +
-    '**세계 그림 → 멈춤 → 일상컷**(2026-11-09 삼국지와 같이). 세계 그림은 세계마다 **네 장**(기준 그림 없이 한 장씩) — **두 장은 우리 설계 `<세계>-prompt.txt` 그대로, 두 장은 임의 설계 `<세계>-free.txt`**(설계 주문 — **2026-11-18 칸 채우기**(사용자 「세계컷은 gpt한테 너무 위임하면 안되겠다」 → 「크게는 우리거를 따르는데, 헤어스타일, 의상은 무조건 다르게 … 의상만 우리 실루엣 안에서만」, 삼국지와 같이): 주문 아래 우리 설계 지시문을 통째로 주고 표시한 칸만 채운다 — [HAIRSTYLE: …](우리와 다르게) · [COSTUME SILHOUETTE: …](원소 성격 묶음에서 우리 것 말고 하나, 글 그대로 — 주민은 대신 Costume variation 줄, 물건이 의상을 이끄는 채로 구성을 다르게) · Design idea 는 반드시, [BUILD: …] 은 우리 체형 목록에서 하나를 글 그대로(우리 것 그대로도 된다 — 2026-11-18 「피부랑 체형까지는 바꿈 허용해줘」), Face 줄은 얼굴 칸 여덟([IMPRESSION] · [SKIN TONE] · [FACE SHAPE] · [EYE SHAPE] · [EYE COLOUR] · [BROWS] · [NOSE] · [LIPS] — 칸마다 우리 목록에서 우리 것 말고 하나를 글 그대로, 두 장도 칸마다 서로 다르게, 웃는 입은 목록에 없다 — 2026-11-19 「Face 쪽은 다 다르게로 하자」), 표정 줄은 고쳐도 되고 Stance and hands · Setting detail 은 채우거나 지운다. 나머지 줄은 글자 그대로, 첫 줄 SUMMARY:, 두 장은 헤어스타일 · 의상이 서로 다르게. `node tools/world-fill-check.cjs <카드> <세계> <채운 글> [--other <다른 장>]` 이 본다. **세 세계 설계는 서로 겹치지 않게**(2026-11-27 사용자 「gpt 설계가 3가지 세계에서 겹치지 않게 해줘」 → 「얼굴 조합만 다르게」) — 다른 세계 GPT 설계와 헤어스타일 · 실루엣이 같으면 안 되고 얼굴 여덟 칸 중 넷 이상 같아도 안 된다(머리 갈래는 주문마다 세계끼리 다르게 나눠 두었다). 채운 글을 한 폴더에 `<세계>-gpt1.txt` · `<세계>-gpt2.txt` 로 두면 검사가 다른 세계 글과 견준다. 같은 날 앞서 넣은 A안 · B안(목록 밖 외곽) · 「얼굴은 우리와 다르게」 는 이것으로 바뀌었다). 네 장을 「우리 설계 1 · 2 / GPT 설계 1 · 2」 로 붙여 보이고 **멈추고 묻는다** — 고르기 전엔 일상컷으로 넘어가지 않고 세계 그림도 올리지 않는다. 고른 장만 올리고, 임의 설계 장이면 기록 `generation.design: "gpt_free"` · 어느 안인지(`generation.plan: "A"` 첫째 · `"B"` 둘째 — 2026-11-18) · 설계 요약(`generation.summary` — 지시문 첫 줄 `SUMMARY:` 그대로, 다음 주문의 비슷한 등록작 찾기 `tools/design-near.cjs` 가 읽는다) 와 실제로 넘긴 지시문(`generation.free_prompt`)을 남긴다.\n\n' +
+    '**세계 그림 → 멈춤 → 일상컷**(2026-11-09 삼국지와 같이 · **2026-11-29 여섯 장** — 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」). 세계 그림은 세계마다 **여섯 장**(기준 그림 없이 한 장씩) — **1 · 2번 = 우리 1안 `<세계>-prompt.txt` 두 번, 3 · 4번 = 우리 2안 `<세계>-prompt2.txt` 두 번, 5번 = GPT 설계 1, 6번 = GPT 설계 2**(`<세계>-free.txt` 를 채운 두 설계를 한 장씩). 2안은 설계표 `look.alt` — 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다른 같은 사람(머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출 · 구도는 그대로). 2안이 없는 카드(그린 카드)는 `<세계>-prompt2.txt` 가 없다 — 1 · 2번 1안, 3 · 4번 GPT 1 · 2(2안이 필요하면 `python3 tools/element-design.py alt <카드>` 뒤 다시 build).\n\n' +
+    '**GPT 설계 주문**(칸 채우기 — 2026-11-18 사용자 「세계컷은 gpt한테 너무 위임하면 안되겠다」, 2026-11-29 「B6 추천대로 1,2랑 우리설계 다 다르게 · B7 고정 해제 · B8 넣어줘 · B9 체형만 꼭 바꾸게」): 주문 아래 우리 1안 지시문을 통째로 주고 표시한 칸만 채운다 — [HAIRSTYLE: …](우리 1안 · 2안과 다르게) · [HAIR COLOUR: …](팔레트 안 목록에서 우리 1안 · 2안 것 말고 하나, 글 그대로) · [COSTUME SILHOUETTE: …](원소 성격 묶음에서 우리 1안 · 2안 것 말고 하나, 글 그대로 — 주민은 대신 Costume variation 줄, 물건이 의상을 이끄는 채로 구성을 다르게) · Design idea 는 반드시 · [BUILD: …](우리 체형 목록에서 우리 1안 · 2안 것 말고 하나, 글 그대로) · Face 줄은 얼굴 칸 열하나(인상 · 피부 · 얼굴형 · 광대 · 눈 모양 · 눈 간격 · 눈매 디테일 · 눈 색 · 눈썹 · 코 · 입 — 칸마다 목록 글 그대로, 우리 1안 · 2안 것은 목록에 없다. 피부 · 눈 색만 우리 것도 되고, 광대 · 눈 간격 · 눈매 디테일은 끝의 수수한 값도 된다. 두 장도 칸마다 서로 다르게, 웃는 입은 목록에 없다). 표정 줄은 고쳐도 되고 Stance and hands · Setting detail 은 채우거나 지운다. 나머지 줄은 글자 그대로, 첫 줄 SUMMARY:, 두 장은 헤어스타일 · 머리색 · 체형 · 의상이 서로 다르게. `node tools/world-fill-check.cjs <카드> <세계> <채운 글> [--other <다른 장>]` 이 본다. **세 세계 설계는 서로 겹치지 않게**(2026-11-27 「gpt 설계가 3가지 세계에서 겹치지 않게 해줘」 → 「얼굴 조합만 다르게」, 2026-11-29 우리 설계도) — 다른 세계 GPT 설계, 사는 세계 전부의 우리 1안 · 2안과 헤어스타일 · 실루엣이 같으면 안 되고 얼굴 칸 넷 이상 같아도 안 된다(머리 갈래는 주문마다 세계끼리, 우리 1안 · 2안 갈래와도 다르게 나눠 두었다). 채운 글을 한 폴더에 `<세계>-gpt1.txt` · `<세계>-gpt2.txt` 로 두면 검사가 다른 세계 글과 견준다.\n\n' +
+    '**여섯 장을 「1 · 2 우리 1안 / 3 · 4 우리 2안 / 5 GPT 1 / 6 GPT 2」 로 붙여 보이고 멈추고 묻는다** — 고르기 전엔 일상컷으로 넘어가지 않고 세계 그림도 올리지 않는다. 고른 장만 올리고 기록에 어느 설계인지 `generation.design` = `"ours1"`(1 · 2번 — 기록 바탕 `<세계>-ui.json`) · `"ours2"`(3 · 4번 — 기록 바탕 `<세계>-ui2.json`) · `"gpt1"`(5번) · `"gpt2"`(6번)를 남긴다(옛 기록의 `gpt_free` · `plan` 은 그대로 읽힌다). GPT 설계면 설계 요약 `generation.summary`(지시문 첫 줄 `SUMMARY:` 그대로, 다음 주문의 비슷한 등록작 찾기 `tools/design-near.cjs` 가 읽는다) · 실제로 넘긴 지시문 `generation.free_prompt` · `generation.hair_family`. **2안을 골랐으면** `python3 tools/element-design.py pick <카드> <세계> 2` 로 설계표 `look.pick` 에 적어 커밋하고(그림 등록 워크플로도 기록의 ours2 를 보고 적는다) 그 세계 일상컷 계획 · 묶음을 다시 짓는다(`casual-plan.cjs <카드> --world <세계>` → 이 묶음 `build`) — 일상컷 체형 줄 · 머리 연출이 2안을 따른다.\n\n' +
     '**GPT 설계 세계 그림을 골랐으면 일상컷의 체형 줄을 바꾼다**(2026-11-15, 삼국지와 같이). 일상컷 지시문의 `Figure: <체형 글> — keep this exact build …` 줄(긴 꼴은 `FIGURE:`)은 우리 설계 세계 그림 몫이다 — GPT 설계 장을 골랐으면 그 세계 일상컷마다 이 줄 하나만 `Figure: keep her exact build from the attached image, neither slimmer nor fuller.`(긴 꼴은 `FIGURE: …`)로 바꿔 넘기고(다른 줄은 그대로), 기록에 `refDesign: "gpt_free"` 를 적는다. GPT 설계의 몸은 GPT 가 정했으니 설계표 체형 글과 부딪치지 않게 그림의 몸만 지킨다. 이 바꿈은 프롬프트 임의 수정 금지의 정해 둔 사유다.\n\n' +
     '**일상컷 자유 설계 칸 두 장**(2026-11-11 — 사용자 「장소·활동·자세·구도·의상을 자유롭게 설계해줘 … 필수갈래랑 상황노출 두개를 묶어서 이렇게 가자. 그리고 지금 맡겨놓은 일상컷 1장도 같이 이런식으로」) — 계획에 「옷 자유」 · 「갈래 자유」 로 적힌 컷은 장면 줄 대신 `FREE DESIGN:` 덩어리다. 그 사람(아래 Her element 줄 · 첨부 그림)에서 출발해 장소 · 활동 · 자세 · 구도 · 의상을 지어 **덩어리의 「…」 줄(Place · Activity · Pose · Framing · Outfit)을 채운 뒤** 그린다 — 「Recent scenes to avoid」 와 비슷한 장면은 피하고, 옷은 이 묶음의 `outfit-catalog.md`(우리가 쓰는 옷 전부)에 **없는 것**. 갈래 자유 컷은 `Outfit family (required)` · `Situation (required)` 두 줄을 둘 다 지킨다. 덩어리 밖의 줄(얼굴 · 화풍 · 몸 · 첨부 그림)은 낱말 하나 고치지 않는다. 채운 글은 기록에 남긴다 — `generation.free_prompt`(실제로 넘긴 지시문 통째) · `generation.free_design`(채운 덩어리), `casual-plan.cjs --check` 가 본다.\n\n' +
     '**게임 코스프레 컷**(2026-11-15 — 일상컷 필수 셋째, 전엔 상황 노출) — 계획에 「게임 코스프레」 로 적힌 컷은 의상 자체가 그 게임 캐릭터를 드러내는 코스튬 컷이다(그녀가 그 캐릭터의 코스프레를 입은 것 — 얼굴 · 머리색 · 몸은 첨부 그림 그대로). 게임 · 캐릭터 이름이 지시문에 들어가는 것은 이 갈래만의 예외(사용자 결정). 기록에 **`generation.cosplay = { "game": "<게임 열쇠>", "character": "<그린 캐릭터 영어 이름>", "cut": "<재단 열쇠>" }`** 를 꼭 남긴다 — 세 공방(pkm · 원소 · 삼국지)이 이 칸과 아직 안 그린 계획 파일의 예약을 합쳐 읽어 다음에 남은 인원 무게의 게임 · 안 쓰고 예약도 안 된 캐릭터 · 재단을 고른다(`casual-plan.cjs --check` 가 본다). 캐릭터는 **계획기가 정한다**(2026-11-16 — 등장인물 많은 게임도, 여자 캐릭터 두 배 무게 · 남자 캐릭터는 크로스플레이).\n' +

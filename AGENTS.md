@@ -12,7 +12,7 @@
 | `docs/ELEMENT_CONCEPT.md` | 기획 — 왜 세 층인가·세계 셋·설계표 칸·지시문·첫 묶음·만드는 차례 |
 | `data/element-design.json` | 설계표. 나라(원소) › 가문(물질) › 주민(물건) |
 | `IMAGE_RULES.md` | 그림 만들기·파일 이름·기록·올리기 — 그림 작업 전에 |
-| `docs/IMAGE_AUTOMATION.md` | GPT 세션(사람이 안 지켜보는) 이미지 작업 — 잠금(`tools/image-claim.cjs`) · 일상컷 계획기(`tools/casual-plan.cjs`, 세계마다 일곱 장 — 장면 컷 다섯(필수 셋: 노출 · 나라 안 · 게임 코스프레 — 2026-11-15, 전엔 상황 노출) + 자유 설계 칸 둘, 2026-11-11) · 지시문 묶음(`tools/prompt-pack.cjs`) · 검수 · 묻지 않고 올리기 |
+| `docs/IMAGE_AUTOMATION.md` | GPT 세션(사람이 안 지켜보는) 이미지 작업 — 세계컷 여섯 장(1 · 2 우리 1안 · 3 · 4 우리 2안 · 5 GPT 1 · 6 GPT 2, 2026-11-29) · 잠금(`tools/image-claim.cjs`) · 일상컷 계획기(`tools/casual-plan.cjs`, 세계마다 일곱 장 — 장면 컷 다섯(필수 셋: 노출 · 나라 안 · 게임 코스프레 — 2026-11-15, 전엔 상황 노출) + 자유 설계 칸 둘, 2026-11-11) · 지시문 묶음(`tools/prompt-pack.cjs`) · 검수 · 묻지 않고 올리기 |
 | `data/style.json` | 화풍 판 — 세계 그림은 `text`, 일상컷은 `casual`, 판의 `face` 는 지시문으로 옮길 때 바꿔 적는 얼굴 낱말(v3 — 2026-11-02, 평면 2D 로 나오던 귀여운 얼굴 낱말 · v4d — 2026-11-03, 실사 쪽 낱말). `game_keyart` 의 지금 판은 v2(2026-11-04 되돌림 — v3 · v4d 는 기록 판). **기본 화풍은 `mmorpg2d`(2D 한국 MMORPG 구조 지시문, 2026-11-06 — 사용자 「원소공방도 이그림체로 하자」 — `semireal` 과 같은 구조판에 1절 작화 고정만 다르다. 그 전 기본은 `semireal`, 반실사 구조 지시문, 2026-11-04 — 사용자 「이걸 기본화풍으로 처음부터 만들거야」)**: 판에 공통 적용 규칙(`rules`) · 일상컷 규칙(`casual_rule`) · 1절 작화 고정(`section1`, 그림 용어 영어 병기)을 두고 2~4절(캐릭터 외형 · 코디네이션 · 장면)은 카드마다 칸을 채운다. 생성기가 이 틀로 전체본을 짓는다(2026-11-04 — 사용자 「생성기부터 손봐줘」, 아래 1-3) |
 | 삼국지에서 옮긴 화풍 | `data/style.json` 일곱(2026-11-07 「원소공방에도 지금 삼국지 공방에 있는 화풍들추가」) — 영어 틀 `kr_mmorpg` · `glossy_kr_game`(글 그대로), kv 판 `kv_kmmo_lock` · `kv_kmmo_23d` · `kv_jp_mobile` · `kv_jp_paint` · `kv_anime_gloss`(`lib/prompt-element.js` buildKv — 머리말 · STYLE · 장르 이름 · 끝 줄만 판이, CHARACTER · COSTUME · POSE AND SETTING 칸은 영어 틀과 같은 줄(worldLines)을 칸으로 묶음). 기본 화풍은 그대로. 생성기 위 화풍 고르개(주소 `?style=`, 기기에 기억) |
 | `docs/PORT_NOTES.md` | 어디서 무엇을 가져왔고, 무엇을 아직 안 가져왔나 |
@@ -68,6 +68,7 @@
 나라마다 `look`(얼굴 여섯 + 실루엣 셋)이 있다. 어휘는 `lib/look-spec.js`(game 의 외형 표를 `tools/port-look-spec.cjs` 로 옮긴 것 — 손으로 고치지 않는다, 원소 몫 색은 스크립트의 EXTRA 에만).
 헤어스타일·얼굴형·눈 모양은 `look.worlds.<세계>` 로 세계마다 다르다(세계마다 다른 사람). 가문은 제 팔레트로 머리색·눈 색만 덮어쓰고(머리 모양까지 가르면 그것도 세계마다), 주민은 눈 색·체형을 가문에서 받고, 머리색은 물건 재질 색(설계표), 헤어스타일·얼굴형·눈은 조립기가 가문주와 다르게 돌린다(2026-10-31)(사용자 2026-10-30 「팔레트 색상 속성을 머리·눈 색으로」). 생성기 세계 그림 갈래는 세계 → 설계 줄(실루엣·얼굴 싣기 · 노출) → 외형(game 과 같은 네 묶음, 세계마다 따로) → 덧붙임.
 직접 고른 외형이 설계 묶음을 이긴다. 새 나라를 설계하면 `look` 도 같이 적고 `node tests/look-spec.cjs` 로 어휘를 맞춘다.
+**우리 2안**(2026-11-29 — 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」): 그 카드 제 `look.alt`(1안과 다른 값만, 꼴은 `look` 과 같고 세계 실루엣은 `look.alt.worlds.<세계>.sil`)와 고른 안 `look.pick`(`{<세계>: 2}`). 2안은 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르고 머리 · 눈 색은 팔레트 안(`lib/prompt-element.js` paletteColors). `python3 tools/element-design.py alt`(그림 없는 카드만 · 그린 카드는 시킬 때 `alt <카드>`) · `pick <카드> <세계> <1|2>` 로만 적고 손으로 쓰지 않는다. 외형을 읽는 곳은 다 `lookOf` · `silOf`(또는 `lookFor(D, 카드, 세계, 안)`) 한 곳을 거친다 — 고른 안이 기본, `variant` 로 다른 안. 2안은 아래 층으로 안 내려간다. 세계컷 여섯 장 차례는 `docs/IMAGE_AUTOMATION.md` 0-1.
 세계컷 설계(근본 · 가문주 · 주민의 `look.face`)엔 크게 웃는 표정(`laughing` · `laughing_open`)과 웃는 입(`wide_smile`)을 두지 않는다 — 옅은 미소(`soft_smile` · `half_smile` · `cold_smile` · `proud`)는 된다. `tools/element-design.py check` 가 잡는다(사용자 2026-11-18 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」). 일상컷 표정은 따로다.
 
 ### 1-3. 구조판 지시문(기본 화풍 mmorpg2d · 그 전 semireal)
@@ -117,7 +118,7 @@
 ## 검사
 
 ```bash
-python3 tools/element-design.py check   # 설계표 — 빈칸·열쇠 꼴·세계 셋·가문의 원소·겹치는 가문·사실 칸 118
+python3 tools/element-design.py check   # 설계표 — 빈칸·열쇠 꼴·세계 셋·가문의 원소·겹치는 가문·사실 칸 118 · 우리 2안(1안과 다 다른지 · 고른 안)
 python3 tests/element-design.py         # 검사기가 규칙마다 거는지
 node tests/prompt-element.cjs           # 지시문 — 모든 카드 × 사는 세계, 뼈대 줄, 입는 물건, 메카 설계, 덧붙임, 기록, 파일 이름 · 일상컷 버전2 줄
 python3 tests/style-compare.py           # 화풍 비교 묶음 — 열쇠 꼴 · 겹침 · 목록의 화풍 · 그림 저장소 파일
