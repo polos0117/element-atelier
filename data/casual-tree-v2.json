@@ -30733,11 +30733,10 @@
    ]
   },
   {
-   "key": "el_tr_bell",
-   "kind": "encounter",
-   "ko": "두드리자 종처럼 울린 가로등",
-   "en": "she has just tapped a lamppost and it is ringing out like a struck bell, one clear note hanging over the street",
-   "world": "everyone nearby turns to look for the bell",
+   "key": "el_tr_gate",
+   "kind": "discovery",
+   "ko": "손댄 녹슨 철문이 반짝이는 쇠로 번져 감",
+   "en": "she has just laid her hand on a rusted iron gate and the rust is flaking away in a spreading ring from her palm, the metal underneath turning bright and polished — she is watching it spread across the bars",
    "exprs": [
     "surprised",
     "amused",
@@ -30997,8 +30996,8 @@
   {
    "key": "el_md_lamps",
    "kind": "stillness",
-   "ko": "해가 나자 하나씩 깨어나는 태양등",
-   "en": "the clouds have just parted and the little solar lamps along the path are waking one by one as the sunlight reaches her — she has stopped to watch them",
+   "ko": "해가 나자 길 따라 차례로 켜지는 등불",
+   "en": "the clouds have just parted and a line of lamps along the whole path is switching on one after another, racing away ahead of her as the sunlight sweeps across — she has stopped to watch the chain of light run into the distance",
    "exprs": [
     "soft_smile",
     "calm",
@@ -31113,11 +31112,11 @@
    ]
   },
   {
-   "key": "el_ng_voice",
-   "kind": "mishap",
-   "ko": "웃음소리가 삑삑 높게 나온 순간",
-   "en": "she has just laughed and her voice has come out in a tiny squeaky pitch — she is clapping a hand over her mouth",
-   "world": "the people around her burst out laughing",
+   "key": "el_ng_bottle",
+   "kind": "discovery",
+   "ko": "손에 든 유리병이 네온빛으로 켜진 순간",
+   "en": "the empty glass bottle she has just picked up is lighting up from inside with a vivid glowing neon haze, its coloured light spilling over her face and hands — she is holding it up, staring into it",
+   "world": "the people around her lean in to look",
    "exprs": [
     "flustered",
     "laughing_open",
@@ -31136,7 +31135,7 @@
    "key": "el_ng_drift",
    "kind": "stillness",
    "ko": "마지막 계단에서 둥실 내려앉기",
-   "en": "she has just hopped off the last step and is drifting down slowly, weightless as a balloon, her hair floating up — she is reaching for the railing",
+   "en": "she has just stepped off the last stair and is still floating a hand's width above it, sinking as slowly as a balloon — her toes not yet touching, her hair and skirt drifting upward, one hand reaching for the railing",
    "exprs": [
     "surprised",
     "calm",
