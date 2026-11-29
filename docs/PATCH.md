@@ -11,6 +11,8 @@ Total output lines: 1252
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-29 · claude · 생성기 낱말 — 새 옷 특징 · 카메라 사유
+- lib/words.js — 2026-11-27 에 더한 옷 특징(allure · undies · heels · legwear · 그 앞의 underlayer)과 카메라 프레이밍 사유(why.frame)의 한글 낱말이 빠져 있었다(studio.feature.* · studio.why.frame — 새 도시 설계 에이전트가 screen 검사 「생성기 콘솔」 실패로 찾았다). words.js ?v= 올림
 ## 2026-11-29 · gpt · 화폐 가문주 27장 등록
 - 대표컷 판타지 1 · 스팀펑크 2 · 메카 1을 확정하고 세계컷 3장, 일상컷 21장, 환전상 직업컷 3장을 추가했다.
 - WebP는 element-atelier-img-3, 생성 지시문·선택·계획·검수 기록은 element-atelier-img의 records/au-coin에 보존했다. 기존 화풍의 그림과 계획을 보존하고 새 계획은 실행별 이름으로 더했다.
