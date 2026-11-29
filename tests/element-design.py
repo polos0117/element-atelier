@@ -75,6 +75,18 @@ cases.update({   # 우리 2안(2026-11-29) — 1안과 같은 칸 · 꼴 · 고�
     "고른 안 모르는 값": lambda d: alt_cit(d)["look"].__setitem__("pick", {"fantasy": 3}),
     "고른 안 안 사는 세계": lambda d: alt_cit(d)["look"].__setitem__("pick", {"mecha": 2}),
     "2안 없이 고른 안 2": lambda d: fe(d)["look"].__setitem__("pick", {"fantasy": 2}),
+    # 가르마 · 머리 길이(2026-11-29 core v10) — 어휘 밖 값 · 길이 있는 스타일에 길이 · 맞지 않는 길이 · 덮는 앞머리에 가르마 · 앞머리와 맞지 않는 가르마 · 2안도
+    "머리 길이 어휘 밖": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].__setitem__("hair_length", "ankle"),
+    "가르마 어휘 밖": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].__setitem__("parting", "zigzag"),
+    "길이 있는 스타일에 길이": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].update(hair="long_straight", hair_length="waist"),
+    "올림머리에 길이": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].update(hair="updo_bun", hair_length="waist"),
+    "스타일과 맞지 않는 길이": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].update(hair="wolf_cut", hair_length="waist"),
+    "일자 앞머리에 가르마": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].update(bangs="straight", parting="deep_side"),
+    "가른 앞머리에 가르마": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].update(bangs="parted", parting="center"),
+    "옆 앞머리에 가운데 가르마": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].update(hair="long_wavy", bangs="side_swept", parting="center"),
+    "넘긴 머리에 옆 가르마": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].update(hair="slicked_back", bangs="swept_back", parting="deep_side"),
+    "2안 길이 있는 스타일에 길이": lambda d: alt_cit(d)["look"]["alt"]["worlds"]["steampunk"]["silhouette"].__setitem__("hair_length", "waist"),
+    "2안 덮는 앞머리에 가르마": lambda d: alt_cit(d)["look"]["alt"]["worlds"]["fantasy"]["silhouette"].__setitem__("parting", "center"),
 })
 for name, mut in cases.items():
     got = broken(mut)
@@ -118,8 +130,31 @@ info = ed.bridge(["c-steel-charcoal"])
 ci, c0 = info["cards"]["c-steel-charcoal"], alt_cit(copy.deepcopy(doc))
 lived = [w for w in ed.WORLDS if w in c0["worlds"]]
 again = ed.make_alt("c-steel-charcoal", c0["look"], [c0["look"]], lived, ci, info["vocab"], info["fd"], info["families"], {w: ci["worlds"][w]["look"] for w in lived})
-assert again == {k: v for k, v in c0["look"]["alt"].items() if k != "why"}, "2안을 다시 지으면 다르다"
+stored = copy.deepcopy({k: v for k, v in c0["look"]["alt"].items() if k != "why"})
+for w in lived:   # 가르마 · 머리 길이는 hair_fill 이 따로 얹는다(2026-11-29)
+    for ax in ed.HAIR_DETAIL:
+        stored["worlds"][w]["silhouette"].pop(ax, None)
+assert again == stored, "2안을 다시 지으면 다르다"
 print("PASS 고른 안 적기: 2 적기 · 같으면 그대로 · 1 지우기 · 2안 없는 카드 · 안 사는 세계 · 그림 기록에서 · 2안 다시 지어도 같다")
+
+# 가르마 · 머리 길이(2026-11-29 core v10) — 길이 없는 스타일은 어휘 글에서 가른다 · 다시 채워도 같은 규칙 · 채운 카드는 건너뛴다 · 그린 카드는 2안만도 된다
+hv = ed.hair_vocab()
+assert ed.length_free(hv["hair"]) == set(ed.LENGTH_FOR) and "horn_locks" not in ed.LENGTH_FOR and not (set(ed.LENGTH_FOR) & set(ed.UPDO)), "길이 없는 스타일"
+assert ed.parting_opts("long_wavy", "straight") == () and ed.parting_opts("slicked_back", "swept_back") == ("none",) and ed.parting_opts("triple_tails", "one_eye") == ()
+d = copy.deepcopy(doc)
+cs = alt_cit(d)["look"]
+assert cs["hairdetail"] and cs["alt"]["worlds"]["fantasy"]["silhouette"].get("hair_length") == "waist", "c-steel-charcoal 2안 판타지 사이드 포니테일 — 허리 길이"
+made = ed.hair_fill(d, {"c-steel-charcoal": {1, 2}})
+assert made and not ed.check(d)[0], "다시 채워도 규칙 안"
+d = copy.deepcopy(doc)
+fe_before = json.dumps(fe(d)["look"], sort_keys=True)
+ed.hair_fill(d, {"fe": {2}})
+assert json.dumps(fe(d)["look"], sort_keys=True) == fe_before, "2안 없는 그린 카드에 2안만 — 아무것도 안 바뀐다"
+img = roster.read("img").get("img", {})
+undrawn = [r for r in ed.todo_cards(doc) if not img.get(r[0])]
+assert undrawn and all(r[1].get("hairdetail") for r in undrawn), "그림 없는 카드는 다 채웠다"
+assert not any(r[1].get("hairdetail") for r in ed.todo_cards(doc) if img.get(r[0])), "그린 카드는 그대로"
+print("PASS 가르마 · 머리 길이: 길이 없는 스타일 %d · 가르마 앞머리 규칙 · 다시 채우기 · 그린 카드 그대로 · 그림 없는 카드 %d 다 채움" % (len(ed.LENGTH_FOR), len(undrawn)))
 
 # 세계 그림 실루엣(2026-11-09 「원소 특징에 맞게 분배」) — 근본 · 가문주 · 세계마다 표의 갈래가 있고, 모든 갈래가 어느 원소 성격 묶음에 들어 있다
 import subprocess

@@ -471,7 +471,7 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
   assert(fieldOf(hh, '헤어스타일').includes(ST.ko.chair.tied), '머리를 바꾸는 장면이면 그 줄(한글)');
   /* 한글 낱말 표 — 외형 · 얼굴 설계 · 표정 · 자세 · 시간대 열쇠가 다 있고, 괄호 밖은 한글 */
   const need = { face_shape: T.VOCAB_EN.face_shape, eyes: T.VOCAB_EN.eyes, brows: T.VOCAB_EN.brows, nose: T.VOCAB_EN.nose, lips: T.VOCAB_EN.lips, eye_color: T.VOCAB_EN.eye_color, hair_color: T.VOCAB_EN.hair_color, hair: T.VOCAB_EN.hair,
-    bangs: T.FACE_DESIGN.bangs, impression: T.FACE_DESIGN.impression, skin_tone: T.FACE_DESIGN.skin_tone, eye_size: T.FACE_DESIGN.eye_size, eye_tilt: T.FACE_DESIGN.eye_tilt, mark: T.FACE_DESIGN.mark, age: T.FACE_DESIGN.age, cheeks: T.FACE_DESIGN.cheeks, eye_spacing: T.FACE_DESIGN.eye_spacing, eye_detail: T.FACE_DESIGN.eye_detail,   /* 2026-11-29 core v9 */
+    bangs: T.FACE_DESIGN.bangs, impression: T.FACE_DESIGN.impression, skin_tone: T.FACE_DESIGN.skin_tone, eye_size: T.FACE_DESIGN.eye_size, eye_tilt: T.FACE_DESIGN.eye_tilt, mark: T.FACE_DESIGN.mark, age: T.FACE_DESIGN.age, cheeks: T.FACE_DESIGN.cheeks, eye_spacing: T.FACE_DESIGN.eye_spacing, eye_detail: T.FACE_DESIGN.eye_detail,   /* 2026-11-29 core v9 */ parting: T.FACE_DESIGN.parting, hair_length: T.FACE_DESIGN.hair_length,   /* 2026-11-29 core v10 */
    
     expr: T.EXPRESSION_DETAIL, pose: Object.fromEntries(T.WORLD_POSES.map(x => [x.key, 1])), time: Object.fromEntries(T.WORLD_TIMES.map(x => [x.key, 1])),
     ctime: Object.fromEntries(T.CASUAL.times.map(x => [x.key, 1])), chair: Object.fromEntries(T.CASUAL.hairs.map(x => [x.key, 1])) };
@@ -631,6 +631,43 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
   assert(P.lookFor(D3, lord, 'fantasy').face.eye_color === 'violet', '가문주 2안');
   for (const ck of P.cards(D).filter(k => k.startsWith(lord + '-'))) for (const w of P.worldsOf(D, ck)) assert.equal(JSON.stringify(P.lookFor(D3, ck, w)), JSON.stringify(P.lookFor(D, ck, w)), ck + ' 가문주 2안이 주민에게 안 내려간다');
   console.log('PASS 우리 2안: 카드 ' + withAlt.length + ' × 세계 ' + nw + ' — 1안과 다 다름 · 팔레트 안 색 · 실루엣 · 고른 안 · 박은 안 · 기록 · 아래 층으로 안 내려감');
+}
+/* 가르마 · 머리 길이(2026-11-29 core v10 — 「머리길이, 가르마는 설계에서 안들어갔구나」) — 「<헤어스타일>, <길이> with <앞머리> and <가르마>」 · 구조판은 한글 칸 · 고른 값이 이김 ·
+   아래 층으로 안 내려감 · GPT 헤어스타일 칸이 길이 · 가르마까지 덮음 · 비면 그대로(그린 카드) */
+{
+  const fieldOfAny = (txt, name) => { const m = txt.match(new RegExp('^' + name.replace(/[/·]/g, '.') + ': \\[(.*)\\]$', 'm')); return m ? m[1] : ''; };
+  const key = 'c-steel-castpot', w = 'steampunk', c = P.card(D, key, { variant: 1 }), L = P.lookOf(c, w).silhouette;
+  assert(L.hair === 'side_ponytail' && L.hair_length === 'waist' && L.bangs === 'side_swept' && L.parting === 'off_center', '설계표 ' + JSON.stringify(L));
+  const want = T.VOCAB_EN.hair.side_ponytail + ', ' + T.FACE_DESIGN.hair_length.waist + ' with ' + T.FACE_DESIGN.bangs.side_swept + ' and ' + T.FACE_DESIGN.parting.off_center;
+  assert.equal(P.silhouetteItems(c, {}, w)[1], want, '머리 줄');
+  const t0 = P.build(D, S, key, w, { variant: 1 });
+  assert(t0.includes(want), '영어 지시문에 머리 길이 · 가르마');
+  const tp = P.build(D, S, key, w, { variant: 1, look: { params: { parting: 'center part' } } }), tl = P.build(D, S, key, w, { variant: 1, look: { params: { 'hair length': 'short' } } });
+  const tb = P.build(D, S, key, w, { variant: 1, look: { params: { bangs: 'curtain bangs' } } });
+  assert(!tp.includes(T.FACE_DESIGN.parting.off_center) && tp.includes(T.FACE_DESIGN.hair_length.waist), '가르마를 고르면 설계 가르마가 빠진다');
+  assert(!tl.includes(T.FACE_DESIGN.hair_length.waist) && tl.includes(T.FACE_DESIGN.parting.off_center), '길이를 고르면 설계 길이가 빠진다');
+  assert(!tb.includes(T.FACE_DESIGN.parting.off_center) && !tb.includes(T.FACE_DESIGN.bangs.side_swept), '앞머리를 고르면 설계 앞머리 · 가르마가 빠진다');
+  const KO = T.STRUCT.ko, k0 = fieldOfAny(P.build(D, SN, key, w, { style: 'mmorpg2d', variant: 1 }), '헤어스타일');
+  assert(k0.startsWith(KO.hair.side_ponytail + ', ' + KO.hair_length.waist + ', ' + KO.bangs.side_swept + ', ' + KO.parting.off_center), '구조판 헤어스타일 칸 ' + k0);
+  const k1 = fieldOfAny(P.build(D, SN, key, w, { style: 'mmorpg2d', variant: 1, look: { params: { parting: 'center part', 'hair length': 'short' } } }), '헤어스타일');
+  assert(!k1.includes(KO.parting.off_center) && !k1.includes(KO.hair_length.waist) && k1.includes('parting: center part'), '구조판도 고른 값이 이긴다 ' + k1);
+  /* 2안 — 1안 길이 · 가르마를 덮거나(빈 글은 뺌) 제 값 */
+  const L2 = P.lookFor(D, key, w, 2).silhouette;
+  assert(L2.hair === 'long_straight' && !('hair_length' in L2) && L2.parting === 'deep_side', '2안 ' + JSON.stringify(L2));
+  /* 아래 층으로 안 내려간다 — 근본에 적어도 가문주 · 주민엔 없다 */
+  const D4 = JSON.parse(JSON.stringify(D)), cn = D4.nations.find(n => n.key === 'c');
+  Object.assign(cn.look.worlds.fantasy.silhouette, { parting: 'center', hair_length: 'chin' });
+  assert.equal(P.lookFor(D4, 'c', 'fantasy').silhouette.parting, 'center');
+  for (const k of cards.filter(k => k.startsWith('c-'))) for (const ww of P.worldsOf(D, k)) assert.equal(JSON.stringify(P.lookFor(D4, k, ww)), JSON.stringify(P.lookFor(D, k, ww)), k + ' ' + ww + ' 가 근본 가르마 · 길이를 물려받았다');
+  /* GPT 칸 채우기 틀 — 헤어스타일 칸이 우리 길이 · 가르마까지 덮는다 */
+  const tpl = P.worldFillTemplate(D, S, key, w, {});
+  assert(tpl.includes('[HAIRSTYLE: …]') && !tpl.includes(T.FACE_DESIGN.parting.off_center) && !tpl.includes(T.FACE_DESIGN.hair_length.waist), 'GPT 틀에 우리 길이 · 가르마가 남았다');
+  assert(/state its length, and its parting when the bangs leave it visible/.test(P.buildWorldFree(D, S, key, w, {})), 'GPT 헤어스타일 줄에 길이 · 가르마');
+  /* 그린 카드(설계 값 없음)는 머리 줄에 길이 · 가르마가 없다 */
+  const img = JSON.parse(fs.readFileSync('data/img.json', 'utf8')).img || {};
+  let nd = 0;
+  for (const k of cards.filter(k => img[k])) for (const ww of P.worldsOf(D, k)) { const s5 = P.lookOf(P.card(D, k), ww).silhouette; assert(!s5.parting && !s5.hair_length, k + ' ' + ww + ' 그린 카드에 가르마 · 길이'); nd++; }
+  console.log('PASS 가르마 · 머리 길이: 머리 줄 · 구조판 한글 · 고른 값이 이김 · 2안 · 아래 층 안 내려감 · GPT 틀 · 그린 카드 ' + nd + ' 자리 그대로');
 }
 /* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 드러내는 노출 글 · 상황 노출이 없고, 배경 아이들 · 덮인 옷 줄이 실린다 */
 for (const key of P.cards(D).slice(0, 3)) {

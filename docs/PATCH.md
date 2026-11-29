@@ -11,6 +11,15 @@ Total output lines: 1252
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-29 · claude · 가르마 · 머리 길이 설계
+- 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘.」 — 네 공방 공통(core v10).
+- lib/prompt-spec.js — FACE_DESIGN.parting · hair_length(core v10 글 그대로) · param(parting · hair length), STRUCT.ko 한글(가르마 넷 · 길이 넷), GPT 헤어스타일 줄 끝 「state its length, and its parting when the bangs leave it visible」. core:v10 블록(sync).
+- lib/look-spec.js — core:v10 블록(sync).
+- lib/prompt-element.js — 머리 줄 「<헤어스타일>, <길이> with <앞머리> and <가르마>」(hairBits — silhouetteItems · 구조판 2절 헤어스타일 칸), 고른 머리 길이 · 가르마 · 앞머리가 설계 값을 뺀다, 가르마 · 길이는 앞머리처럼 아래 층이 안 물려받는다(OWN_HAIR), GPT 칸 채우기 틀은 헤어스타일 칸이 우리 길이 · 가르마까지 덮는다. 빈 칸이면 글자 하나 다르지 않다(그린 카드 185 × 세계 × 화풍 18 × 안 — 전후 대조 같음).
+- tools/element-design.py — hairdetail(그림 없는 카드 1안 · 2안 · 한 번만, 이름 주면 그린 카드도 · --only2), 고르기(적힌 수가 적은 값부터 · 같으면 카드 + 세계 + 안 해시), LENGTH_FOR(어휘 글에서 가른 길이 없는 스타일 열둘) · PARTING_BANGS · PARTING_HAIR, check(어휘 · 길이 없는 스타일 · 드러나는 앞머리 · LENGTH_FOR 와 어휘가 맞는지), alt 가 새 2안에 같이 채움.
+- data/element-design.json — 그림 없는 주민 13: 1안 가르마 10 · 길이 8, 2안 가르마 16 · 길이 8(1안 길이를 2안 스타일이 못 받으면 빈 글).
+- tests/element-design.py · tests/prompt-element.cjs · tests/look-spec.cjs — 가르마 · 머리 길이 검사. index.html · prompt.html — ?v=hair10. AGENTS.md 1-2 · IMAGE_RULES.md — 규칙 한 줄.
+
 ## 2026-11-29 · claude · 원소 갈래 사건 — 그림으로 안 보이는 넷 고침
 - 사용자 「응 원소쪽 고쳐주고」 — API 시험(네온)에서 갈래 사건이 그림에 약했다: 소리(삑삑 목소리 · 종처럼 울린 가로등)는 안 보이고, 「둥실 내려앉기」 는 그냥 계단을 내려오는 모습으로 나왔다.
 - data/casual-tree-v2.json — el_ng_voice → el_ng_bottle(손에 든 유리병이 안에서 네온빛으로 켜짐), el_tr_bell → el_tr_gate(손댄 녹슨 철문이 손바닥부터 반짝이는 쇠로 번져 감), el_ng_drift(계단 위 한 뼘 떠서 발끝이 안 닿은 채 — 뜬 것이 보이게), el_md_lamps(길 따라 등불이 차례로 앞으로 달려 나가게). 옛 두 열쇠를 쓴 기록 · 계획은 없었다.

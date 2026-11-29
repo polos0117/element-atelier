@@ -69,6 +69,7 @@
 헤어스타일·얼굴형·눈 모양은 `look.worlds.<세계>` 로 세계마다 다르다(세계마다 다른 사람). 가문은 제 팔레트로 머리색·눈 색만 덮어쓰고(머리 모양까지 가르면 그것도 세계마다), 주민은 눈 색·체형을 가문에서 받고, 머리색은 물건 재질 색(설계표), 헤어스타일·얼굴형·눈은 조립기가 가문주와 다르게 돌린다(2026-10-31)(사용자 2026-10-30 「팔레트 색상 속성을 머리·눈 색으로」). 생성기 세계 그림 갈래는 세계 → 설계 줄(실루엣·얼굴 싣기 · 노출) → 외형(game 과 같은 네 묶음, 세계마다 따로) → 덧붙임.
 직접 고른 외형이 설계 묶음을 이긴다. 새 나라를 설계하면 `look` 도 같이 적고 `node tests/look-spec.cjs` 로 어휘를 맞춘다.
 **우리 2안**(2026-11-29 — 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」): 그 카드 제 `look.alt`(1안과 다른 값만, 꼴은 `look` 과 같고 세계 실루엣은 `look.alt.worlds.<세계>.sil`)와 고른 안 `look.pick`(`{<세계>: 2}`). 2안은 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르고 머리 · 눈 색은 팔레트 안(`lib/prompt-element.js` paletteColors). `python3 tools/element-design.py alt`(그림 없는 카드만 · 그린 카드는 시킬 때 `alt <카드>`) · `pick <카드> <세계> <1|2>` 로만 적고 손으로 쓰지 않는다. 외형을 읽는 곳은 다 `lookOf` · `silOf`(또는 `lookFor(D, 카드, 세계, 안)`) 한 곳을 거친다 — 고른 안이 기본, `variant` 로 다른 안. 2안은 아래 층으로 안 내려간다. 세계컷 여섯 장 차례는 `docs/IMAGE_AUTOMATION.md` 0-1.
+**가르마 · 머리 길이**(2026-11-29 — 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘」, core v10): 세계마다 `look.worlds.<세계>.silhouette` 의 `parting`(center · off_center · deep_side · none) · `hair_length`(chin · shoulder · mid_back · waist), 2안은 `look.alt.worlds.<세계>.silhouette`. 길이는 헤어스타일 글에 길이가 없는 스타일에만(`tools/element-design.py` LENGTH_FOR — 어휘 글에서 가른 열둘, 올림머리 · 뿔 가닥 빼고), 가르마는 앞머리가 가르마를 드러낼 때만(PARTING_BANGS — 앞머리 없음 · 옆머리 · 넘긴 머리 · 옆 앞머리 · 한쪽 눈 · 비대칭, 일자 · 베이비 · 들쭉날쭉 · 시스루 · 커튼 · 가른 앞머리엔 없음 · PARTING_HAIR). 앞머리처럼 그 사람 것만(아래 층이 안 물려받는다). 지시문은 「<헤어스타일>, <길이> with <앞머리> and <가르마>」(구조판은 「헤어스타일, 길이, 앞머리, 가르마」 한글 — `STRUCT.ko.parting` · `hair_length`), 비면 아무것도 안 붙는다. 생성기에서 머리 길이 · 가르마(앞머리도)를 직접 고르면 설계 값이 빠진다. GPT 설계는 헤어스타일 칸 자유 글에 길이 · 가르마를 같이 쓴다(칸이 우리 길이 · 가르마까지 덮는다). `python3 tools/element-design.py hairdetail`(그림 없는 카드 1안 · 2안, 한 번만 — `look.hairdetail`) · `hairdetail <카드> [--only2]`(그린 카드는 시킬 때만) 로만 적는다 — 고르게(적힌 수가 적은 값부터, 같으면 카드 열쇠 + 세계 + 안 해시). `alt` 가 새 2안을 지으면 같이 채운다. `check` 가 어휘 · 길이 없는 스타일 · 드러나는 앞머리를 본다.
 세계컷 설계(근본 · 가문주 · 주민의 `look.face`)엔 크게 웃는 표정(`laughing` · `laughing_open`)과 웃는 입(`wide_smile`)을 두지 않는다 — 옅은 미소(`soft_smile` · `half_smile` · `cold_smile` · `proud`)는 된다. `tools/element-design.py check` 가 잡는다(사용자 2026-11-18 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」). 일상컷 표정은 따로다.
 
 ### 1-3. 구조판 지시문(기본 화풍 mmorpg2d · 그 전 semireal)
@@ -118,7 +119,7 @@
 ## 검사
 
 ```bash
-python3 tools/element-design.py check   # 설계표 — 빈칸·열쇠 꼴·세계 셋·가문의 원소·겹치는 가문·사실 칸 118 · 우리 2안(1안과 다 다른지 · 고른 안)
+python3 tools/element-design.py check   # 설계표 — 빈칸·열쇠 꼴·세계 셋·가문의 원소·겹치는 가문·사실 칸 118 · 우리 2안(1안과 다 다른지 · 고른 안) · 가르마 · 머리 길이(어휘 · 길이 없는 스타일 · 드러나는 앞머리)
 python3 tests/element-design.py         # 검사기가 규칙마다 거는지
 node tests/prompt-element.cjs           # 지시문 — 모든 카드 × 사는 세계, 뼈대 줄, 입는 물건, 메카 설계, 덧붙임, 기록, 파일 이름 · 일상컷 버전2 줄
 python3 tests/style-compare.py           # 화풍 비교 묶음 — 열쇠 꼴 · 겹침 · 목록의 화풍 · 그림 저장소 파일

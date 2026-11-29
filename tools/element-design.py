@@ -9,6 +9,8 @@
     python3 tools/element-design.py alt <카드> …   # 그린 카드라도 이름을 준 카드에 2안을 더한다(다시 그릴 때 — 사용자가 시킬 때만)
     python3 tools/element-design.py pick <카드> <세계> <1|2>   # 그 세계에서 고른 안을 적는다(2 → look.pick.<세계> = 2, 1 → 지운다)
     python3 tools/element-design.py pick --records <그림 저장소 records>   # 기본 화풍 세계 그림 기록의 generation.design(ours2 · ours1 …)으로 look.pick 을 맞춘다(그림 등록 워크플로)
+    python3 tools/element-design.py hairdetail   # 가르마 · 머리 길이(2026-11-29, core v10) — 그림이 하나도 없는 카드의 1안 · 2안에 채운다(한 번만 — look.hairdetail)
+    python3 tools/element-design.py hairdetail <카드> … [--only2]   # 그린 카드라도 이름을 준 카드에(사용자가 시킬 때만) — --only2 면 2안에만(1안 지시문은 기록 그대로)
 
 규칙(docs/ELEMENT_CONCEPT.md):
 - 나라 열쇠는 elements 의 key(기호 소문자)와 같다. 가문·주민 열쇠는 소문자·숫자만(하이픈·밑줄 없음 — 카드 열쇠를 하이픈으로 잇는다).
@@ -23,6 +25,8 @@
 - 성질·세계 문장에 한국어가 섞이지 않는다(en 칸). 시각 언어 한 줄이 비어 있으면 그림이 흔들린다 — en 칸은 40자 이상.
 - 구조판 손글 칸(2026-11-04, 화풍 semireal) — 나라 · 가문 · 주민의 struct.<사는 세계>."2"·"3"·"4"(세계 그림 2~4절) · "c2"(일상컷 2절)에 칸 이름 → 글.
   칸 이름은 lib/prompt-spec.js 의 STRUCT 와 같다(여기 STRUCT_FIELDS — tests/prompt-element.cjs 가 둘을 견준다). 빈 글 · 모르는 칸 · 모르는 절 · 안 사는 세계는 오류.
+- 가르마 · 머리 길이(2026-11-29, core v10) — silhouette(세계마다)의 parting · hair_length. 길이는 헤어스타일 글에 길이가 없는 스타일에만(LENGTH_FOR),
+  가르마는 앞머리가 가르마를 드러낼 때만(PARTING_BANGS · PARTING_HAIR). 둘 다 그 사람 것만(물려받지 않는다). 2안도 같은 규칙(1안과 달라야 하는 칸은 아니다).
 - 우리 2안(2026-11-29) — look.alt(1안과 다른 값만, 꼴은 look 과 같고 세계 실루엣은 alt.worlds.<세계>.sil — 빈 글은 「2안엔 없음」) · look.pick({세계: 2}).
   2안은 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르다(광대 · 눈 간격 · 눈매 디테일은 1안에 있을 때만). 나이 · 표정은 같아도 된다.
 - 가문이 여러 나라에 걸치면(elements 둘 이상) 그 나라들 모두에 같은 열쇠의 가문이 있어야 하는 것은 아니다 — 있으면 도감이 잇는다. 다만 elements 에 적힌 원소는 전부 있어야 한다.
@@ -74,7 +78,7 @@ def check_struct(where, st, lives, errs):
 
 # 위로 올려 묶는 머리 — 스팀펑크엔 두지 않는다(2026-11-16 삼국지에서 옮긴 올림머리 일곱도. lib/prompt-element.js UPDO 와 같다)
 UPDO = ("updo_bun", "double_buns", "chignon", "messy_bun", "topknot_tails", "twin_loops", "cloud_updo", "tilted_bun")
-FACE_DESIGN = {"face": ("age", "impression", "skin_tone", "eye_size", "eye_tilt", "mark", "expr"), "silhouette": ("bangs",)}
+FACE_DESIGN = {"face": ("age", "impression", "skin_tone", "eye_size", "eye_tilt", "mark", "expr"), "silhouette": ("bangs", "parting", "hair_length")}   # 가르마 · 머리 길이(2026-11-29 core v10) — 있을 때만, check_hair_detail
 # 광대 · 눈 간격 · 눈매 디테일(2026-11-29 core v9 — 사용자 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」) — 있으면 본다, 비어도 된다(그린 카드는 비어 있다). 광대는 세계마다(얼굴형 따라)
 FACE_OPT = ("cheeks", "eye_spacing", "eye_detail")
 
@@ -122,7 +126,7 @@ def check_look(where, look, full, errs):
                 if not box.get(k):
                     errs.append("%s look.%s.%s 가 비었다" % (where, grp, k))
     for k in look:
-        if k not in ("face", "silhouette", "why", "worlds", "reface", "alt", "pick"):   # reface — 외형 문구 늘리기를 한 날(2026-11-29) · alt · pick — 우리 2안(2026-11-29, check_alt)
+        if k not in ("face", "silhouette", "why", "worlds", "reface", "alt", "pick", "hairdetail"):   # hairdetail — 가르마 · 머리 길이를 채운 날(2026-11-29) · reface — 외형 문구 늘리기를 한 날(2026-11-29) · alt · pick — 우리 2안(2026-11-29, check_alt)
             errs.append("%s look 의 %r 는 모르는 칸" % (where, k))
     # 세계마다 다른 사람(2026-10-30) — 나라는 세 세계 다, 머리·얼굴형·눈이 차고 세 세계가 서로 다르다. 가문은 있으면 본다
     ws = look.get("worlds")
@@ -236,6 +240,7 @@ def check(doc):
         check_look(here, n.get("look"), True, errs)
         check_face_design(here, n.get("look"), ("fantasy", "steampunk", "mecha"), errs)
         check_alt(here, n.get("look"), list(WORLDS), [n.get("look")], n.get("sil") or {}, errs)
+        check_hair_detail(here, n.get("look"), list(WORLDS), [n.get("look")], errs)
         ws = n.get("worlds") or {}
         for w in worlds:
             if w not in ws:
@@ -261,6 +266,7 @@ def check(doc):
             en(fhere + " traits.en", (f.get("traits") or {}).get("en"))
             check_designed(fhere, f.get("look"), ("fantasy", "steampunk", "mecha"), True, errs)
             check_alt(fhere, f.get("look"), list(WORLDS), [f.get("look")], f.get("sil") or {}, errs)
+            check_hair_detail(fhere, f.get("look"), list(WORLDS), [f.get("look")], errs)
             fe = f.get("elements") or []
             if k not in fe:
                 errs.append(fhere + " elements 에 제 나라 %s 가 없다" % k)
@@ -290,6 +296,7 @@ def check(doc):
                 # 주민도 제 물건에서 떠오르는 외형을 다 적는다(2026-11-01) — 눈 색만 가문 핏줄
                 check_designed(chere, c.get("look"), [w for w in ("fantasy", "steampunk", "mecha") if w in (c.get("worlds") or [])], False, errs)
                 check_alt(chere, c.get("look"), [w for w in WORLDS if w in (c.get("worlds") or [])], [c.get("look"), f.get("look")], {}, errs)
+                check_hair_detail(chere, c.get("look"), [w for w in WORLDS if w in (c.get("worlds") or [])], [c.get("look"), f.get("look")], errs)
                 en(chere + " object.en", (c.get("object") or {}).get("en"), 12)
                 cw = c.get("worlds") or []
                 check_struct(chere, c.get("struct"), cw, errs)
@@ -330,6 +337,7 @@ def check(doc):
     for (fk, ck), ns in cit_at.items():
         if len(ns) > 1:
             errs.append("가문 %s 의 주민 %r 가 %s 나라에 다 있다 — 같은 물질도 나라마다 다른 주민" % (fk, ck, "·".join(ns)))
+    errs += hair_vocab_errors()
     return errs, warns
 
 
@@ -763,10 +771,187 @@ def alt(keys=None, dry=False):
         if errs:
             print("2안이 규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs)); return 1
         made.append(key)
+    # 가르마 · 머리 길이(2026-11-29) — 새 2안에도. 1안은 그림이 없고 아직 안 채운 카드만(그린 카드의 1안은 기록 그대로)
+    done = {r[0] for r in rows if r[1].get("hairdetail")}
+    hd = hair_fill(d, {k: ({1, 2} if not img.get(k) and k not in done else {2}) for k in made})
     if not dry:
         with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
             fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
-    print("우리 2안%s — %d 카드: %s" % (" (보기만)" if dry else "", len(made), " ".join(made)))
+    print("우리 2안%s — %d 카드: %s · %s" % (" (보기만)" if dry else "", len(made), " ".join(made), hair_summary(hd)))
+    return 0
+
+
+# ── 가르마 · 머리 길이(2026-11-29) ──────────────────────────────────────────────────
+# 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘.」(core v10 — FACE_DESIGN.parting · hair_length).
+# 머리 길이는 헤어스타일 글(VOCAB_EN.hair)에 길이가 없는 스타일에만 — 글에서 길이 낱말(LENGTH_RE)을 찾아 「길이 없는 스타일」 을 가르고(length_free),
+# 올림머리 · 머리 끝이 안 보이는 스타일(NO_LENGTH_STYLE)은 길이가 뜻이 없어 뺀다. 남은 것마다 어울리는 길이(LENGTH_FOR — 스타일 글과 부딪치지 않게)를 손으로 정해 두었고,
+# check 가 둘이 맞는지 본다(어휘 글이 바뀌면 걸린다). 2026-11-29 어휘에서 가른 길이 없는 스타일 열둘:
+#   voluminous · twin_tails · wolf_cut · side_braid · slicked_back · low_ponytail · shag_layers · side_ponytail · drill_curls · spiky_wild · lion_mane · triple_tails
+# 가르마는 앞머리가 가르마를 드러낼 때만(PARTING_BANGS) — 일자 · 베이비 · 들쭉날쭉 · 시스루 · 커튼 · 가운데 가른 앞머리(parted = 이미 「center-parted」)는 가르마를 덮거나 이미 말한다.
+# 헤어스타일이 가르마를 정하는 것(PARTING_HAIR — 통째로 넘긴 머리 · 한쪽으로 쓸어 넘긴 머리 · 좌우 대칭 머리)은 그 안에서만.
+# 고르기는 카드 열쇠 + 세계 + 안의 해시 차례로, 지금까지 적은 수가 적은 값부터(고르게 — 같으면 해시). 그린 카드는 건드리지 않는다.
+LENGTH_RE = re.compile(r"\b(long|short|chin|cheek|waist|floor|knees?|nape-length|crop|cropped|bob|lob|pixie|mid-back)\b|-length|shoulder-length|\bto the waist\b|\bpast the\b")
+NO_LENGTH_STYLE = UPDO + ("horn_locks",)   # 올림머리 · 쪽(길이가 안 보인다), 뿔처럼 솟은 두 가닥(길이를 붙이면 그 가닥 길이로 읽힌다)
+LENGTH_FOR = {   # 길이 없는 스타일 → 어울리는 길이(앞이 먼저가 아니라 다 같은 몫)
+    "voluminous": ("shoulder", "mid_back"), "twin_tails": ("shoulder", "mid_back", "waist"), "wolf_cut": ("chin", "shoulder"),
+    "side_braid": ("mid_back", "waist"), "slicked_back": ("shoulder", "mid_back"), "low_ponytail": ("shoulder", "mid_back", "waist"),
+    "shag_layers": ("chin", "shoulder"), "side_ponytail": ("mid_back", "waist"), "drill_curls": ("shoulder", "mid_back", "waist"),
+    "spiky_wild": ("chin", "shoulder"), "lion_mane": ("shoulder", "mid_back"), "triple_tails": ("shoulder", "mid_back"),
+}   # side_braid · side_ponytail 은 글에 「over one shoulder」 가 있어 어깨 길이는 두지 않는다
+PARTING_ALL = ("center", "off_center", "deep_side", "none")
+PARTING_BANGS = {"none": PARTING_ALL, "side_locks": PARTING_ALL, "swept_back": ("none", "center"),
+                 "side_swept": ("off_center", "deep_side"), "one_eye": ("off_center", "deep_side"), "asymmetric": ("off_center", "deep_side")}
+PARTING_HAIR = {"slicked_back": ("none",), "undercut_sweep": ("deep_side",), "side_swept": ("off_center", "deep_side"), "asymmetric_bob": ("off_center", "deep_side"),
+                "windswept_long": ("off_center", "deep_side"), "twin_tails": ("center", "none"), "giant_twin_tails": ("center", "none"), "double_buns": ("center", "none"),
+                "twin_loops": ("center", "none"), "triple_tails": ("center", "none"), "horn_locks": ("center", "none"), "hime_cut": ("center", "off_center")}
+HAIR_DETAIL = ("parting", "hair_length")
+_HV = {}
+
+
+def hair_vocab():
+    """어휘의 헤어스타일 글 · 가르마 · 머리 길이 열쇠(lib/look-spec.js · lib/prompt-spec.js — node 한 번, 담아 둔다)"""
+    if not _HV:
+        import json, subprocess
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        js = ("const fs=require('fs'),vm=require('vm'),path=require('path'),R=process.argv[1];const ctx={window:{}};vm.createContext(ctx);"
+              "for(const f of ['lib/prompt-spec.js','lib/look-spec.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),ctx);"
+              "const T=ctx.window.AtelierSpec;process.stdout.write(JSON.stringify({hair:T.VOCAB_EN.hair,parting:Object.keys(T.FACE_DESIGN.parting||{}),"
+              "hair_length:Object.keys(T.FACE_DESIGN.hair_length||{}),bangs:Object.keys(T.FACE_DESIGN.bangs||{})}))")
+        r = subprocess.run(["node", "-e", js, root], capture_output=True, text=True, check=True)
+        _HV.update(json.loads(r.stdout))
+    return _HV
+
+
+def length_free(texts):
+    """헤어스타일 글에 길이가 없는 스타일 — 올림머리 · 뿔 가닥은 빼고"""
+    return {k for k, t in texts.items() if k not in NO_LENGTH_STYLE and not LENGTH_RE.search(t.lower())}
+
+
+def hair_vocab_errors():
+    """LENGTH_FOR 가 어휘 글에서 가른 길이 없는 스타일과 같은지 · 값이 어휘에 있는지 · 가르마 앞머리 열쇠가 어휘에 있는지"""
+    hv, errs = hair_vocab(), []
+    free = length_free(hv["hair"])
+    if set(LENGTH_FOR) != free:
+        errs.append("머리 길이 — LENGTH_FOR 와 어휘에서 가른 길이 없는 스타일이 다르다: 더할 것 %s · 뺄 것 %s" % (sorted(free - set(LENGTH_FOR)), sorted(set(LENGTH_FOR) - free)))
+    for h, ls in LENGTH_FOR.items():
+        if any(x not in hv["hair_length"] for x in ls):
+            errs.append("머리 길이 — LENGTH_FOR.%s 에 어휘에 없는 길이 %r" % (h, ls))
+    for b, ps in PARTING_BANGS.items():
+        if b not in hv["bangs"] or any(x not in hv["parting"] for x in ps):
+            errs.append("가르마 — PARTING_BANGS.%s 가 어휘에 없다 %r" % (b, ps))
+    return errs
+
+
+def parting_opts(hair, bangs):
+    """그 헤어스타일 · 앞머리에 둘 수 있는 가르마 — 앞머리가 덮으면 없음"""
+    ps = PARTING_BANGS.get(bangs)
+    if not ps:
+        return ()
+    if hair in PARTING_HAIR:
+        ps = tuple(x for x in ps if x in PARTING_HAIR[hair])
+    return ps
+
+
+def check_hair_detail(where, look, lived, chain, errs):
+    """가르마 · 머리 길이 — 1안(eff_look) · 2안(alt_look) 그 세계 값이 어휘에 있고, 길이는 길이 없는 스타일에만 · 그 스타일에 맞는 길이, 가르마는 앞머리가 드러낼 때만"""
+    if not isinstance(look, dict):
+        return
+    hv = hair_vocab()
+    for w in lived:
+        for tag, L in (("", eff_look(chain, w)),) + ((("2안 ", alt_look(chain, w)),) if look.get("alt") else ()):
+            s = L["silhouette"]
+            hl, pt, hair, bangs = s.get("hair_length"), s.get("parting"), s.get("hair"), s.get("bangs")
+            if hl:
+                if hl not in hv["hair_length"]:
+                    errs.append("%s %s%s 머리 길이 %r 는 어휘에 없다" % (where, tag, w, hl))
+                elif hl not in LENGTH_FOR.get(hair, ()):
+                    errs.append("%s %s%s 머리 길이 %s 는 헤어스타일 %s 에 두지 않는다(길이 없는 스타일 · 맞는 길이만 — LENGTH_FOR)" % (where, tag, w, hl, hair))
+            if pt:
+                if pt not in hv["parting"]:
+                    errs.append("%s %s%s 가르마 %r 는 어휘에 없다" % (where, tag, w, pt))
+                elif pt not in parting_opts(hair, bangs):
+                    errs.append("%s %s%s 가르마 %s 는 앞머리 %s · 헤어스타일 %s 에 두지 않는다(앞머리가 가르마를 드러낼 때만 — PARTING_BANGS · PARTING_HAIR)" % (where, tag, w, pt, bangs, hair))
+
+
+def hair_fill(d, which):
+    """which = {카드 열쇠: {1, 2}} — 그 안의 사는 세계마다 가르마 · 머리 길이를 새로 적는다(있던 값은 지우고). 고르게: 이 표 전체에서 지금 적힌 수가 적은 값부터, 같으면 해시.
+    1안은 look.worlds.<세계>.silhouette, 2안은 look.alt.worlds.<세계>.silhouette(1안과 같으면 안 적고, 2안에 둘 수 없는데 1안에 있으면 빈 글 — 「2안엔 없음」). 바뀐 수 {칸:값: 수}"""
+    rows = {r[0]: r for r in todo_cards(d)}
+    for k, vs in which.items():   # 지울 것 먼저 — 수를 셀 때 옛 값이 끼지 않게
+        lk = rows[k][1]
+        for w in rows[k][3]:
+            if 1 in vs:
+                for ax in HAIR_DETAIL:
+                    (((lk.get("worlds") or {}).get(w) or {}).get("silhouette") or {}).pop(ax, None)
+            if 2 in vs:
+                for ax in HAIR_DETAIL:
+                    ((((lk.get("alt") or {}).get("worlds") or {}).get(w) or {}).get("silhouette") or {}).pop(ax, None)
+    cnt = {ax: {} for ax in HAIR_DETAIL}
+    for k, (key, lk, chain, lived, tier) in rows.items():
+        for w in lived:
+            for L in [eff_look(chain, w)] + ([alt_look(chain, w)] if lk.get("alt") else []):
+                for ax in HAIR_DETAIL:
+                    v = L["silhouette"].get(ax)
+                    if v:
+                        cnt[ax][v] = cnt[ax].get(v, 0) + 1
+    made = {}
+    slots = sorted(((k, w) for k in which for w in rows[k][3]), key=lambda t: hkey(t[0] + "|" + t[1] + "|hair10"))
+    for k, w in slots:
+        key, lk, chain, lived, tier = rows[k]
+        for v in sorted(which[k]):
+            if v == 2 and not lk.get("alt"):
+                continue
+            L = eff_look(chain, w) if v == 1 else alt_look(chain, w)
+            one = eff_look(chain, w)["silhouette"]
+            hair, bangs = L["silhouette"].get("hair"), L["silhouette"].get("bangs")
+            for ax, opts in (("hair_length", LENGTH_FOR.get(hair, ())), ("parting", parting_opts(hair, bangs))):
+                val = min(opts, key=lambda x: (cnt[ax].get(x, 0), hkey("%s|%s|%d|%s|%s" % (k, w, v, ax, x)))) if opts else None
+                if val:
+                    cnt[ax][val] = cnt[ax].get(val, 0) + 1
+                    made[ax + ":" + val] = made.get(ax + ":" + val, 0) + 1
+                if v == 1:
+                    if val:
+                        lk.setdefault("worlds", {}).setdefault(w, {}).setdefault("silhouette", {})[ax] = val
+                else:
+                    box = lk["alt"].setdefault("worlds", {}).setdefault(w, {}).setdefault("silhouette", {})
+                    if val and val != one.get(ax):
+                        box[ax] = val
+                    elif not val and one.get(ax):
+                        box[ax] = ""
+        if 1 in which[k] and not lk.get("hairdetail"):
+            lk["hairdetail"] = "2026-11-29"
+            lk["why"] = (lk.get("why") or "").rstrip() + " · 2026-11-29 가르마 · 머리 길이(core v10, tools/element-design.py hairdetail — 앞머리가 드러낼 때 가르마, 길이 없는 헤어스타일에 길이)"
+    return made
+
+
+def hair_summary(made):
+    return "가르마 · 머리 길이 — " + (" ".join("%s %d" % x for x in sorted(made.items())) or "없음")
+
+
+def hairdetail_cmd(keys=None, only2=False, dry=False):
+    """가르마 · 머리 길이 채우기 — 이름이 없으면 그림이 하나도 없고 아직 안 채운(look.hairdetail 없는) 카드의 1안 · 2안, 이름을 주면 그 카드(그린 카드도 — 시킬 때만)"""
+    import json
+    d = roster.design()
+    img = roster.read("img").get("img", {})
+    rows = todo_cards(d)
+    if keys:
+        known = {r[0] for r in rows}
+        bad = [k for k in keys if k not in known]
+        if bad:
+            print("모르는 카드: " + " ".join(bad)); return 1
+        which = {k: ({2} if only2 else {1, 2}) for k in keys}
+    else:
+        which = {r[0]: ({2} if only2 else {1, 2}) for r in rows if not img.get(r[0]) and not r[1].get("hairdetail")}
+    if not which:
+        print("가르마 · 머리 길이 — 채울 카드가 없다(이미 채웠거나 그림이 있는 카드)"); return 0
+    made = hair_fill(d, which)
+    errs, _ = check(d)
+    if errs:
+        print("규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs)); return 1
+    if not dry:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    print("%s%s — %d 카드: %s" % (hair_summary(made), " (보기만)" if dry else "", len(which), " ".join(sorted(which))))
     return 0
 
 
@@ -843,6 +1028,8 @@ def main(argv):
         return alt([a for a in argv[2:] if not a.startswith("--")] or None, dry="--dry" in argv)
     if len(argv) >= 2 and argv[1] == "pick":
         return pick_cmd(argv[2:])
+    if len(argv) >= 2 and argv[1] == "hairdetail":
+        return hairdetail_cmd([a for a in argv[2:] if not a.startswith("--")] or None, only2="--only2" in argv, dry="--dry" in argv)
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__); return 2
     doc = roster.design()
