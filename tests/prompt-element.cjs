@@ -169,7 +169,7 @@ assert.equal(P.build(D, S, 'fe', 'modern', {}), '');
   assert(t3.includes('STYLE: ' + v3.text) && f3.includes(v3.face['impression.cute']) && f3.includes(v3.face['eye_size.large']) && f3.includes(v3.face['nose.small_button']) && f3.includes(v3.face['mark.blush']), '적혈구 v3 얼굴 낱말 ' + f3);
   assert(!f3.includes('a cute, bright-eyed sweetness') && !f3.includes('rosy flushed cheeks'), '옛 낱말은 빠진다');
   const t2 = P.build(D, S2, 'o-blood-cell', 'mecha', { style: 'game_keyart' });
-  assert(t2.includes('STYLE: ' + v2.text) && t2.includes('a cute, bright-eyed sweetness') && t2.includes('a nose with a soft, rounded tip, of natural size') && t2.includes('rosy flushed cheeks'), 'v2 는 옛 지시문 그대로');
+  assert(t2.includes('STYLE: ' + v2.text) && t2.includes('a cute, bright-eyed sweetness') && t2.includes('a small button nose with a rounded tip') && t2.includes('rosy flushed cheeks'), 'v2 는 옛 지시문 그대로');
   /* v3b — 놀람을 낮추고 FACE 끝에 한 마디(같은 날 「2번은 넣어주고」) */
   const m3 = P.build(D, S3, 'o-fire-match', 'mecha', { style: 'game_keyart' });
   assert(m3.includes(v3.expr.surprised) && !m3.includes('mouth open in a small round shape') && m3.split('\n').find(l => l.startsWith('FACE')).includes(v3.face_tail), '성냥 v3 놀람 · FACE 끝');
@@ -508,7 +508,7 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
     const t = P.build(D, SNs, key, w, {}), wc = t.split(/\s+/).length;
     assert(t.startsWith('A full-body vertical 2:3 (1024×1536) character card image of an adult woman — ') && t.includes('\n\nStyle: ' + P.shortStyle(SN, SN.default)) && t.includes(T.WORLD_SHORT.face) && t.includes(T.WORLD_SHORT.composition) && /\n\nHer element: /.test(t) && /\n\nWorld and costume: /.test(t), key + ' ' + w + ' 짧은 세계 그림');
     assert(!/^(?:CONCEPT|FACE —|WORLD —|OUTPUT|ANATOMY|BODY):/m.test(t) && !/\.\./.test(t), key + ' ' + w + ' 긴 꼴 머리말 없음');
-    assert(wc > 350 && wc < 850, key + ' ' + w + ' 낱말 ' + wc);
+    assert(wc > 350 && wc < 880, key + ' ' + w + ' 낱말 ' + wc);   /* 880 — 2026-11-29 얼굴 낱말 v8 · 얼굴 틀 줄(「e넣고」)로 몇 낱말 늘어 og 스팀펑크가 850 */
     nw++;
   }
   console.log('PASS 짧은 세계 그림: ' + nw + '장');
