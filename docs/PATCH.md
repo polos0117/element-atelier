@@ -11,6 +11,9 @@ Total output lines: 1252
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-29 · claude · 도감 장면 풀이 — 사건 컷은 사건 이름
+- tools/casual-detail.cjs — 포켓몬공방에서 고친 같은 글로 맞춤(사용자 「사건이 있는 컷에 바닥에 앉기 같은 자세 설명이 들어가 있어 … 헷갈릴거 같아」): 사건 컷이면 하는 일 = 사건 이름, 시선 · 몸 방향 · 순간은 안 싣는다. 이 공방 표엔 사건(events)이 아직 없어 보이는 것은 그대로다.
+
 ## 2026-11-29 · claude · 우리 2안 · 세계컷 6장
 - data/element-design.json — 그림이 하나도 없는 주민 13(c-steel-charcoal · castpot · damascus · c-fire-campfire · coal · c-oil-oillamp · drum · c-wood-scroll · barrel · na-salt-jar · au-coin-bar · au-jewel-crown · ring)에 우리 2안 look.alt(사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안) — 1안은 그대로(사용자 「A1 · A2 원소는 팔렛트 안에서 · A3 · A4 · A5 1안도 남기는식으로 … 세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장」)
 - tools/element-design.py — alt(그림 없는 카드에 2안, 이름 준 카드는 그린 카드도 — 카드 열쇠 해시 · 설계 규칙 · 조립기 다리로 1안 견줌) · pick(<카드> <세계> <1|2> · --records 그림 기록의 generation.design) · check 가 2안(1안과 같은 칸 · 꼴 · 스팀펑크 올림머리 · 웃는 입 · 눈 부딪침 · 세계끼리 같은 사람)과 고른 안을 본다

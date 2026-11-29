@@ -4,6 +4,8 @@
      늘 보이는 둘째 줄 — pl 장소 · act 하는 일(소품 동작 → 자세 이름 → 자세) · fr 구도
      「더 보기」 — ex 표정 · gz 시선 · bd 몸 방향 · cam 카메라 · ln 렌즈 · lt 빛 · tm 시간대 · ss 계절 · wt 날씨 · mo 순간 · cp 화면 구성 · si 상황 노출 · os 옷 꾸밈 · era 시대 · ar 화면비
      뺀 것 — 왼손 · 오른손 따로 · 받침 · 고개 방향 같은 속 값.
+   사건 컷(2026-11-29 — scene.event, 표 data/casual-tree-v2.json events): 지시문이 자세 · 손 · 시선 · 몸 방향 줄 대신 사건 줄로 그리니(lib/prompt-anthro.js) 하는 일은 사건 이름,
+     시선 · 몸 방향은 싣지 않는다(사용자 「사건이 있는 컷에 바닥에 앉기 같은 자세 설명이 들어가 있어 … 내용이 헷갈릴거 같아」). 계획의 몸 칸은 장부 비교용으로만 남은 값이다.
    자유 설계 컷(장소 · 하는 일 · 구도를 GPT 가 지은 컷)은 우리 장면 값이 그림자라 싣지 않고, 기록에 GPT 가 채운 줄(Place · Activity · Framing)이 있으면 그 영어 그대로(en: 1).
    옛 기록은 있는 칸만 — 표에 없는 값 · 빈 값은 칸째 뺀다(화면에 undefined 가 나오지 않게).
    네 공방(sam · element · pkm · city)이 글자 하나 다르지 않게 같이 쓴다 — 공방마다 다른 것은 표(lib/prompt-spec.js · data/casual-tree*.json · 도시 data/city-life.json)가 정한다.
@@ -77,6 +79,7 @@ module.exports = function make(root) {
     const city = cityOf(card), out = {};
     const put = (k, v) => { v = str(v); if (v) out[k] = v; };
     const ownCut = !gpt && !!(s.own || s.placeText);
+    const ev = !gpt && !ownCut && s.event ? by(tree2.events, s.event) : null;   /* 사건 컷 — 그 공방 표에 사건이 있을 때만(없으면 예전대로) */
     if (gpt) {
       const d = gptDesign(r);
       put('pl', d.pl); put('act', d.act); put('fr', d.fr);
@@ -86,12 +89,12 @@ module.exports = function make(root) {
         /* 캐릭터만의 컷 — 장소는 직업 표의 글(영어)이 정하고 장면 장소는 받침일 뿐이라 싣지 않는다. 하는 일은 그 직업 */
         const w = (own[card] || {}).worlds || {}, job = str((r.own || {}).job_ko) || str((w[r.world] || w.all || {}).job_ko);
         put('act', job ? job + ' 일' : '');
-      } else { put('pl', placeKo(s.place, card)); put('act', actKo(s)); }
+      } else { put('pl', placeKo(s.place, card)); put('act', ev ? ko(ev) : actKo(s)); }
       put('fr', FRAME_KO[s.frame] || '');
-      put('ex', exprKo(s.expr)); put('gz', ko(by(tree2.gaze, s.gaze))); put('bd', ko(by(tree2.body, s.body))); put('cam', ko(by(tree2.camera, s.camera)));
+      put('ex', exprKo(s.expr)); if (!ev) { put('gz', ko(by(tree2.gaze, s.gaze))); put('bd', ko(by(tree2.body, s.body))); } put('cam', ko(by(tree2.camera, s.camera)));
       put('ln', lensKo(s.lens || (s.frame && (tree2.lens || {})[s.frame]) || ''));
       put('lt', ko(by(tree2.light, s.light)));
-      put('mo', ko(by(tree2.moments, s.moment)));
+      if (!ev) put('mo', ko(by(tree2.moments, s.moment)));
       put('cp', ['spot', 'depth', 'view'].map(k => ko(by(tree2[k], s[k]))).filter(Boolean).join(' · '));
       if (s.situ && s.situ !== 'free') put('si', head(inLists('situations', s.situ)));
       if (!ownCut) put('os', ostyleKo(s.ostyle));
