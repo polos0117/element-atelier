@@ -11,6 +11,9 @@ Total output lines: 1252
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-29 · claude · 일상컷 사건 — 풀이를 공용 모듈로
+- lib/casual-tree-v2.js(공용 모듈 sync) · tools/casual-detail.cjs(네 공방 같은 글) — 사건 풀이 · 조건 · 후보(eventRowOf · eventOk · eventCands)가 공용 모듈로 갔다(사용자 「다른 공방에도 적용해줘」 — 이 공방 사건은 다음 커밋에서). 지금은 이 공방 표에 사건이 없어 보이는 것은 그대로다.
+
 ## 2026-11-29 · claude · 일상컷 사건 늘리기 — 필수 갈래 사건 · 틀 × 소품 · 4 ~ 6장
 - tools/casual-detail.cjs — 포켓몬공방과 같은 글로 맞춤: 틀 사건(「<틀>.<소품>」)을 계획기 eventRowOf 로 푼다. 이 공방은 사건 표가 아직 없어 보이는 것은 그대로다.
 

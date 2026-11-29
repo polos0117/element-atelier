@@ -23,8 +23,7 @@ module.exports = function make(root) {
   const json = f => { const t = read(f); try { return t ? JSON.parse(t) : null; } catch (e) { return null; } };
   const ctx = { window: {}, console }; vm.createContext(ctx);
   for (const f of ['lib/prompt-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js']) { const t = read(f); if (t) vm.runInContext(t, ctx); }
-  { const t = read('lib/casual-plan.js'); if (t) try { vm.runInContext(t, ctx); } catch (e) { /* 공방마다 꼴이 다르다 — 못 읽으면 틀 사건 풀이 없이 */ } }
-  const S = ctx.window.AtelierSpec || {}, C2 = ctx.window.AtelierCasualTreeV2, CP = ctx.window.AtelierCasualPlan || {};
+  const S = ctx.window.AtelierSpec || {}, C2 = ctx.window.AtelierCasualTreeV2;
   const tree = json('data/casual-tree.json') || {}, tree2 = json('data/casual-tree-v2.json') || {}, life = json('data/city-life.json'), own = (json('data/casual-own.json') || {}).cards || {};
   let T2 = null; try { T2 = C2 && C2.make(tree2, tree); } catch (e) { T2 = null; }
   const CA = S.CASUAL || {};
@@ -80,7 +79,7 @@ module.exports = function make(root) {
     const city = cityOf(card), out = {};
     const put = (k, v) => { v = str(v); if (v) out[k] = v; };
     const ownCut = !gpt && !!(s.own || s.placeText);
-    const ev = !gpt && !ownCut && s.event ? (CP.eventRowOf ? CP.eventRowOf(tree2, s.event) : by(tree2.events, s.event)) : null;   /* 사건 컷 — 그 공방 표에 사건이 있을 때만(없으면 예전대로). 틀 사건(「<틀>.<소품>」)은 계획기 eventRowOf 로 푼다 */
+    const ev = !gpt && !ownCut && s.event ? (C2 && C2.eventRowOf ? C2.eventRowOf(tree2, s.event) : by(tree2.events, s.event)) : null;   /* 사건 컷 — 그 공방 표에 사건이 있을 때만(없으면 예전대로). 틀 사건(「<틀>.<소품>」)도 공용 모듈 eventRowOf 로 푼다 */
     if (gpt) {
       const d = gptDesign(r);
       put('pl', d.pl); put('act', d.act); put('fr', d.fr);
