@@ -9,6 +9,9 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-30 · gpt · 붕소 메카 직업컷 구도 중복으로 인한 누락 수정
+- data/casual-own.json — 메카 파티시에를 camera_shot(서서 두 손으로 유리 접시 들기)으로 바꿔 스팀펑크 counter_work와의 구도 중복 검사로 90번이 생략되지 않게 함. 직업·장소·도구·의상은 그대로. 세 세계 직업컷 생성·기록 확인
+
 ## 2026-11-30 · claude · core v12 — 길고 가는 눈은 뜬 눈으로
 - 사용자 「이거봐봐 완전 못생겼잖아」(GPT 세션 베이징 사이버펑크 · 제갈량 메카 1안 — 긴 홑꺼풀 눈이 실눈 · 눈 감은 웃음으로) → 「응 고쳐서 다시 그리는데 gpt 세션에서도 그려봐야겠어」
 - lib/prompt-spec.js · lib/look-spec.js — style-atelier core v12 블록(core/sync.cjs): 눈 monolid_long · fox · phoenix 에 「fully open … not squinting」, half_smile 에 「eyes open」, 인상 decadent 의 heavy-lidded → 뜬 눈

@@ -1809,7 +1809,7 @@
      "base": "nation_kitchen",
      "place": "a pastry kitchen of her element's kingdom — a marble bench, a wall oven with a glowing window and racks of bakes",
      "activity": "she is a pastry chef with a dish just out of the oven",
-     "preset": "counter_work",
+     "preset": "camera_shot",
      "use": "sig_both",
      "prop": "a glass baking dish",
      "outfit": {
