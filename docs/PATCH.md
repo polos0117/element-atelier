@@ -9,6 +9,11 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-30 · claude · core v12 — 길고 가는 눈은 뜬 눈으로
+- 사용자 「이거봐봐 완전 못생겼잖아」(GPT 세션 베이징 사이버펑크 · 제갈량 메카 1안 — 긴 홑꺼풀 눈이 실눈 · 눈 감은 웃음으로) → 「응 고쳐서 다시 그리는데 gpt 세션에서도 그려봐야겠어」
+- lib/prompt-spec.js · lib/look-spec.js — style-atelier core v12 블록(core/sync.cjs): 눈 monolid_long · fox · phoenix 에 「fully open … not squinting」, half_smile 에 「eyes open」, 인상 decadent 의 heavy-lidded → 뜬 눈
+- index.html · prompt.html — prompt-spec.js · look-spec.js ?v=core12
+
 ## 2026-11-30 · claude · 사건 컷 거리 섞기 · 코스프레 컷 사건
 - data/casual-tree-v2.json — 사용자 「액션이라고 해서 몸 전체가 나오는 구도만 쓰는것도 좀 심심할거 같기한게」 → 「코스프레컷도 다른 필수컷처럼 전신 장면까지같이 포함시켜주고, 1~3번 추천대로 해줘.」 · 「응 자유칸 주문에도 넣어줘」 · 「상황 노출 컷에도 작은 사건 넣어줘」. 사건 · 틀 576 줄(개인 사건 늘리기 +327 포함) 가운데 263(46%)에 frames — 얼굴 클로즈업부터 23 · 가슴 위부터 149 · 허리 위부터 91(틀 11/20 · 공통 56/129 · 인물 196/427), 나머지는 frames 없음 = 넓은 컷만. 코스튬을 덮거나 바꾸거나 벗기는 사건 46 줄에 not_cosplay. 순간 24/45 에 not_situ(상황 열쇠 목록, 맨살 · 옷에 닿는 순간은 true — 모든 상황).
 - tools/casual-plan.cjs — 가까운 컷(얼굴 클로즈업 · 가슴 위 · 허리 위)은 넓히지 않고 가까이도 되는 사건을 받고, 가까운 사건은 묶음에 한 장(CLOSE_EVENT_MAX — check), 공통 사건 첫 장을 가까운 컷에서 먼저 찾아 섞이게. 게임 코스프레 컷이 사건 제외에서 빠지고 필수 갈래로 센다(reqLike — REQ_EVENT_MAX 둘을 같이), not_cosplay · 다른 게임 물건 소품 틀 사건은 안 고른다(eventCosOk · check). 상황 노출 컷도 순간(열에 여섯 SITU_MOMENT_RATE, 묶음 두 장 한도 같이 — 이미 있는 컷도 센다, not_situ 는 안 얹고 check 가 잡는다 · 순간 두 장 check). 인물 사건 고르기에 그 사람 몫 걸쇠 무게 evOwn(원소 열쇠 · 주민 물건 0.2 · 가문 0.1 — 돌림 벌점 0.3 보다 작게).
