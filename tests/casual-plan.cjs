@@ -16,6 +16,9 @@ const SJ = JSON.parse(fs.readFileSync(path.join(R, 'data/style.json'), 'utf8')),
 const keys = P.cards(D), pickKeys = ['fe-magnet', 'h-oil', 'c-graphite', 'c-oil-oillamp'];
 for (const k of pickKeys) assert(keys.includes(k), '대표 카드 ' + k);
 const SIX = [1, 2, 3, 4, 5, 6], SEVEN = [1, 2, 3, 4, 5, 6, 7], FD = TS.FREE_DESIGN;
+/* 무늬(2026-11-29 「1~5 다 해줘」 4 — 옷 꾸밈 무늬 축): 옷 색 줄에 「with <무늬>」(색 글에 with 가 있으면 and) — 공용 모듈 patternText */
+const C2W = ctx.window.AtelierCasualTreeV2, T2W = C2W.make(JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')));
+const patOf = (c, en) => { const p = C2W.patternText(T2W, c, c.color); return p ? (/ with /.test(en) ? ' and ' : ' with ') + p : ''; };
 let n = 0; const dn = { fit: 0, set: 0 }, situSeen = new Set(), famSeen = new Set(), cosSeen = new Set();
 for (const key of pickKeys) {
   const card = C.cardOf(key);
@@ -78,7 +81,7 @@ for (const key of pickKeys) {
       }
       if (P.colorFixed(C.outfitEn(c))) assert(!c.color && !c.shade, key + ' 색이 박힌 옷엔 색 없음');
       else { const SH = CL && CL.shades.find(x => x.key === c.shade);   /* 옷 색은 묶음 안 shade 하나 — 「such as」 예시 나열 없이(2026-11-16) */
-        assert(SH && ol.includes(' — in ' + SH.en + '; ') && !ol.includes(CL.en) && !/such as/.test(ol) && rec.scene.shade === c.shade, key + ' 옷 색 줄 — shade ' + c.shade + ' ' + ol.slice(0, 160)); }
+        assert(SH && ol.includes(' — in ' + SH.en + patOf(c, SH.en) + '; ') && !ol.includes(CL.en) && !/such as/.test(ol) && rec.scene.shade === c.shade, key + ' 옷 색 줄 — shade ' + c.shade + ' ' + ol.slice(0, 160)); }
       if (c.denier) assert(ol.includes(TS.CASUAL.deniers.find(x => x.key === c.denier).top + '-denier yarn'), key + ' 데니어 줄'); else assert(!/-denier yarn/.test(ol));
       if (c.situ) { const SI = TS.CASUAL.situations.find(x => x.key === c.situ); assert(ol.includes('; right now — ' + SI.en) || (!!SI.enIn && ol.includes('; right now — ' + SI.enIn)), key + ' 상황 줄(실내면 물 튐 글 enIn — 2026-11-13)'); } else assert(!/; right now — /.test(ol));
     }

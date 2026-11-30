@@ -19206,7 +19206,7 @@
   }
  ],
  "outfit_features": {
-  "note": "손 자세가 옷에 기대는 것 — pocket(주머니에 손) · strap(끈 잡기) · collar(옷깃 잡기). 계열 기본값(defaults)에 옷마다 더하기(add)·빼기(remove). 없는 옷에 그 손 자세는 걸러진다 · glasses(안경)는 옷이 아니라 장면의 「안경」 표시로만 sportswear(운동복 계열 — 요가 · 조깅 팔) · swimsuit(수영복 · 휴양지 — 헤엄 · 물에 뜨기 · 공기매트) · cleavage(2026-11-25) — 목선이 열린 옷(가슴 사이에 물건을 끼우거나 얹는 소품 동작의 outfit). 수영복 · 란제리는 계열 기본(목까지 덮는 옷은 remove), 휴양지 · 운동복 · 저녁 · 역할극은 목선이 열린 옷만 add. 평상복 · 전통 · 웨딩 · 작업복 같은 덮인 옷엔 없다. · allure(2026-11-27) — 핀업 · 화보 자세(허리 젖혀 돌아보기 · 문틀에 기대기 · 의자 거꾸로 앉기 · 무릎 꿇고 젖히기 · 입술에 손끝 …)를 받는 옷: 란제리 · 수영복 · 목욕 · 저녁 · 화보 · 드레이프 · 역할극 · undies — 속옷 위로 윗옷을 입거나 벗는 손(란제리 · 수영복) · heels — 하이힐(저녁 · 화보 · 웨딩 기본, 글에 heels 가 든 옷) · legwear — 스타킹 · 타이츠(글에 든 옷)",
+  "note": "손 자세가 옷에 기대는 것 — pocket(주머니에 손) · strap(끈 잡기) · collar(옷깃 잡기). 계열 기본값(defaults)에 옷마다 더하기(add)·빼기(remove). 없는 옷에 그 손 자세는 걸러진다 · glasses(안경)는 옷이 아니라 장면의 「안경」 표시로만 sportswear(운동복 계열 — 요가 · 조깅 팔) · swimsuit(수영복 · 휴양지 — 헤엄 · 물에 뜨기 · 공기매트) · cleavage(2026-11-25) — 목선이 열린 옷(가슴 사이에 물건을 끼우거나 얹는 소품 동작의 outfit). 수영복 · 란제리는 계열 기본(목까지 덮는 옷은 remove), 휴양지 · 운동복 · 저녁 · 역할극은 목선이 열린 옷만 add. 평상복 · 전통 · 웨딩 · 작업복 같은 덮인 옷엔 없다. · allure(2026-11-27) — 핀업 · 화보 자세(허리 젖혀 돌아보기 · 문틀에 기대기 · 의자 거꾸로 앉기 · 무릎 꿇고 젖히기 · 입술에 손끝 …)를 받는 옷: 란제리 · 수영복 · 목욕 · 저녁 · 화보 · 드레이프 · 역할극 · undies — 속옷 위로 윗옷을 입거나 벗는 손(란제리 · 수영복) · heels — 하이힐(저녁 · 화보 · 웨딩 기본, 글에 heels 가 든 옷) · legwear — 스타킹 · 타이츠(글에 든 옷) · 2026-11-29 갈래 여섯(스트리트 · 테크웨어 pocket · 오피스 · 비즈니스 pocket · collar · 아웃도어 · 캠핑 pocket · 클럽 · 파티 allure · heels · 겨울 아우터 · 니트 · 고딕 · 다크 allure)과 얇은 갈래 옷 다섯씩 — 옷마다 더하기 · 빼기는 같은 규칙(끈 · 깃 · 목선 · 스타킹 · 하이힐)",
   "defaults": {
    "everyday": [
     "pocket"
@@ -19266,7 +19266,25 @@
    "workwear": [
     "pocket"
    ],
-   "game_cosplay": []
+   "game_cosplay": [],
+   "streetwear": [
+    "pocket"
+   ],
+   "office": [
+    "pocket",
+    "collar"
+   ],
+   "outdoor": [
+    "pocket"
+   ],
+   "party": [
+    "allure",
+    "heels"
+   ],
+   "winter_knit": [],
+   "gothic": [
+    "allure"
+   ]
   },
   "add": {
    "overalls": [
@@ -19759,6 +19777,272 @@
    ],
    "gc_slit_gown": [
     "legwear"
+   ],
+   "sw_hoodie_cargo": [
+    "strap"
+   ],
+   "sw_windbreaker": [
+    "collar"
+   ],
+   "sw_techwear_shell": [
+    "collar",
+    "strap"
+   ],
+   "sw_bomber_mini": [
+    "collar"
+   ],
+   "sw_track_jacket": [
+    "collar",
+    "cleavage"
+   ],
+   "sw_overall_shorts": [
+    "strap"
+   ],
+   "sw_harness_shirt": [
+    "collar",
+    "strap"
+   ],
+   "sw_skate_set": [
+    "collar"
+   ],
+   "sw_anorak": [
+    "collar"
+   ],
+   "sw_tech_skirt": [
+    "strap"
+   ],
+   "sw_varsity": [
+    "collar"
+   ],
+   "of_pencil_suit": [
+    "legwear",
+    "heels"
+   ],
+   "of_trouser_suit": [
+    "heels"
+   ],
+   "of_shirt_dress": [
+    "heels"
+   ],
+   "of_sheath_dress": [
+    "heels"
+   ],
+   "of_wrap_dress": [
+    "heels"
+   ],
+   "of_bow_blouse": [
+    "legwear"
+   ],
+   "of_blazer_dress": [
+    "legwear"
+   ],
+   "of_knit_suit": [
+    "heels"
+   ],
+   "of_pinafore": [
+    "legwear",
+    "strap"
+   ],
+   "of_cropped_blazer": [
+    "strap"
+   ],
+   "od_fleece_shorts": [
+    "collar"
+   ],
+   "od_rain_shell": [
+    "collar"
+   ],
+   "od_flannel_vest": [
+    "collar"
+   ],
+   "od_bib_overall": [
+    "strap"
+   ],
+   "od_camp_set": [
+    "collar"
+   ],
+   "od_softshell": [
+    "collar"
+   ],
+   "od_shacket": [
+    "collar"
+   ],
+   "od_fishing_vest": [
+    "collar"
+   ],
+   "pt_slip_fur": [
+    "strap"
+   ],
+   "pt_corset_leather": [
+    "cleavage"
+   ],
+   "pt_metallic_halter": [
+    "strap"
+   ],
+   "pt_feather_dress": [
+    "legwear"
+   ],
+   "pt_tuxedo_mini": [
+    "collar",
+    "legwear"
+   ],
+   "pt_disco_jumpsuit": [
+    "strap"
+   ],
+   "wk_long_padding": [
+    "pocket"
+   ],
+   "wk_cable_knit": [
+    "legwear"
+   ],
+   "wk_wool_coat": [
+    "pocket",
+    "collar"
+   ],
+   "wk_shearling": [
+    "collar"
+   ],
+   "wk_duffle": [
+    "pocket",
+    "collar",
+    "legwear"
+   ],
+   "wk_puffer_mini": [
+    "pocket"
+   ],
+   "wk_cape_coat": [
+    "collar"
+   ],
+   "wk_teddy_coat": [
+    "pocket",
+    "collar"
+   ],
+   "wk_mohair": [
+    "strap"
+   ],
+   "wk_ski_layer": [
+    "pocket"
+   ],
+   "wk_peacoat": [
+    "pocket",
+    "collar"
+   ],
+   "wk_quilted_coat": [
+    "pocket",
+    "collar"
+   ],
+   "gt_corset_skirt": [
+    "collar"
+   ],
+   "gt_velvet_gown": [
+    "cleavage"
+   ],
+   "gt_victorian_blouse": [
+    "collar"
+   ],
+   "gt_tulle_corset": [
+    "legwear"
+   ],
+   "gt_leather_corset": [
+    "strap",
+    "legwear"
+   ],
+   "gt_poet_shirt": [
+    "collar"
+   ],
+   "gt_slip_cardigan": [
+    "strap"
+   ],
+   "gt_tailcoat": [
+    "collar"
+   ],
+   "gt_harness_mini": [
+    "strap"
+   ],
+   "gt_velvet_suit": [
+    "collar"
+   ],
+   "hw_knit_shorts": [
+    "strap"
+   ],
+   "hw_flannel_pj": [
+    "collar"
+   ],
+   "ac_cycling_set": [
+    "collar"
+   ],
+   "ac_running_singlet": [
+    "strap"
+   ],
+   "ac_climb_set": [
+    "strap"
+   ],
+   "ev_tuxedo_jumpsuit": [
+    "collar"
+   ],
+   "ev_corset_gown": [
+    "cleavage"
+   ],
+   "sc_grunge": [
+    "strap"
+   ],
+   "sc_harajuku": [
+    "strap"
+   ],
+   "sc_rockabilly": [
+    "collar"
+   ],
+   "sc_mod": [
+    "collar"
+   ],
+   "ed_cape_suit": [
+    "collar"
+   ],
+   "rt_eighties": [
+    "collar"
+   ],
+   "rt_sixties_shift": [
+    "collar"
+   ],
+   "dt_square_neck": [
+    "cleavage"
+   ],
+   "dt_corset_jeans": [
+    "cleavage"
+   ],
+   "dt_wrap_crop": [
+    "cleavage"
+   ],
+   "ad_desert": [
+    "collar"
+   ],
+   "ad_sky_pirate": [
+    "collar"
+   ],
+   "ad_treasure": [
+    "strap",
+    "collar"
+   ],
+   "rs_linen_set": [
+    "collar"
+   ],
+   "rs_tiered_maxi": [
+    "cleavage"
+   ],
+   "rs_halter_romper": [
+    "strap"
+   ],
+   "ww_coverall": [
+    "strap"
+   ],
+   "ww_canvas_apron": [
+    "collar"
+   ],
+   "ww_chore_jacket": [
+    "collar"
+   ],
+   "ww_tool_belt": [
+    "collar"
    ]
   },
   "remove": {
@@ -19864,6 +20148,15 @@
    ],
    "sw_rash_bikini": [
     "cleavage"
+   ],
+   "of_cardigan_set": [
+    "collar"
+   ],
+   "of_turtleneck_trousers": [
+    "collar"
+   ],
+   "od_hiking_dress": [
+    "pocket"
    ]
   }
  },
@@ -20338,6 +20631,49 @@
     "nation_pilot_locker"
    ],
    "ko": "목욕 · 수영복 · 웨딩으로 발진 갑판 · 함교 · 캣워크 · 대기실"
+  },
+  {
+   "outfits": [
+    "streetwear",
+    "outdoor",
+    "winter_knit"
+   ],
+   "places": [
+    "@spa"
+   ],
+   "ko": "스트리트 · 아웃도어 · 겨울 외투로 목욕 자리"
+  },
+  {
+   "outfits": [
+    "office",
+    "party",
+    "gothic"
+   ],
+   "places": [
+    "@sports",
+    "@spa"
+   ],
+   "ko": "오피스 · 파티 · 고딕 차림으로 운동 · 목욕"
+  },
+  {
+   "outfits": [
+    "outdoor",
+    "streetwear"
+   ],
+   "places": [
+    "@evening"
+   ],
+   "ko": "아웃도어 · 스트리트로 격식 자리"
+  },
+  {
+   "outfits": [
+    "winter_knit",
+    "office"
+   ],
+   "places": [
+    "@water"
+   ],
+   "ko": "겨울 외투 · 오피스 차림으로 물가"
   }
  ],
  "presets": [
@@ -26565,7 +26901,7 @@
   "note_short_hairs": "2026-11-26 — 설계 헤어스타일이 이 가운데면 묶음 · 땋기처럼 긴 머리 연출(hair.*.long)을 고르지 않는다(공용 모듈 ambience opts.hairKey)"
  },
  "outfit_rules": {
-  "note": "의상 계열이 설 수 있는 장소 종류(2026-11-13 사용자 「갱도에서 수영복을 입고 누워있는 다거나」). needs_any: 이 종류 가운데 하나여야 · not_has: 이 종류면 안 된다. 없는 계열은 어디든. lib/casual-tree-v2.js why ofam k_kids(2026-11-25 사용자 — 놀이터엔 아이들이 배경에 나올 수 있어 덮인 옷만): 평상복 · 운동복 · 레트로 말고는 다 not_has. 상황 노출도 안 붙는다(situ_not_has), 가슴 사이 물건 동작도 안 된다(소품 동작 not_has).",
+  "note": "의상 계열이 설 수 있는 장소 종류(2026-11-13 사용자 「갱도에서 수영복을 입고 누워있는 다거나」). needs_any: 이 종류 가운데 하나여야 · not_has: 이 종류면 안 된다. 없는 계열은 어디든. lib/casual-tree-v2.js why ofam k_kids(2026-11-25 사용자 — 놀이터엔 아이들이 배경에 나올 수 있어 덮인 옷만): 평상복 · 운동복 · 레트로 말고는 다 not_has. 상황 노출도 안 붙는다(situ_not_has), 가슴 사이 물건 동작도 안 된다(소품 동작 not_has). · 2026-11-29 새 갈래 — 클럽 · 파티는 직업 현장 · 놀이터 X, 스트리트는 놀이터 X(크롭이 있다), 고딕은 놀이터 · 직업 현장 X, 오피스는 물가 X, 아웃도어는 하늘 아래 · 자연에서만, 겨울 아우터 · 니트는 물가 · 물속 X, 여섯 다 놀이터 X(놀이터는 평상복 · 운동복 · 레트로만 — 2026-11-25 규칙 그대로). 목욕 · 운동 · 격식 자리와의 어색한 조합은 awkward(덜 고름). 버전1 표 장소 outfits 에도 어울리는 곳에만 붙였다(버전1 계획기 · 검사기)",
   "swimwear": {
    "not_has": [
     "k_work",
@@ -26677,6 +27013,46 @@
   "game_cosplay": {
    "not_has": [
     "k_kids"
+   ]
+  },
+  "streetwear": {
+   "not_has": [
+    "k_kids"
+   ]
+  },
+  "office": {
+   "not_has": [
+    "k_water",
+    "k_kids"
+   ]
+  },
+  "outdoor": {
+   "needs_any": [
+    "sky",
+    "k_nature"
+   ],
+   "not_has": [
+    "k_kids"
+   ]
+  },
+  "party": {
+   "not_has": [
+    "k_work",
+    "k_kids"
+   ]
+  },
+  "winter_knit": {
+   "not_has": [
+    "k_water",
+    "shallow_water",
+    "deep_water",
+    "k_kids"
+   ]
+  },
+  "gothic": {
+   "not_has": [
+    "k_kids",
+    "k_work"
    ]
   }
  },
@@ -27551,13 +27927,14 @@
   }
  ],
  "outfit_style": {
-  "note": "옷 꾸밈(2026-11-23 사용자 「같은 의상이라도 색상말고 다른 방법으로 다양화」 → 「1,3,4,5,6번까지해서 공통으로 해줘」). 같은 옷 열쇠라도 소재 · 입은 모양 · 핏 · 겹쳐 입기 · 장신구를 컷마다 하나씩 골라 Outfit 줄 끝에 「styled with …」 로 싣는다(lib/casual-tree-v2.js styleOpts · styleText · spreadStyles — 계획기가 묶음 안에서 덜 쓴 것부터). 축마다 rate(그 컷에 그 축을 얹을 몫) · clash(옷 글에 이 말이 있으면 그 축은 안 얹음 — 이미 정해진 것). 고를 수 있는 것: fams(옷 계열) · frames(보이는 프레이밍) · needs(옷 글에 있어야 하는 말) · clash(옷 글에 있으면 안 되는 말) · warm(추운 철에만 — 계획기가 cold 를 줄 때). 노출을 늘리는 꾸밈(어깨 내리기 · 단추 풀기)은 노출 축과 겹쳐 넣지 않았다. 세계 금지 낱말은 계획기의 ok 가 거른다. 게임 코스프레 · 자유 설계 · 직접 쓴 옷 글(own 90 등)엔 얹지 않는다.",
+  "note": "옷 꾸밈(2026-11-23 사용자 「같은 의상이라도 색상말고 다른 방법으로 다양화」 → 「1,3,4,5,6번까지해서 공통으로 해줘」). 같은 옷 열쇠라도 소재 · 입은 모양 · 핏 · 겹쳐 입기 · 장신구를 컷마다 하나씩 골라 Outfit 줄 끝에 「styled with …」 로 싣는다(lib/casual-tree-v2.js styleOpts · styleText · spreadStyles — 계획기가 묶음 안에서 덜 쓴 것부터). 축마다 rate(그 컷에 그 축을 얹을 몫) · clash(옷 글에 이 말이 있으면 그 축은 안 얹음 — 이미 정해진 것). 고를 수 있는 것: fams(옷 계열) · frames(보이는 프레이밍) · needs(옷 글에 있어야 하는 말) · clash(옷 글에 있으면 안 되는 말) · warm(추운 철에만 — 계획기가 cold 를 줄 때). 노출을 늘리는 꾸밈(어깨 내리기 · 단추 풀기)은 노출 축과 겹쳐 넣지 않았다. 세계 금지 낱말은 계획기의 ok 가 거른다. 게임 코스프레 · 자유 설계 · 직접 쓴 옷 글(own 90 등)엔 얹지 않는다. · 2026-11-29(사용자 「갈래나 의상, 색상등을 더 늘릴 수 있음 좋을것 같아」 → 「1~5 다 해줘」): 소재 +5(워싱 데님 · 크러쉬드 벨벳 · 시퀸 · 비닐 · 페이크 퍼 — 추운 철에만), 핏 +3(오버사이즈 크롭 · 바디콘 · 릴랙스 와이드), 무늬 축 pattern(line color — 「styled with」 가 아니라 옷 색 줄에 「in <색> with <무늬>」 로 엮는다, 공용 모듈 patternText · 줄 수 그대로): 민무늬(weight 6 — 쓴 횟수 ÷ 무게가 가장 작은 것에서 1 안쪽 값들 가운데 무게 비례로 뽑는다: 옷 색 줄이 있는 컷의 넷에 셋쯤이 민무늬, 무늬는 한 묶음에서 겹치지 않게) · 체크 · 스트라이프 · 도트 · 꽃무늬 · 레이스(맞는 옷만) · 퀼팅(겉옷만) · 애니멀 · 페이즐리 · 하운드투스 · 그라데이션. 옷 글에 무늬 · 레이스 · 시퀸 · 비침 · 갑옷이 있으면 축째 안 얹고(clash), 코스프레 · 무대 · 할로윈은 갈래가 없어 민무늬만, 색 묶음이 그 자체로 무늬(pattern)면 싣지 않는다. 새 갈래 여섯도 옛 꾸밈(니트 · 가죽 · 벨트 · 비니 …)의 fams 에 더했다",
   "order": [
    "material",
    "wear",
    "fit",
    "layer",
-   "acc"
+   "acc",
+   "pattern"
   ],
   "axes": {
    "material": {
@@ -27576,7 +27953,8 @@
        "retro",
        "bridal",
        "dongtan",
-       "resort"
+       "resort",
+       "party"
       ]
      },
      {
@@ -27588,7 +27966,9 @@
        "homewear",
        "retro",
        "dongtan",
-       "workwear"
+       "workwear",
+       "winter_knit",
+       "office"
       ]
      },
      {
@@ -27600,7 +27980,9 @@
        "resort",
        "workwear",
        "adventure",
-       "homewear"
+       "homewear",
+       "outdoor",
+       "office"
       ]
      },
      {
@@ -27612,7 +27994,10 @@
        "subculture",
        "adventure",
        "dongtan",
-       "workwear"
+       "workwear",
+       "streetwear",
+       "gothic",
+       "party"
       ]
      },
      {
@@ -27623,7 +28008,9 @@
        "evening",
        "retro",
        "subculture",
-       "everyday"
+       "everyday",
+       "gothic",
+       "party"
       ]
      },
      {
@@ -27636,7 +28023,8 @@
        "evening",
        "bridal",
        "retro",
-       "subculture"
+       "subculture",
+       "gothic"
       ]
      },
      {
@@ -27657,7 +28045,9 @@
       "fams": [
        "everyday",
        "retro",
-       "workwear"
+       "workwear",
+       "office",
+       "winter_knit"
       ]
      },
      {
@@ -27667,7 +28057,9 @@
       "fams": [
        "everyday",
        "workwear",
-       "retro"
+       "retro",
+       "outdoor",
+       "winter_knit"
       ]
      },
      {
@@ -27678,7 +28070,9 @@
        "everyday",
        "homewear",
        "active",
-       "dongtan"
+       "dongtan",
+       "winter_knit",
+       "streetwear"
       ]
      },
      {
@@ -27710,7 +28104,9 @@
       "fams": [
        "active",
        "adventure",
-       "workwear"
+       "workwear",
+       "streetwear",
+       "outdoor"
       ]
      },
      {
@@ -27739,8 +28135,74 @@
        "retro",
        "bridal",
        "lingerie",
-       "traditional"
+       "traditional",
+       "gothic"
       ]
+     },
+     {
+      "key": "washed_denim",
+      "ko": "워싱 데님",
+      "en": "soft, faded washed denim",
+      "fams": [
+       "everyday",
+       "streetwear",
+       "subculture",
+       "retro",
+       "workwear",
+       "work",
+       "outdoor",
+       "dongtan"
+      ]
+     },
+     {
+      "key": "crushed_velvet",
+      "ko": "크러쉬드 벨벳",
+      "en": "crushed velvet with a soft broken sheen",
+      "fams": [
+       "evening",
+       "party",
+       "gothic",
+       "retro",
+       "homewear"
+      ]
+     },
+     {
+      "key": "sequin",
+      "ko": "시퀸",
+      "en": "scattered sequins that catch the light",
+      "fams": [
+       "evening",
+       "party",
+       "editorial",
+       "retro",
+       "dongtan"
+      ]
+     },
+     {
+      "key": "vinyl",
+      "ko": "비닐 · PVC",
+      "en": "glossy high-shine vinyl",
+      "fams": [
+       "party",
+       "gothic",
+       "subculture",
+       "streetwear",
+       "editorial",
+       "dongtan"
+      ]
+     },
+     {
+      "key": "faux_fur",
+      "ko": "페이크 퍼 트림",
+      "en": "soft faux-fur trim at the collar and cuffs",
+      "fams": [
+       "winter_knit",
+       "evening",
+       "party",
+       "retro",
+       "streetwear"
+      ],
+      "warm": true
      }
     ]
    },
@@ -27759,7 +28221,10 @@
        "adventure",
        "subculture",
        "dongtan",
-       "retro"
+       "retro",
+       "office",
+       "outdoor",
+       "streetwear"
       ],
       "needs": "\\b(shirt|blouse|jacket|cardigan|sweater|knit|hoodie|coat|blazer|tee|t-shirt|jumper|top)\\b",
       "clash": "\\b(sleeveless|strapless|tank|cami|camisole|halter|tube|bandeau|crop top)\\b"
@@ -27773,7 +28238,9 @@
        "workwear",
        "retro",
        "dongtan",
-       "adventure"
+       "adventure",
+       "office",
+       "streetwear"
       ],
       "needs": "\\b(skirt|jeans|trousers|pants|shorts)\\b",
       "clash": "\\b(dress|jumpsuit|overalls|romper|playsuit|bodysuit|crop|cropped)\\b",
@@ -27793,7 +28260,10 @@
        "workwear",
        "adventure",
        "retro",
-       "subculture"
+       "subculture",
+       "office",
+       "outdoor",
+       "gothic"
       ],
       "needs": "\\b(shirt|blouse|jacket|coat|blazer|trench)\\b"
      },
@@ -27806,7 +28276,9 @@
        "evening",
        "resort",
        "homewear",
-       "retro"
+       "retro",
+       "office",
+       "winter_knit"
       ],
       "needs": "\\b(dress|coat|robe|shirt dress|trench|wrap|kaftan|jumpsuit)\\b",
       "clash": "\\b(belt|belted|tie|tied|sash|corset)\\b",
@@ -27825,7 +28297,9 @@
        "everyday",
        "workwear",
        "adventure",
-       "retro"
+       "retro",
+       "outdoor",
+       "streetwear"
       ],
       "needs": "\\b(jeans|trousers|pants|overalls|dungarees|shorts)\\b",
       "frames": [
@@ -27861,7 +28335,9 @@
        "everyday",
        "subculture",
        "retro",
-       "workwear"
+       "workwear",
+       "streetwear",
+       "winter_knit"
       ],
       "needs": "\\b(sweater|knit|cardigan|jumper|hoodie|jacket)\\b"
      },
@@ -27888,7 +28364,9 @@
        "evening",
        "drape",
        "retro",
-       "bath"
+       "bath",
+       "party",
+       "gothic"
       ],
       "clash": "\\b(strapless|off-shoulder|off the shoulder|one-shoulder|halter|bandeau|tube top|bikini|swimsuit)\\b",
       "frames": [
@@ -27914,7 +28392,8 @@
        "active",
        "subculture",
        "dongtan",
-       "workwear"
+       "workwear",
+       "streetwear"
       ],
       "clash": "\\b(crop|cropped|mini|bikini|bra|bralette|bodysuit|leotard|unitard|tube|bandeau|dress|gown|robe|coat)\\b",
       "frames": [
@@ -27933,7 +28412,9 @@
        "homewear",
        "subculture",
        "workwear",
-       "active"
+       "active",
+       "streetwear",
+       "winter_knit"
       ],
       "clash": "\\b(oversized|fitted|bodycon|corset|bodysuit|leotard|unitard|tight|pencil|slip|bikini|bra)\\b"
      },
@@ -27946,7 +28427,9 @@
        "evening",
        "retro",
        "workwear",
-       "dongtan"
+       "dongtan",
+       "office",
+       "gothic"
       ],
       "clash": "\\b(oversized|loose|baggy|relaxed|flowing|tailored|fitted)\\b"
      },
@@ -27958,7 +28441,8 @@
        "everyday",
        "evening",
        "retro",
-       "resort"
+       "resort",
+       "office"
       ],
       "needs": "\\b(skirt|dress)\\b",
       "clash": "\\b(mini|midi|maxi|long|floor|gown|short|knee)\\b",
@@ -27993,7 +28477,8 @@
        "everyday",
        "workwear",
        "retro",
-       "resort"
+       "resort",
+       "office"
       ],
       "needs": "\\b(trousers|pants|jeans)\\b",
       "clash": "\\b(skinny|slim|leggings|wide|palazzo|flare|flared|bootcut)\\b",
@@ -28012,12 +28497,65 @@
        "retro",
        "swimwear",
        "dongtan",
-       "resort"
+       "resort",
+       "office",
+       "party"
       ],
       "needs": "\\b(skirt|jeans|trousers|pants|shorts|bikini|briefs)\\b",
       "clash": "\\b(high-waisted|high waist|highwaist|low-rise|lowrise)\\b",
       "frames": [
        "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ]
+     },
+     {
+      "key": "oversized_cropped",
+      "ko": "오버사이즈 크롭",
+      "en": "a boxy oversized cropped cut",
+      "fams": [
+       "streetwear",
+       "everyday",
+       "subculture",
+       "active",
+       "dongtan"
+      ],
+      "clash": "\\b(crop|cropped|mini|bikini|bra|bralette|bodysuit|leotard|unitard|tube|bandeau|dress|gown|robe|coat|oversized|fitted|bodycon|corset)\\b",
+      "frames": [
+       "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ]
+     },
+     {
+      "key": "bodycon",
+      "ko": "바디콘",
+      "en": "a close, body-hugging bodycon fit",
+      "fams": [
+       "party",
+       "dongtan",
+       "evening",
+       "gothic",
+       "office"
+      ],
+      "clash": "\\b(oversized|loose|baggy|relaxed|flowing|bodycon|fitted|tight|robe|coat|kaftan|jacket|blazer|overalls|cargo|wide)\\b"
+     },
+     {
+      "key": "relaxed_wide",
+      "ko": "릴랙스 와이드",
+      "en": "a relaxed, slouchy wide-leg cut",
+      "fams": [
+       "streetwear",
+       "office",
+       "outdoor",
+       "homewear",
+       "subculture"
+      ],
+      "needs": "\\b(trousers|pants|jeans|cargo|joggers)\\b",
+      "clash": "\\b(skinny|slim|leggings|wide|palazzo|flare|flared|bootcut|tight|shorts)\\b",
+      "frames": [
        "three_quarter",
        "full_body",
        "environmental"
@@ -28038,7 +28576,9 @@
        "everyday",
        "homewear",
        "retro",
-       "dongtan"
+       "dongtan",
+       "office",
+       "winter_knit"
       ]
      },
      {
@@ -28049,7 +28589,9 @@
        "everyday",
        "subculture",
        "dongtan",
-       "evening"
+       "evening",
+       "streetwear",
+       "party"
       ]
      },
      {
@@ -28061,7 +28603,8 @@
        "everyday",
        "bridal",
        "resort",
-       "traditional"
+       "traditional",
+       "gothic"
       ]
      },
      {
@@ -28072,7 +28615,9 @@
        "everyday",
        "evening",
        "workwear",
-       "retro"
+       "retro",
+       "office",
+       "party"
       ],
       "frames": [
        "chest_up",
@@ -28091,7 +28636,9 @@
        "active",
        "workwear",
        "adventure",
-       "subculture"
+       "subculture",
+       "streetwear",
+       "outdoor"
       ],
       "frames": [
        "waist_up",
@@ -28134,7 +28681,9 @@
        "everyday",
        "workwear",
        "adventure",
-       "retro"
+       "retro",
+       "office",
+       "outdoor"
       ]
      },
      {
@@ -28145,7 +28694,10 @@
        "everyday",
        "evening",
        "subculture",
-       "retro"
+       "retro",
+       "office",
+       "winter_knit",
+       "gothic"
       ],
       "warm": true
      },
@@ -28157,7 +28709,10 @@
        "everyday",
        "subculture",
        "retro",
-       "active"
+       "active",
+       "winter_knit",
+       "outdoor",
+       "streetwear"
       ],
       "warm": true,
       "frames": [
@@ -28229,7 +28784,10 @@
        "workwear",
        "adventure",
        "dongtan",
-       "resort"
+       "resort",
+       "office",
+       "outdoor",
+       "streetwear"
       ],
       "clash": "\\b(belt|belted|sash|corset|obi)\\b",
       "frames": [
@@ -28260,7 +28818,8 @@
        "retro",
        "bridal",
        "homewear",
-       "traditional"
+       "traditional",
+       "office"
       ],
       "frames": [
        "face_close",
@@ -28280,7 +28839,9 @@
        "evening",
        "dongtan",
        "retro",
-       "lingerie"
+       "lingerie",
+       "gothic",
+       "party"
       ],
       "frames": [
        "face_close",
@@ -28350,7 +28911,8 @@
        "everyday",
        "retro",
        "evening",
-       "workwear"
+       "workwear",
+       "office"
       ],
       "frames": [
        "chest_up",
@@ -28379,7 +28941,9 @@
        "evening",
        "retro",
        "everyday",
-       "subculture"
+       "subculture",
+       "winter_knit",
+       "gothic"
       ],
       "clash": "\\b(glove|gloves|gauntlet|mitt)\\b",
       "warm": true
@@ -28439,7 +29003,9 @@
        "everyday",
        "evening",
        "retro",
-       "workwear"
+       "workwear",
+       "office",
+       "gothic"
       ],
       "frames": [
        "chest_up",
@@ -28457,7 +29023,9 @@
        "active",
        "subculture",
        "adventure",
-       "dongtan"
+       "dongtan",
+       "streetwear",
+       "outdoor"
       ],
       "slot": [
        "head"
@@ -28476,7 +29044,8 @@
       "fams": [
        "active",
        "subculture",
-       "everyday"
+       "everyday",
+       "streetwear"
       ],
       "slot": [
        "head"
@@ -28497,7 +29066,9 @@
        "resort",
        "adventure",
        "subculture",
-       "dongtan"
+       "dongtan",
+       "streetwear",
+       "outdoor"
       ],
       "slot": [
        "head"
@@ -28521,7 +29092,10 @@
        "subculture",
        "active",
        "adventure",
-       "dongtan"
+       "dongtan",
+       "winter_knit",
+       "streetwear",
+       "outdoor"
       ],
       "slot": [
        "head"
@@ -28570,7 +29144,8 @@
        "everyday",
        "retro",
        "evening",
-       "workwear"
+       "workwear",
+       "office"
       ],
       "slot": [
        "head"
@@ -28684,7 +29259,9 @@
        "resort",
        "swimwear",
        "evening",
-       "dongtan"
+       "dongtan",
+       "streetwear",
+       "party"
       ],
       "slot": [
        "eyes"
@@ -28746,7 +29323,8 @@
       "en": "wraparound sport sunglasses",
       "fams": [
        "active",
-       "adventure"
+       "adventure",
+       "outdoor"
       ],
       "slot": [
        "eyes"
@@ -28779,7 +29357,9 @@
        "workwear",
        "homewear",
        "retro",
-       "subculture"
+       "subculture",
+       "office",
+       "gothic"
       ],
       "slot": [
        "eyes"
@@ -28800,7 +29380,9 @@
        "workwear",
        "subculture",
        "dongtan",
-       "homewear"
+       "homewear",
+       "office",
+       "streetwear"
       ],
       "slot": [
        "eyes"
@@ -28913,6 +29495,157 @@
       "note": "2026-11-27 사용자 「응 모자종류,안경등의 종류를 더 늘리고 쓰는것만 아니라 걸치거나 드는 장면 등도 넣으면 좋을거 같아.」"
      }
     ]
+   },
+   "pattern": {
+    "ko": "무늬",
+    "rate": 1,
+    "line": "color",
+    "clash": "\\b(floral|flowers?|striped|stripes?|pinstripe|plaid|gingham|tartan|check|checked|checks|houndstooth|polka|dots?|dotted|leopard|zebra|tiger|snake|animal print|camo|camouflage|paisley|print|printed|pattern|patterned|lace|lacy|embroidered|embroidery|quilted|sequin|sequins|sequined|beaded|brocade|argyle|tie-dye|ombr[eé]|metallic|mesh|sheer|fishnets?|armou?r|chainmail|scales|glitter|sparkling|shimmering|feather|fringed?|crochet)\\b",
+    "options": [
+     {
+      "key": "plain",
+      "ko": "민무늬",
+      "en": "",
+      "weight": 6
+     },
+     {
+      "key": "check",
+      "ko": "체크",
+      "en": "a subtle tonal check",
+      "fams": [
+       "everyday",
+       "retro",
+       "subculture",
+       "office",
+       "winter_knit",
+       "streetwear",
+       "outdoor",
+       "homewear",
+       "workwear",
+       "work"
+      ]
+     },
+     {
+      "key": "stripe",
+      "ko": "스트라이프",
+      "en": "a crisp narrow stripe in a lighter tone",
+      "fams": [
+       "everyday",
+       "resort",
+       "swimwear",
+       "retro",
+       "homewear",
+       "office",
+       "active",
+       "streetwear"
+      ]
+     },
+     {
+      "key": "dot",
+      "ko": "도트",
+      "en": "small scattered polka dots in a lighter tone",
+      "fams": [
+       "everyday",
+       "retro",
+       "swimwear",
+       "homewear",
+       "evening",
+       "party",
+       "resort"
+      ]
+     },
+     {
+      "key": "floral",
+      "ko": "꽃무늬",
+      "en": "a small scattered floral print",
+      "fams": [
+       "everyday",
+       "resort",
+       "swimwear",
+       "homewear",
+       "retro",
+       "evening",
+       "dongtan"
+      ]
+     },
+     {
+      "key": "lace",
+      "ko": "레이스",
+      "en": "delicate tone-on-tone lace panels",
+      "fams": [
+       "lingerie",
+       "evening",
+       "bridal",
+       "homewear",
+       "gothic",
+       "party",
+       "retro"
+      ],
+      "clash": "\\b(swim|swimsuit|bikini|sports|track|cargo|denim|jeans|leather|vinyl|puffer|fleece|nylon)\\b"
+     },
+     {
+      "key": "quilted",
+      "ko": "퀼팅",
+      "en": "soft diamond quilting",
+      "fams": [
+       "winter_knit",
+       "outdoor",
+       "streetwear",
+       "everyday"
+      ],
+      "needs": "\\b(jacket|coat|vest|gilet|puffer|parka|bomber|liner|anorak)\\b"
+     },
+     {
+      "key": "animal",
+      "ko": "애니멀 프린트",
+      "en": "a tasteful leopard print",
+      "fams": [
+       "subculture",
+       "party",
+       "evening",
+       "swimwear",
+       "everyday",
+       "dongtan",
+       "gothic"
+      ]
+     },
+     {
+      "key": "paisley",
+      "ko": "페이즐리",
+      "en": "a fine paisley print",
+      "fams": [
+       "resort",
+       "retro",
+       "everyday",
+       "homewear",
+       "outdoor"
+      ]
+     },
+     {
+      "key": "houndstooth",
+      "ko": "하운드투스",
+      "en": "a small houndstooth weave",
+      "fams": [
+       "office",
+       "retro",
+       "winter_knit",
+       "everyday"
+      ],
+      "clash": "\\b(swim|swimsuit|bikini|slip|satin|silk|chiffon|sheer)\\b"
+     },
+     {
+      "key": "gradient",
+      "ko": "그라데이션",
+      "en": "a soft ombré fade into a deeper tone",
+      "fams": [
+       "swimwear",
+       "evening",
+       "resort",
+       "party",
+       "active"
+      ]
+     }
+    ]
    }
   }
  },
@@ -29019,7 +29752,7 @@
   "people": "People: children may appear only as small, soft-focus background figures far behind her — never interacting with her, never in focus.",
   "cover": "Coverage: her outfit stays fully non-revealing here — covered and relaxed, nothing low-cut, cropped, sheer or tight-fitting."
  },
- "note_events": "사건(events, 2026-11-29 — 포켓몬공방에서 옮김: 사용자 「일상컷 구분을 엄청 많이 해놨는데도 겹치는 느낌이 많은 원인」 → 「5가지 다 넣어도 좋을 거 같은 아이디어네」 → 「다른 공방에도 적용해줘」) — 장소 · 옷 · 자세는 잘게 나뉘었는데 「무슨 일이 일어나고 있나」 가 비어 있었다(늘 「장소 앞에서 포즈 잡은 여자」). 계획기(tools/casual-plan.cjs eventize)가 세계마다 일곱 장 가운데 장면 컷 두세 장(씨앗으로)에 사건 하나씩(cut.event), 자유 설계 칸 둘(sfree)에 사건 종류 하나씩(cut.evkind — 그 사람에게서 나오는 사건을 맡은 쪽이 짓는다)을 준다. 한 세계 묶음 안에서 종류(event_kinds)가 안 겹치고, 다른 카드 · 다른 세계가 덜 쓴 사건부터. 사건 컷은 넓은 구도(frames — 안 적으면 environmental · full_body · three_quarter, 공용 모듈 EVENT_FRAMES)에서만, 조건은 순간(moments)과 같다(needs · needs_any · not_has · places · eras · weather · times — 지금 기계 사건은 eras 로 지금 현실 · 현장만, 떨어지고 흘러야 사는 사건은 무중력 zero_g 빼기). 상황 노출 · 게임 코스프레 · 놀이터 · 동물 돌봄 · 그 원소의 물건 컷엔 안 준다. 지시문은 자세 · 받침 · 손 · 소품 · 다리 · 시선 줄 대신 EVENT · ACTION · 사건 시선 줄 — 몸은 사건이 정한다(계획의 몸 칸은 묶음 규칙 · 쓴 수 셈용으로 남는다). world 는 주변이 그 사건에 반응하는 모습(ONE MAIN FIGURE 줄에 붙는다). exprs 는 그 컷의 표정 후보. types — 그 나라 갈래(data/element-design.json elements[].category: alkali · alkaline_earth · transition · post_transition · lanthanide · actinide · metalloid · nonmetal · noble_gas · halogen) 캐릭터에게만, 그 갈래의 물성에서 나온 일이 주변 사물 · 빛 · 물에서 보인다(옷 · 몸 노출 없음). 한 세계 묶음에 두 장까지, 첫 장만 조금 먼저.",
+ "note_events": "사건(events, 2026-11-29 — 포켓몬공방에서 옮김: 사용자 「일상컷 구분을 엄청 많이 해놨는데도 겹치는 느낌이 많은 원인」 → 「5가지 다 넣어도 좋을 거 같은 아이디어네」 → 「다른 공방에도 적용해줘」) — 장소 · 옷 · 자세는 잘게 나뉘었는데 「무슨 일이 일어나고 있나」 가 비어 있었다(늘 「장소 앞에서 포즈 잡은 여자」). 계획기(tools/casual-plan.cjs eventize)가 세계마다 일곱 장 가운데 장면 컷 두세 장(씨앗으로)에 사건 하나씩(cut.event), 자유 설계 칸 둘(sfree)에 사건 종류 하나씩(cut.evkind — 그 사람에게서 나오는 사건을 맡은 쪽이 짓는다)을 준다. 한 세계 묶음 안에서 종류(event_kinds)가 안 겹치고, 다른 카드 · 다른 세계가 덜 쓴 사건부터. 사건 컷은 넓은 구도(frames — 안 적으면 environmental · full_body · three_quarter, 공용 모듈 EVENT_FRAMES)에서만, 조건은 순간(moments)과 같다(needs · needs_any · not_has · places · eras · weather · times — 지금 기계 사건은 eras 로 지금 현실 · 현장만, 떨어지고 흘러야 사는 사건은 무중력 zero_g 빼기). 상황 노출 · 게임 코스프레 · 놀이터 · 동물 돌봄 · 그 원소의 물건 컷엔 안 준다. 지시문은 자세 · 받침 · 손 · 소품 · 다리 · 시선 줄 대신 EVENT · ACTION · 사건 시선 줄 — 몸은 사건이 정한다(계획의 몸 칸은 묶음 규칙 · 쓴 수 셈용으로 남는다). world 는 주변이 그 사건에 반응하는 모습(ONE MAIN FIGURE 줄에 붙는다). exprs 는 그 컷의 표정 후보. types — 그 나라 갈래(data/element-design.json elements[].category: alkali · alkaline_earth · transition · post_transition · lanthanide · actinide · metalloid · nonmetal · noble_gas · halogen) 캐릭터에게만, 그 갈래의 물성에서 나온 일이 주변 사물 · 빛 · 물에서 보인다(옷 · 몸 노출 없음). 한 세계 묶음에 두 장까지, 첫 장만 조금 먼저. · 2026-11-29 확장(사용자 「일상컷 쪽에는 어떤걸 더 추가하는게 좋을까? … 사건을 추가했더니 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아」 → 「1~5 다 해줘」): 종류 여섯(설렘 · 로맨스 romance · 장난 · 몰래 prank · 요리 · 손재주 실패 craft_fail · 고장 · 길 잃음 breakdown · 계절 행사 seasonal — 종교 의식 없이 · 일하다 생긴 일 work_moment — 일터 k_work 만), 공통 사건 52(옛 종류 20 · 새 종류 32 — 네 공방 같은 글, 한 장면에서 보이는 순간 · 둘째 사람은 손 · 어깨만 · 오늘의 기계 없이), 그림으로 안 읽히던 사건 다듬기(소리 · 화면 밖 원인 — 탄 토스트 연기 · 문 두드리는 손 · 무대 옆 손짓 · 창밖 등불 …), 옷 특징 조건 outfit(그 특징이 다 있어야 — 돌 틈에 낀 굽 = heels) · not_outfit(하나도 없어야 — 전력 질주 · 다이빙 · 정상에 하이힐 X, 공용 모듈 eventOutfitOk). 빈도 — 계획 장면 사건은 일곱 장 묶음 2 ~ 3장 · 열 장 묶음 2 ~ 4장(일곱 장당 3장 안팎), 자유 설계 칸의 사건 종류 둘은 따로, 한 묶음 안 종류(사건 + 사건 종류)는 안 겹친다",
  "event_kinds": [
   {
    "key": "weather",
@@ -29065,6 +29798,36 @@
    "key": "stillness",
    "ko": "뜻밖의 고요",
    "en": "an odd, quiet aftermath — stranded, left behind, or alone where there is usually a crowd"
+  },
+  {
+   "key": "romance",
+   "ko": "설렘 · 로맨스",
+   "en": "a small romantic flutter — a note, a shared umbrella, a hand almost touching — told through her reaction, the other person barely in frame"
+  },
+  {
+   "key": "prank",
+   "ko": "장난 · 몰래",
+   "en": "a playful prank or a sneaky moment — sneaking a bite, hiding, a trick about to land"
+  },
+  {
+   "key": "craft_fail",
+   "ko": "요리 · 손재주 실패",
+   "en": "a cooking or handicraft attempt going comically wrong at this very instant"
+  },
+  {
+   "key": "breakdown",
+   "ko": "고장 · 길 잃음",
+   "en": "something has just broken down or she has lost her way — a snapped key, a slipped chain, a dead end"
+  },
+  {
+   "key": "seasonal",
+   "ko": "계절 행사",
+   "en": "a seasonal festivity of the year — blossom viewing, harvest day, a first-snow fair, summer night stalls (not a religious rite)"
+  },
+  {
+   "key": "work_moment",
+   "ko": "일하다 생긴 일",
+   "en": "a moment that has just happened in the middle of her work or role"
   }
  ],
  "events": [
@@ -29151,6 +29914,9 @@
     "overcast",
     "dawn",
     "dusk"
+   ],
+   "not_has": [
+    "indoor"
    ]
   },
   {
@@ -29266,6 +30032,21 @@
    "eras": [
     "now",
     "site"
+   ],
+   "times": [
+    "",
+    "morning",
+    "noon",
+    "golden",
+    "forenoon",
+    "overcast",
+    "dawn",
+    "day_indoor"
+   ],
+   "weather": [
+    "",
+    "summer",
+    "spring"
    ]
   },
   {
@@ -29330,6 +30111,16 @@
     "k_street",
     "k_public",
     "k_water"
+   ],
+   "times": [
+    "",
+    "morning",
+    "noon",
+    "golden",
+    "forenoon",
+    "overcast",
+    "dawn",
+    "day_indoor"
    ]
   },
   {
@@ -29560,6 +30351,9 @@
    ],
    "needs_any": [
     "run_path"
+   ],
+   "not_outfit": [
+    "heels"
    ]
   },
   {
@@ -29601,6 +30395,9 @@
    ],
    "not_has": [
     "aboard"
+   ],
+   "outfit": [
+    "swimsuit"
    ]
   },
   {
@@ -29615,6 +30412,9 @@
    "places": [
     "@sports",
     "@stadium"
+   ],
+   "not_outfit": [
+    "heels"
    ]
   },
   {
@@ -29651,6 +30451,9 @@
     "nation_harbor",
     "nation_bridge",
     "travel_ferry"
+   ],
+   "not_outfit": [
+    "heels"
    ]
   },
   {
@@ -29668,6 +30471,9 @@
    ],
    "needs_any": [
     "k_nature"
+   ],
+   "not_outfit": [
+    "heels"
    ]
   },
   {
@@ -29754,7 +30560,7 @@
    "key": "window_rush",
    "kind": "discovery",
    "ko": "창밖의 무언가를 보러 달려간 순간",
-   "en": "something extraordinary is passing outside — she has rushed to the window and pressed both palms to the glass, her breath fogging it as she stares out",
+   "en": "a sky full of drifting lanterns is passing right outside — she has rushed to the window and pressed both palms to the glass, her breath fogging it, the lantern light glowing on her face",
    "exprs": [
     "surprised",
     "curious"
@@ -29778,6 +30584,9 @@
    "needs_any": [
     "k_street",
     "stairs"
+   ],
+   "not_outfit": [
+    "heels"
    ]
   },
   {
@@ -29796,6 +30605,9 @@
     "tram_stop",
     "travel_airport",
     "travel_ferry"
+   ],
+   "not_outfit": [
+    "heels"
    ]
   },
   {
@@ -29831,6 +30643,9 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "not_outfit": [
+    "heels"
    ]
   },
   {
@@ -29922,7 +30737,7 @@
    "key": "missed_stop",
    "kind": "stillness",
    "ko": "내릴 역을 지나친 순간",
-   "en": "she has slept past her stop — she has just jolted awake in the nearly empty carriage, half risen from her seat, staring out at an unfamiliar station sliding by",
+   "en": "she has slept past her stop — she has just jolted awake in the nearly empty carriage, half risen from her seat with her bag clutched to her, staring wide-eyed out of the window at an unfamiliar station sliding by",
    "exprs": [
     "surprised",
     "flustered",
@@ -30010,6 +30825,14 @@
    ],
    "needs": [
     "sky"
+   ],
+   "times": [
+    "",
+    "morning",
+    "noon",
+    "golden",
+    "forenoon",
+    "overcast"
    ]
   },
   {
@@ -30146,7 +30969,7 @@
    "key": "float_pop",
    "kind": "mishap",
    "ko": "불다가 펑 터진 튜브",
-   "en": "the inflatable float she was blowing up has just burst with a bang — scraps of plastic are flying and she is jerking back, cheeks still puffed",
+   "en": "the inflatable float she was blowing up has just burst — limp scraps of it are flying apart in front of her face and she is jerking back, cheeks still puffed out",
    "exprs": [
     "surprised",
     "flustered",
@@ -30159,8 +30982,8 @@
   {
    "key": "burnt_toast",
    "kind": "mishap",
-   "ko": "탄 토스트에 울린 화재경보",
-   "en": "the smoke alarm has just gone off over burnt toast — she is on tiptoe fanning the smoke away from it with a tea towel",
+   "ko": "새카맣게 탄 토스트 연기 쫓기",
+   "en": "the toast has just burnt black — a thick column of grey smoke is rising from it and she is on tiptoe fanning it away with a tea towel, the charred slice held out at arm's length in her other hand",
    "exprs": [
     "flustered",
     "laughing",
@@ -30187,8 +31010,8 @@
   {
    "key": "doorbell_rush",
    "kind": "rush",
-   "ko": "울린 초인종에 가운 걸치며 뛰기",
-   "en": "the doorbell has just rung — she is hurrying across the room, pulling a robe on over one arm as she goes",
+   "ko": "문 두드리는 손에 서둘러 가운 걸치기",
+   "en": "a hand is knocking at the half-open door — she is hurrying across the room toward it, pulling a robe on over one arm as she goes",
    "exprs": [
     "flustered",
     "surprised"
@@ -30306,6 +31129,10 @@
    "needs": [
     "indoor",
     "window"
+   ],
+   "weather": [
+    "",
+    "rain"
    ]
   },
   {
@@ -30417,7 +31244,7 @@
    "key": "cue_dash",
    "kind": "rush",
    "ko": "큐 사인에 무대로 뛰기",
-   "en": "her cue has just been called — she is running for the stage, fastening the last buckle of her costume as she goes",
+   "en": "a stage hand at the wings is waving her on — she is running for the stage, fastening the last buckle of her costume as she goes",
    "exprs": [
     "determined",
     "flustered"
@@ -30479,11 +31306,11 @@
    "key": "costume_contest",
    "kind": "challenge",
    "ko": "콘테스트 무대에 막 올라선 순간",
-   "en": "her name has just been called for the costume contest — she is stepping out into the lights mid-stride, the crowd turning toward her",
+   "en": "it is her turn in the costume contest — she is striding out onto the lit runway, one hand raised to the crowd, an entry number pinned at her hip",
    "exprs": [
-    "determined",
-    "surprised",
-    "proud"
+    "proud",
+    "confident",
+    "flustered"
    ],
    "ofams": [
     "roleplay"
@@ -31208,10 +32035,1009 @@
     "k_street",
     "k_private"
    ]
+  },
+  {
+   "key": "fog_swallow",
+   "kind": "weather",
+   "ko": "밀려든 안개 속에 멈춰 서기",
+   "en": "a bank of fog has just rolled in and swallowed everything beyond a few steps — she has stopped with one hand stretched out into the white, only the nearest lamp and railing still sharp beside her",
+   "exprs": [
+    "curious",
+    "surprised",
+    "calm"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "fog"
+   ]
+  },
+  {
+   "key": "heat_wave",
+   "kind": "weather",
+   "ko": "푹푹 찌는 더위에 부채질",
+   "en": "the midday heat has just hit full force — she is fanning her face hard with one hand and pressing a cold, dripping cup to her neck with the other, the air shimmering over the ground behind her",
+   "exprs": [
+    "exhausted",
+    "mildly_annoyed",
+    "laughing"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "summer"
+   ],
+   "times": [
+    "",
+    "morning",
+    "noon",
+    "golden",
+    "forenoon",
+    "overcast"
+   ]
+  },
+  {
+   "key": "ice_slip",
+   "kind": "weather",
+   "ko": "빙판에서 미끄러질 뻔한 순간",
+   "en": "one foot has just shot out from under her on the icy ground — she is windmilling both arms mid-slip, one knee bent, snow swirling around her",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing_open"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public",
+    "k_nature"
+   ],
+   "weather": [
+    "",
+    "snow",
+    "night_snow"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "filling_squirt",
+   "kind": "mishap",
+   "ko": "베어 문 만두 속이 튀어나온 순간",
+   "en": "she has just bitten into an overstuffed bun and the filling has squirted out the other side — she is frozen mid-bite, leaning forward over her cupped free hand",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing"
+   ],
+   "needs_any": [
+    "table",
+    "k_street",
+    "k_public"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "wet_paint",
+   "kind": "mishap",
+   "ko": "막 칠한 의자에 앉아 버린 순간",
+   "en": "she has just sat down on a freshly painted bench — she is half rising, twisting round to see the wet stripes of paint across the back of her clothes, the little warning card on the bench beside her",
+   "exprs": [
+    "flustered",
+    "mildly_annoyed",
+    "surprised"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "chair",
+    "edge"
+   ],
+   "not_has": [
+    "aboard"
+   ]
+  },
+  {
+   "key": "mop_skid",
+   "kind": "mishap",
+   "ko": "막 닦은 바닥에서 미끄러지기",
+   "en": "she has just stepped onto the freshly mopped floor and both feet are skidding out from under her — she is grabbing the doorframe with one hand, the other arm flung out, the mop bucket wobbling beside her",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing_open"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "doorway",
+    "wall"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "reunion_run",
+   "kind": "encounter",
+   "ko": "오랜만에 만난 친구에게 달려가기",
+   "en": "she has just spotted a friend she has not seen in years — she is running toward them with her arms already opening, the friend only a blurred shoulder at the edge of the frame",
+   "exprs": [
+    "laughing_open",
+    "laughing",
+    "surprised"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street",
+    "k_nature"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "magic_trick",
+   "kind": "encounter",
+   "ko": "거리 마술사가 귀 뒤에서 꺼낸 꽃",
+   "en": "a street magician has just pulled a paper flower from behind her ear — she is touching the spot in surprise while the flower is held up in front of her, only the performer's gloved hand in the frame",
+   "world": "a small ring of onlookers claps",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "amused"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "giant_bubble",
+   "kind": "festival",
+   "ko": "거대한 비눗방울 속에 갇힌 순간",
+   "en": "a street performer's giant bubble has just closed around her — she is standing very still inside its shimmering rainbow skin, one fingertip about to touch it",
+   "world": "a small crowd of onlookers watches from a distance",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "curious"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street",
+    "k_nature"
+   ],
+   "not_has": [
+    "k_kids"
+   ]
+  },
+  {
+   "key": "drum_march",
+   "kind": "festival",
+   "ko": "북 행렬에 휩쓸려 같이 행진하기",
+   "en": "a procession of drummers has just swept past and she has been caught up marching at the front, swinging her arms in time, a ribbon someone pressed into her hand streaming behind her",
+   "world": "drummers and banners fill the street behind her",
+   "exprs": [
+    "laughing",
+    "playful",
+    "laughing_open"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "block_tower",
+   "kind": "challenge",
+   "ko": "흔들리는 블록 탑의 마지막 한 수",
+   "en": "the tall tower of wooden blocks is wobbling after her last move — she is frozen with one hand just pulled back, holding her breath, eyes locked on the top block",
+   "exprs": [
+    "focused",
+    "determined",
+    "flustered"
+   ],
+   "needs_any": [
+    "table"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "arm_wrestle",
+   "kind": "challenge",
+   "ko": "팔씨름 결정적 순간",
+   "en": "she is at the deciding instant of an arm-wrestle across a table — teeth gritted, her free hand gripping the edge, the opponent's forearm (only the forearm in frame) bending back under hers",
+   "world": "onlookers lean in around the table",
+   "exprs": [
+    "determined",
+    "focused",
+    "laughing"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "ivy_door",
+   "kind": "discovery",
+   "ko": "덩굴 뒤에 숨은 문 발견",
+   "en": "she has just pushed aside a curtain of ivy and found a small hidden door in the wall — one arm still holding the leaves back, she is peering through the gap at the light beyond",
+   "exprs": [
+    "curious",
+    "surprised",
+    "soft_smile"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_street",
+    "k_private"
+   ]
+  },
+  {
+   "key": "drawer_keepsake",
+   "kind": "discovery",
+   "ko": "서랍 속 오래된 쪽지와 말린 꽃",
+   "en": "she has just pulled open an old drawer and found a folded note with a pressed flower inside — she is unfolding it carefully in both hands, a dried petal slipping onto her lap",
+   "exprs": [
+    "nostalgic",
+    "surprised",
+    "soft_smile"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "k_private",
+    "worktable",
+    "table"
+   ]
+  },
+  {
+   "key": "gate_squeeze",
+   "kind": "rush",
+   "ko": "닫히는 문 틈으로 빠져나가기",
+   "en": "the big gate is swinging shut — she is squeezing through the last gap sideways, her bag clutched tight to her chest, one foot still behind the line",
+   "exprs": [
+    "determined",
+    "flustered",
+    "laughing"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street",
+    "doorway"
+   ]
+  },
+  {
+   "key": "laundry_rush",
+   "kind": "rush",
+   "ko": "비 오기 전에 빨래 걷기",
+   "en": "dark rain clouds are rolling in and she is racing to pull the laundry off the line, an armful of billowing sheets swallowing her shoulders, the first drops starting to fall",
+   "exprs": [
+    "determined",
+    "flustered",
+    "laughing"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_private",
+    "k_nature"
+   ],
+   "weather": [
+    "",
+    "rain"
+   ]
+  },
+  {
+   "key": "surprise_party",
+   "kind": "celebration",
+   "ko": "깜짝 파티에 문 앞에서 얼어붙기",
+   "en": "the lights have just come on for her surprise party — she is frozen in the doorway with both hands over her mouth, paper garlands and streamers everywhere in front of her",
+   "world": "friends spring out from behind the furniture, half out of frame",
+   "exprs": [
+    "surprised",
+    "laughing_open",
+    "flustered"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "doorway",
+    "k_private",
+    "k_public"
+   ]
+  },
+  {
+   "key": "cap_toss",
+   "kind": "celebration",
+   "ko": "하늘로 모자 던지기",
+   "en": "she has just flung her hat high into the air in celebration — head thrown back, both arms still up, the hat spinning against the open sky",
+   "world": "others toss theirs up too",
+   "exprs": [
+    "laughing_open",
+    "laughing",
+    "proud"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_nature",
+    "k_street"
+   ]
+  },
+  {
+   "key": "book_doze",
+   "kind": "stillness",
+   "ko": "책 위에 엎드려 잠든 순간",
+   "en": "she has fallen asleep over her open book — her cheek resting on the pages, one hand still holding her place, the lamp beside her still lit",
+   "exprs": [
+    "sleepy",
+    "calm"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "table",
+    "worktable"
+   ]
+  },
+  {
+   "key": "first_footprints",
+   "kind": "stillness",
+   "ko": "아무도 없는 새벽 바닷가의 첫 발자국",
+   "en": "she has the whole shore to herself at first light — standing at the waterline with her shoes dangling from one hand, a single line of her own footprints behind her in the wet sand",
+   "exprs": [
+    "calm",
+    "soft_smile",
+    "wistful"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "needs_any": [
+    "k_water"
+   ],
+   "times": [
+    "",
+    "dawn",
+    "morning"
+   ]
+  },
+  {
+   "key": "umbrella_share",
+   "kind": "romance",
+   "ko": "갑자기 씌워진 우산",
+   "en": "a sudden shower — someone has just tilted their umbrella over her head; she is looking up at its canopy with pink cheeks, only the other person's arm and shoulder at the edge of the frame",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "soft_smile"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "rain"
+   ]
+  },
+  {
+   "key": "hand_almost",
+   "kind": "romance",
+   "ko": "같은 책에 닿을 뻔한 손",
+   "en": "her hand and someone else's have just reached for the same book on the shelf and stopped a finger's width apart — she is looking at the two hands, not up, her other hand at her collar",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "soft_smile"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "shelf_high"
+   ]
+  },
+  {
+   "key": "secret_letter",
+   "kind": "romance",
+   "ko": "몰래 놓인 편지",
+   "en": "she has just found a sealed letter tied with a ribbon tucked among her things — she is holding it flat against her chest with both hands, eyes squeezed shut, biting back a smile",
+   "exprs": [
+    "flustered",
+    "soft_smile",
+    "surprised"
+   ],
+   "needs_any": [
+    "k_private",
+    "table",
+    "worktable"
+   ]
+  },
+  {
+   "key": "flower_offer",
+   "kind": "romance",
+   "ko": "내밀어진 꽃 한 송이",
+   "en": "a single flower is being held out to her from just outside the frame — she has stopped mid-step, one hand rising to take it, the other covering her smile",
+   "exprs": [
+    "flustered",
+    "soft_smile",
+    "surprised"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street",
+    "k_nature",
+    "k_private"
+   ]
+  },
+  {
+   "key": "jacket_drape",
+   "kind": "romance",
+   "ko": "어깨에 걸쳐진 겉옷",
+   "en": "someone has just draped their jacket over her shoulders against the evening chill — she is pulling it closed at the collar with both hands and glancing sideways, only their hand leaving the frame",
+   "exprs": [
+    "flustered",
+    "soft_smile",
+    "gentle"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "times": [
+    "",
+    "night",
+    "dusk",
+    "neon",
+    "lamplight"
+   ]
+  },
+  {
+   "key": "note_slide",
+   "kind": "romance",
+   "ko": "테이블 위로 밀려온 쪽지",
+   "en": "a folded paper note has just been slid across the table to her — she is pinning it under one fingertip and peeking at it while pretending not to look",
+   "exprs": [
+    "mischievous",
+    "flustered",
+    "curious"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "sneak_bite",
+   "kind": "prank",
+   "ko": "몰래 한입 훔쳐 먹기",
+   "en": "she is sneaking a bite of the dessert left on the counter — caught mid-bite with one finger to her lips, glancing back over her shoulder",
+   "exprs": [
+    "mischievous",
+    "playful",
+    "flustered"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "table",
+    "worktable",
+    "rail_waist"
+   ]
+  },
+  {
+   "key": "hide_peek",
+   "kind": "prank",
+   "ko": "기둥 뒤에 숨어 몰래 엿보기",
+   "en": "she is hiding flat against a pillar, peeking round its edge with one eye and pressing a hand over her mouth to keep from laughing",
+   "exprs": [
+    "mischievous",
+    "playful",
+    "laughing"
+   ],
+   "needs_any": [
+    "wall",
+    "doorway"
+   ]
+  },
+  {
+   "key": "bucket_ambush",
+   "kind": "prank",
+   "ko": "물바가지 들고 매복",
+   "en": "she is crouched behind a hedge with a brimming pail of water, poised to spring the ambush, grinning at someone just out of frame",
+   "exprs": [
+    "mischievous",
+    "playful",
+    "laughing"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_private"
+   ],
+   "weather": [
+    "",
+    "summer"
+   ]
+  },
+  {
+   "key": "tiptoe_sneak",
+   "kind": "prank",
+   "ko": "신발 들고 살금살금",
+   "en": "she is tiptoeing past on the very tips of her toes, shoes dangling from one hand, the other arm out for balance, holding her breath so as not to be noticed",
+   "exprs": [
+    "mischievous",
+    "flustered",
+    "playful"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "k_private",
+    "stairs",
+    "doorway"
+   ]
+  },
+  {
+   "key": "snowball_ambush",
+   "kind": "prank",
+   "ko": "눈덩이 들고 숨어 노리기",
+   "en": "she has just packed a snowball and is half hidden behind a snowbank, arm cocked back, eyes fixed on a target just out of frame",
+   "exprs": [
+    "mischievous",
+    "determined",
+    "playful"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "snow",
+    "night_snow"
+   ]
+  },
+  {
+   "key": "pancake_flip",
+   "kind": "craft_fail",
+   "ko": "너무 높이 뒤집은 팬케이크",
+   "en": "she has just flipped the pancake far too high — it is sailing up over her head while she leans back with the empty pan raised to catch it",
+   "exprs": [
+    "surprised",
+    "laughing_open",
+    "determined"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "worktable"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "yarn_tangle",
+   "kind": "craft_fail",
+   "ko": "실타래에 엉켜 버린 뜨개질",
+   "en": "her knitting has just come apart into a huge tangle — loops of yarn around her wrists and knees, a needle sticking out, as she hunts for the loose end",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "mildly_annoyed"
+   ],
+   "needs_any": [
+    "chair",
+    "floor",
+    "lie"
+   ]
+  },
+  {
+   "key": "cake_lean",
+   "kind": "craft_fail",
+   "ko": "기울어 무너지는 케이크",
+   "en": "the tall layer cake she has just finished is leaning and sliding apart — she is bracing both palms against its sides to hold it up, frosting on her fingers",
+   "exprs": [
+    "flustered",
+    "determined",
+    "laughing"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "worktable",
+    "table"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "pot_boilover",
+   "kind": "craft_fail",
+   "ko": "넘쳐 버린 냄비",
+   "en": "the pot has just boiled over — foam is pouring down its sides and she is lifting the lid away at arm's length, leaning back from the burst of steam",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "worktable"
+   ]
+  },
+  {
+   "key": "paint_smear",
+   "kind": "craft_fail",
+   "ko": "얼굴에 튄 물감",
+   "en": "her brush has just flicked a bright streak of paint across the canvas and her own cheek — she is frozen mid-stroke, cross-eyed at the smear on her nose",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "flustered"
+   ],
+   "needs_any": [
+    "worktable",
+    "table",
+    "k_private",
+    "k_nature"
+   ]
+  },
+  {
+   "key": "map_fork",
+   "kind": "breakdown",
+   "ko": "갈림길에서 지도 돌려 보기",
+   "en": "she has stopped at a fork in the path with a big unfolded map turned sideways in both hands, looking from one blank signpost to the other",
+   "exprs": [
+    "curious",
+    "pensive",
+    "mildly_annoyed"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_nature"
+   ]
+  },
+  {
+   "key": "key_snap",
+   "kind": "breakdown",
+   "ko": "자물쇠에 부러진 열쇠",
+   "en": "the key has just snapped off in the lock — she is staring at the half key between her fingers, the other half still stuck in the door in front of her",
+   "exprs": [
+    "surprised",
+    "mildly_annoyed",
+    "flustered"
+   ],
+   "needs_any": [
+    "doorway"
+   ]
+  },
+  {
+   "key": "heel_stuck",
+   "kind": "breakdown",
+   "ko": "돌 틈에 낀 구두 굽",
+   "en": "her heel has just jammed in a gap between the cobblestones — she is tugging her foot free with one hand braced on the wall beside her, the shoe tilted at an angle",
+   "exprs": [
+    "flustered",
+    "mildly_annoyed",
+    "laughing"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street"
+   ],
+   "outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "chain_off",
+   "kind": "breakdown",
+   "ko": "벗겨진 자전거 체인",
+   "en": "the chain of her bicycle has just slipped off — she is crouched beside the bike with grease on her fingertips, threading it back onto the gear",
+   "exprs": [
+    "focused",
+    "mildly_annoyed",
+    "determined"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_nature"
+   ],
+   "not_has": [
+    "aboard"
+   ]
+  },
+  {
+   "key": "dead_end",
+   "kind": "breakdown",
+   "ko": "막다른 골목에 다다르기",
+   "en": "she has walked straight into a dead end — standing at the blank wall at the end of a narrow alley, turning back with a crumpled map in one hand",
+   "exprs": [
+    "mildly_annoyed",
+    "pensive",
+    "laughing"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street"
+   ]
+  },
+  {
+   "key": "blossom_branch",
+   "kind": "seasonal",
+   "ko": "벚꽃 가지 당겨 향 맡기",
+   "en": "at a blossom-viewing picnic she is reaching up to draw a low branch of cherry blossom toward her face, eyes closed, petals drifting onto her shoulders",
+   "exprs": [
+    "soft_smile",
+    "calm",
+    "gentle"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_public"
+   ],
+   "weather": [
+    "",
+    "spring"
+   ]
+  },
+  {
+   "key": "harvest_basket",
+   "kind": "seasonal",
+   "ko": "추수 축제 바구니 올리기",
+   "en": "it is harvest day — she is heaving a huge overflowing basket of apples and squash up onto the display table, straining and laughing at its weight",
+   "exprs": [
+    "laughing",
+    "determined",
+    "proud"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_public",
+    "table"
+   ],
+   "weather": [
+    "",
+    "autumn"
+   ]
+  },
+  {
+   "key": "snow_fair",
+   "kind": "seasonal",
+   "ko": "첫눈 장터에서 김 오르는 잔",
+   "en": "at the first-snow fair she is holding a steaming cup in both hands close to her face, snowflakes catching in her hair, a lantern-lit stall glowing behind her",
+   "exprs": [
+    "soft_smile",
+    "calm",
+    "nostalgic"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ],
+   "weather": [
+    "",
+    "snow",
+    "night_snow"
+   ]
+  },
+  {
+   "key": "goldfish_scoop",
+   "kind": "seasonal",
+   "ko": "여름밤 금붕어 뜨기",
+   "en": "at a summer night stall she is leaning over a shallow tub with a paper scoop that is just tearing as a goldfish darts away from it",
+   "exprs": [
+    "focused",
+    "laughing",
+    "determined"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ],
+   "weather": [
+    "",
+    "summer"
+   ],
+   "times": [
+    "",
+    "night",
+    "dusk",
+    "neon",
+    "lamplight"
+   ]
+  },
+  {
+   "key": "leaf_jump",
+   "kind": "seasonal",
+   "ko": "낙엽 더미로 뛰어들기",
+   "en": "she has just jumped into a big raked pile of autumn leaves — caught mid-landing with the leaves bursting up around her arms",
+   "exprs": [
+    "laughing_open",
+    "playful",
+    "laughing"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_public",
+    "k_private"
+   ],
+   "weather": [
+    "",
+    "autumn"
+   ]
+  },
+  {
+   "key": "kite_tug",
+   "kind": "seasonal",
+   "ko": "바람 탄 연에 끌려가기",
+   "en": "at the kite festival her kite has just caught a strong wind and is tugging her forward — both hands on the line, heels digging in, hair blown back",
+   "world": "other kites fill the sky above",
+   "exprs": [
+    "laughing",
+    "determined",
+    "surprised"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_public",
+    "k_water"
+   ]
+  },
+  {
+   "key": "first_customer",
+   "kind": "work_moment",
+   "ko": "오늘의 첫 손님",
+   "en": "her first customer of the day has just walked up — she is straightening up behind the counter with a bright, slightly nervous smile, smoothing her front, the customer only a shoulder at the frame edge",
+   "exprs": [
+    "soft_smile",
+    "flustered",
+    "proud"
+   ],
+   "needs_any": [
+    "k_work"
+   ]
+  },
+  {
+   "key": "stack_peek",
+   "kind": "work_moment",
+   "ko": "머리보다 높이 쌓은 짐 옆으로 내다보기",
+   "en": "she is carrying a teetering stack of boxes taller than her head, leaning to peek round its side to see where she is going",
+   "exprs": [
+    "determined",
+    "flustered",
+    "focused"
+   ],
+   "needs_any": [
+    "k_work"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "late_work",
+   "kind": "work_moment",
+   "ko": "서류 더미에 묻힌 야근",
+   "en": "she is slumped over a desk buried under stacks of papers, chin in one hand and the other still writing, the window behind her dark",
+   "exprs": [
+    "exhausted",
+    "determined",
+    "sleepy"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "k_work"
+   ],
+   "times": [
+    "",
+    "night",
+    "dusk",
+    "neon",
+    "lamplight"
+   ]
+  },
+  {
+   "key": "work_praise",
+   "kind": "work_moment",
+   "ko": "칭찬받은 완성품",
+   "en": "her work has just been praised — she is holding up the finished piece in both hands and beaming, while a hand from outside the frame gives her a thumbs-up",
+   "exprs": [
+    "proud",
+    "laughing",
+    "soft_smile"
+   ],
+   "needs_any": [
+    "k_work"
+   ]
+  },
+  {
+   "key": "break_doze",
+   "kind": "work_moment",
+   "ko": "쉬는 시간에 깜빡 졸기",
+   "en": "on her break she has dozed off sitting on an upturned crate in the back, head tipped against the wall, a half-eaten snack still in her hand",
+   "exprs": [
+    "sleepy",
+    "calm",
+    "exhausted"
+   ],
+   "needs_any": [
+    "k_work"
+   ]
   }
  ],
  "event_prop_skip": "^(the|her)\\s|—|\\(|,\\s*no\\b|\\bin front of her\\b|\\bon a tripod\\b|\\bprototype\\b|\\bgaming PC\\b|\\bcontrol panel\\b",
- "note_event_templates": "사건 틀(event_templates, 2026-11-29 포켓몬공방에서 옮김) — 틀 하나에 소품 표(props)의 소품을 끼워 사건을 만든다(공용 모듈 eventRowOf). 사건 열쇠는 「<틀>.<소품>」(예: slip_catch.cup). {prop} = 소품 한국어 이름(ko), {her} = 「her <소품 영어 이름 — a · an · the 를 뗀 것>」, {her_gift} = 소품 영어 이름 그대로(a cup). 그 장소 · 시대에 있는 소품만(props.places · eras — 휴대폰은 지금 현실만), rx 가 있으면 소품 영어 이름이 그 꼴인 것만, not_rx 면 그 꼴은 빼고, event_prop_skip 꼴(손에 쥐는 물건이 아닌 것 — 「the …」 · 「her …」(그 원소의 물건) · 긴 설명 · 괄호 · 「, no …」)은 모든 틀에서 뺀다. 조건은 사건과 같다. ofams(사건 표) — 그 의상 계열 컷에만(필수 노출 갈래 수영복 · 란제리풍 · 역할극에 어울리는 사건, 노출을 일으키는 사건은 넣지 않는다).",
+ "note_event_templates": "사건 틀(event_templates, 2026-11-29 포켓몬공방에서 옮김) — 틀 하나에 소품 표(props)의 소품을 끼워 사건을 만든다(공용 모듈 eventRowOf). 사건 열쇠는 「<틀>.<소품>」(예: slip_catch.cup). {prop} = 소품 한국어 이름(ko), {her} = 「her <소품 영어 이름 — a · an · the 를 뗀 것>」, {her_gift} = 소품 영어 이름 그대로(a cup). 그 장소 · 시대에 있는 소품만(props.places · eras — 휴대폰은 지금 현실만), rx 가 있으면 소품 영어 이름이 그 꼴인 것만, not_rx 면 그 꼴은 빼고, event_prop_skip 꼴(손에 쥐는 물건이 아닌 것 — 「the …」 · 「her …」(그 원소의 물건) · 긴 설명 · 괄호 · 「, no …」)은 모든 틀에서 뺀다. 조건은 사건과 같다. ofams(사건 표) — 그 의상 계열 컷에만(필수 노출 갈래 수영복 · 란제리풍 · 역할극에 어울리는 사건, 노출을 일으키는 사건은 넣지 않는다). · 2026-11-29 확장: 틀 열둘 → 스물(얼굴 숨기기 · 몰래 맛보기 · 부서짐 · 손재주 실패 · 수줍게 건네기 · 계절 선물 포장 · 일하다 보여 주기 · 갑자기 안 됨), 옛 틀 조이기 — 높이 걸린 것은 걸릴 만한 가벼운 것만(rx), 질주 · 되찾기엔 쏟아지는 것 · 무거운 것 없이(not_rx)",
  "event_templates": [
   {
    "key": "slip_catch",
@@ -31323,7 +33149,8 @@
    ],
    "not_has": [
     "zero_g"
-   ]
+   ],
+   "rx": "\\b(hat|cap|kite|ball|balloon|frisbee|scarf|ribbon|bag|book|shoe|paper|card|umbrella|toy|plush|towel|letter|map|ticket|flyer|sheet|fan|glove|mitten|sock|sweater|shirt|shuttlecock|badge|charm)\\b"
   },
   {
    "key": "bird_steal",
@@ -31378,7 +33205,8 @@
     "relieved",
     "laughing",
     "surprised"
-   ]
+   ],
+   "not_rx": "\\b(ice cream|cone|cocktail|cup|juice|noodles|batter|soup|tart|cake|snack|treat|berry|berries|fruit|popcorn|cotton candy|bowl|pitcher|jug)\\b"
   },
   {
    "key": "race_late",
@@ -31394,7 +33222,121 @@
     "k_street",
     "k_public",
     "stairs"
-   ]
+   ],
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice)\\b"
+  },
+  {
+   "key": "hide_behind",
+   "kind": "prank",
+   "ko": "{prop} 뒤에 얼굴 숨기기",
+   "en": "she is hiding her face behind {her}, peeking over the top of it with laughing eyes as if no one can see her",
+   "exprs": [
+    "mischievous",
+    "playful",
+    "flustered"
+   ],
+   "rx": "\\b(book|fan|menu|notebook|map|sketchbook|bouquet|hat|umbrella|parasol|mask|letter|sheet|card|paper|towel|scarf|flyer|programme|program|leaflet|sign|board|tray|album|newspaper|magazine)\\b"
+  },
+  {
+   "key": "sneak_taste",
+   "kind": "prank",
+   "ko": "몰래 맛보는 {prop}",
+   "en": "she is sneaking a taste of {her} when no one is looking — caught mid-bite, eyes darting sideways",
+   "exprs": [
+    "mischievous",
+    "playful",
+    "flustered"
+   ],
+   "rx": "\\b(bread|snack|sandwich|ice cream|cone|cookie|fruit|berries|berry|bun|crepe|hot dog|popcorn|donut|cake|skewer|taiyaki|pretzel|churro|chips|onigiri|dumpling|burger|pastry|candy|cotton candy|apple|tart|treat|dessert|pie|mochi|rice cake|sweet|peach|orange|grapes|biscuit|waffle|pancake)\\b"
+  },
+  {
+   "key": "broke_apart",
+   "kind": "breakdown",
+   "ko": "손에서 부서진 {prop}",
+   "en": "{her} has just come apart in her hands — she is holding up the two pieces, staring at them in dismay",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "mildly_annoyed"
+   ],
+   "not_rx": "\\b(ball|balloon|towel|blanket|scarf|fruit|berry|berries|bread|cake|letter|map|paper|sheet|card|coin|flower|bouquet|stems|ice cream|cone|treat|pouch|yarn|ribbon|cloth|sponge|feed|hat|cap|kite|socks?|tart|snack|juice|noodles|batter|soup|candy|cotton candy|popcorn)\\b"
+  },
+  {
+   "key": "craft_mess",
+   "kind": "craft_fail",
+   "ko": "엉망이 된 {prop} 솜씨",
+   "en": "her attempt with {her} has gone comically wrong — a mess is spreading across the table in front of her while she holds it up, half laughing",
+   "exprs": [
+    "laughing",
+    "flustered",
+    "mildly_annoyed"
+   ],
+   "needs_any": [
+    "table",
+    "worktable"
+   ],
+   "rx": "\\b(whisk|batter|food mold|yarn|embroidery hoop|sketchbook|brush|paint|scissors|glue|clay|ladle|pan|dough|icing|piping|needle|thread|nail polish|lipstick|screwdriver|watering can|teapot|sewing|knitting|calligraphy|ink)\\b"
+  },
+  {
+   "key": "shy_offer",
+   "kind": "romance",
+   "ko": "수줍게 건네는 {prop}",
+   "en": "she is holding out {her_gift} with both hands to someone just outside the frame, not quite meeting their eyes",
+   "exprs": [
+    "flustered",
+    "soft_smile",
+    "gentle"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_private",
+    "k_street",
+    "k_nature"
+   ],
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice|archery|racket|baseball bat|golf|hockey|spear|sword|staff|pole|umbrella|parasol|fishing rod|kite|surfboard|snowboard|skis?|skates|bow and|crossbow|lance|halberd|fan on a pole|banner|flag)\\b"
+  },
+  {
+   "key": "gift_wrap",
+   "kind": "seasonal",
+   "ko": "계절 선물로 포장하는 {prop}",
+   "en": "she is wrapping {her_gift} as a seasonal present — a ribbon held between her teeth, one finger pinning the knot",
+   "exprs": [
+    "focused",
+    "playful",
+    "soft_smile"
+   ],
+   "needs_any": [
+    "table",
+    "worktable"
+   ],
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice|archery|racket|baseball bat|golf|hockey|spear|sword|staff|pole|umbrella|parasol|fishing rod|kite|surfboard|snowboard|skis?|skates|bow and|crossbow|lance|halberd|fan on a pole|banner|flag)\\b"
+  },
+  {
+   "key": "work_show",
+   "kind": "work_moment",
+   "ko": "일하다 {prop} 보여 주며 설명하기",
+   "en": "in the middle of her work she is holding {her} up in one hand to show someone at the counter, explaining with her other hand",
+   "exprs": [
+    "focused",
+    "soft_smile",
+    "proud"
+   ],
+   "needs_any": [
+    "k_work"
+   ],
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice|archery|racket|baseball bat|golf|hockey|spear|sword|staff|pole|umbrella|parasol|fishing rod|kite|surfboard|snowboard|skis?|skates|bow and|crossbow|lance|halberd|fan on a pole|banner|flag)\\b"
+  },
+  {
+   "key": "stopped_working",
+   "kind": "breakdown",
+   "ko": "갑자기 안 되는 {prop} 흔들어 보기",
+   "en": "{her} has just stopped working — she is shaking it and holding it up to the light with a frown",
+   "exprs": [
+    "mildly_annoyed",
+    "curious",
+    "flustered"
+   ],
+   "rx": "\\b(compass|camera|lantern|lamp|flashlight|torch|watch|clock|radio|music box|phone|smartphone|console|controller|hair dryer|binoculars|monitor|tablet|lighter|sparkler|pen|fountain pen|wand)\\b"
   }
  ]
 }

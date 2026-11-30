@@ -52,7 +52,8 @@ module.exports = function make(root) {
   function ostyleKo(o) {
     if (!o || typeof o !== 'object') return '';
     const ax = (tree2.outfit_style || {}).axes || {};
-    return AXES.concat(Object.keys(o).filter(k => !AXES.includes(k))).map(a => o[a] && ko(by((ax[a] || {}).options, o[a]))).filter(Boolean).join(' · ');
+    /* 글이 빈 값(무늬 「민무늬」 — 2026-11-29)은 풀이에 안 적는다 — 거의 모든 컷이 민무늬라 */
+    return AXES.concat(Object.keys(o).filter(k => !AXES.includes(k))).map(a => { const x = o[a] && by((ax[a] || {}).options, o[a]); return x && x.en !== '' ? ko(x) : ''; }).filter(Boolean).join(' · ');
   }
   function eraKo(k) { if (!k) return ''; let e = null; try { e = T2 && C2.era(T2, k); } catch (x) { e = null; } return first(ko(e), ko(by(tree.eras, k))); }
 

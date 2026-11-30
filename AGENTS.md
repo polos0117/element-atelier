@@ -130,6 +130,7 @@ python3 tools/casual-tree-v2.py check   # 일상컷 트리 버전2 표 — 없�
 python3 tests/casual-tree-v2.py · node tests/casual-tree-v2.cjs   # 검사기·거르기 모듈이 규칙마다 거는지
 node tests/casual-plan.cjs              # 일상컷 묶음 계획기 — 카드 × 사는 세계 × 씨앗이 일곱 장(2026-11-11) · 자유 설계 칸 둘(옷 자유 · 갈래 자유) · 옛 여섯 장 + 일곱째 · 정해 둔 세 갈래(노출 · 나라 안 · 게임 코스프레 — 옛 묶음은 상황 노출) · 코스프레 고르기(1회차 assigned — 계획기가 캐릭터를 정한다 · 여자 무게 · 예약도 쓴 것 · 2회차 again · 재단 겹침 없음 · 다 찬 게임 빠짐 · 세 공방 기록 + 예약 · 옛 pick 칸 · --check · --recosplay) · 옷 색 · 데니어 · 상황 · 짧은 일상컷 · 묶음 규칙 · 네 시대 · 기록 꼴, 있는 컷 위에 모자란 만큼
 node tests/casual-events.cjs            # 일상컷 사건(2026-11-29 — 포켓몬공방에서) — 표(사건 · 종류 · 틀 · 나라 갈래 · 지금 기계는 나라 안 없음) · 계획기(장면 컷 사건 · 자유 설계 칸 종류 · 넓은 컷 · 종류 안 겹침 · 40 ~ 60 %) · check · --check · 지시문 세 판 · 사건 없는 컷은 그대로 · 도감 풀이
+node tests/casual-expand.cjs            # 일상컷 확장(2026-11-29 「1~5 다 해줘」 — 네 공방 같은 검사) — 사건 종류 15 · 공통 사건 52 · 틀 20 · 옷 특징 조건 · 새 갈래 여섯 · 얇은 갈래 +5 · 소재 +5 · 핏 +3 · 무늬 축 · 옷 색 열둘
 node tests/casual-shade.cjs             # 일상컷 옷 색 shade(2026-11-16) — 갈래 안 구체 색 · 덜 쓴 것 먼저 · 머리색 갈래 피함 · 묶음 안 겹침 없음 · 지시문에 such as 없음 · shade 없는 옛 장면은 카드 | 세계 | 번호로 결정적 · 쓴 수 읽기 · 지시문 묶음
 node tests/casual-index.cjs             # 일상컷 색인(2026-11-17) — 꼴 · 우리 값 한글 · 곁가지 기록 합치기 · 계획 파일의 필수 표시 · 코스프레 by(planner · gpt) · 캐릭터 한글 · 자유 설계 Outfit 줄 · 같으면 안 씀
 node tests/image-claim.cjs              # 이미지 작업 잠금 — bare 저장소로 잡기 · 겹침 · 몫 없음(원소) · push 경합 되돌림

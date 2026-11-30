@@ -26,7 +26,7 @@ const HAN = /[가-힣]/, row = k => C2.eventRowOf(T2, k);
   const places = C2.allPlaces(T2).map(p => p.key), groups = new Set(C2.allPlaces(T2).map(p => p.group)), feats = Object.keys(tree2.has);
   const exprs = Object.keys(tree2.expressions), weathers = [''].concat(tree2.weather.map(w => w.key)), times = [''].concat(TS.CASUAL.times.map(x => x.key));
   const frames = Object.keys(tree2.frames).filter(k => k !== 'note'), eras = tree.eras.map(e => e.key);
-  assert.equal(kinds.length, 9, '사건 종류 아홉(포켓몬공방과 같다)'); assert.equal(new Set(kinds).size, kinds.length, '종류 열쇠가 겹친다');
+  assert.equal(kinds.length, 15, '사건 종류 열다섯 — 아홉 + 2026-11-29 여섯(설렘 · 장난 · 손재주 실패 · 고장 · 계절 행사 · 일하다 생긴 일, 네 공방 같다)'); assert.equal(new Set(kinds).size, kinds.length, '종류 열쇠가 겹친다');
   assert.equal(new Set(EV.map(r => r.key)).size, EV.length, '사건 열쇠가 겹친다');
   for (const k of KD) assert(k.ko && HAN.test(k.ko) && k.en && !HAN.test(k.en), '종류 ' + k.key + ' 이름');
   for (const r of EV) {
@@ -210,13 +210,14 @@ assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWor
     assert(p.includes(TS.FREE_DESIGN.lines.join('\n') + '\n' + TS.FREE_DESIGN.event.replace('{kind}', kd.en) + '\n'), x.n + '번 자유 설계 칸의 사건 종류 주문\n' + p);
   } }
 /* 사건이 없는 컷은 그대로 — 사건 칸을 뗀 장면과 같은 글, 사건 전 조립기(BASE)와 글자 하나 다르지 않다(git 이 있을 때) */
-{ const BASE = '1fc74d0';
+{ const BASE = '1fc74d0', NEW_COLORS = ['metallic', 'neon', 'dusty', 'deep'];
   let OLD = null; try { OLD = load(LIBS.map(f => [f, /prompt-(spec|element)\.js$/.test(f) ? cp.execFileSync('git', ['-C', R, 'show', BASE + ':' + f], { stdio: ['ignore', 'pipe', 'ignore'] }).toString() : read(f)])); } catch (e) { OLD = null; }
   let n = 0;
   for (const key of ['na', 'he', 'u']) { const card = C.cardOf(key);
     for (const w of card.worlds) { card.world = w;
       for (const c of C.plan(card, SEVEN, [], { seed: 21 }).cuts) for (const [style, long] of [[SHORT, false], [LONG, true], [STRUCT, false]]) {
         const bare = { ...c }; delete bare.event; delete bare.evkind;
+        if (OLD) { if (bare.ostyle) { bare.ostyle = { ...bare.ostyle }; delete bare.ostyle.pattern; } if (NEW_COLORS.includes(bare.color)) { delete bare.color; delete bare.shade; } }   /* 무늬 · 새 색 묶음(2026-11-29)은 사건 전 조립기에 없다 — 빼고 견준다 */
         const now = build(W, key, w, bare, style, long);
         assert(!/^EVENT — |^ACTION: she is caught|her eyes are on whatever the event|Show it clearly|^Event \(required/m.test(now), key + ' ' + w + ' ' + c.n + '번 사건 없는 컷에 사건 줄');
         if (OLD) { assert.equal(now, build(OLD, key, w, bare, style, long), key + ' ' + w + ' ' + c.n + '번 ' + style + ' 사건 없는 컷은 사건 전과 같다'); n++; }

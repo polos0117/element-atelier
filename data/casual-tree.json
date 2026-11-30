@@ -26,7 +26,13 @@
     "drape",
     "resort",
     "workwear",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "office",
+    "outdoor",
+    "party",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -46,7 +52,13 @@
     "subculture",
     "costume",
     "dongtan",
-    "workwear"
+    "workwear",
+    "streetwear",
+    "office",
+    "outdoor",
+    "party",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -87,7 +99,9 @@
     "adventure",
     "drape",
     "resort",
-    "game_cosplay"
+    "game_cosplay",
+    "party",
+    "gothic"
    ]
   }
  ],
@@ -231,7 +245,9 @@
     "everyday",
     "evening",
     "dongtan",
-    "game_cosplay"
+    "game_cosplay",
+    "office",
+    "winter_knit"
    ]
   },
   {
@@ -259,7 +275,9 @@
    "outfits": [
     "homewear",
     "everyday",
-    "dongtan"
+    "dongtan",
+    "office",
+    "winter_knit"
    ]
   },
   {
@@ -277,7 +295,10 @@
     "active",
     "halloween",
     "dongtan",
-    "game_cosplay"
+    "game_cosplay",
+    "office",
+    "party",
+    "winter_knit"
    ]
   },
   {
@@ -292,7 +313,8 @@
     "homewear",
     "everyday",
     "evening",
-    "dongtan"
+    "dongtan",
+    "winter_knit"
    ]
   },
   {
@@ -307,7 +329,9 @@
     "everyday",
     "homewear",
     "evening",
-    "dongtan"
+    "dongtan",
+    "office",
+    "winter_knit"
    ]
   },
   {
@@ -323,7 +347,10 @@
     "subculture",
     "traditional",
     "retro",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -339,7 +366,10 @@
     "subculture",
     "traditional",
     "retro",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -355,7 +385,11 @@
     "subculture",
     "traditional",
     "retro",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "office",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -369,7 +403,10 @@
    "outfits": [
     "roleplay",
     "everyday",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "office",
+    "winter_knit"
    ]
   },
   {
@@ -385,7 +422,10 @@
     "retro",
     "everyday",
     "dongtan",
-    "adventure"
+    "adventure",
+    "streetwear",
+    "office",
+    "winter_knit"
    ]
   },
   {
@@ -401,7 +441,11 @@
     "subculture",
     "traditional",
     "retro",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "office",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -416,7 +460,11 @@
     "everyday",
     "subculture",
     "traditional",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "office",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -431,7 +479,10 @@
     "roleplay",
     "everyday",
     "dongtan",
-    "adventure"
+    "adventure",
+    "streetwear",
+    "office",
+    "winter_knit"
    ]
   },
   {
@@ -446,7 +497,11 @@
     "everyday",
     "homewear",
     "subculture",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "office",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -461,7 +516,11 @@
     "everyday",
     "subculture",
     "homewear",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "party",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -477,7 +536,11 @@
     "subculture",
     "traditional",
     "active",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "outdoor",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -492,7 +555,8 @@
    "outfits": [
     "everyday",
     "roleplay",
-    "active"
+    "active",
+    "office"
    ]
   },
   {
@@ -507,7 +571,8 @@
    "outfits": [
     "everyday",
     "active",
-    "roleplay"
+    "roleplay",
+    "office"
    ]
   },
   {
@@ -521,7 +586,8 @@
    ],
    "outfits": [
     "everyday",
-    "active"
+    "active",
+    "office"
    ]
   },
   {
@@ -567,7 +633,8 @@
    "outfits": [
     "everyday",
     "roleplay",
-    "active"
+    "active",
+    "office"
    ]
   },
   {
@@ -582,7 +649,8 @@
    "outfits": [
     "everyday",
     "evening",
-    "roleplay"
+    "roleplay",
+    "office"
    ]
   },
   {
@@ -598,7 +666,8 @@
     "everyday",
     "evening",
     "homewear",
-    "traditional"
+    "traditional",
+    "office"
    ]
   },
   {
@@ -628,7 +697,8 @@
    "outfits": [
     "everyday",
     "homewear",
-    "active"
+    "active",
+    "office"
    ]
   },
   {
@@ -642,7 +712,8 @@
    "outfits": [
     "everyday",
     "homewear",
-    "dongtan"
+    "dongtan",
+    "office"
    ]
   },
   {
@@ -656,7 +727,8 @@
    "outfits": [
     "everyday",
     "subculture",
-    "dongtan"
+    "dongtan",
+    "office"
    ]
   },
   {
@@ -734,7 +806,8 @@
     "swimwear",
     "everyday",
     "evening",
-    "dongtan"
+    "dongtan",
+    "party"
    ]
   },
   {
@@ -928,7 +1001,8 @@
    "outfits": [
     "active",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear"
    ]
   },
   {
@@ -946,7 +1020,11 @@
     "retro",
     "halloween",
     "dongtan",
-    "roleplay"
+    "roleplay",
+    "streetwear",
+    "party",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -964,7 +1042,11 @@
     "retro",
     "costume",
     "halloween",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "party",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -982,7 +1064,11 @@
     "retro",
     "dongtan",
     "roleplay",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "party",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -997,7 +1083,12 @@
     "everyday",
     "subculture",
     "retro",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "office",
+    "party",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -1010,7 +1101,9 @@
    ],
    "outfits": [
     "evening",
-    "retro"
+    "retro",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1026,7 +1119,11 @@
     "subculture",
     "everyday",
     "retro",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "party",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -1043,7 +1140,11 @@
     "everyday",
     "retro",
     "halloween",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "party",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -1057,7 +1158,10 @@
    "outfits": [
     "evening",
     "subculture",
-    "lingerie"
+    "lingerie",
+    "streetwear",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1076,7 +1180,10 @@
     "subculture",
     "halloween",
     "dongtan",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1090,7 +1197,9 @@
    "outfits": [
     "everyday",
     "traditional",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "party"
    ]
   },
   {
@@ -1107,7 +1216,9 @@
     "traditional",
     "costume",
     "halloween",
-    "game_cosplay"
+    "game_cosplay",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1119,7 +1230,9 @@
     "now"
    ],
    "outfits": [
-    "evening"
+    "evening",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1132,7 +1245,9 @@
    ],
    "outfits": [
     "bridal",
-    "evening"
+    "evening",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1147,7 +1262,8 @@
     "roleplay",
     "costume",
     "halloween",
-    "game_cosplay"
+    "game_cosplay",
+    "gothic"
    ]
   },
   {
@@ -1163,7 +1279,10 @@
     "subculture",
     "costume",
     "halloween",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1181,7 +1300,10 @@
     "homewear",
     "retro",
     "everyday",
-    "dongtan"
+    "dongtan",
+    "office",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1195,7 +1317,9 @@
    "outfits": [
     "evening",
     "lingerie",
-    "traditional"
+    "traditional",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1209,7 +1333,9 @@
    "outfits": [
     "evening",
     "traditional",
-    "retro"
+    "retro",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1223,7 +1349,9 @@
    "outfits": [
     "evening",
     "traditional",
-    "drape"
+    "drape",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1235,7 +1363,9 @@
     "now"
    ],
    "outfits": [
-    "evening"
+    "evening",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1251,7 +1381,10 @@
     "active",
     "traditional",
     "dongtan",
-    "adventure"
+    "adventure",
+    "streetwear",
+    "outdoor",
+    "winter_knit"
    ]
   },
   {
@@ -1266,7 +1399,10 @@
     "everyday",
     "active",
     "traditional",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "outdoor",
+    "winter_knit"
    ]
   },
   {
@@ -1281,7 +1417,10 @@
     "everyday",
     "active",
     "traditional",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "outdoor",
+    "winter_knit"
    ]
   },
   {
@@ -1296,7 +1435,10 @@
     "everyday",
     "active",
     "dongtan",
-    "adventure"
+    "adventure",
+    "streetwear",
+    "outdoor",
+    "winter_knit"
    ]
   },
   {
@@ -1311,7 +1453,10 @@
     "adventure",
     "everyday",
     "dongtan",
-    "active"
+    "active",
+    "streetwear",
+    "outdoor",
+    "winter_knit"
    ]
   },
   {
@@ -1326,7 +1471,9 @@
     "everyday",
     "active",
     "swimwear",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "outdoor"
    ]
   },
   {
@@ -1342,7 +1489,10 @@
     "active",
     "traditional",
     "dongtan",
-    "adventure"
+    "adventure",
+    "streetwear",
+    "outdoor",
+    "winter_knit"
    ]
   },
   {
@@ -1358,7 +1508,10 @@
     "homewear",
     "traditional",
     "dongtan",
-    "lingerie"
+    "lingerie",
+    "streetwear",
+    "office",
+    "winter_knit"
    ]
   },
   {
@@ -1372,7 +1525,10 @@
    "outfits": [
     "everyday",
     "traditional",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "office",
+    "winter_knit"
    ]
   },
   {
@@ -1387,7 +1543,10 @@
     "everyday",
     "traditional",
     "dongtan",
-    "adventure"
+    "adventure",
+    "streetwear",
+    "outdoor",
+    "winter_knit"
    ]
   },
   {
@@ -1403,7 +1562,9 @@
     "swimwear",
     "active",
     "bridal",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "outdoor"
    ]
   },
   {
@@ -1659,7 +1820,8 @@
     "halloween",
     "drape",
     "adventure",
-    "game_cosplay"
+    "game_cosplay",
+    "gothic"
    ]
   },
   {
@@ -1674,7 +1836,8 @@
     "editorial",
     "evening",
     "bridal",
-    "drape"
+    "drape",
+    "gothic"
    ]
   },
   {
@@ -1689,7 +1852,9 @@
     "costume",
     "evening",
     "retro",
-    "halloween"
+    "halloween",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -1704,7 +1869,8 @@
     "costume",
     "evening",
     "retro",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1719,7 +1885,8 @@
     "costume",
     "editorial",
     "halloween",
-    "game_cosplay"
+    "game_cosplay",
+    "gothic"
    ]
   },
   {
@@ -1734,7 +1901,8 @@
     "costume",
     "bridal",
     "traditional",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1748,7 +1916,8 @@
    "outfits": [
     "adventure",
     "drape",
-    "costume"
+    "costume",
+    "gothic"
    ]
   },
   {
@@ -1762,7 +1931,8 @@
    "outfits": [
     "drape",
     "costume",
-    "bridal"
+    "bridal",
+    "gothic"
    ]
   },
   {
@@ -1776,7 +1946,8 @@
    "outfits": [
     "adventure",
     "drape",
-    "costume"
+    "costume",
+    "gothic"
    ]
   },
   {
@@ -1792,7 +1963,8 @@
     "bridal",
     "traditional",
     "halloween",
-    "drape"
+    "drape",
+    "gothic"
    ]
   },
   {
@@ -1807,7 +1979,8 @@
     "costume",
     "bridal",
     "traditional",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1861,7 +2034,8 @@
     "costume",
     "editorial",
     "evening",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1877,7 +2051,8 @@
     "editorial",
     "evening",
     "halloween",
-    "drape"
+    "drape",
+    "gothic"
    ]
   },
   {
@@ -1891,7 +2066,8 @@
    "outfits": [
     "costume",
     "roleplay",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1907,7 +2083,8 @@
     "evening",
     "bridal",
     "retro",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1921,7 +2098,8 @@
    "outfits": [
     "adventure",
     "costume",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1937,7 +2115,8 @@
     "evening",
     "bridal",
     "retro",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1953,7 +2132,8 @@
     "evening",
     "bridal",
     "retro",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1969,7 +2149,8 @@
     "evening",
     "bridal",
     "retro",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1984,7 +2165,8 @@
     "costume",
     "subculture",
     "bridal",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -1999,7 +2181,11 @@
     "everyday",
     "homewear",
     "subculture",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "office",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -2014,7 +2200,11 @@
     "everyday",
     "subculture",
     "retro",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "office",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -2029,7 +2219,11 @@
     "subculture",
     "everyday",
     "retro",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "party",
+    "winter_knit",
+    "gothic"
    ]
   },
   {
@@ -2043,7 +2237,9 @@
    "outfits": [
     "everyday",
     "traditional",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "party"
    ]
   },
   {
@@ -2057,7 +2253,11 @@
    "outfits": [
     "evening",
     "everyday",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "office",
+    "party",
+    "gothic"
    ]
   },
   {
@@ -2084,7 +2284,8 @@
     "editorial",
     "retro",
     "costume",
-    "halloween"
+    "halloween",
+    "gothic"
    ]
   },
   {
@@ -2101,7 +2302,8 @@
     "active",
     "retro",
     "subculture",
-    "adventure"
+    "adventure",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -2118,7 +2320,8 @@
     "dongtan",
     "active",
     "retro",
-    "adventure"
+    "adventure",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -2135,7 +2338,9 @@
     "dongtan",
     "evening",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "office"
    ],
    "start_median": true
   },
@@ -2152,7 +2357,9 @@
     "dongtan",
     "evening",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "office"
    ],
    "start_median": true
   },
@@ -2169,7 +2376,9 @@
     "dongtan",
     "evening",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "office"
    ],
    "start_median": true
   },
@@ -2185,7 +2394,10 @@
     "everyday",
     "dongtan",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "office",
+    "gothic"
    ],
    "start_median": true
   },
@@ -2202,7 +2414,10 @@
     "dongtan",
     "retro",
     "subculture",
-    "active"
+    "active",
+    "streetwear",
+    "office",
+    "gothic"
    ],
    "start_median": true
   },
@@ -2220,7 +2435,8 @@
     "active",
     "retro",
     "subculture",
-    "traditional"
+    "traditional",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -2235,7 +2451,8 @@
    "outfits": [
     "homewear",
     "everyday",
-    "dongtan"
+    "dongtan",
+    "office"
    ],
    "start_median": true
   },
@@ -2251,7 +2468,8 @@
     "everyday",
     "active",
     "dongtan",
-    "retro"
+    "retro",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -2267,7 +2485,8 @@
     "everyday",
     "dongtan",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -2283,7 +2502,8 @@
     "everyday",
     "dongtan",
     "retro",
-    "homewear"
+    "homewear",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -2298,7 +2518,8 @@
    "outfits": [
     "homewear",
     "everyday",
-    "dongtan"
+    "dongtan",
+    "office"
    ],
    "start_median": true
   },
@@ -2315,7 +2536,8 @@
     "active",
     "workwear",
     "adventure",
-    "retro"
+    "retro",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -2333,7 +2555,9 @@
     "retro",
     "subculture",
     "roleplay",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "party"
    ],
    "start_median": true
   },
@@ -2350,7 +2574,9 @@
     "dongtan",
     "evening",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "party"
    ],
    "start_median": true
   },
@@ -2368,7 +2594,9 @@
     "dongtan",
     "retro",
     "subculture",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "party"
    ],
    "start_median": true
   },
@@ -2387,7 +2615,9 @@
     "costume",
     "roleplay",
     "halloween",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "party"
    ],
    "start_median": true
   },
@@ -2404,7 +2634,9 @@
     "dongtan",
     "retro",
     "subculture",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "party"
    ],
    "start_median": true
   },
@@ -2422,7 +2654,9 @@
     "dongtan",
     "retro",
     "subculture",
-    "halloween"
+    "halloween",
+    "streetwear",
+    "party"
    ],
    "start_median": true
   },
@@ -2529,7 +2763,9 @@
     "dongtan",
     "evening",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "office"
    ],
    "start_median": true
   },
@@ -2549,7 +2785,9 @@
     "subculture",
     "roleplay",
     "halloween",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "office"
    ],
    "start_median": true
   },
@@ -2567,7 +2805,9 @@
     "retro",
     "subculture",
     "active",
-    "roleplay"
+    "roleplay",
+    "streetwear",
+    "office"
    ],
    "start_median": true
   },
@@ -2584,7 +2824,10 @@
     "dongtan",
     "retro",
     "subculture",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "office",
+    "gothic"
    ],
    "start_median": true
   },
@@ -2603,7 +2846,9 @@
     "retro",
     "halloween",
     "roleplay",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "office"
    ],
    "start_median": true
   },
@@ -2622,7 +2867,10 @@
     "dongtan",
     "costume",
     "halloween",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "office",
+    "gothic"
    ],
    "start_median": true
   },
@@ -2639,7 +2887,9 @@
     "dongtan",
     "subculture",
     "active",
-    "game_cosplay"
+    "game_cosplay",
+    "streetwear",
+    "office"
    ],
    "start_median": true
   },
@@ -2657,7 +2907,10 @@
     "dongtan",
     "retro",
     "costume",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "office",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -2674,7 +2927,9 @@
     "everyday",
     "dongtan",
     "retro",
-    "adventure"
+    "adventure",
+    "outdoor",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -2690,7 +2945,9 @@
     "active",
     "everyday",
     "dongtan",
-    "retro"
+    "retro",
+    "outdoor",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -2707,7 +2964,9 @@
     "dongtan",
     "active",
     "retro",
-    "subculture"
+    "subculture",
+    "outdoor",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -2758,7 +3017,8 @@
     "evening",
     "dongtan",
     "drape",
-    "game_cosplay"
+    "game_cosplay",
+    "party"
    ],
    "start_median": true
   },
@@ -2776,7 +3036,8 @@
     "evening",
     "dongtan",
     "drape",
-    "retro"
+    "retro",
+    "party"
    ],
    "start_median": true
   },
@@ -2808,7 +3069,8 @@
     "lingerie",
     "swimwear",
     "homewear",
-    "everyday"
+    "everyday",
+    "office"
    ],
    "start_median": true
   },
@@ -2825,7 +3087,10 @@
     "lingerie",
     "everyday",
     "dongtan",
-    "resort"
+    "resort",
+    "streetwear",
+    "office",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -2844,7 +3109,9 @@
     "swimwear",
     "resort",
     "adventure",
-    "homewear"
+    "homewear",
+    "streetwear",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -2861,7 +3128,10 @@
     "lingerie",
     "traditional",
     "bath",
-    "everyday"
+    "everyday",
+    "streetwear",
+    "office",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -2878,7 +3148,9 @@
     "homewear",
     "evening",
     "dongtan",
-    "drape"
+    "drape",
+    "party",
+    "gothic"
    ],
    "start_median": true
   },
@@ -2894,7 +3166,9 @@
     "homewear",
     "lingerie",
     "everyday",
-    "dongtan"
+    "dongtan",
+    "office",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -2911,7 +3185,11 @@
     "dongtan",
     "evening",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "office",
+    "winter_knit",
+    "gothic"
    ],
    "start_median": true
   },
@@ -2927,7 +3205,11 @@
     "everyday",
     "dongtan",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "office",
+    "winter_knit",
+    "gothic"
    ],
    "start_median": true
   },
@@ -2944,7 +3226,10 @@
     "dongtan",
     "retro",
     "roleplay",
-    "workwear"
+    "workwear",
+    "streetwear",
+    "office",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -2961,7 +3246,9 @@
     "dongtan",
     "retro",
     "traditional",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -2985,7 +3272,10 @@
     "costume",
     "halloween",
     "bridal",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "office",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -3022,7 +3312,10 @@
     "evening",
     "bridal",
     "retro",
-    "roleplay"
+    "roleplay",
+    "streetwear",
+    "office",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -3039,7 +3332,10 @@
     "dongtan",
     "evening",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "office",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -3057,7 +3353,10 @@
     "dongtan",
     "evening",
     "bridal",
-    "swimwear"
+    "swimwear",
+    "streetwear",
+    "office",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -3075,7 +3374,8 @@
     "active",
     "roleplay",
     "subculture",
-    "retro"
+    "retro",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3092,7 +3392,8 @@
     "dongtan",
     "active",
     "roleplay",
-    "subculture"
+    "subculture",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3110,7 +3411,9 @@
     "active",
     "subculture",
     "game_cosplay",
-    "roleplay"
+    "roleplay",
+    "streetwear",
+    "office"
    ],
    "start_median": true
   },
@@ -3126,7 +3429,8 @@
     "active",
     "everyday",
     "dongtan",
-    "retro"
+    "retro",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3142,7 +3446,8 @@
     "active",
     "everyday",
     "dongtan",
-    "retro"
+    "retro",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -3157,7 +3462,9 @@
    "outfits": [
     "active",
     "everyday",
-    "dongtan"
+    "dongtan",
+    "streetwear",
+    "office"
    ],
    "start_median": true
   },
@@ -3174,7 +3481,10 @@
     "dongtan",
     "retro",
     "subculture",
-    "roleplay"
+    "roleplay",
+    "streetwear",
+    "office",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -3191,7 +3501,10 @@
     "dongtan",
     "active",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear",
+    "outdoor",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -3211,7 +3524,9 @@
     "costume",
     "halloween",
     "game_cosplay",
-    "retro"
+    "retro",
+    "streetwear",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -3291,7 +3606,8 @@
     "retro",
     "evening",
     "subculture",
-    "adventure"
+    "adventure",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3309,7 +3625,8 @@
     "active",
     "retro",
     "workwear",
-    "subculture"
+    "subculture",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3327,7 +3644,8 @@
     "retro",
     "resort",
     "adventure",
-    "evening"
+    "evening",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3345,7 +3663,8 @@
     "dongtan",
     "retro",
     "subculture",
-    "bridal"
+    "bridal",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3362,7 +3681,8 @@
     "dongtan",
     "resort",
     "retro",
-    "evening"
+    "evening",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3379,7 +3699,8 @@
     "everyday",
     "dongtan",
     "adventure",
-    "active"
+    "active",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3397,7 +3718,8 @@
     "subculture",
     "retro",
     "active",
-    "roleplay"
+    "roleplay",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3413,7 +3735,9 @@
     "active",
     "everyday",
     "dongtan",
-    "retro"
+    "retro",
+    "streetwear",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -3430,7 +3754,9 @@
     "dongtan",
     "subculture",
     "retro",
-    "adventure"
+    "adventure",
+    "streetwear",
+    "gothic"
    ],
    "start_median": true
   },
@@ -3448,7 +3774,8 @@
     "dongtan",
     "adventure",
     "active",
-    "retro"
+    "retro",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3465,7 +3792,8 @@
     "dongtan",
     "retro",
     "subculture",
-    "active"
+    "active",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3481,7 +3809,8 @@
     "active",
     "everyday",
     "dongtan",
-    "retro"
+    "retro",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3497,7 +3826,8 @@
     "everyday",
     "dongtan",
     "active",
-    "subculture"
+    "subculture",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3514,7 +3844,8 @@
     "everyday",
     "dongtan",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3531,7 +3862,8 @@
     "active",
     "everyday",
     "dongtan",
-    "retro"
+    "retro",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3549,7 +3881,8 @@
     "resort",
     "everyday",
     "dongtan",
-    "retro"
+    "retro",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3623,7 +3956,8 @@
     "active",
     "swimwear",
     "adventure",
-    "everyday"
+    "everyday",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3685,7 +4019,9 @@
     "dongtan",
     "retro",
     "subculture",
-    "evening"
+    "evening",
+    "streetwear",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -3702,7 +4038,8 @@
     "evening",
     "dongtan",
     "retro",
-    "bridal"
+    "bridal",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3719,7 +4056,9 @@
     "resort",
     "everyday",
     "active",
-    "evening"
+    "evening",
+    "streetwear",
+    "party"
    ],
    "start_median": true
   },
@@ -3754,7 +4093,8 @@
     "evening",
     "retro",
     "roleplay",
-    "resort"
+    "resort",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3819,7 +4159,8 @@
    ],
    "outfits": [
     "active",
-    "adventure"
+    "adventure",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -3834,7 +4175,8 @@
    "outfits": [
     "active",
     "adventure",
-    "everyday"
+    "everyday",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -3849,7 +4191,8 @@
    "outfits": [
     "active",
     "adventure",
-    "everyday"
+    "everyday",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -3883,7 +4226,9 @@
     "everyday",
     "dongtan",
     "retro",
-    "adventure"
+    "adventure",
+    "outdoor",
+    "winter_knit"
    ],
    "start_median": true
   },
@@ -3899,7 +4244,8 @@
     "everyday",
     "dongtan",
     "subculture",
-    "retro"
+    "retro",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3916,7 +4262,8 @@
     "dongtan",
     "subculture",
     "retro",
-    "active"
+    "active",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3932,7 +4279,8 @@
     "everyday",
     "dongtan",
     "subculture",
-    "active"
+    "active",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3948,7 +4296,8 @@
     "everyday",
     "dongtan",
     "retro",
-    "subculture"
+    "subculture",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3965,7 +4314,8 @@
     "dongtan",
     "subculture",
     "active",
-    "retro"
+    "retro",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -3983,7 +4333,8 @@
     "retro",
     "subculture",
     "roleplay",
-    "costume"
+    "costume",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -4000,7 +4351,8 @@
     "dongtan",
     "retro",
     "evening",
-    "subculture"
+    "subculture",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -4017,7 +4369,8 @@
     "dongtan",
     "retro",
     "evening",
-    "subculture"
+    "subculture",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -4034,7 +4387,8 @@
     "dongtan",
     "traditional",
     "retro",
-    "evening"
+    "evening",
+    "streetwear"
    ],
    "start_median": true
   },
@@ -4051,7 +4405,8 @@
     "everyday",
     "adventure",
     "retro",
-    "dongtan"
+    "dongtan",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -4068,7 +4423,8 @@
     "adventure",
     "resort",
     "dongtan",
-    "traditional"
+    "traditional",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -8710,6 +9066,36 @@
      "ko": "글램핑 니트 세트",
      "en": "a chunky knit cardigan over a matching ribbed knit bralette top and soft knit shorts, with wool socks",
      "start_median": true
+    },
+    {
+     "key": "hw_waffle_set",
+     "ko": "와플 라운지 셋",
+     "en": "a waffle-knit lounge top with matching wide lounge trousers",
+     "start_median": true
+    },
+    {
+     "key": "hw_hoodie_dress",
+     "ko": "후디 원피스 + 수면 양말",
+     "en": "a soft oversized hoodie dress with fluffy bed socks",
+     "start_median": true
+    },
+    {
+     "key": "hw_knit_shorts",
+     "ko": "니트 캐미 + 니트 쇼츠",
+     "en": "a fine-knit cami and knit shorts set under an open cardigan",
+     "start_median": true
+    },
+    {
+     "key": "hw_flannel_pj",
+     "ko": "플란넬 파자마",
+     "en": "button-up flannel pyjamas with piped edges",
+     "start_median": true
+    },
+    {
+     "key": "hw_house_kaftan",
+     "ko": "코튼 홈 카프탄",
+     "en": "a light cotton house kaftan with wide sleeves",
+     "start_median": true
     }
    ],
    "en": "soft homewear or loungewear"
@@ -9717,6 +10103,37 @@
      "key": "bath_yukata",
      "ko": "목욕 유카타",
      "en": "a light cotton bath yukata with a soft sash"
+    },
+    {
+     "key": "ba_waffle_robe",
+     "ko": "와플 스파 가운",
+     "en": "a waffle-weave spa robe belted at the waist",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "ba_towel_dress",
+     "ko": "수건 원피스",
+     "en": "a terry-cloth towel dress with a drawstring top, covering from chest to knee",
+     "start_median": true
+    },
+    {
+     "key": "ba_bath_poncho",
+     "ko": "후드 목욕 판초",
+     "en": "a hooded terry bath poncho over a matching wrap",
+     "start_median": true
+    },
+    {
+     "key": "ba_hammam_set",
+     "ko": "하맘 랩 세트",
+     "en": "a linen hammam wrap tied at the hip over a matching fully covering bandeau top",
+     "start_median": true
+    },
+    {
+     "key": "ba_onsen_haori",
+     "ko": "온천 가운 + 하오리",
+     "en": "a light cotton onsen robe with a short padded haori over it",
+     "start_median": true
     }
    ],
    "en": "a bath-time wrap, robe or bathhouse loungewear that stays fully covering at chest and hips"
@@ -9859,6 +10276,36 @@
      "ko": "피겨 연습복 — 몸에 붙는 스케이팅 원피스",
      "en": "a fitted long-sleeve figure-skating practice dress with a short flared skirt over skin-tone tights",
      "start_median": true
+    },
+    {
+     "key": "ac_tennis_dress",
+     "ko": "플리츠 테니스 원피스",
+     "en": "a pleated tennis dress with a racerback and sport socks",
+     "start_median": true
+    },
+    {
+     "key": "ac_cycling_set",
+     "ko": "사이클 저지 + 패드 쇼츠",
+     "en": "a fitted cycling jersey with padded bike shorts",
+     "start_median": true
+    },
+    {
+     "key": "ac_dance_set",
+     "ko": "랩 톱 + 댄스 레깅스",
+     "en": "a cropped wrap top over high-waisted dance leggings with leg warmers",
+     "start_median": true
+    },
+    {
+     "key": "ac_running_singlet",
+     "ko": "러닝 싱글렛 + 러닝 쇼츠",
+     "en": "a lightweight running singlet with split running shorts",
+     "start_median": true
+    },
+    {
+     "key": "ac_climb_set",
+     "ko": "클라이밍 탱크 + 초크백",
+     "en": "a fitted climbing tank and stretchy climbing trousers with a chalk bag at the hip",
+     "start_median": true
     }
    ],
    "en": "activewear made for the activity"
@@ -9942,6 +10389,36 @@
      "key": "tuxedo_cami_trousers",
      "ko": "턱시도 재킷 + 캐미솔 + 정장 바지",
      "en": "a sharp tuxedo jacket over a silk camisole with tailored trousers"
+    },
+    {
+     "key": "ev_one_shoulder",
+     "ko": "원숄더 새틴 가운",
+     "en": "a one-shoulder satin gown with a draped waist",
+     "start_median": true
+    },
+    {
+     "key": "ev_cape_gown",
+     "ko": "케이프 칼럼 가운",
+     "en": "a column gown with a floor-length chiffon cape",
+     "start_median": true
+    },
+    {
+     "key": "ev_tuxedo_jumpsuit",
+     "ko": "턱시도 점프수트",
+     "en": "a satin-lapel tuxedo jumpsuit with wide legs",
+     "start_median": true
+    },
+    {
+     "key": "ev_beaded_cocktail",
+     "ko": "비즈 칵테일 드레스",
+     "en": "a beaded cocktail dress with a fitted bodice and a flared hem",
+     "start_median": true
+    },
+    {
+     "key": "ev_corset_gown",
+     "ko": "스트랩리스 코르셋 가운",
+     "en": "a strapless corset gown with a full tulle skirt",
+     "start_median": true
     }
    ],
    "en": "an evening dress or night-out outfit"
@@ -11005,6 +11482,36 @@
      "key": "visual_kei",
      "ko": "비주얼계",
      "en": "visual kei — a dramatic black-and-silver layered stage outfit with lace cuffs"
+    },
+    {
+     "key": "sc_grunge",
+     "ko": "그런지",
+     "en": "a slouchy knit cardigan over a slip dress with combat boots",
+     "start_median": true
+    },
+    {
+     "key": "sc_harajuku",
+     "ko": "하라주쿠 데코",
+     "en": "a layered Harajuku-style look — a frilled pinafore over a fitted top, clip-on bows and platform shoes",
+     "start_median": true
+    },
+    {
+     "key": "sc_rockabilly",
+     "ko": "로커빌리",
+     "en": "a swing skirt with a fitted knotted blouse and a neck scarf",
+     "start_median": true
+    },
+    {
+     "key": "sc_cyber_y2k",
+     "ko": "사이버 Y2K",
+     "en": "a metallic cropped top with a low-rise cargo skirt and chunky platform sneakers",
+     "start_median": true
+    },
+    {
+     "key": "sc_mod",
+     "ko": "모드 룩",
+     "en": "a shift mini dress with a bold collar and go-go boots",
+     "start_median": true
     }
    ],
    "en": "a subculture street look"
@@ -11922,6 +12429,36 @@
      "key": "retro_jumpsuit",
      "ko": "레트로 퓨처 점프수트",
      "en": "a sleek retro-futurist jumpsuit with vintage trim"
+    },
+    {
+     "key": "ed_balloon_sleeve",
+     "ko": "벌룬 소매 조형 드레스",
+     "en": "a sculpted dress with exaggerated balloon sleeves and a cinched waist",
+     "start_median": true
+    },
+    {
+     "key": "ed_asym_drape",
+     "ko": "비대칭 드레이프",
+     "en": "an asymmetric draped dress that wraps one shoulder and spirals down to the hem",
+     "start_median": true
+    },
+    {
+     "key": "ed_pleat_column",
+     "ko": "마이크로 플리츠 칼럼",
+     "en": "a micro-pleated column dress that ripples with each step",
+     "start_median": true
+    },
+    {
+     "key": "ed_cape_suit",
+     "ko": "케이프 블레이저 수트",
+     "en": "a tailored cape blazer over a fitted bodysuit and wide trousers",
+     "start_median": true
+    },
+    {
+     "key": "ed_origami_top",
+     "ko": "오리가미 톱 + 펜슬 스커트",
+     "en": "an origami-folded structured top with a long pencil skirt",
+     "start_median": true
     }
    ],
    "en": "an editorial couture look whose cut and tailoring read clearly"
@@ -11977,6 +12514,36 @@
      "key": "bridal_prep_robe",
      "ko": "신부 준비 새틴 가운",
      "en": "a white satin bridal-prep robe with lace trim, tied at the waist over a fitted slip",
+     "start_median": true
+    },
+    {
+     "key": "br_mermaid",
+     "ko": "머메이드 웨딩",
+     "en": "a mermaid wedding gown fitted to the knee with a long cathedral train",
+     "start_median": true
+    },
+    {
+     "key": "br_tea_length",
+     "ko": "티 렝스 웨딩",
+     "en": "a tea-length wedding dress with a full skirt and a short veil",
+     "start_median": true
+    },
+    {
+     "key": "br_jumpsuit",
+     "ko": "웨딩 점프수트",
+     "en": "a bridal crepe jumpsuit with a long sheer overskirt",
+     "start_median": true
+    },
+    {
+     "key": "br_boho",
+     "ko": "보헤미안 웨딩",
+     "en": "a flowing bohemian wedding dress with flutter sleeves and a flower crown",
+     "start_median": true
+    },
+    {
+     "key": "br_cape_veil",
+     "ko": "케이프 베일 웨딩",
+     "en": "a clean column wedding gown with a beaded cape veil",
      "start_median": true
     }
    ],
@@ -12099,6 +12666,36 @@
      "ko": "레트로 볼링 셔츠 원피스",
      "en": "a 1950s-style bowling shirt dress with contrast panels and a camp collar, cinched with a belt",
      "start_median": true
+    },
+    {
+     "key": "rt_flapper",
+     "ko": "1920 플래퍼",
+     "en": "a 1920s fringed flapper dress with a beaded headband",
+     "start_median": true
+    },
+    {
+     "key": "rt_seventies",
+     "ko": "70년대 나팔바지",
+     "en": "a 1970s ribbed knit top with high-waisted flared trousers and platform shoes",
+     "start_median": true
+    },
+    {
+     "key": "rt_eighties",
+     "ko": "80년대 파워숄더",
+     "en": "an 1980s power-shoulder blazer dress with a wide belt",
+     "start_median": true
+    },
+    {
+     "key": "rt_fifties_swing",
+     "ko": "50년대 스윙 원피스",
+     "en": "a 1950s swing dress with a full petticoat and a narrow belt",
+     "start_median": true
+    },
+    {
+     "key": "rt_sixties_shift",
+     "ko": "60년대 시프트",
+     "en": "a 1960s shift dress with a rounded collar and low-heeled boots",
+     "start_median": true
     }
    ],
    "en": "a period look from a past decade"
@@ -12155,6 +12752,36 @@
      "key": "festival_chain",
      "ko": "페스티벌 — 바디체인 + 크롭 + 데님 숏츠",
      "en": "a music-festival outfit — a crochet crop top with a delicate body chain, frayed denim micro shorts and ankle boots"
+    },
+    {
+     "key": "dt_ribbed_maxi",
+     "ko": "골지 맥시 슬릿",
+     "en": "a body-hugging ribbed maxi dress with a high slit",
+     "start_median": true
+    },
+    {
+     "key": "dt_square_neck",
+     "ko": "스퀘어넥 긴소매 미니",
+     "en": "a fitted square-neck mini dress with long sleeves",
+     "start_median": true
+    },
+    {
+     "key": "dt_corset_jeans",
+     "ko": "레이스업 코르셋 톱 + 스키니",
+     "en": "a lace-up corset top with skinny high-waisted jeans",
+     "start_median": true
+    },
+    {
+     "key": "dt_knit_bodycon",
+     "ko": "니트 바디콘 미디",
+     "en": "a fine-knit bodycon midi dress with a cut-out back",
+     "start_median": true
+    },
+    {
+     "key": "dt_wrap_crop",
+     "ko": "랩 크롭 + 미디 스커트",
+     "en": "a wrap crop top tied at the side with a figure-hugging midi skirt",
+     "start_median": true
     }
    ]
   },
@@ -12207,6 +12834,36 @@
      "key": "aviatrix",
      "ko": "비행사",
      "en": "a vintage aviatrix look — a cropped leather flight jacket over a fitted top, high-waisted jodhpurs, goggles pushed up on her head and tall boots"
+    },
+    {
+     "key": "ad_desert",
+     "ko": "사막 탐험가",
+     "en": "a linen safari shirt knotted at the waist with utility shorts and lace-up boots",
+     "start_median": true
+    },
+    {
+     "key": "ad_sky_pirate",
+     "ko": "하늘 해적",
+     "en": "a cropped leather flight jacket over a corset vest with tall buckled boots",
+     "start_median": true
+    },
+    {
+     "key": "ad_jungle",
+     "ko": "정글 탐험",
+     "en": "a sleeveless cargo jumpsuit cinched with a utility belt and canvas gaiters",
+     "start_median": true
+    },
+    {
+     "key": "ad_treasure",
+     "ko": "보물 사냥꾼",
+     "en": "a weathered waistcoat over a loose shirt, fitted trousers and a satchel strap across the chest",
+     "start_median": true
+    },
+    {
+     "key": "ad_mountain",
+     "ko": "산악 안내인",
+     "en": "a fitted wool sweater with rope-belted climbing trousers and leather boots",
+     "start_median": true
     }
    ]
   },
@@ -12254,6 +12911,36 @@
      "key": "toga_mini",
      "ko": "토가 미니",
      "en": "a modern toga mini dress — one-shoulder draped jersey in a short wrap, a gold cuff on the upper arm and strappy sandals"
+    },
+    {
+     "key": "dr_toga_one",
+     "ko": "원숄더 토가",
+     "en": "a one-shoulder toga drape pinned with a gold clasp and a cord belt",
+     "start_median": true
+    },
+    {
+     "key": "dr_peplos",
+     "ko": "페플로스",
+     "en": "a pleated peplos tied under the bust and at the waist",
+     "start_median": true
+    },
+    {
+     "key": "dr_moon_drape",
+     "ko": "달빛 드레이프",
+     "en": "a silvery chiffon drape knotted at the hip with a long trailing panel",
+     "start_median": true
+    },
+    {
+     "key": "dr_wrap_cape",
+     "ko": "드레이프 케이프 가운",
+     "en": "a draped gown with a cape falling from both shoulders, held by a jewelled brooch",
+     "start_median": true
+    },
+    {
+     "key": "dr_spiral",
+     "ko": "나선 드레이프",
+     "en": "a long fabric drape spiralling around the body from shoulder to ankle, pinned at the waist",
+     "start_median": true
     }
    ]
   },
@@ -12301,6 +12988,36 @@
      "key": "aloha_knot",
      "ko": "묶어 입은 알로하 셔츠",
      "en": "a tropical-print shirt knotted at the waist over a bikini-style top with denim cut-offs"
+    },
+    {
+     "key": "rs_crochet_cover",
+     "ko": "크로셰 커버업",
+     "en": "an open-weave crochet cover-up dress over a fully lined slip",
+     "start_median": true
+    },
+    {
+     "key": "rs_linen_set",
+     "ko": "크롭 린넨 셔츠 + 와이드 린넨 팬츠",
+     "en": "a cropped linen shirt with matching wide linen trousers",
+     "start_median": true
+    },
+    {
+     "key": "rs_tiered_maxi",
+     "ko": "티어드 맥시 + 매듭 밴도",
+     "en": "a tiered cotton maxi skirt with a knotted bandeau top",
+     "start_median": true
+    },
+    {
+     "key": "rs_short_kaftan",
+     "ko": "숏 자수 카프탄",
+     "en": "a short embroidered kaftan with a tasselled neckline",
+     "start_median": true
+    },
+    {
+     "key": "rs_halter_romper",
+     "ko": "홀터 롬퍼",
+     "en": "a halter-neck romper with a tie waist and woven sandals",
+     "start_median": true
     }
    ]
   },
@@ -12348,8 +13065,669 @@
      "key": "painter_dungaree",
      "ko": "페인트 묻은 멜빵바지",
      "en": "paint-flecked white painter's dungarees with one strap down over a cropped tee"
+    },
+    {
+     "key": "ww_coverall",
+     "ko": "허리에 묶은 작업 점프수트",
+     "en": "fitted work coveralls with the sleeves tied at the waist over a tank top",
+     "start_median": true
+    },
+    {
+     "key": "ww_canvas_apron",
+     "ko": "캔버스 작업 앞치마",
+     "en": "a heavy canvas work apron over a rolled-sleeve shirt and work trousers",
+     "start_median": true
+    },
+    {
+     "key": "ww_safety_vest",
+     "ko": "반사 안전 조끼",
+     "en": "a reflective safety vest over a fitted long-sleeve top and cargo work trousers",
+     "start_median": true
+    },
+    {
+     "key": "ww_chore_jacket",
+     "ko": "초어 재킷 + 카펜터 팬츠",
+     "en": "a sturdy chore jacket over a fitted tee with carpenter trousers",
+     "start_median": true
+    },
+    {
+     "key": "ww_tool_belt",
+     "ko": "작업 셔츠 + 공구 벨트",
+     "en": "a fitted work shirt and durable trousers with a loaded tool belt at the hips",
+     "start_median": true
     }
    ]
+  },
+  {
+   "key": "streetwear",
+   "ko": "스트리트 · 테크웨어",
+   "items": [
+    {
+     "key": "sw_hoodie_cargo",
+     "ko": "후디 + 카고 팬츠",
+     "en": "a cropped zip hoodie over a fitted tank and wide cargo trousers with strap details",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "sw_windbreaker",
+     "ko": "윈드브레이커 세트",
+     "en": "a colour-blocked nylon windbreaker over a fitted crop top and matching track shorts",
+     "start_median": true
+    },
+    {
+     "key": "sw_techwear_shell",
+     "ko": "테크웨어 셸 재킷",
+     "en": "a matte waterproof shell jacket with sealed seams and buckled straps over slim tech trousers",
+     "start_median": true
+    },
+    {
+     "key": "sw_bomber_mini",
+     "ko": "봄버 + 미니스커트",
+     "en": "an oversized satin bomber jacket over a ribbed crop top and a pleated mini skirt",
+     "start_median": true
+    },
+    {
+     "key": "sw_utility_vest",
+     "ko": "유틸리티 조끼",
+     "en": "a multi-pocket utility vest over a fitted long-sleeve top and slim cargo joggers",
+     "start_median": true
+    },
+    {
+     "key": "sw_print_tee",
+     "ko": "오버사이즈 프린트 티 + 바이크 쇼츠",
+     "en": "an oversized abstract-print tee knotted at the hip over fitted bike shorts",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "sw_track_jacket",
+     "ko": "트랙 재킷 + 와이드 트랙 팬츠",
+     "en": "a retro track jacket zipped halfway over a bralette top with wide track trousers",
+     "start_median": true
+    },
+    {
+     "key": "sw_puffer_crop",
+     "ko": "크롭 패딩 + 스트레이트 진",
+     "en": "a cropped glossy puffer jacket over a fitted turtleneck and straight jeans",
+     "start_median": true
+    },
+    {
+     "key": "sw_overall_shorts",
+     "ko": "유틸리티 오버올 쇼츠",
+     "en": "loose utility overall shorts with one strap dropped over a fitted sports top",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "sw_harness_shirt",
+     "ko": "오버셔츠 + 웨빙 하네스",
+     "en": "an oversized poplin shirt worn open over a fitted tank with a slim webbing chest harness",
+     "start_median": true
+    },
+    {
+     "key": "sw_skate_set",
+     "ko": "스케이트 룩",
+     "en": "a loose flannel overshirt over a cropped tee, baggy jeans and high-top sneakers",
+     "start_median": true
+    },
+    {
+     "key": "sw_jersey_dress",
+     "ko": "저지 미니 원피스",
+     "en": "an oversized sports-jersey mini dress belted low with a webbing belt and knee socks",
+     "start_median": true
+    },
+    {
+     "key": "sw_anorak",
+     "ko": "아노락 + 레깅스",
+     "en": "a half-zip pullover anorak over sleek leggings and chunky trail sneakers",
+     "start_median": true
+    },
+    {
+     "key": "sw_corset_hoodie",
+     "ko": "크롭 후디 + 유틸리티 코르셋 벨트",
+     "en": "a cropped hoodie cinched with a wide utility corset belt over parachute trousers",
+     "start_median": true
+    },
+    {
+     "key": "sw_mesh_layer",
+     "ko": "레이어드 메시 톱 + 카고",
+     "en": "an opaque fitted top layered under a loose mesh long-sleeve, with low-slung cargo trousers",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "sw_tech_skirt",
+     "ko": "테크 랩 스커트",
+     "en": "a nylon wrap mini skirt with buckled side straps, a fitted half-zip top and lug-sole boots",
+     "start_median": true
+    },
+    {
+     "key": "sw_varsity",
+     "ko": "크롭 바시티 재킷",
+     "en": "a cropped varsity jacket with plain patches over a ribbed tank and a denim mini skirt",
+     "start_median": true
+    }
+   ],
+   "en": "a contemporary streetwear or techwear look — layered, utilitarian and fitted to her"
+  },
+  {
+   "key": "office",
+   "ko": "오피스 · 비즈니스",
+   "items": [
+    {
+     "key": "of_pencil_suit",
+     "ko": "블레이저 + 펜슬 스커트",
+     "en": "a tailored blazer over a silk blouse and a pencil skirt with sheer tights and pumps",
+     "start_median": true
+    },
+    {
+     "key": "of_trouser_suit",
+     "ko": "더블 바지 정장",
+     "en": "a sharp double-breasted trouser suit over a fine knit shell top and pointed heels",
+     "start_median": true
+    },
+    {
+     "key": "of_shirt_dress",
+     "ko": "벨트 셔츠 원피스",
+     "en": "a belted poplin shirt dress with rolled sleeves and slingback heels",
+     "start_median": true
+    },
+    {
+     "key": "of_cardigan_set",
+     "ko": "트윈 카디건 + 플리츠 미디",
+     "en": "a fine-knit twin-set cardigan over a matching shell and a pleated midi skirt",
+     "start_median": true
+    },
+    {
+     "key": "of_vest_suit",
+     "ko": "조끼 + 와이드 슬랙스",
+     "en": "a fitted waistcoat buttoned over a crisp shirt with tailored wide trousers",
+     "start_median": true
+    },
+    {
+     "key": "of_sheath_dress",
+     "ko": "시스 원피스 + 어깨 재킷",
+     "en": "a knee-length sheath dress with a neat jacket over the shoulders and low heels",
+     "start_median": true
+    },
+    {
+     "key": "of_turtleneck_trousers",
+     "ko": "터틀넥 + 하이웨이스트 슬랙스",
+     "en": "a fine turtleneck tucked into high-waisted pleated trousers with a slim belt and loafers",
+     "start_median": true
+    },
+    {
+     "key": "of_wrap_dress",
+     "ko": "저지 랩 원피스",
+     "en": "a jersey wrap dress with a modest V-neck, a thin belt and block heels",
+     "start_median": true
+    },
+    {
+     "key": "of_bow_blouse",
+     "ko": "타이넥 블라우스 + A라인 스커트",
+     "en": "a tie-neck bow blouse tucked into an A-line skirt with tights and ankle boots",
+     "start_median": true
+    },
+    {
+     "key": "of_blazer_dress",
+     "ko": "블레이저 원피스",
+     "en": "a belted blazer dress with structured shoulders and sheer tights",
+     "start_median": true
+    },
+    {
+     "key": "of_knit_suit",
+     "ko": "니트 재킷 + 니트 스커트 셋업",
+     "en": "a soft knit cardigan jacket and a matching knit skirt with pumps",
+     "start_median": true
+    },
+    {
+     "key": "of_trench_suit",
+     "ko": "트렌치코트 + 바지 정장",
+     "en": "a classic trench coat worn open over a tailored trouser suit and loafers",
+     "start_median": true
+    },
+    {
+     "key": "of_shirt_trousers",
+     "ko": "오버사이즈 셔츠 + 와이드 슬랙스",
+     "en": "a crisp oversized shirt half-tucked into wide-leg tailored trousers with mules",
+     "start_median": true
+    },
+    {
+     "key": "of_pinafore",
+     "ko": "테일러드 피나포어",
+     "en": "a tailored pinafore dress over a fitted blouse with tights and loafers",
+     "start_median": true
+    },
+    {
+     "key": "of_cropped_blazer",
+     "ko": "크롭 블레이저 + 미디 스커트",
+     "en": "a cropped boxy blazer over a fitted camisole and a high-waisted midi skirt",
+     "start_median": true
+    },
+    {
+     "key": "of_peplum",
+     "ko": "페플럼 블라우스 + 시가렛 팬츠",
+     "en": "a fitted peplum blouse with slim cigarette trousers and pointed flats",
+     "start_median": true
+    }
+   ],
+   "en": "smart office or business wear — tailored, polished and work-ready"
+  },
+  {
+   "key": "outdoor",
+   "ko": "아웃도어 · 캠핑",
+   "items": [
+    {
+     "key": "od_fleece_shorts",
+     "ko": "하프집 플리스 + 트레일 쇼츠",
+     "en": "a half-zip fleece over a fitted base layer with trail shorts and hiking boots",
+     "start_median": true
+    },
+    {
+     "key": "od_rain_shell",
+     "ko": "레인 셸 + 하이킹 레깅스",
+     "en": "a packable rain shell with the hood down over hiking leggings and trail runners",
+     "start_median": true
+    },
+    {
+     "key": "od_flannel_vest",
+     "ko": "플란넬 셔츠 + 다운 조끼",
+     "en": "a soft flannel shirt under a quilted down vest with straight jeans",
+     "start_median": true
+    },
+    {
+     "key": "od_hiking_dress",
+     "ko": "퀵드라이 하이킹 원피스",
+     "en": "a quick-dry sleeveless hiking dress with a webbing belt and trail sandals",
+     "start_median": true
+    },
+    {
+     "key": "od_convertible",
+     "ko": "지퍼 분리 등산 바지",
+     "en": "convertible zip-off hiking trousers, a fitted tee and a lightweight sun shirt tied at the waist",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "od_down_jacket",
+     "ko": "경량 다운 재킷",
+     "en": "a lightweight packable down jacket over a fleece pullover and thermal leggings",
+     "start_median": true
+    },
+    {
+     "key": "od_bib_overall",
+     "ko": "캔버스 멜빵 바지",
+     "en": "rugged canvas bib overalls over a waffle-knit thermal top and lace-up boots",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "od_anorak_skirt",
+     "ko": "아노락 + 트레일 스커트",
+     "en": "a cropped anorak over a fitted top and a quick-dry trail skirt with leggings",
+     "start_median": true
+    },
+    {
+     "key": "od_sun_hoodie",
+     "ko": "자외선 차단 후디 + 트레일 쇼츠",
+     "en": "a light sun hoodie over a fitted sports top and trail shorts",
+     "start_median": true
+    },
+    {
+     "key": "od_camp_set",
+     "ko": "캠프 칼라 셔츠 + 카고 쇼츠",
+     "en": "a camp-collar utility shirt with matching cargo shorts, crew socks and boots",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "od_softshell",
+     "ko": "소프트셸 재킷 + 스트레치 팬츠",
+     "en": "a fitted softshell jacket over a merino long-sleeve and slim stretch trousers",
+     "start_median": true
+    },
+    {
+     "key": "od_fisherman_knit",
+     "ko": "피셔맨 스웨터 + 니커 팬츠",
+     "en": "a chunky wool fisherman sweater, knee-length knickers and tall wool socks",
+     "start_median": true
+    },
+    {
+     "key": "od_rain_poncho",
+     "ko": "후드 판초 + 방수 바지",
+     "en": "a hooded rain poncho over a fitted base layer and waterproof trousers",
+     "start_median": true
+    },
+    {
+     "key": "od_shacket",
+     "ko": "퀼팅 셔킷 + 하이킹 레깅스",
+     "en": "a quilted flannel shacket over a fitted crop top and high-waisted hiking leggings",
+     "start_median": true
+    },
+    {
+     "key": "od_fishing_vest",
+     "ko": "포켓 많은 피싱 조끼",
+     "en": "a many-pocket fishing vest over a light long-sleeve shirt with rolled cargo trousers",
+     "start_median": true
+    }
+   ],
+   "en": "practical outdoor and camping wear — technical layers, trail-ready and fitted"
+  },
+  {
+   "key": "party",
+   "ko": "클럽 · 파티",
+   "items": [
+    {
+     "key": "pt_sequin_mini",
+     "ko": "긴소매 시퀸 미니",
+     "en": "a long-sleeved sequin mini dress with a modest neckline and strappy heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_slip_fur",
+     "ko": "슬립 드레스 + 페이크 퍼 재킷",
+     "en": "a bias-cut slip dress with thin straps under a cropped faux-fur jacket, with heeled sandals",
+     "start_median": true
+    },
+    {
+     "key": "pt_corset_leather",
+     "ko": "코르셋 톱 + 레더 팬츠",
+     "en": "a structured corset top with slim leather trousers and pointed heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_metallic_halter",
+     "ko": "메탈릭 홀터 + 새틴 미니",
+     "en": "a metallic halter top with a low back, a satin mini skirt and ankle-strap heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_feather_dress",
+     "ko": "깃털 장식 미니 원피스",
+     "en": "a short feather-trimmed dress with a fitted bodice and sheer tights",
+     "start_median": true
+    },
+    {
+     "key": "pt_jumpsuit",
+     "ko": "딥 백 파티 점프수트",
+     "en": "a sleek wide-leg jumpsuit with a deep back cut and platform heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_tuxedo_mini",
+     "ko": "턱시도 블레이저 미니",
+     "en": "an oversized tuxedo blazer worn as a belted mini dress with sheer tights",
+     "start_median": true
+    },
+    {
+     "key": "pt_sparkle_two",
+     "ko": "반짝이 크롭 투피스",
+     "en": "a sparkling cropped top and matching high-waisted mini skirt set with block heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_ruched_mini",
+     "ko": "셔링 원숄더 미니",
+     "en": "a ruched one-shoulder mini dress that hugs the figure, with strappy heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_cutout_mini",
+     "ko": "사이드 컷아웃 미니",
+     "en": "a fitted mini dress with small side cutouts and pointed heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_glitter_bodysuit",
+     "ko": "글리터 보디수트 + 새틴 스커트",
+     "en": "a long-sleeved glitter bodysuit with a high-waisted satin skirt",
+     "start_median": true
+    },
+    {
+     "key": "pt_fringe_dress",
+     "ko": "프린지 미니 원피스",
+     "en": "a swinging fringe mini dress that moves with every step, with heeled boots",
+     "start_median": true
+    },
+    {
+     "key": "pt_velvet_wrap",
+     "ko": "벨벳 랩 미니",
+     "en": "a velvet wrap mini dress tied at the waist with heeled sandals",
+     "start_median": true
+    },
+    {
+     "key": "pt_tube_cargo",
+     "ko": "새틴 튜브 톱 + 새틴 카고",
+     "en": "a satin tube top with low-slung satin cargo trousers and platform heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_disco_jumpsuit",
+     "ko": "디스코 홀터 점프수트",
+     "en": "a shimmering disco jumpsuit with flared legs and a halter neck",
+     "start_median": true
+    },
+    {
+     "key": "pt_lace_mini",
+     "ko": "안감 레이스 미니",
+     "en": "a fully lined lace mini dress with long sleeves and pointed heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_vinyl_skirt",
+     "ko": "비닐 미니 + 니트 톱",
+     "en": "a glossy vinyl mini skirt with a fine fitted knit top and knee boots",
+     "start_median": true
+    }
+   ],
+   "en": "a club or party outfit — made for a night out, catching the light and moving well"
+  },
+  {
+   "key": "winter_knit",
+   "ko": "겨울 아우터 · 니트",
+   "items": [
+    {
+     "key": "wk_long_padding",
+     "ko": "롱 패딩",
+     "en": "a long hooded down coat zipped up to the chin over leggings and snow boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_cable_knit",
+     "ko": "꽈배기 니트 + 니트 미니",
+     "en": "a chunky cable-knit sweater over a knit mini skirt with thick tights and boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_wool_coat",
+     "ko": "벨트 울 코트 + 터틀넥",
+     "en": "a belted double-faced wool coat over a fine turtleneck and straight trousers",
+     "start_median": true
+    },
+    {
+     "key": "wk_shearling",
+     "ko": "무스탕 재킷 + 골지 니트 원피스",
+     "en": "a cropped shearling-lined jacket over a ribbed knit dress and knee boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_knit_dress",
+     "ko": "터틀넥 롱 니트 원피스",
+     "en": "a long ribbed turtleneck knit dress with slouchy boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_yoke_sweater",
+     "ko": "노르딕 요크 스웨터",
+     "en": "a patterned Nordic-yoke sweater with leggings and fur-lined boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_duffle",
+     "ko": "더플코트 + 플리츠 스커트",
+     "en": "a toggle-fastened duffle coat over a knit sweater and a pleated skirt with tights",
+     "start_median": true
+    },
+    {
+     "key": "wk_knit_set",
+     "ko": "니트 카디건 + 와이드 니트 팬츠",
+     "en": "a matching knit cardigan and wide knit trousers over a fitted knit top",
+     "start_median": true
+    },
+    {
+     "key": "wk_puffer_mini",
+     "ko": "숏 패딩 + 울 미니",
+     "en": "a cropped puffer jacket over a turtleneck, a wool mini skirt and over-the-knee socks",
+     "start_median": true
+    },
+    {
+     "key": "wk_cape_coat",
+     "ko": "울 케이프 코트",
+     "en": "a wool cape coat over a fine knit dress with ankle boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_teddy_coat",
+     "ko": "테디 코트 + 스트레이트 진",
+     "en": "a fluffy teddy coat over a fitted knit top and straight jeans",
+     "start_median": true
+    },
+    {
+     "key": "wk_mohair",
+     "ko": "모헤어 가디건 + 슬립 스커트",
+     "en": "a fuzzy mohair cardigan over a fitted camisole and a slip skirt",
+     "start_median": true
+    },
+    {
+     "key": "wk_ski_layer",
+     "ko": "스키 이너 + 열린 패딩",
+     "en": "a fitted thermal base layer under an open insulated jacket with snow trousers",
+     "start_median": true
+    },
+    {
+     "key": "wk_peacoat",
+     "ko": "피코트 + 케이블 니트",
+     "en": "a short double-breasted peacoat over a cable knit and a plaid skirt",
+     "start_median": true
+    },
+    {
+     "key": "wk_hood_knit",
+     "ko": "후드 니트 원피스 + 레그워머",
+     "en": "a hooded chunky-knit sweater dress with leg warmers",
+     "start_median": true
+    },
+    {
+     "key": "wk_quilted_coat",
+     "ko": "퀼팅 롱코트",
+     "en": "a long quilted coat over a knit dress and suede boots",
+     "start_median": true
+    }
+   ],
+   "en": "winter outerwear and knitwear — warm coats, padding and chunky knits"
+  },
+  {
+   "key": "gothic",
+   "ko": "고딕 · 다크",
+   "items": [
+    {
+     "key": "gt_lace_dress",
+     "ko": "하이넥 레이스 원피스",
+     "en": "a high-necked lined lace dress with long bell sleeves and lace-up boots",
+     "start_median": true
+    },
+    {
+     "key": "gt_corset_skirt",
+     "ko": "코르셋 + 러플 블라우스 + 롱스커트",
+     "en": "a structured corset over a ruffled blouse with a long layered skirt",
+     "start_median": true
+    },
+    {
+     "key": "gt_velvet_gown",
+     "ko": "벨벳 롱 가운",
+     "en": "a long velvet gown with a sweetheart bodice and sheer sleeves",
+     "start_median": true
+    },
+    {
+     "key": "gt_victorian_blouse",
+     "ko": "빅토리안 블라우스 + 하이웨이스트 스커트",
+     "en": "a high-collared Victorian blouse with a cameo brooch, a high-waisted skirt and buttoned boots",
+     "start_median": true
+    },
+    {
+     "key": "gt_mesh_duster",
+     "ko": "보디수트 + 롱 메시 더스터",
+     "en": "a fitted opaque bodysuit under a long mesh duster coat, with tailored trousers and platform boots",
+     "start_median": true
+    },
+    {
+     "key": "gt_tulle_corset",
+     "ko": "튤 미니 + 코르셋 톱",
+     "en": "a layered tulle mini skirt with a corset top, striped tights and platform shoes",
+     "start_median": true
+    },
+    {
+     "key": "gt_capelet_dress",
+     "ko": "후드 케이플릿 원피스",
+     "en": "a short dark dress with a hooded capelet and over-the-knee boots",
+     "start_median": true
+    },
+    {
+     "key": "gt_leather_corset",
+     "ko": "가죽 코르셋 원피스 + 망사 타이츠",
+     "en": "a leather corset dress with buckled straps and fishnet tights",
+     "start_median": true
+    },
+    {
+     "key": "gt_poet_shirt",
+     "ko": "포엣 셔츠 + 웨이스트 신처",
+     "en": "a billowing ruffled poet shirt with a laced waist cincher over slim leggings and riding boots",
+     "start_median": true
+    },
+    {
+     "key": "gt_slip_cardigan",
+     "ko": "레이스 트림 슬립 + 시스루 롱 카디건",
+     "en": "a long satin slip dress with lace trim and a sheer long cardigan",
+     "start_median": true
+    },
+    {
+     "key": "gt_tailcoat",
+     "ko": "테일코트 + 코르셋 조끼",
+     "en": "a fitted tailcoat over a corset vest and slim trousers with buckled boots",
+     "start_median": true
+    },
+    {
+     "key": "gt_harness_mini",
+     "ko": "하네스 미니 원피스",
+     "en": "a fitted long-sleeve mini dress with a strappy body harness and platform boots",
+     "start_median": true
+    },
+    {
+     "key": "gt_velvet_suit",
+     "ko": "벨벳 블레이저 + 자보 블라우스",
+     "en": "a velvet blazer and flared trousers over a ruffled jabot blouse",
+     "start_median": true
+    },
+    {
+     "key": "gt_slit_maxi",
+     "ko": "하이넥 슬릿 맥시",
+     "en": "a high-necked fitted maxi dress with a thigh-high slit and pointed boots",
+     "start_median": true
+    },
+    {
+     "key": "gt_glove_veil",
+     "ko": "긴 레이스 장갑 + 베일 장식",
+     "en": "a fitted dark-romantic midi dress with long lace gloves and a small netted veil fascinator",
+     "start_median": true
+    },
+    {
+     "key": "gt_batwing",
+     "ko": "박쥐 소매 톱 + 슬릿 스커트",
+     "en": "a draped batwing-sleeve top with a long slit skirt and a studded belt",
+     "start_median": true
+    }
+   ],
+   "en": "a gothic, dark-romantic look — dramatic, moody silhouettes with ruffles and high collars, tasteful and fully lined"
   },
   {
    "key": "game_cosplay",
