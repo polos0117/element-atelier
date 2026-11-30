@@ -8,6 +8,7 @@
      환경 컷은 삼분의 일, 주변의 반응(world). 자유 설계 칸엔 사건 종류 주문. 사건이 없는 컷은 사건 전 조립기(BASE 커밋)와 글자 하나 다르지 않다
    - 도감 장면 풀이(tools/casual-detail.cjs — 공용): 사건 컷은 사건 이름
    - 인물 사건(2026-11-30 — 5절): 걸쇠(원소 · 상태 · 합성 · 가문 · 주민 물건) · 맞는 카드에만 · 되는 장소 · 옷 조건 · 묶음에 한 장까지 · 걸쇠 돌림 · check
+   - 개인 사건 늘리기(2026-11-30 — 5절): 원소마다 원소 열쇠 사건 셋 이상 · 카드마다 원소 · 주민 물건 사건 셋 이상 · 걸쇠 하나 · 글 안 겹침 · 종류 퍼짐
    - 인물 사건 필수 · 여덟 장(2026-11-30 — 6절): 새 계획(여덟 장)은 묶음마다 인물 사건 딱 한 장 · check 가 없는 여덟 장 묶음을 잡는다 · 옛 일곱 장 묶음은 없어도 통과 ·
      막힌 칸 다시 짜기(그 칸에 인물 사건) · 걸쇠가 없는 카드는 크게 멈춘다 · 공통 사건 수는 따로 센다 */
 'use strict';
@@ -245,7 +246,7 @@ const charOut = {};
   const cards = P.cards(D).map(k => C.cardOf(k)), subs = cards.map(c => ({ key: c.key, sub: C.subjectOf(c) }));
   const hookType = x => CATS.includes(x) ? 'category' : x.startsWith('state:') ? 'state' : x === 'synthetic' ? 'synthetic' : x.startsWith('fam:') ? 'family' : x.startsWith('obj:') ? 'citizen' : 'element';
   const NEWEV = EV.filter(r => r.types && r.types.some(x => hookType(x) !== 'category'));
-  assert(NEWEV.length >= 40 && NEWEV.length <= 80, '인물 사건 40 ~ 80 — ' + NEWEV.length);
+  assert(NEWEV.length >= 390 && NEWEV.length <= 460, '인물 사건 390 ~ 460(2026-11-30 70 → 397 — 개인 사건 늘리기) — ' + NEWEV.length);
   const byHook = {}; for (const r of NEWEV) { const h = hookType(r.types[0]); byHook[h] = (byHook[h] || 0) + 1; }
   assert(byHook.element >= 25 && byHook.state >= 4 && byHook.synthetic >= 2 && byHook.family >= 10 && byHook.citizen >= 8, '걸쇠 갈래마다 ' + JSON.stringify(byHook));
   assert(new Set(NEWEV.map(r => r.kind)).size >= 12, '인물 사건 종류가 퍼진다');
@@ -269,6 +270,20 @@ const charOut = {};
     charOut.n = (charOut.n || 0) + 1;
   }
   charOut.byHook = byHook; charOut.total = NEWEV.length;
+  /* 개인 사건 늘리기(2026-11-30 사용자 「… 고유일화가 빠져있다니, 너무 많이 빠져 있었네. 개인 사건부터 더 늘려줘」): 카드마다 그 원소 열쇠(나라 · 가문 · 주민이 함께 쓴다) ·
+     그 주민 물건(obj:) 걸쇠 사건이 셋 이상 — 원소마다 원소 열쇠 사건 셋 이상. 같은 사건 한 줄을 두 원소가 나눠 쓰지 않는다(걸쇠 하나) */
+  { const ELS = new Set(cards.map(c => c.c.element.key)), elN = k => EV.filter(r => (r.types || []).includes(k)).length;
+    const thin = [...ELS].filter(k => elN(k) < 3);
+    assert.equal(thin.length, 0, '원소 열쇠 사건이 셋이 안 되는 원소 — ' + thin.map(k => k + ' ' + elN(k)).join(' · '));
+    const own = c => { const s = C.subjectOf(c).types, el = c.c.element.key; return EV.filter(r => (r.types || []).some(t => s.includes(t) && (t === el || t.startsWith('obj:')))).length; };
+    const few = cards.filter(c => own(c) < 3);
+    assert.equal(few.length, 0, '그 원소 · 그 주민 물건 사건이 셋이 안 되는 카드 — ' + few.map(c => c.key).join(' · '));
+    const elRows = EV.filter(r => (r.types || []).some(t => hookType(t) === 'element'));
+    assert(elRows.every(r => r.types.filter(t => hookType(t) === 'element').length === 1), '원소 열쇠 사건은 원소 하나에만');
+    assert(new Set(elRows.map(r => r.en)).size === elRows.length && new Set(elRows.map(r => r.ko)).size === elRows.length, '원소 열쇠 사건 글이 겹친다');
+    const ks = {}; for (const r of elRows) ks[r.kind] = (ks[r.kind] || 0) + 1;
+    assert(Object.keys(ks).length >= 14 && Math.max(...Object.values(ks)) <= elRows.length * 0.25, '원소 열쇠 사건 종류가 퍼진다 ' + JSON.stringify(ks));
+    charOut.own = '원소 ' + ELS.size + '마다 원소 사건 ' + Math.min(...[...ELS].map(elN)) + '+ · 카드 ' + cards.length + '마다 원소 · 물건 사건 ' + Math.min(...cards.map(own)) + '+'; }
   /* 계획기 — 걸쇠 갈래마다 카드(원소 · 상태 · 합성 · 가문주 · 주민) × 사는 세계, 세계는 차례로 */
   assert.equal(C.TYPE_EVENT_MAX, 1, '인물 사건은 한 묶음에 한 장까지');
   const HC = ['he', 'hg', 'ne', 'og', 'fe-magnet', 'fe-magnet-compass', 'h-balloon-balloon', 'c-graphite-pencil', 'au-coin-goldcoin', 'o-fire-match', 'h-water-rain', 'au-jewel-crown'];
@@ -349,7 +364,7 @@ const must = {};
   assert(C.check(eight, card, []).every(e => !/^사건 컷/.test(e)) && ex.length <= C.EVENT_N, '공통 사건 ' + ex.length);
   must.check = '여덟 장 인물 사건 없음 · 옛 일곱 장 통과 · 다시 짠 칸 · 걸쇠 없는 카드 · events: false';
 }
-console.log('  인물 사건 ' + charOut.total + '(' + Object.entries(charOut.byHook).map(([k, v]) => k + ' ' + v).join(' · ') + ') · ' + charOut.plan);
+console.log('  인물 사건 ' + charOut.total + '(' + Object.entries(charOut.byHook).map(([k, v]) => k + ' ' + v).join(' · ') + ') · ' + charOut.own + ' · ' + charOut.plan);
 console.log('  인물 사건 필수 — ' + must.sample + ' · ' + must.check);
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(인물 ' + EV.filter(r => r.types).length + ' · 옷 갈래 ' + EV.filter(r => r.ofams).length + ') · 틀 ' + TP.length + ' · 종류 ' + kinds.length +
   ' · 계획 ' + worlds + ' 묶음(여덟 장 · 장면 컷 사건 평균 ' + (planned / worlds).toFixed(2) + ' · 여덟에 ' + (share * 100).toFixed(0) + '% · 인물 ' + typeN + ' · 틀 ' + tplN + ' · 옷 갈래 ' + ofN + ' · 사건 ' + fams.size + '가지) · check · 쓴 수 · 최근 · --check · 지시문(짧은 판 · 긴 판 · 구조판 · 자유 설계 · 사건 없는 컷 그대로) · 도감 풀이');
