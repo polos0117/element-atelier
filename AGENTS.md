@@ -120,12 +120,15 @@
 `main` 에 직접 올린다. 작업 브랜치·PR 은 만들지 않는다. 강제 push 와 남의 작업 지우기는 하지 않는다.
 Claude 세션은 `git -c user.name=Claude -c user.email=noreply@anthropic.com commit` 으로 커밋한다 — 아래 8 의 가드가 이름으로 가른다.
 
-### 8. GPT 세션이 손대면 안 되는 파일
+### 8. GPT 세션이 손대면 안 되는 것 — 세계컷 글 칸
 
-지시문 글 원본 넷 — **`data/element-design.json` · `data/style.json` · `lib/prompt-spec.js` · `lib/look-spec.js`**(설계표 · 화풍 판 · 지시문 표 · 외형 낱말과 core:vN 블록, `tools/guard-check.cjs` PROTECTED). GPT 세션은 고치지 않는다(사용자 2026-11-30 「gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」).
-- 올리면 워크플로 「글 원본 가드」(`.github/workflows/guard.yml`)가 Claude(noreply@anthropic.com) · github-actions[bot] 이 아닌 커밋이 바꾼 이 파일을 그 커밋 앞 모습으로 되돌려 커밋한다(`가드: GPT 세션이 바꾼 글 원본을 되돌림 — …`). 이슈는 열지 않는다.
-- push 전에 `node tools/guard-check.cjs`(기본 origin/main 과 견줌 — 바꾼 글 원본이 있으면 1). 글을 고쳐야 하면 사용자에게 Claude 세션에 맡겨 달라고 한다.
-- GPT 가 고쳐도 되는 것: 일상컷 코드 · 자료(`data/casual-own.json` · `data/casual-tree*.json` · `tools/casual-*.cjs` …), 그림 등록 · 기록, 문서. 사용자가 손으로 글 원본을 고친 커밋은 메시지에 `[allow-text]` 를 넣으면 가드가 지나간다.
+세계컷 지시문의 글 원본은 Claude 세션만 고친다(사용자 2026-11-30 「gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」 · 「응 일상컷 문구는 고칠 수 있게 풀어줘」). 칸 단위로 지킨다(`tools/guard-check.cjs` GUARD):
+- **파일 통째**: `data/element-design.json`(설계표) · `data/style.json`(화풍 판).
+- **`lib/prompt-spec.js` 의 칸**(최상위 `  var 이름 =` 칸 · 내보내기 · core:vN 블록): FACE_DESIGN · EXPRESSION_DETAIL · EXPRESSION_OPTIONS(낱말 표) · FANTASY_/STEAMPUNK_/MECHA_SILHOUETTES · SIL_POOLS · SIL_TAGS · OUTFIT_DETAILS(실루엣 · 의상 디테일) · WORLD_SHORT · WORLDS · OUTPUT · BODY_LINE · CITIZEN_* · VISTA(세계컷 줄 · 얼굴 틀) · WORLD_FREE(GPT 칸 채우기 주문) · STRUCT(구조판 — 일상컷 몇 줄도 들어 있다) · core:vN — 새로 생긴 칸도 지킨다.
+- **`lib/look-spec.js` 의 칸 전부**(VOCAB_EN · PARAM_DEFS · AGE_LINES · EXPOSURE … · core:vN — 세계컷 외형 낱말뿐).
+- **GPT 가 고쳐도 되는 것**: `lib/prompt-spec.js` 의 일상컷 칸(`OPEN_SPEC` — CASUAL · FREE_DESIGN · OUTFIT_FREE · CASUAL_FIXED · ASPECT_* · CROP_EDGE · CLOSE_FRAMES · CASUAL_HAND_WORDS · CLOSE_AXIS_GUIDES · LENS_GUIDES · LOCAL_AXES · ADVANCED_* · ADV_* · SCENE_AXIS_GUIDES), 일상컷 코드 · 자료(`data/casual-own.json` · `data/casual-tree*.json` · `tools/casual-*.cjs` …), 그림 등록 · 기록, 문서. 칸 앞에 바로 붙은 주석은 그 칸 몫이다.
+- 워크플로 「글 원본 가드」(`.github/workflows/guard.yml` — push · 한 시간마다 · 손으로)가 Claude(noreply@anthropic.com) · github-actions[bot] 이 아닌 커밋이 바꾼 지키는 칸만 그 커밋 앞 모습으로 되돌려 커밋한다(`가드: GPT 세션이 바꾼 글 원본을 되돌림 — lib/look-spec.js(VOCAB_EN) (<sha>) [skip actions]`). 같은 커밋의 일상컷 칸은 산다. 뒤 커밋이 그 칸을 또 고쳤으면 그 커밋 몫만 거꾸로, 엉키면 그 칸만 커밋 앞 모습. 되돌린 커밋은 다시 안 건드린다. 이슈는 열지 않는다.
+- push 전에 `node tools/guard-check.cjs`(기본 origin/main 과 견줌 — 지키는 칸을 바꿨으면 그 칸 이름과 1, 일상컷 칸만이면 0). 글을 고쳐야 하면 사용자에게 Claude 세션에 맡겨 달라고 한다. 사용자가 손으로 고친 커밋은 메시지에 `[allow-text]` 를 넣으면 가드가 지나간다.
 
 ## 검사
 
@@ -153,7 +156,7 @@ node tests/world-map.cjs                # 배치표 검사기가 규칙마다 �
 node tests/vista-todo.cjs               # 전경 빈 자리(2026-11-30) — 옛 판에 있으면 찬 자리 · 빈 자리는 새 판 이름 · 찬 자리 지시문 멈춤 · 세계컷 빈 자리에 전경 없음
 node tests/prompt-vista.cjs             # 전경 지시문(2026-11-24) — 나라 × 세계 × 화풍, 사람 · 그녀 · 글자 없음 · Avoid · 400 낱말 · 파일 이름 · 철 그린 글 = 조립기
 node tests/prompt-snapshot.cjs          # 1안 대조 도구(2026-11-30, tools/prompt-snapshot.cjs) — 두 번 찍으면 같다 · 사본에서 값 하나 → 그 카드만 · --expect-none · 거르기(30초쯤)
-node tests/guard.cjs                    # GPT 막기(2026-11-30) — 임시 저장소: GPT 글 원본 → 되돌림 · Claude · 일상컷 · [allow-text] · 봇 그대로 · 뒤 커밋 몫 남김 · 로컬 검사 · 워크플로 꼴
+node tests/guard.cjs                    # GPT 막기(2026-11-30) — 칸 가르기(실제 파일) · 임시 저장소: 지키는 칸만 되돌림(CASUAL 은 그대로 · VOCAB_EN 만) · Claude · [allow-text] · 봇 · 뒤 커밋 몫 · 엉킴 · 두 번 안 건드림 · 로컬 검사 · 워크플로 꼴
 
 # 브라우저 — ESM_DIR 에 preact 가 든 node_modules, CHROMIUM_PATH 에 브라우저
 CHROMIUM_PATH=<chrome> node tests/prompt-pack-screen.cjs   # 지시문 묶음(tools/prompt-pack.cjs)의 기록을 생성기에 넣으면 같은 지시문 · 같은 번호 · 틀린 설정은 안 씀

@@ -4,9 +4,9 @@ pkm-atelier 의 `docs/IMAGE_AUTOMATION.md` 를 원소 꼴로 옮긴 것이다(ga
 사람이 지켜보지 않는 GPT 세션이 빈 카드를 차례대로 채우는 길이다. 사람이 지켜보는 세션은 `IMAGE_RULES.md` 그대로 한다(「올릴까?」).
 원소의 한 카드 = **사는 세계마다** 세계 그림 한 장 + 그 세계 그림을 붙인 **일상컷 일곱 장**(2026-11-11 — 사용자 「한 장 더 생성하게 해서 필수갈래 또는 상황 노출을 더 그리게 추가해줘. 그럼 일상컷은 총 7장 되는거야」 · 장면 컷 다섯(필수 셋: 노출 · 나라 안 · 게임 코스프레 — 2026-11-15, 전엔 상황 노출) + 자유 설계 칸 둘(옷 자유 · 갈래 자유). 그 전 여섯(2026-11-09) · 다섯(사용자 2026-10-31)). 세 세계 카드면 빈 자리 스물넷(전엔 스물하나).
 
-## 0. GPT 세션이 손대면 안 되는 파일 (2026-11-30)
+## 0. GPT 세션이 손대면 안 되는 것 (2026-11-30)
 
-`data/element-design.json` · `data/style.json` · `lib/prompt-spec.js` · `lib/look-spec.js` — 지시문 글 원본. GPT 세션은 고치지 않는다. 올리면 워크플로 「글 원본 가드」(`.github/workflows/guard.yml`)가 그 커밋 앞 모습으로 되돌린다. push 전에 `node tools/guard-check.cjs`(바꾼 글 원본이 있으면 1 — `git checkout origin/main -- <파일>` 로 돌려 놓는다). 글을 고쳐야 하면 사용자에게 Claude 세션에 맡겨 달라고 한다. 일상컷 코드 · 자료 · 그림 등록 · 기록은 그대로 고쳐도 된다(`AGENTS.md` 8절).
+세계컷 글 칸 — `data/element-design.json` · `data/style.json`(통째), `lib/prompt-spec.js` 의 일상컷 칸 밖 전부(FACE_DESIGN · 실루엣 · 의상 디테일 · WORLD_SHORT · WORLD_FREE · STRUCT · core:vN …), `lib/look-spec.js` 전부. GPT 세션은 고치지 않는다 — 올리면 워크플로 「글 원본 가드」(`.github/workflows/guard.yml`)가 그 칸만 커밋 앞 모습으로 되돌린다. `lib/prompt-spec.js` 의 일상컷 칸(CASUAL · FREE_DESIGN · OUTFIT_FREE · 화면비 · 크롭 · 일상컷 축)과 일상컷 코드 · 자료 · 그림 등록 · 기록은 고쳐도 된다. push 전에 `node tools/guard-check.cjs`(지키는 칸을 바꿨으면 그 칸 이름과 1). 글을 고쳐야 하면 사용자에게 Claude 세션에 맡겨 달라고 한다(`AGENTS.md` 8절).
 
 ## 0-0. 기본 화풍 새 판 — 세계컷부터 다시 (2026-11-29)
 

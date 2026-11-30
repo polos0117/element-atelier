@@ -84,7 +84,7 @@ node tools/prompt-snapshot.cjs diff before.json after.json --undrawn            
 - 브라우저가 싣는 JS(`lib/prompt-spec.js` · `lib/look-spec.js` · `lib/prompt-element.js` · `lib/casual-tree-v2.js` · `lib/studio.js`)를 고쳤으면 `index.html` · `prompt.html` 의 `?v=` 를 새 글로(예 `?v=worldx`). 도구 · 자료만이면 안 올린다.
 - `docs/PATCH.md` 맨 위 `## 2026-MM-DD · claude · <무엇>` + 파일마다 `- 파일 — 무엇 · 왜`(사용자 말, 바뀐 카드 · 자리 수, 「그린 카드 1안 지시문 그대로(스냅샷 N 열쇠)」) → `node tests/patch.cjs`.
 - `AGENTS.md` 1-2 에 규칙 한 줄(새 칸 · 명령 · 사용자 말), 그림 쪽 규칙이 바뀌면 `IMAGE_RULES.md` · `docs/IMAGE_AUTOMATION.md` 한 줄.
-- 커밋: `git -c user.name=Claude -c user.email=noreply@anthropic.com commit` — 한국어 메시지, 빈 줄 뒤 `Co-Authored-By:` · `Claude-Session:` 두 줄. Claude 이름이 아니면 가드 워크플로가 글 원본을 되돌린다(`.github/workflows/guard.yml`).
+- 커밋: `git -c user.name=Claude -c user.email=noreply@anthropic.com commit` — 한국어 메시지, 빈 줄 뒤 `Co-Authored-By:` · `Claude-Session:` 두 줄. Claude 이름이 아니면 가드 워크플로가 세계컷 글 칸을 되돌린다(`.github/workflows/guard.yml`). `lib/prompt-spec.js` 에 새 `var` 칸을 만들면 가드가 저절로 지킨다 — 일상컷 칸이면 `tools/guard-check.cjs` `OPEN_SPEC` 에 이름을 더하고 `node tests/guard.cjs`.
 - `git pull --rebase origin main`(그림 등록 봇이 자주 끼어든다 — `--autostash`, PATCH 겹침은 두 칸 다 남겨 맨 위 차례대로) → `git push origin HEAD:main`. 브랜치 · PR · 강제 push 없음.
 
 ## 원소 공방의 함정(그날 걸린 것)
