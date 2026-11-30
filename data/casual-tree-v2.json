@@ -27203,7 +27203,17 @@
     "fx_marble_bath",
     "nation_bath"
    ],
-   "face": true
+   "face": true,
+   "not_situ": [
+    "wet",
+    "splash",
+    "cheer_spray",
+    "sweat",
+    "wind",
+    "ride_wind",
+    "dryer_gust",
+    "snow_flurry"
+   ]
   },
   {
    "key": "foam_shoulder",
@@ -27221,7 +27231,8 @@
     "fx_spa",
     "fx_marble_bath",
     "nation_bath"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "mirror_palm",
@@ -27256,7 +27267,14 @@
     "k_water",
     "water"
    ],
-   "face": true
+   "face": true,
+   "not_situ": [
+    "wet",
+    "splash",
+    "cheer_spray",
+    "sweat",
+    "snow_flurry"
+   ]
   },
   {
    "key": "wet_fringe",
@@ -27272,7 +27290,17 @@
     "k_water",
     "water"
    ],
-   "face": true
+   "face": true,
+   "not_situ": [
+    "wet",
+    "splash",
+    "cheer_spray",
+    "sweat",
+    "wind",
+    "ride_wind",
+    "dryer_gust",
+    "snow_flurry"
+   ]
   },
   {
    "key": "sand_legs",
@@ -27288,7 +27316,8 @@
    ],
    "needs": [
     "sky"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "flour_cheek",
@@ -27307,7 +27336,12 @@
    "needs": [
     "indoor"
    ],
-   "face": true
+   "face": true,
+   "not_situ": [
+    "wet",
+    "splash",
+    "cheer_spray"
+   ]
   },
   {
    "key": "cream_nose",
@@ -27321,7 +27355,10 @@
    "needs_any": [
     "table"
    ],
-   "face": true
+   "face": true,
+   "not_situ": [
+    "splash"
+   ]
   },
   {
    "key": "crumb_lip",
@@ -27353,7 +27390,14 @@
    "needs": [
     "sky"
    ],
-   "face": true
+   "face": true,
+   "not_situ": [
+    "snow_flurry",
+    "wet",
+    "splash",
+    "cheer_spray",
+    "sweat"
+   ]
   },
   {
    "key": "frost_breath",
@@ -27373,7 +27417,11 @@
    "needs": [
     "sky"
    ],
-   "face": true
+   "face": true,
+   "not_situ": [
+    "sweat",
+    "cheer_spray"
+   ]
   },
   {
    "key": "petals_hair",
@@ -27391,6 +27439,9 @@
    ],
    "needs": [
     "sky"
+   ],
+   "not_situ": [
+    "splash"
    ]
   },
   {
@@ -27409,6 +27460,9 @@
    ],
    "needs": [
     "sky"
+   ],
+   "not_situ": [
+    "splash"
    ]
   },
   {
@@ -27426,7 +27480,8 @@
    ],
    "needs": [
     "sky"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "confetti",
@@ -27441,7 +27496,8 @@
    ],
    "needs_any": [
     "k_stage"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "glitter_sticker",
@@ -27512,7 +27568,16 @@
     "morning",
     "forenoon"
    ],
-   "face": true
+   "face": true,
+   "not_situ": [
+    "wind",
+    "ride_wind",
+    "dryer_gust",
+    "wet",
+    "splash",
+    "cheer_spray",
+    "snow_flurry"
+   ]
   },
   {
    "key": "pillow_crease",
@@ -27589,7 +27654,8 @@
    ],
    "needs_any": [
     "k_nature"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "sunscreen_streak",
@@ -27609,7 +27675,8 @@
    ],
    "eras": [
     "now"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "zg_droplets",
@@ -27644,6 +27711,16 @@
     "nation_orbit_cupola",
     "nation_orbit_berth",
     "nation_orbit_elevator_top"
+   ],
+   "not_situ": [
+    "wind",
+    "ride_wind",
+    "dryer_gust",
+    "wet",
+    "splash",
+    "cheer_spray",
+    "sweat",
+    "snow_flurry"
    ]
   },
   {
@@ -27774,6 +27851,9 @@
    "places": [
     "nation_clock_gears",
     "nation_inventor_lab"
+   ],
+   "not_situ": [
+    "sheer_light"
    ]
   },
   {
@@ -27788,6 +27868,9 @@
    "places": [
     "nation_steam_balloon",
     "nation_clock_gears"
+   ],
+   "not_situ": [
+    "sheer_light"
    ]
   },
   {
@@ -27850,6 +27933,9 @@
    ],
    "places": [
     "nation_colony_park"
+   ],
+   "not_situ": [
+    "sheer_light"
    ]
   },
   {
@@ -27865,6 +27951,9 @@
    "places": [
     "nation_bridge_holo",
     "nation_cockpit"
+   ],
+   "not_situ": [
+    "sheer_light"
    ]
   },
   {
@@ -27894,7 +27983,8 @@
     "k_water"
    ],
    "outfit": "allure",
-   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」",
+   "not_situ": true
   },
   {
    "key": "heels_kicked",
@@ -27909,7 +27999,8 @@
     "floor"
    ],
    "outfit": "heels",
-   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」",
+   "not_situ": true
   },
   {
    "key": "robe_pool",
@@ -27923,7 +28014,8 @@
     "k_private"
    ],
    "outfit": "undies",
-   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」",
+   "not_situ": true
   }
  ],
  "outfit_style": {
@@ -29866,7 +29958,8 @@
    ],
    "not_has": [
     "zero_g"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "first_snow",
@@ -29878,6 +29971,13 @@
     "soft_smile",
     "surprised",
     "nostalgic"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs": [
     "sky"
@@ -29934,7 +30034,8 @@
    ],
    "needs_any": [
     "deep_water"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "umbrella_flip",
@@ -29945,6 +30046,12 @@
     "laughing",
     "flustered",
     "mildly_annoyed"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs": [
     "sky"
@@ -30060,6 +30167,13 @@
     "calm",
     "amused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "indoor"
    ],
@@ -30136,7 +30250,8 @@
    "needs_any": [
     "stairs",
     "k_street"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "flour_cloud",
@@ -30148,10 +30263,18 @@
     "laughing",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "indoor",
     "worktable"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "spot_wave",
@@ -30199,6 +30322,13 @@
     "surprised",
     "flustered",
     "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "k_public",
@@ -30253,6 +30383,13 @@
     "laughing",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "sky"
    ],
@@ -30275,6 +30412,13 @@
     "laughing",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "sky"
    ],
@@ -30292,6 +30436,12 @@
     "soft_smile",
     "wistful",
     "calm"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs": [
     "sky"
@@ -30330,6 +30480,13 @@
     "surprised",
     "flustered",
     "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "k_stage"
@@ -30525,6 +30682,12 @@
     "surprised",
     "nostalgic"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "indoor",
     "shelf_high"
@@ -30565,6 +30728,13 @@
     "surprised",
     "curious"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "window",
     "indoor"
@@ -30587,7 +30757,8 @@
    ],
    "not_outfit": [
     "heels"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "last_ride",
@@ -30658,6 +30829,13 @@
     "playful",
     "amused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "indoor"
    ],
@@ -30675,6 +30853,13 @@
     "laughing",
     "proud"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs_any": [
     "table",
     "rail_waist"
@@ -30690,6 +30875,12 @@
     "laughing_open",
     "proud",
     "laughing"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "k_stage"
@@ -30820,6 +31011,12 @@
     "flustered",
     "laughing"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "ofams": [
     "swimwear"
    ],
@@ -30884,6 +31081,13 @@
     "laughing",
     "proud"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "ofams": [
     "swimwear"
    ],
@@ -30928,6 +31132,13 @@
     "surprised",
     "mildly_annoyed",
     "laughing"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "ofams": [
     "swimwear"
@@ -30975,6 +31186,14 @@
     "flustered",
     "laughing"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "ofams": [
     "swimwear"
    ]
@@ -30988,6 +31207,12 @@
     "flustered",
     "laughing",
     "mildly_annoyed"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "ofams": [
     "lingerie"
@@ -31028,7 +31253,8 @@
    "eras": [
     "now",
     "site"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "pillow_burst",
@@ -31039,6 +31265,12 @@
     "laughing_open",
     "laughing",
     "playful"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "ofams": [
     "lingerie"
@@ -31057,6 +31289,12 @@
    "exprs": [
     "surprised",
     "flustered"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "ofams": [
     "lingerie"
@@ -31123,6 +31361,13 @@
     "curious",
     "pensive"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "ofams": [
     "lingerie"
    ],
@@ -31167,6 +31412,12 @@
     "flustered",
     "mildly_annoyed"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "ofams": [
     "lingerie"
    ],
@@ -31176,7 +31427,8 @@
    "needs_any": [
     "k_private",
     "k_stage"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "surprise_flowers",
@@ -31188,6 +31440,13 @@
     "laughing",
     "flustered"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "ofams": [
     "lingerie"
    ],
@@ -31196,7 +31455,8 @@
    ],
    "needs_any": [
     "k_private"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "prop_snap",
@@ -31208,6 +31468,13 @@
     "surprised",
     "flustered",
     "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "ofams": [
     "roleplay"
@@ -31269,6 +31536,13 @@
     "surprised",
     "soft_smile",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "ofams": [
     "roleplay"
@@ -31364,6 +31638,12 @@
     "surprised",
     "proud"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "ofams": [
     "roleplay"
    ],
@@ -31453,6 +31733,13 @@
     "surprised",
     "playful"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "alkali"
    ],
@@ -31470,6 +31757,13 @@
     "surprised",
     "flustered",
     "laughing_open"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "alkaline_earth"
@@ -31492,6 +31786,13 @@
     "surprised",
     "laughing_open",
     "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "alkaline_earth"
@@ -31517,6 +31818,12 @@
     "focused",
     "confident"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "alkaline_earth"
    ],
@@ -31534,6 +31841,13 @@
     "laughing_open",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "transition"
    ],
@@ -31550,6 +31864,12 @@
     "surprised",
     "curious",
     "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "transition"
@@ -31590,6 +31910,13 @@
     "flustered",
     "amused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "post_transition"
    ],
@@ -31609,6 +31936,13 @@
     "curious",
     "surprised",
     "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "post_transition"
@@ -31630,6 +31964,12 @@
     "laughing_open",
     "flustered",
     "surprised"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "post_transition"
@@ -31737,6 +32077,13 @@
     "amused",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "actinide"
    ],
@@ -31808,6 +32155,13 @@
     "surprised",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "metalloid"
    ],
@@ -31876,6 +32230,13 @@
     "laughing_open",
     "surprised",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "nonmetal"
@@ -31949,6 +32310,13 @@
     "laughing_open",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "noble_gas"
    ],
@@ -32007,6 +32375,12 @@
     "flustered",
     "amused"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "halogen"
    ],
@@ -32064,6 +32438,13 @@
     "mildly_annoyed",
     "laughing"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "sky"
    ],
@@ -32117,6 +32498,14 @@
     "flustered",
     "laughing"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs_any": [
     "table",
     "k_street",
@@ -32145,7 +32534,8 @@
    ],
    "not_has": [
     "aboard"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "mop_skid",
@@ -32197,6 +32587,13 @@
     "surprised",
     "laughing",
     "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "k_street",
@@ -32255,6 +32652,12 @@
     "determined",
     "flustered"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs_any": [
     "table"
    ],
@@ -32272,6 +32675,12 @@
     "determined",
     "focused",
     "laughing"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "table"
@@ -32305,6 +32714,12 @@
     "nostalgic",
     "surprised",
     "soft_smile"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs": [
     "indoor"
@@ -32351,7 +32766,8 @@
    "weather": [
     "",
     "rain"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "surprise_party",
@@ -32363,6 +32779,13 @@
     "surprised",
     "laughing_open",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs": [
     "indoor"
@@ -32391,7 +32814,8 @@
     "k_public",
     "k_nature",
     "k_street"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "book_doze",
@@ -32401,6 +32825,14 @@
    "exprs": [
     "sleepy",
     "calm"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs": [
     "indoor"
@@ -32431,7 +32863,8 @@
     "",
     "dawn",
     "morning"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "umbrella_share",
@@ -32442,6 +32875,13 @@
     "flustered",
     "surprised",
     "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs": [
     "sky"
@@ -32461,6 +32901,13 @@
     "surprised",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "indoor"
    ],
@@ -32478,6 +32925,13 @@
     "soft_smile",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs_any": [
     "k_private",
     "table",
@@ -32493,6 +32947,13 @@
     "flustered",
     "soft_smile",
     "surprised"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "k_public",
@@ -32511,6 +32972,13 @@
     "soft_smile",
     "gentle"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "sky"
    ],
@@ -32520,7 +32988,8 @@
     "dusk",
     "neon",
     "lamplight"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "note_slide",
@@ -32531,6 +33000,12 @@
     "mischievous",
     "flustered",
     "curious"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "table"
@@ -32545,6 +33020,13 @@
     "mischievous",
     "playful",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs": [
     "indoor"
@@ -32564,6 +33046,14 @@
     "mischievous",
     "playful",
     "laughing"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "wall",
@@ -32609,7 +33099,8 @@
     "k_private",
     "stairs",
     "doorway"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "snowball_ambush",
@@ -32640,6 +33131,12 @@
     "laughing_open",
     "determined"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "indoor"
    ],
@@ -32660,6 +33157,12 @@
     "laughing",
     "mildly_annoyed"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs_any": [
     "chair",
     "floor",
@@ -32675,6 +33178,12 @@
     "flustered",
     "determined",
     "laughing"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs": [
     "indoor"
@@ -32697,6 +33206,12 @@
     "flustered",
     "laughing"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "indoor"
    ],
@@ -32713,6 +33228,14 @@
     "surprised",
     "laughing",
     "flustered"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "worktable",
@@ -32748,6 +33271,13 @@
     "surprised",
     "mildly_annoyed",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "doorway"
@@ -32821,6 +33351,13 @@
     "calm",
     "gentle"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "sky"
    ],
@@ -32866,6 +33403,14 @@
     "calm",
     "nostalgic"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "sky"
    ],
@@ -32888,6 +33433,12 @@
     "focused",
     "laughing",
     "determined"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs": [
     "sky"
@@ -32962,6 +33513,12 @@
     "flustered",
     "proud"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs_any": [
     "k_work"
    ]
@@ -32993,6 +33550,12 @@
     "determined",
     "sleepy"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs": [
     "indoor"
    ],
@@ -33017,6 +33580,13 @@
     "laughing",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs_any": [
     "k_work"
    ]
@@ -33030,6 +33600,12 @@
     "sleepy",
     "calm",
     "exhausted"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "k_work"
@@ -33045,6 +33621,13 @@
     "laughing_open",
     "flustered",
     "playful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "he"
@@ -33074,7 +33657,8 @@
    ],
    "not_has": [
     "zero_g"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_ne_sign",
@@ -33135,6 +33719,12 @@
     "surprised",
     "flustered",
     "laughing_open"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "na"
@@ -33208,6 +33798,12 @@
     "flustered",
     "surprised"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "li"
    ],
@@ -33230,6 +33826,13 @@
     "laughing_open",
     "flustered"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "mg"
    ],
@@ -33250,6 +33853,13 @@
     "laughing_open",
     "playful"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ca"
    ],
@@ -33266,6 +33876,12 @@
     "curious",
     "amused",
     "surprised"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "fe"
@@ -33284,6 +33900,13 @@
     "curious",
     "soft_smile",
     "surprised"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "co"
@@ -33305,6 +33928,12 @@
     "amused",
     "surprised"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "cu"
    ],
@@ -33322,6 +33951,14 @@
     "laughing_open",
     "playful",
     "flustered"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "zn"
@@ -33347,6 +33984,13 @@
     "soft_smile",
     "amused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ag"
    ],
@@ -33364,6 +34008,13 @@
     "laughing_open",
     "surprised",
     "playful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "au"
@@ -33425,6 +34076,13 @@
     "amused",
     "soft_smile",
     "curious"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "sn"
@@ -33493,6 +34151,13 @@
     "laughing_open",
     "amused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "cr"
    ],
@@ -33529,6 +34194,13 @@
     "curious",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "o"
    ],
@@ -33547,6 +34219,12 @@
     "laughing_open",
     "surprised",
     "playful"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "n"
@@ -33592,6 +34270,12 @@
     "flustered",
     "amused"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "i"
    ],
@@ -33612,6 +34296,13 @@
     "soft_smile",
     "calm",
     "playful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "si"
@@ -33639,6 +34330,12 @@
     "flustered",
     "playful"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "b"
    ],
@@ -33659,6 +34356,12 @@
     "flustered",
     "laughing_open",
     "surprised"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "nd"
@@ -33698,6 +34401,13 @@
     "soft_smile",
     "surprised",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "pt"
@@ -33766,6 +34476,13 @@
     "playful",
     "laughing"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ga"
    ],
@@ -33826,6 +34543,13 @@
     "amused",
     "flustered"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "state:gas"
    ],
@@ -33847,6 +34571,13 @@
     "curious",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "state:gas"
    ],
@@ -33863,6 +34594,12 @@
     "surprised",
     "curious",
     "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "state:liquid"
@@ -33907,6 +34644,13 @@
     "flustered",
     "curious"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "synthetic"
    ]
@@ -33946,6 +34690,12 @@
     "flustered",
     "amused",
     "surprised"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "fam:magnet"
@@ -34028,6 +34778,13 @@
     "amused",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "fam:steel"
    ],
@@ -34096,6 +34853,14 @@
     "surprised",
     "playful"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "fam:salt"
    ],
@@ -34116,6 +34881,12 @@
     "laughing_open",
     "smug"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "fam:coin"
    ],
@@ -34132,6 +34903,13 @@
     "soft_smile",
     "calm",
     "surprised"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "fam:jewel"
@@ -34159,6 +34937,13 @@
     "surprised",
     "amused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "fam:diamond"
    ],
@@ -34176,6 +34961,13 @@
     "candid",
     "surprised",
     "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "fam:graphite"
@@ -34215,6 +35007,13 @@
     "calm",
     "pensive"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "fam:star"
    ],
@@ -34236,6 +35035,13 @@
     "soft_smile",
     "playful",
     "curious"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "fam:breath"
@@ -34283,6 +35089,13 @@
     "soft_smile",
     "focused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "obj:candle"
    ],
@@ -34303,6 +35116,13 @@
     "determined",
     "serious"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "obj:match"
    ],
@@ -34319,6 +35139,12 @@
     "mildly_annoyed",
     "amused",
     "flustered"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "obj:pencil"
@@ -34354,6 +35180,13 @@
     "soft_smile",
     "gentle"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "obj:crown"
    ],
@@ -34361,7 +35194,8 @@
     "k_public",
     "k_private",
     "k_street"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_obj_goldcoin_cake",
@@ -34373,6 +35207,13 @@
     "laughing_open",
     "surprised",
     "proud"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "obj:goldcoin"
@@ -34404,7 +35245,8 @@
    ],
    "not_outfit": [
     "heels"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_obj_rain_circle",
@@ -34438,6 +35280,12 @@
     "soft_smile",
     "surprised",
     "calm"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "obj:leaf"
@@ -34515,6 +35363,12 @@
     "laughing_open",
     "flustered"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "h"
    ],
@@ -34531,6 +35385,12 @@
     "calm",
     "curious",
     "soft_smile"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "h"
@@ -34569,6 +35429,12 @@
     "curious",
     "amused",
     "surprised"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "li"
@@ -34615,6 +35481,13 @@
     "curious",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "be"
    ],
@@ -34636,6 +35509,14 @@
     "playful",
     "proud",
     "laughing_open"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "be"
@@ -34709,6 +35590,13 @@
     "surprised",
     "proud"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "b"
    ],
@@ -34727,6 +35615,13 @@
     "curious",
     "laughing_open"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "c"
    ]
@@ -34741,6 +35636,14 @@
     "surprised",
     "flustered",
     "laughing_open"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "c"
@@ -34760,6 +35663,13 @@
     "laughing_open",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "c"
    ],
@@ -34778,6 +35688,13 @@
     "unimpressed",
     "amused",
     "surprised"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "n"
@@ -34817,6 +35734,13 @@
     "surprised",
     "amused",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "o"
@@ -34860,6 +35784,13 @@
     "playful",
     "flustered"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "f"
    ],
@@ -34901,6 +35832,13 @@
     "surprised",
     "laughing_open",
     "curious"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "ne"
@@ -34944,6 +35882,13 @@
     "curious",
     "surprised",
     "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "na"
@@ -35049,6 +35994,13 @@
     "laughing_open",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "al"
    ],
@@ -35059,7 +36011,8 @@
     "water",
     "deep_water",
     "k_water"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_si_sandcastle",
@@ -35094,6 +36047,13 @@
     "focused",
     "surprised",
     "playful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "si"
@@ -35162,6 +36122,13 @@
     "curious",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "s"
    ],
@@ -35172,7 +36139,8 @@
    ],
    "places": [
     "@spa"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_s_ball",
@@ -35219,7 +36187,8 @@
    ],
    "not_has": [
     "zero_g"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_cl_goggles",
@@ -35230,6 +36199,14 @@
     "flustered",
     "laughing_open",
     "amused"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "cl"
@@ -35248,6 +36225,13 @@
     "mischievous",
     "playful",
     "smug"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "cl"
@@ -35365,6 +36349,13 @@
     "laughing_open",
     "curious"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ca"
    ],
@@ -35393,7 +36384,8 @@
    "needs_any": [
     "k_public",
     "k_street"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_sc_bat",
@@ -35413,7 +36405,8 @@
    ],
    "places": [
     "@sports"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_sc_aurora",
@@ -35454,6 +36447,12 @@
     "amused",
     "flustered"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "sc"
    ],
@@ -35470,6 +36469,12 @@
     "curious",
     "surprised",
     "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "ti"
@@ -35522,6 +36527,13 @@
     "surprised",
     "laughing_open"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "v"
    ],
@@ -35538,6 +36550,13 @@
     "curious",
     "surprised",
     "calm"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "v"
@@ -35650,6 +36669,13 @@
     "amused",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "mn"
    ],
@@ -35738,6 +36764,13 @@
     "amused",
     "smug"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "co"
    ],
@@ -35759,6 +36792,13 @@
     "curious",
     "surprised",
     "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "co"
@@ -35809,6 +36849,13 @@
     "curious",
     "surprised",
     "focused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "ni"
@@ -35898,7 +36945,8 @@
    "weather": [
     "",
     "rain"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_zn_lemon",
@@ -35909,6 +36957,12 @@
     "surprised",
     "proud",
     "laughing_open"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "zn"
@@ -35927,6 +36981,13 @@
     "surprised",
     "laughing_open",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "ga"
@@ -35954,6 +37015,13 @@
     "soft_smile",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ga"
    ],
@@ -35971,6 +37039,12 @@
     "surprised",
     "laughing_open",
     "curious"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "ge"
@@ -35990,6 +37064,13 @@
     "laughing_open",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ge"
    ],
@@ -36008,6 +37089,13 @@
     "calm",
     "soft_smile",
     "nostalgic"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "ge"
@@ -36029,6 +37117,12 @@
     "surprised",
     "curious",
     "nostalgic"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "as"
@@ -36054,7 +37148,8 @@
    ],
    "needs_any": [
     "k_stage"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_as_teacup",
@@ -36065,6 +37160,13 @@
     "serious",
     "flustered",
     "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "as"
@@ -36082,6 +37184,13 @@
     "playful",
     "laughing_open",
     "mischievous"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "se"
@@ -36132,6 +37241,12 @@
     "surprised",
     "amused"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "se"
    ],
@@ -36162,6 +37277,12 @@
     "laughing_open",
     "surprised"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "br"
    ],
@@ -36191,7 +37312,8 @@
    "needs_any": [
     "k_public",
     "k_street"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_br_darkroom",
@@ -36202,6 +37324,12 @@
     "focused",
     "curious",
     "soft_smile"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "br"
@@ -36277,6 +37405,14 @@
     "laughing_open",
     "wink"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "rb"
    ],
@@ -36311,7 +37447,8 @@
     "",
     "snow",
     "night_snow"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_rb_redsky",
@@ -36322,6 +37459,13 @@
     "calm",
     "wistful",
     "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "rb"
@@ -36387,7 +37531,8 @@
    "weather": [
     "",
     "fog"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_sr_sheep",
@@ -36419,6 +37564,12 @@
     "curious",
     "surprised",
     "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "y"
@@ -36473,6 +37624,13 @@
     "playful",
     "mischievous"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "zr"
    ],
@@ -36490,6 +37648,13 @@
     "nostalgic",
     "soft_smile",
     "wistful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "zr"
@@ -36512,6 +37677,12 @@
     "proud",
     "laughing_open"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "zr"
    ],
@@ -36528,6 +37699,13 @@
     "wistful",
     "flustered",
     "laughing"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "nb"
@@ -36571,6 +37749,13 @@
     "curious",
     "proud"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "nb"
    ],
@@ -36588,6 +37773,12 @@
     "smug",
     "proud",
     "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "mo"
@@ -36624,6 +37815,13 @@
     "amused",
     "laughing_open"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "mo"
    ],
@@ -36646,6 +37844,12 @@
     "flustered",
     "laughing_open",
     "playful"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "tc"
@@ -36725,6 +37929,13 @@
     "surprised",
     "amused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ru"
    ],
@@ -36743,6 +37954,12 @@
     "surprised",
     "amused"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ru"
    ],
@@ -36759,6 +37976,13 @@
     "surprised",
     "soft_smile",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "rh"
@@ -36782,6 +38006,13 @@
     "laughing_open",
     "flustered"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "rh"
    ],
@@ -36804,6 +38035,13 @@
     "surprised",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "rh"
    ],
@@ -36813,7 +38051,8 @@
    "needs_any": [
     "k_street",
     "k_public"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_pd_owl",
@@ -36824,6 +38063,13 @@
     "surprised",
     "curious",
     "calm"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "pd"
@@ -36841,6 +38087,12 @@
     "surprised",
     "amused",
     "curious"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "pd"
@@ -36946,6 +38198,12 @@
     "laughing",
     "playful"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "cd"
    ],
@@ -36962,6 +38220,12 @@
     "proud",
     "smug",
     "laughing_open"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "cd"
@@ -37046,6 +38310,13 @@
     "soft_smile",
     "curious"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "sn"
    ],
@@ -37064,6 +38335,13 @@
     "surprised",
     "flustered",
     "wistful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "sn"
@@ -37087,6 +38365,14 @@
     "confident",
     "playful"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "sb"
    ],
@@ -37104,6 +38390,12 @@
     "mischievous",
     "smug",
     "playful"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "sb"
@@ -37144,6 +38436,13 @@
     "unimpressed",
     "laughing_open"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "te"
    ],
@@ -37164,6 +38463,12 @@
     "playful",
     "curious",
     "laughing_open"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "te"
@@ -37206,6 +38511,13 @@
     "mischievous",
     "laughing_open"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "i"
    ],
@@ -37214,7 +38526,8 @@
    ],
    "needs_any": [
     "k_water"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_i_knee",
@@ -37295,7 +38608,8 @@
     "k_vehicle",
     "k_street",
     "k_public"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_cs_umbrella",
@@ -37327,6 +38641,12 @@
     "surprised",
     "laughing_open",
     "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "ba"
@@ -37366,6 +38686,14 @@
     "flustered",
     "amused"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ba"
    ],
@@ -37383,6 +38711,14 @@
     "mischievous",
     "laughing"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "la"
    ]
@@ -37396,6 +38732,12 @@
     "gentle",
     "laughing_open",
     "focused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "la"
@@ -37413,6 +38755,13 @@
     "surprised",
     "curious",
     "laughing_open"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "la"
@@ -37434,6 +38783,12 @@
     "surprised",
     "flustered",
     "laughing_open"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "ce"
@@ -37536,6 +38891,12 @@
     "determined",
     "playful"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "pr"
    ],
@@ -37552,6 +38913,13 @@
     "flustered",
     "laughing_open",
     "surprised"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "nd"
@@ -37570,6 +38938,13 @@
     "unimpressed",
     "laughing",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "nd"
@@ -37606,6 +38981,12 @@
     "amused",
     "smug"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "pm"
    ],
@@ -37624,6 +39005,14 @@
     "flustered",
     "laughing_open",
     "surprised"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "pm"
@@ -37695,7 +39084,8 @@
     "k_public",
     "k_street",
     "k_nature"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_eu_note",
@@ -37706,6 +39096,12 @@
     "curious",
     "surprised",
     "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "eu"
@@ -37755,6 +39151,13 @@
     "laughing_open",
     "soft_smile"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "eu"
    ],
@@ -37776,6 +39179,12 @@
     "soft_smile",
     "surprised",
     "calm"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "gd"
@@ -37816,7 +39225,8 @@
     "",
     "snow",
     "night_snow"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_gd_midnight",
@@ -37849,6 +39259,12 @@
     "laughing_open",
     "playful"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "tb"
    ],
@@ -37869,6 +39285,12 @@
     "laughing_open",
     "surprised",
     "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "tb"
@@ -37918,6 +39340,13 @@
     "surprised",
     "flustered"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "dy"
    ],
@@ -37958,6 +39387,13 @@
     "surprised",
     "laughing_open",
     "playful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "dy"
@@ -38010,7 +39446,8 @@
    "weather": [
     "",
     "summer"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_ho_box",
@@ -38021,6 +39458,13 @@
     "surprised",
     "laughing_open",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "ho"
@@ -38040,6 +39484,13 @@
     "proud",
     "laughing_open",
     "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "er"
@@ -38076,6 +39527,14 @@
     "surprised",
     "laughing_open",
     "playful"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "er"
@@ -38119,6 +39578,14 @@
     "soft_smile",
     "laughing_open"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "tm"
    ],
@@ -38153,7 +39620,8 @@
     "",
     "snow",
     "night_snow"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_yb_rhythm",
@@ -38208,6 +39676,13 @@
     "gentle",
     "laughing_open"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "yb"
    ],
@@ -38215,7 +39690,8 @@
     "",
     "snow",
     "autumn"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_lu_accordion",
@@ -38270,6 +39746,12 @@
     "smug",
     "laughing_open",
     "playful"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "lu"
@@ -38353,6 +39835,13 @@
     "pensive",
     "amused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ta"
    ],
@@ -38380,6 +39869,13 @@
     "calm",
     "smug",
     "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "ta"
@@ -38417,6 +39913,12 @@
     "amused",
     "smug",
     "playful"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "w"
@@ -38477,6 +39979,12 @@
     "relieved",
     "laughing_open"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "re"
    ],
@@ -38519,7 +40027,8 @@
    ],
    "not_has": [
     "zero_g"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_os_carriage",
@@ -38530,6 +40039,13 @@
     "flustered",
     "unimpressed",
     "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "os"
@@ -38567,6 +40083,13 @@
     "smug",
     "focused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ir"
    ],
@@ -38601,6 +40124,12 @@
     "proud",
     "focused"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ir"
    ],
@@ -38628,7 +40157,8 @@
    "weather": [
     "",
     "rain"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_pt_flea",
@@ -38639,6 +40169,13 @@
     "surprised",
     "curious",
     "laughing_open"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "pt"
@@ -38659,6 +40196,13 @@
     "laughing_open",
     "playful"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "au"
    ],
@@ -38675,6 +40219,13 @@
     "surprised",
     "unimpressed",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "au"
@@ -38717,6 +40268,13 @@
     "curious",
     "surprised",
     "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "tl"
@@ -38768,13 +40326,21 @@
     "laughing_open",
     "smug"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "tl"
    ],
    "needs_any": [
     "k_public",
     "k_private"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_pb_type",
@@ -38785,6 +40351,13 @@
     "focused",
     "amused",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "pb"
@@ -38836,7 +40409,8 @@
    ],
    "needs_any": [
     "k_stage"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_bi_powder",
@@ -38847,6 +40421,14 @@
     "surprised",
     "flustered",
     "laughing_open"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "bi"
@@ -38861,6 +40443,12 @@
     "gentle",
     "calm",
     "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "bi"
@@ -38880,6 +40468,12 @@
     "flustered",
     "gentle"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "po"
    ],
@@ -38897,6 +40491,13 @@
     "gentle",
     "soft_smile",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "po"
@@ -38968,6 +40569,13 @@
     "surprised",
     "laughing_open",
     "proud"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "at"
@@ -39070,12 +40678,20 @@
     "proud",
     "flustered"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "fr"
    ],
    "needs_any": [
     "k_work"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_fr_mime",
@@ -39229,6 +40845,13 @@
     "curious",
     "laughing_open"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ac"
    ],
@@ -39315,7 +40938,8 @@
    ],
    "not_has": [
     "zero_g"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_th_fishing",
@@ -39371,6 +40995,13 @@
     "playful",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "pa"
    ],
@@ -39388,6 +41019,12 @@
     "unimpressed",
     "amused",
     "curious"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "pa"
@@ -39473,6 +41110,13 @@
     "curious",
     "soft_smile",
     "surprised"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "np"
@@ -39651,6 +41295,13 @@
     "focused",
     "gentle"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "am"
    ],
@@ -39675,6 +41326,12 @@
     "confident",
     "laughing_open"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "cm"
    ],
@@ -39695,6 +41352,13 @@
     "soft_smile",
     "flustered",
     "gentle"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "cm"
@@ -39740,6 +41404,13 @@
     "laughing_open",
     "gentle"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "bk"
    ]
@@ -39771,6 +41442,13 @@
     "surprised",
     "unimpressed",
     "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "bk"
@@ -39860,6 +41538,13 @@
     "laughing_open",
     "surprised"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "es"
    ],
@@ -39868,7 +41553,8 @@
     "snow",
     "autumn",
     "night_snow"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_es_tongue",
@@ -39898,6 +41584,12 @@
     "surprised",
     "calm",
     "pensive"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "es"
@@ -40087,6 +41779,12 @@
     "amused",
     "surprised"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "no"
    ],
@@ -40172,6 +41870,13 @@
     "unimpressed",
     "laughing_open"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "rf"
    ],
@@ -40230,6 +41935,13 @@
     "surprised",
     "flustered"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "db"
    ],
@@ -40282,6 +41994,12 @@
     "proud",
     "surprised"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "db"
    ],
@@ -40321,6 +42039,13 @@
     "proud",
     "laughing_open",
     "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "sg"
@@ -40490,6 +42215,12 @@
     "calm",
     "soft_smile"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "mt"
    ],
@@ -40515,6 +42246,12 @@
     "amused",
     "flustered"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "mt"
    ],
@@ -40531,6 +42268,13 @@
     "gentle",
     "soft_smile",
     "playful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "mt"
@@ -40599,6 +42343,13 @@
     "flustered",
     "laughing_open"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ds"
    ],
@@ -40617,6 +42368,13 @@
     "surprised",
     "soft_smile",
     "curious"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "rg"
@@ -40704,6 +42462,12 @@
     "laughing_open",
     "surprised"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "cn"
    ],
@@ -40724,6 +42488,13 @@
     "calm",
     "curious",
     "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "cn"
@@ -40771,6 +42542,12 @@
     "amused",
     "determined"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "nh"
    ],
@@ -40788,6 +42565,13 @@
     "surprised",
     "laughing_open",
     "relieved"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "nh"
@@ -40818,7 +42602,8 @@
    ],
    "needs_any": [
     "k_water"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_fl_tea",
@@ -40848,6 +42633,12 @@
     "proud",
     "laughing_open",
     "surprised"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "fl"
@@ -40934,7 +42725,8 @@
    "needs_any": [
     "k_nature",
     "k_public"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_lv_water",
@@ -40954,7 +42746,8 @@
    ],
    "not_has": [
     "zero_g"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_lv_needle",
@@ -40965,6 +42758,14 @@
     "focused",
     "proud",
     "smug"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "lv"
@@ -41002,6 +42803,12 @@
     "surprised",
     "amused"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "ts"
    ],
@@ -41031,7 +42838,8 @@
    ],
    "not_has": [
     "aboard"
-   ]
+   ],
+   "not_cosplay": true
   },
   {
    "key": "el_og_photo",
@@ -41042,6 +42850,13 @@
     "surprised",
     "flustered",
     "curious"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "og"
@@ -41080,6 +42895,14 @@
     "laughing_open",
     "flustered"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "types": [
     "og"
    ],
@@ -41114,6 +42937,12 @@
     "unimpressed",
     "amused",
     "flustered"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "obj:nail"
@@ -41157,6 +42986,13 @@
     "surprised",
     "curious",
     "laughing_open"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "types": [
     "obj:oillamp"
@@ -41341,6 +43177,13 @@
     "curious",
     "amused"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "rx": "\\b(bag|box|book|basket|jar|case|pouch|tin|wallet|envelope|backpack|suitcase|chest|purse|notebook|album)\\b"
   },
   {
@@ -41423,6 +43266,12 @@
     "determined",
     "curious"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "rx": "\\b(camera|fishing rod|microphone|guitar|ukulele|violin|flute|saxophone|tambourine|telescope|binoculars|archery bow|tennis racket|badminton|table-tennis|baseball bat|baseball glove|golf club|skateboard|roller skates|ice skates|snowboard|surfboard|paddle|kite|bubble wand|embroidery hoop|sketchbook|hair dryer|nail polish|lipstick|wand|spellbook|compass|magnifying glass|jeweler's loupe|screwdriver|water gun|game controller|handheld game console|yarn|whisk|food mold|grooming brush|excavation brush|pruning shears|trowel|sparkler|fan)\\b"
   },
   {
@@ -41434,6 +43283,13 @@
     "surprised",
     "soft_smile",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "k_public",
@@ -41481,6 +43337,14 @@
     "playful",
     "flustered"
    ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "rx": "\\b(book|fan|menu|notebook|map|sketchbook|bouquet|hat|umbrella|parasol|mask|letter|sheet|card|paper|towel|scarf|flyer|programme|program|leaflet|sign|board|tray|album|newspaper|magazine)\\b"
   },
   {
@@ -41492,6 +43356,14 @@
     "mischievous",
     "playful",
     "flustered"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "rx": "\\b(bread|snack|sandwich|ice cream|cone|cookie|fruit|berries|berry|bun|crepe|hot dog|popcorn|donut|cake|skewer|taiyaki|pretzel|churro|chips|onigiri|dumpling|burger|pastry|candy|cotton candy|apple|tart|treat|dessert|pie|mochi|rice cake|sweet|peach|orange|grapes|biscuit|waffle|pancake)\\b"
   },
@@ -41505,6 +43377,13 @@
     "flustered",
     "mildly_annoyed"
    ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "not_rx": "\\b(ball|balloon|towel|blanket|scarf|fruit|berry|berries|bread|cake|letter|map|paper|sheet|card|coin|flower|bouquet|stems|ice cream|cone|treat|pouch|yarn|ribbon|cloth|sponge|feed|hat|cap|kite|socks?|tart|snack|juice|noodles|batter|soup|candy|cotton candy|popcorn)\\b"
   },
   {
@@ -41516,6 +43395,12 @@
     "laughing",
     "flustered",
     "mildly_annoyed"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "table",
@@ -41532,6 +43417,13 @@
     "flustered",
     "soft_smile",
     "gentle"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "needs_any": [
     "k_public",
@@ -41551,6 +43443,12 @@
     "playful",
     "soft_smile"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs_any": [
     "table",
     "worktable"
@@ -41567,6 +43465,12 @@
     "soft_smile",
     "proud"
    ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
    "needs_any": [
     "k_work"
    ],
@@ -41581,6 +43485,13 @@
     "mildly_annoyed",
     "curious",
     "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ],
    "rx": "\\b(compass|camera|lantern|lamp|flashlight|torch|watch|clock|radio|music box|phone|smartphone|console|controller|hair dryer|binoculars|monitor|tablet|lighter|sparkler|pen|fountain pen|wand)\\b"
   }

@@ -95,7 +95,7 @@ assert(cosSeen.size >= 3, '코스프레 게임이 여럿 — ' + [...cosSeen]);
 assert(['adventure', 'drape', 'resort', 'workwear'].filter(f => famSeen.has(f)).length >= 1, '새 계열 넷 가운데 하나 넘게(2026-11-13 — 계열이 늘고 장소 종류 조건이 생겨 표본 묶음에 넷이 다 들지는 않는다 · 2026-11-15 장면 컷 한 장이 코스프레로 정해져 둘 → 하나) — ' + [...famSeen]);
 assert(dn.fit >= 5 && dn.set / dn.fit > 0.3 && dn.set / dn.fit < 0.9, '데니어 비율 ' + dn.set + '/' + dn.fit);   /* 5 이상(2026-11-27 — 추천이 늘어 난수 길이 바뀌자 카드 넷 · 씨앗 하나 표본에서 딱 5) */
 /* 셋째 필수 — 코스프레가 없으면 잡는다 · 옛 묶음(상황 노출 필수 시절 — 코스프레 없이 상황 노출 컷)은 통과 · 옛 다섯 장 묶음은 셋째 없이 맞다 */
-{ const cd = C.cardOf('fe'); cd.world = 'fantasy'; const cuts = C.plan(cd, SIX, [], { seed: 4 }).cuts, gen = cuts.find(c => !c.sfree && !C.requiredType(c) && !C.isCosplay(c) && c.frame !== 'face_close' && P.situFits('wet', C.outfitEn(c)));
+{ const cd = C.cardOf('fe'); cd.world = 'fantasy'; const cuts = C.plan(cd, SIX, [], { seed: 4 }).cuts, gen = cuts.find(c => !c.sfree && !C.requiredType(c) && !C.isCosplay(c) && !c.event && c.frame !== 'face_close' && P.situFits('wet', C.outfitEn(c)));   /* 사건 컷은 상황 노출을 안 받는다 — 옛 묶음의 상황 컷도 사건 없음(2026-11-30 가까운 컷도 사건을 받아 사건 컷이 늘었다) */
   assert(cuts.some(C.isCosplay), '여섯 장 묶음에 코스프레');
   const noCos = cuts.filter(c => !C.isCosplay(c)).map(c => { const x = { ...c }; delete x.situ; return x; });
   assert(C.check([...noCos, { ...noCos[0], n: 9, place: noCos[0].place }].slice(0, 6), cd, []).some(e => /게임 코스프레 컷이 없다/.test(e)), '코스프레(옛 묶음은 상황 노출)가 없으면 잡는다');
