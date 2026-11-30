@@ -73,6 +73,7 @@
 **세계컷 확장 — 실루엣 · 체형 · 헤어 · 의상 디테일**(2026-11-29 — 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」, core v11): 체형 여섯 · 헤어스타일 열둘은 `tools/port-look-spec.cjs` EXTRA · `lib/look-spec.js` 에 열쇠를 두고 core sync(글은 core), 한글은 `STRUCT.ko.hair` · `STRUCT.body`(여덟 칸), 고르는 목록은 `tools/element-design.py` HAIR_POOL · HAIR_WORLD · ALT_GLAM · LENGTH_FOR(길이 없는 둘 — high_ponytail · french_braid) · PARTING_HAIR · UPDO(bun_tails) · 머리 갈래(`WORLD_FREE.hairFamilies`) · 스팀펑크 묶은 머리(`tiedHair`). 실루엣은 세계마다 여덟 더(`lib/prompt-spec.js` *_SILHOUETTES — 판타지 22 · 스팀펑크 22 · 메카 26) · 묶음(`SIL_POOLS`)도 넓혔다(1안 `sil` 은 그대로 — `sil-spread.py` 를 다시 돌리지 않는다). **의상 디테일**(`OUTFIT_DETAILS` — 부위 여덟 × 세계마다 여섯 ~ 일곱, `not` · `partNot` = 부딪치는 실루엣): 설계표 1안 `look.worlds.<세계>.outfit_detail` · 2안 `look.alt.worlds.<세계>.outfit_detail` = `['<부위>.<열쇠>' 둘]`, 다른 부위 둘 · 실루엣과 안 부딪침 · 2안은 1안 디테일과 하나도 안 겹침 · 그 사람 것만(아래 층에 안 내려간다). **주민은 물건이 의상을 이끈다** — 주민 디테일은 마감 부위(소매 · 목선 · 허리 · 다리)만이고 줄 머리도 「small accents only — her object still leads the costume」(머리 장식 · 등 · 어깨 · 아랫단은 물건 모양이 쥔다). 지시문은 실루엣 줄 뒤 한 줄(구조판은 3절 상의 칸 끝 한글), 비면 아무것도 — 노출은 노출 칸 하나가 정한다(디테일에 살 드러내는 말 없음, `tests/prompt-element.cjs`). 생성기에서 다른 실루엣을 골라 부딪치면 그 디테일은 빠진다. `python3 tools/element-design.py alt --redo`(2안 다시 — 고른 안 그대로) · `outfitdetail [<카드>] [--only2]`(그림 없는 카드 1안 · 새 판에 그림 없는 카드 2안)로만 적는다. GPT 주문은 `[COSTUME DETAILS: …]` 칸.
 **전경은 옛 판 그대로**(2026-11-30 사용자 「전경은 옛 판 그대로 둬」) — 판 줄(기본 화풍 → `edition.of`) 어느 판에든 전경이 있으면 찬 자리, 새 판으로 다시 그리지 않는다. 빈 자리는 `node tools/vista-prompt.cjs --todo`, 찬 자리 지시문은 멈춘다(`--force` 는 사용자가 시킬 때만). 화면(`vistaOf`)은 새 판에 없으면 옛 판 전경 그대로(`node tests/vista-todo.cjs`).
 세계컷 설계(근본 · 가문주 · 주민의 `look.face`)엔 크게 웃는 표정(`laughing` · `laughing_open`)과 웃는 입(`wide_smile`)을 두지 않는다 — 옅은 미소(`soft_smile` · `half_smile` · `cold_smile` · `proud`)는 된다. `tools/element-design.py check` 가 잡는다(사용자 2026-11-18 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」). 일상컷 표정은 따로다.
+**설계를 넓힐 때**(새 값 · 새 칸 · 실루엣 · 2안 다시 — 2026-11-30)는 skill `.claude/skills/design-expand` 의 차례로. 그린 카드 1안이 그대로인지는 `node tools/prompt-snapshot.cjs save before.json` → 고치고 → `save after.json --scenes before.json` → `diff before.json after.json --drawn --variant 1 --expect-none`(카드 × 세계 × live 화풍 × 안 × 노출 + 일상컷 표본 + GPT 주문, 약 18초).
 
 ### 1-3. 구조판 지시문(기본 화풍 mmorpg2d · 그 전 semireal)
 
@@ -117,6 +118,14 @@
 ### 7. 올리기
 
 `main` 에 직접 올린다. 작업 브랜치·PR 은 만들지 않는다. 강제 push 와 남의 작업 지우기는 하지 않는다.
+Claude 세션은 `git -c user.name=Claude -c user.email=noreply@anthropic.com commit` 으로 커밋한다 — 아래 8 의 가드가 이름으로 가른다.
+
+### 8. GPT 세션이 손대면 안 되는 파일
+
+지시문 글 원본 넷 — **`data/element-design.json` · `data/style.json` · `lib/prompt-spec.js` · `lib/look-spec.js`**(설계표 · 화풍 판 · 지시문 표 · 외형 낱말과 core:vN 블록, `tools/guard-check.cjs` PROTECTED). GPT 세션은 고치지 않는다(사용자 2026-11-30 「gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」).
+- 올리면 워크플로 「글 원본 가드」(`.github/workflows/guard.yml`)가 Claude(noreply@anthropic.com) · github-actions[bot] 이 아닌 커밋이 바꾼 이 파일을 그 커밋 앞 모습으로 되돌려 커밋한다(`가드: GPT 세션이 바꾼 글 원본을 되돌림 — …`). 이슈는 열지 않는다.
+- push 전에 `node tools/guard-check.cjs`(기본 origin/main 과 견줌 — 바꾼 글 원본이 있으면 1). 글을 고쳐야 하면 사용자에게 Claude 세션에 맡겨 달라고 한다.
+- GPT 가 고쳐도 되는 것: 일상컷 코드 · 자료(`data/casual-own.json` · `data/casual-tree*.json` · `tools/casual-*.cjs` …), 그림 등록 · 기록, 문서. 사용자가 손으로 글 원본을 고친 커밋은 메시지에 `[allow-text]` 를 넣으면 가드가 지나간다.
 
 ## 검사
 
@@ -143,6 +152,8 @@ python3 tools/world-map.py check        # 월드맵 배치표(2026-11-24) — �
 node tests/world-map.cjs                # 배치표 검사기가 규칙마다 거는지
 node tests/vista-todo.cjs               # 전경 빈 자리(2026-11-30) — 옛 판에 있으면 찬 자리 · 빈 자리는 새 판 이름 · 찬 자리 지시문 멈춤 · 세계컷 빈 자리에 전경 없음
 node tests/prompt-vista.cjs             # 전경 지시문(2026-11-24) — 나라 × 세계 × 화풍, 사람 · 그녀 · 글자 없음 · Avoid · 400 낱말 · 파일 이름 · 철 그린 글 = 조립기
+node tests/prompt-snapshot.cjs          # 1안 대조 도구(2026-11-30, tools/prompt-snapshot.cjs) — 두 번 찍으면 같다 · 사본에서 값 하나 → 그 카드만 · --expect-none · 거르기(30초쯤)
+node tests/guard.cjs                    # GPT 막기(2026-11-30) — 임시 저장소: GPT 글 원본 → 되돌림 · Claude · 일상컷 · [allow-text] · 봇 그대로 · 뒤 커밋 몫 남김 · 로컬 검사 · 워크플로 꼴
 
 # 브라우저 — ESM_DIR 에 preact 가 든 node_modules, CHROMIUM_PATH 에 브라우저
 CHROMIUM_PATH=<chrome> node tests/prompt-pack-screen.cjs   # 지시문 묶음(tools/prompt-pack.cjs)의 기록을 생성기에 넣으면 같은 지시문 · 같은 번호 · 틀린 설정은 안 씀

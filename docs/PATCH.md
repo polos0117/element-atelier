@@ -11,6 +11,14 @@ Total output lines: 1252
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-30 · claude · 설계 확장 스킬 · 1안 대조 도구 · GPT 막기
+- 사용자 「gpt 에 작업을 맡길 때나 지금 같은 반복적인 작업을 할 때, 우리 공방에 skill 을 만들어서 넣어놓으면 더 작업에 수월한게 있을까?」 → 「추천대로 1, 2랑 GPT 막기 먼저 만들어줘」 · 「gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」.
+- tools/prompt-snapshot.cjs — 1안 대조 도구(새): save 가 카드 198 × 사는 세계 × live 화풍 다섯 × 안(1 · 2) × 노출 넷 세계 그림 + 일상컷 표본(세계 × 층마다 계획기 씨앗 고정 일곱 장 + 캐릭터만의 컷 — 카드 × 안, 기본 화풍) + GPT 주문을 지어 열쇠 `카드|세계|화풍|안|갈래|칸` → sha256 앞 24자(33,489 열쇠 · 3.6MB · 18초), 카드마다 drawn_any · drawn_new, 표본 카드 셋의 글. diff 가 잠김(1안 = drawn_any, 2안 · GPT = drawn_new) × 안 × 갈래로 바뀜 · 새로 · 없어짐을 세고 처음 다른 줄, --drawn · --undrawn · --variant · --kind · --style · --card · --expect-none. 전후 대조는 `save after.json --scenes before.json`(장면 표본을 그대로).
+- tools/casual-plan.cjs · tools/prompt-pack.cjs — ELEMENT_DESIGN_FILE(검사용 설계표 사본, 삼국지 SAM_DESIGN_FILE 처럼). prompt-pack INDEX 의 고른 안 안내 — GPT 세션은 설계표를 커밋하지 않는다(그림 등록 워크플로가 pick --records 로 적는다).
+- .claude/skills/design-expand/SKILL.md — 설계 확장 스킬(새): core 새 판 → 이 공방 표 · 한글 · 고르는 목록 · 검사기 → 스냅샷 before → element-design.py 명령(1안은 그림 없는 카드만 · 2안은 새 판에 그림 없는 카드) → after · `diff --drawn --variant 1 --expect-none` → 바꾼 만큼 검사 → ?v= · PATCH · 커밋 이름 · pull --rebase. 함정 — 주민은 물건이 의상을 이끈다 · 2안은 아래 층으로 안 샌다(OWN_FACE · OWN_HAIR) · 팔레트 안 색 · 코르셋 금지 · 웃는 얼굴 · 스팀펑크 올림머리 · 근육 과장 · 전경 옛 판 · 1안 sil.
+- tools/guard-check.cjs · .github/workflows/guard.yml — GPT 막기(새): main push 마다 Claude · github-actions[bot] 이 아닌 커밋이 바꾼 글 원본(data/element-design.json · data/style.json · lib/prompt-spec.js · lib/look-spec.js)을 그 커밋 앞 모습으로(뒤 Claude 커밋이 또 고쳤으면 그 커밋 몫만 거꾸로) 되돌려 봇으로 커밋 · push(`가드: GPT 세션이 바꾼 글 원본을 되돌림 — … [skip actions]`), 이슈 없음, `[allow-text]` 는 지나감, 놓친 push 는 Run workflow(since). 로컬 `node tools/guard-check.cjs [<base>]`.
+- AGENTS.md(7 · 8절 — Claude 커밋 이름 · GPT 세션이 손대면 안 되는 파일 · 1-2 설계 확장 줄 · 검사 두 줄) · docs/IMAGE_AUTOMATION.md(0절 · 고른 안은 커밋하지 않음). tests/prompt-snapshot.cjs · tests/guard.cjs(새).
+
 ## 2026-11-29 · claude · 일상컷 확장 — 사건 다듬기 · 사건 · 갈래 · 색 · 무늬 · 옷 결
 - 사용자 「일상컷 쪽에는 어떤걸 더 추가하는게 좋을까? 지금 다른 세션에서 사건을 추가했더니, 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아. 그리고 갈래나 의상, 색상등을 더 늘릴 수 있음 좋을것 같아.」 → (제안 1 ~ 5) → 「1~5 다 해줘.」 — 포켓몬 · 원소 · 삼국지 · 도시 네 공방 같은 글(공통 몫은 한 번 써서 같은 손으로 넣었다).
 - data/casual-tree-v2.json — 사건 107 → 159: 종류 9 → 15(설렘 · 로맨스 — 상대는 손 · 어깨만 · 장난 · 몰래 · 요리 · 손재주 실패 · 고장 · 길 잃음 · 계절 행사 — 종교 의식 없이 · 일하다 생긴 일 — 일터 k_work 만), 공통 사건 +52(옛 종류 20 · 새 종류 32, 한 장면에서 보이는 순간 · 오늘의 기계 없이), 틀 12 → 20(얼굴 숨기기 · 몰래 맛보기 · 부서짐 · 손재주 실패 · 수줍게 건네기 · 계절 선물 포장 · 일하다 보여 주기 · 갑자기 안 됨).
