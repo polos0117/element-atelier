@@ -6,7 +6,8 @@
      나라 갈래 사건은 그 갈래 카드에만 · 일곱 장에 40 ~ 60 % 안팎 · 같은 카드 다른 세계는 다른 사건 · 묶음 규칙(check) 통과 · 같은 씨앗 같은 답 · check 가 틀린 사건을 잡는다 · 쓴 수 · 최근 사건 읽기 · --check
    - 지시문(lib/prompt-element.js — 짧은 판 · 긴 판 · 구조판): 사건 컷엔 EVENT · ACTION · 사건 시선 줄, 자세 · 받침 · 손 · 소품 · 다리 · 시선 · 돌아보기 줄 없음, 표정은 분명하게,
      환경 컷은 삼분의 일, 주변의 반응(world). 자유 설계 칸엔 사건 종류 주문. 사건이 없는 컷은 사건 전 조립기(BASE 커밋)와 글자 하나 다르지 않다
-   - 도감 장면 풀이(tools/casual-detail.cjs — 공용): 사건 컷은 사건 이름 */
+   - 도감 장면 풀이(tools/casual-detail.cjs — 공용): 사건 컷은 사건 이름
+   - 인물 사건(2026-11-30 — 5절): 걸쇠(원소 · 상태 · 합성 · 가문 · 주민 물건) · 맞는 카드에만 · 되는 장소 · 옷 조건 · 묶음에 한 장까지 · 걸쇠 돌림 · check */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), vm = require('node:vm'), cp = require('node:child_process');
 const assert = require('node:assert/strict');
@@ -20,6 +21,9 @@ const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read(
 const EV = tree2.events, KD = tree2.event_kinds, kinds = KD.map(k => k.key), TP = tree2.event_templates;
 const CATS = [...new Set(D.elements.map(e => e.category))].sort();
 const HAN = /[가-힣]/, row = k => C2.eventRowOf(T2, k);
+/* 인물 사건 걸쇠(2026-11-30) — 나라 갈래 · 원소 열쇠 · state:<상태> · synthetic · fam:<가문> · obj:<주민 물건>. 설계표에 있는 값만 */
+const FAMS = new Set(D.nations.flatMap(n => (n.families || []).map(f => f.key))), OBJS = new Set(D.nations.flatMap(n => (n.families || []).flatMap(f => (f.citizens || []).map(c => c.key))));
+const HOOKS = new Set([...CATS, ...D.elements.map(e => e.key), ...D.elements.map(e => 'state:' + e.state), 'synthetic', ...[...FAMS].map(k => 'fam:' + k), ...[...OBJS].map(k => 'obj:' + k)]);
 
 /* 1. 표 */
 {
@@ -41,7 +45,7 @@ const HAN = /[가-힣]/, row = k => C2.eventRowOf(T2, k);
     for (const x of r.frames || []) assert(frames.includes(x), w + ' 프레이밍 ' + x);
     for (const x of r.eras || []) assert(eras.includes(x), w + ' 시대 ' + x);
     for (const o of r.ofams || []) assert(tree.required.outfits.includes(o), w + ' 옷 갈래 ' + o);
-    for (const ty of r.types || []) assert(CATS.includes(ty), w + ' 나라 갈래 ' + ty);
+    for (const ty of r.types || []) assert(HOOKS.has(ty), w + ' 인물 걸쇠 ' + ty);
     assert((r.weather || ['']).includes('') && (r.times || ['']).includes(''), w + ' 날씨 · 시간대 조건엔 빈 값이 있어야 한다(계획기가 안 맞으면 비운다)');
   }
   for (const k of kinds) assert(EV.filter(r => r.kind === k).length >= 3, '종류 ' + k + ' 의 사건이 셋은 돼야 돌려 쓴다');
@@ -81,7 +85,8 @@ let worlds = 0, planned = 0, total = 0, typeN = 0, tplN = 0, ofN = 0, reqN = 0, 
 const fams = new Set(), samples = {};
 for (const key of CARDS) {
   const card = C.cardOf(key), sub = C.subjectOf(card), cat = card.c.element.category, others = [];
-  assert.deepEqual(sub.types, [cat, card.c.element.key], key + ' subject.types — 나라 갈래 · 원소 열쇠');
+  const el = card.c.element;
+  assert.deepEqual(sub.types, [cat, el.key, 'state:' + el.state, ...(el.synthetic ? ['synthetic'] : []), ...(card.c.family ? ['fam:' + card.c.family.key] : []), ...(card.c.citizen ? ['obj:' + card.c.citizen.key] : [])], key + ' subject.types — 나라 갈래 · 원소 열쇠 · 상태 · 합성 · 가문 · 주민 물건');
   for (const w of card.worlds) {
     card.world = w;
     const res = C.plan(card, SEVEN, [], { seed: 21, others: others.slice() }), cuts = res.cuts, tag = key + ' ' + w + ' ';
@@ -94,14 +99,14 @@ for (const key of CARDS) {
     const ks = [...ev, ...fk].map(C.eventKindOf);
     assert.equal(new Set(ks).size, ks.length, tag + '한 묶음 안 사건 종류가 안 겹친다 — ' + ks);
     assert(ev.filter(x => C.requiredType(x)).length <= C.REQ_EVENT_MAX, tag + '필수 갈래 컷 사건은 ' + C.REQ_EVENT_MAX + '장까지');
-    assert(ev.filter(x => row(x.event).types).length <= C.TYPE_EVENT_MAX, tag + '나라 갈래 사건은 ' + C.TYPE_EVENT_MAX + '장까지');
+    assert(ev.filter(x => row(x.event).types).length <= C.TYPE_EVENT_MAX, tag + '인물 사건은 ' + C.TYPE_EVENT_MAX + '장까지');
     for (const x of ev) {
       const r = row(x.event), n = tag + x.n + '번 ';
       assert(r, n + '표에 없는 사건 ' + x.event);
       assert(C.EVENT_FRAMES.includes(x.frame), n + '사건 컷은 넓은 프레이밍 — ' + x.frame);
       assert(!C.eventSkip(x) && !x.moment && !x.situ && !C.isCosplay(x), n + '상황 노출 · 코스프레 · 순간 · 그 원소의 물건 컷과 안 겹친다');
       assert(C2.eventOk(T2, x, r, sub), n + '그 장소 · 날씨 · 시간대에 되는 사건 — ' + x.event + ' @ ' + x.place + ' ' + (x.weather || '-') + ' ' + (x.time || '-'));
-      assert(!r.types || r.types.includes(cat), n + '나라 갈래 사건은 그 갈래 카드에만 — ' + x.event + ' ' + cat);
+      assert(!r.types || r.types.some(t => sub.types.includes(t)), n + '인물 사건은 걸쇠가 맞는 카드에만 — ' + x.event + ' ' + sub.types);
       assert(!r.ofams || r.ofams.includes(x.ofam), n + '옷 갈래 사건은 그 옷 갈래 컷에만');
       assert(!x.expr || (r.exprs.includes(x.expr) && C.EXPR_EVENT.includes(x.expr)), n + '표정은 사건의 exprs 에서(없으면 빈 칸) — ' + x.expr);
       assert.equal(x.aspect, C.aspectOf(x), n + '넓힌 프레이밍의 화면비');
@@ -141,7 +146,7 @@ assert(fams.size >= 25, '사건이 퍼진다 — ' + fams.size);
   assert(errs(e0, { expr: 'cold_smile' }).some(e => /사건 컷 표정/.test(e)), '사건에 안 맞는 표정을 잡는다');
   assert(errs(e0, { event: 'no_such_event' }).some(e => /표\(events · event_templates\)에 없다/.test(e)), '표에 없는 사건을 잡는다');
   const alien = EV.find(r => r.types && !r.types.includes('alkali') && !r.needs && !r.needs_any && !r.places && !r.times && !r.weather && !r.eras);
-  assert(errs(e0, { event: alien.key }).some(e => /나라 갈래 alkali/.test(e)), '다른 갈래 사건을 잡는다 ' + alien.key); }
+  assert(errs(e0, { event: alien.key }).some(e => /인물 alkali/.test(e)), '다른 갈래 사건을 잡는다 ' + alien.key); }
 /* 쓴 수 · 최근 사건(그림 저장소 기록, sceneUsage) — 사건 무리(틀은 틀 하나) · 종류, 올린 날 늦은 차례 */
 { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'casual-events-u-'));
   try {
@@ -229,5 +234,70 @@ assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWor
   const a = detail(plain, {}, key), b = detail(x, {}, key);
   assert(b && b.act === row(x.event).ko && !b.gz && !b.bd && b.pl === a.pl && b.fr === a.fr, '사건 컷은 사건 이름 ' + JSON.stringify(b)); }
 
-console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(나라 갈래 ' + EV.filter(r => r.types).length + ' · 옷 갈래 ' + EV.filter(r => r.ofams).length + ') · 틀 ' + TP.length + ' · 종류 ' + kinds.length +
-  ' · 계획 ' + worlds + ' 묶음(장면 컷 사건 평균 ' + (planned / worlds).toFixed(2) + ' · 일곱에 ' + (share * 100).toFixed(0) + '% · 나라 갈래 ' + typeN + ' · 틀 ' + tplN + ' · 옷 갈래 ' + ofN + ' · 사건 ' + fams.size + '가지) · check · 쓴 수 · 최근 · --check · 지시문(짧은 판 · 긴 판 · 구조판 · 자유 설계 · 사건 없는 컷 그대로) · 도감 풀이');
+/* 5. 인물 사건(2026-11-30 — 사용자 「사건을 추가했더니, 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아」 마지막 걸음: 그 사람 · 그 원소에게서 나오는 사건).
+   걸쇠(types)는 원소 열쇠 · state:<상태> · synthetic · fam:<가문> · obj:<주민 물건>(나라 갈래 사건은 위 1절). 줄마다 맞는 카드 · 되는 장소가 있고, 걸쇠가 안 맞는 카드엔 안 된다,
+   옷 조건(not_outfit) · 소품 · 글 · 안전한 낱말. 계획기 — 한 묶음 인물 사건 한 장까지 · 맞는 카드에만 · 같은 카드 다른 세계는 다른 사건 · 걸쇠도 돌려 가며 · check 가 둘째 장을 잡는다 */
+const charOut = {};
+{
+  const cards = P.cards(D).map(k => C.cardOf(k)), subs = cards.map(c => ({ key: c.key, sub: C.subjectOf(c) }));
+  const hookType = x => CATS.includes(x) ? 'category' : x.startsWith('state:') ? 'state' : x === 'synthetic' ? 'synthetic' : x.startsWith('fam:') ? 'family' : x.startsWith('obj:') ? 'citizen' : 'element';
+  const NEWEV = EV.filter(r => r.types && r.types.some(x => hookType(x) !== 'category'));
+  assert(NEWEV.length >= 40 && NEWEV.length <= 80, '인물 사건 40 ~ 80 — ' + NEWEV.length);
+  const byHook = {}; for (const r of NEWEV) { const h = hookType(r.types[0]); byHook[h] = (byHook[h] || 0) + 1; }
+  assert(byHook.element >= 25 && byHook.state >= 4 && byHook.synthetic >= 2 && byHook.family >= 10 && byHook.citizen >= 8, '걸쇠 갈래마다 ' + JSON.stringify(byHook));
+  assert(new Set(NEWEV.map(r => r.kind)).size >= 12, '인물 사건 종류가 퍼진다');
+  const SAFE = /\b(explod\w*|blood\w*|poison\w*|toxic|burns? (her|his)|naked|nude|topless|lingerie|cleavage|underwear|recipe|mix(ing)? (the )?chemicals)\b/i;
+  const places = C2.allPlaces(T2).filter(p => tree2.places[p.key]);
+  const fresh = C.subjectOf({ c: { element: { key: '__', category: '__', state: '__' } } });
+  for (const r of NEWEV) {
+    const w = '인물 사건 ' + r.key;
+    assert(r.types.length === 1 || r.types.every(x => hookType(x) !== 'category'), w + ' 걸쇠는 하나(상태를 겹친 원소 줄만 둘)');
+    assert(!SAFE.test(r.en + ' ' + (r.world || '')), w + ' 안전한 낱말 — ' + (r.en.match(SAFE) || [''])[0]);
+    assert(!r.prop || C2.propFits(T2, r, tree2.props.find(pr => pr.key === r.prop)), w + ' 소품');
+    for (const f of [].concat(r.outfit || [], r.not_outfit || [])) assert(C2.FEATURES.includes(f), w + ' 옷 특징 ' + f);
+    const match = subs.filter(x => x.sub.types.some(t => r.types.includes(t)));
+    assert(match.length >= 1, w + ' 걸쇠가 맞는 카드가 없다 ' + r.types);
+    const sub = match[0].sub, other = subs.find(x => !x.sub.types.some(t => r.types.includes(t))).sub;
+    let ok = null;
+    for (const p of places) { for (const of of ['everyday', 'homewear', 'resort', 'swimwear']) { const cut = { place: p.key, era: (p.eras || ['now'])[0], frame: 'environmental', ofam: of, weather: '', time: '' }; if (C2.eventOk(T2, cut, r, sub)) { ok = cut; break; } } if (ok) break; }
+    assert(ok, w + ' 되는 장소가 하나는 있어야 한다');
+    assert(!C2.eventOk(T2, ok, r) && !C2.eventOk(T2, ok, r, other) && !C2.eventOk(T2, ok, r, fresh), w + ' 걸쇠가 안 맞는 카드엔 안 된다');
+    if ((r.not_outfit || []).includes('heels')) assert(!C2.eventOk(T2, { ...ok, ofam: 'evening' }, r, sub), w + ' 하이힐 옷엔 안 된다');
+    charOut.n = (charOut.n || 0) + 1;
+  }
+  charOut.byHook = byHook; charOut.total = NEWEV.length;
+  /* 계획기 — 걸쇠 갈래마다 카드(원소 · 상태 · 합성 · 가문주 · 주민) × 사는 세계, 세계는 차례로 */
+  assert.equal(C.TYPE_EVENT_MAX, 1, '인물 사건은 한 묶음에 한 장까지');
+  const HC = ['he', 'hg', 'ne', 'og', 'fe-magnet', 'fe-magnet-compass', 'h-balloon-balloon', 'c-graphite-pencil', 'au-coin-goldcoin', 'o-fire-match', 'h-water-rain', 'au-jewel-crown'];
+  let sets = 0, withChar = 0, newHook = 0, rotate = 0, multiHook = 0;
+  for (const key of HC) {
+    const card = C.cardOf(key), sub = C.subjectOf(card), others = [], got = [];
+    for (const w of card.worlds) {
+      card.world = w;
+      const cuts = C.plan(card, SEVEN, [], { seed: 33, others: others.slice() }).cuts, tag = key + ' ' + w + ' ';
+      assert.deepEqual(C.check(cuts, card, [], others), [], tag + '묶음 규칙');
+      const ch = cuts.filter(x => x.event && row(x.event).types);
+      assert(ch.length <= 1, tag + '인물 사건은 한 장까지 — ' + ch.map(x => x.event));
+      for (const x of ch) { const r = row(x.event); assert(r.types.some(t => sub.types.includes(t)), tag + '걸쇠가 맞는 사건만 — ' + x.event); assert(C2.eventOk(T2, x, r, sub), tag + '되는 컷 ' + x.event);
+        got.push({ ev: C.evFamily(x.event), hook: C.hookOf(r, sub) }); if (hookType(C.hookOf(r, sub)) !== 'category') newHook++; }
+      sets++; if (ch.length) withChar++;
+      others.push(...cuts);
+    }
+    assert.equal(new Set(got.map(g => g.ev)).size, got.length, key + ' 같은 카드 다른 세계엔 다른 인물 사건 — ' + got.map(g => g.ev));
+    if (got.length >= 2) { multiHook++; if (new Set(got.map(g => g.hook)).size >= 2) rotate++; }
+  }
+  assert(withChar / sets >= 0.6, '인물 사건이 있는 묶음 ' + withChar + '/' + sets);
+  assert(newHook >= sets / 3, '새 걸쇠(원소 · 상태 · 가문 · 주민) 사건 ' + newHook + '/' + sets);
+  assert(rotate >= multiHook * 0.6, '걸쇠를 돌려 가며 — ' + rotate + '/' + multiHook);
+  charOut.plan = sets + ' 묶음 · 인물 사건 ' + withChar + ' 묶음(묶음마다 한 장까지) · 새 걸쇠 ' + newHook + ' · 걸쇠 돌림 ' + rotate + '/' + multiHook;
+  /* check 가 둘째 인물 사건을 잡는다 */
+  { const card = C.cardOf('fe-magnet-compass'); let cuts = [], c1 = null, c2 = null;
+    for (const w of card.worlds) for (const seed of [33, 21, 4, 7, 11]) { if (c1 && c2) break; card.world = w; cuts = C.plan(card, SEVEN, [], { seed }).cuts; c1 = cuts.find(x => x.event && row(x.event).types); c2 = cuts.find(x => x.event && !row(x.event).types); }
+    assert(c1 && c2, 'check 검사용 — 인물 사건 컷 · 다른 사건 컷');
+    const r2 = NEWEV.find(r => C.evFamily(r.key) !== C.evFamily(c1.event) && r.types.some(t => C.subjectOf(card).types.includes(t)));   /* 다른 규칙도 걸릴 수 있다 — 인물 사건 줄만 본다 */
+    assert(C.check(cuts.map(x => x === c2 ? { ...c2, event: r2.key, expr: '' } : x), card, []).some(e => /^인물 사건 type 가 2 번/.test(e)), '둘째 인물 사건을 잡는다 ' + r2.key);
+    assert(!C.check(cuts, card, []).some(e => /^인물 사건/.test(e)), '한 장은 통과'); }
+}
+console.log('  인물 사건 ' + charOut.total + '(' + Object.entries(charOut.byHook).map(([k, v]) => k + ' ' + v).join(' · ') + ') · ' + charOut.plan);
+console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(인물 ' + EV.filter(r => r.types).length + ' · 옷 갈래 ' + EV.filter(r => r.ofams).length + ') · 틀 ' + TP.length + ' · 종류 ' + kinds.length +
+  ' · 계획 ' + worlds + ' 묶음(장면 컷 사건 평균 ' + (planned / worlds).toFixed(2) + ' · 일곱에 ' + (share * 100).toFixed(0) + '% · 인물 ' + typeN + ' · 틀 ' + tplN + ' · 옷 갈래 ' + ofN + ' · 사건 ' + fams.size + '가지) · check · 쓴 수 · 최근 · --check · 지시문(짧은 판 · 긴 판 · 구조판 · 자유 설계 · 사건 없는 컷 그대로) · 도감 풀이');
