@@ -20,7 +20,7 @@ try {
   assert(keys.some(k => /\|2\|world\|/.test(k)) && keys.some(k => /\|1\|world\|bold$/.test(k)) && keys.some(k => /\|1\|world\|none$/.test(k)), '안 둘 · 노출 넷');
   assert(keys.some(k => /\|casual\|c90$/.test(k)), '캐릭터만의 컷');
   assert(Object.values(sa.cards).every(c => typeof c.drawn_any === 'boolean' && typeof c.drawn_new === 'boolean'), '카드마다 drawn_any · drawn_new');
-  assert(Object.keys(sa.sample).length > 0 && sa.scenes && sa.scenes.fantasy && sa.scenes.fantasy.root.cuts.length === 7, '표본 글 · 장면 표본 일곱');
+  assert(Object.keys(sa.sample).length > 0 && sa.scenes && sa.scenes.fantasy && sa.scenes.fantasy.root.cuts.length === 8, '표본 글 · 장면 표본 여덟(2026-11-30 일상컷 여덟 장)');
   const same = ok(run(['diff', A, B, '--expect-none']), 'diff a b');
   assert(/바뀜 0 · 새로 0 · 없어짐 0/.test(same) && !/경고/.test(same), '두 번 찍으면 같다\n' + same);
 

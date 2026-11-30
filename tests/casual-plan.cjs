@@ -1,5 +1,5 @@
 /* 일상컷 묶음 계획기(tools/casual-plan.cjs — 2026-11-09 삼국지 공방 계획기를 원소 꼴로) — 대표 카드 넷 × 사는 세계 × 씨앗 하나가 묶음 규칙을 지키고, 기록이 생성기 꼴이다.
-   일곱 장(2026-11-11) · 정해 둔 세 갈래(노출 한 장 · 나라 안 한 장 · 게임 코스프레 한 장(2026-11-15 — 전엔 상황 노출), 서로 다른 컷) · 네 시대 · 옷 색 · 데니어 · 상황 줄(이제 필수 아님) · 짧은 일상컷 ·
+   여덟 장(2026-11-30 — 보통 장면 컷 하나 더 · 전엔 일곱, 2026-11-11) · 정해 둔 세 갈래(노출 한 장 · 나라 안 한 장 · 게임 코스프레 한 장(2026-11-15 — 전엔 상황 노출), 서로 다른 컷) · 네 시대 · 옷 색 · 데니어 · 상황 줄(이제 필수 아님) · 짧은 일상컷 ·
    게임 코스프레 고르기(1회차 assigned — 계획기가 캐릭터를 정한다 · 여자 무게 · 예약도 쓴 것 · 2회차 again · 주인공 하나 재단 겹침 없음 · 다 찬 게임 빠짐 · 세 공방 기록 읽기 · --check 의 generation.cosplay ·
    옛 pick 칸 지시문 그대로 · --recosplay 는 안 그린 칸만 · --recosplay-list) · 옛 묶음(상황 노출 필수 시절) 통과 ·
    자유 설계 칸 둘(옷 자유 · 갈래 자유 — FREE DESIGN 덩어리, 갈래 자유는 노출 갈래 컷과 다른 갈래 · 상황 노출 컷과 다른 상황) · 옛 여섯 장 묶음은 그대로 통과하고 일곱째만 짜진다.
@@ -15,7 +15,7 @@ const SJ = JSON.parse(fs.readFileSync(path.join(R, 'data/style.json'), 'utf8')),
 /* 대표 카드 넷 × 씨앗 하나(2026-11-12 검사 정리 — 전엔 카드 열 × 씨앗 둘, 52 묶음 40초). 상황 넷(strap · wet · undone · wind) · adventure · drape 계열 · 데니어 비율이 이 넷에서 다 나온다 */
 const keys = P.cards(D), pickKeys = ['fe-magnet', 'h-oil', 'c-graphite', 'c-oil-oillamp'];
 for (const k of pickKeys) assert(keys.includes(k), '대표 카드 ' + k);
-const SIX = [1, 2, 3, 4, 5, 6], SEVEN = [1, 2, 3, 4, 5, 6, 7], FD = TS.FREE_DESIGN;
+const SIX = [1, 2, 3, 4, 5, 6], SEVEN = [1, 2, 3, 4, 5, 6, 7], EIGHT = [1, 2, 3, 4, 5, 6, 7, 8], FD = TS.FREE_DESIGN;   /* 새 계획은 여덟 장(2026-11-30) · 일곱 · 여섯은 옛 묶음 */
 /* 무늬(2026-11-29 「1~5 다 해줘」 4 — 옷 꾸밈 무늬 축): 옷 색 줄에 「with <무늬>」(색 글에 with 가 있으면 and) — 공용 모듈 patternText */
 const C2W = ctx.window.AtelierCasualTreeV2, T2W = C2W.make(JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')));
 const patOf = (c, en) => { const p = C2W.patternText(T2W, c, c.color); return p ? (/ with /.test(en) ? ' and ' : ' with ') + p : ''; };
@@ -24,8 +24,10 @@ for (const key of pickKeys) {
   const card = C.cardOf(key);
   for (const w of card.worlds) for (const seed of [3]) {
     card.world = w;
-    const res = C.plan(card, SEVEN, [], { seed, recent: ['a test place — standing'] });
-    assert.equal(res.cuts.length, 7, key + ' ' + w + ' 일곱 장');
+    const res = C.plan(card, EIGHT, [], { seed, recent: ['a test place — standing'] });
+    assert.equal(res.cuts.length, 8, key + ' ' + w + ' 여덟 장(2026-11-30)');
+    assert.equal(res.cuts.filter(c => !c.sfree).length, 6, key + ' ' + w + ' 장면 컷 여섯(필수 셋 + 보통 셋)');
+    assert.equal(res.cuts.filter(C.isCharEvent).length, 1, key + ' ' + w + ' 인물 사건 딱 한 장(2026-11-30)');
     assert.deepEqual(C.check(res.cuts, card, []), [], key + ' ' + w + ' 묶음 규칙');
     const ex = res.cuts.filter(c => C.EXPOSE_TYPES.includes(C.requiredType(c))), inw = res.cuts.filter(c => C.requiredType(c) === 'nation');
     assert(ex.length && inw.length, key + ' ' + w + ' 정해 둔 갈래 — 노출 한 장 · 나라 안 한 장');
@@ -46,8 +48,8 @@ for (const key of pickKeys) {
     { const gf = res.cuts.filter(c => c.gfree); assert.equal(gf.length, 1, key + ' ' + w + ' 갈래 자유 한 장(2026-11-11)');
       const g = gf[0]; assert(g.sfree && !g.ofree && !g.situ && !g.place && !g.color && C.EXPOSE_TYPES.includes(g.gfree) && g.gsitu === 'free', key + ' ' + w + ' 갈래 자유 컷 — 상황은 열기(2026-11-11 「상황도 열어주자」)');
       assert(!ex.some(c => c.ofam === g.gfree), key + ' ' + w + ' 갈래 자유는 노출 갈래 컷과 다른 갈래');
-      assert.deepEqual(res.cuts.filter(c => c.sfree).map(c => c.n), [6, 7], '자유 설계 칸은 맨 뒤 번호');
-      assert(g.recent.includes('a test place — standing') && g.recent.length === 6, key + ' 최근 장면 + 같은 묶음 장면 다섯'); }
+      assert.deepEqual(res.cuts.filter(c => c.sfree).map(c => c.n), [7, 8], '자유 설계 칸은 맨 뒤 번호(여덟 장 — 7 옷 자유 · 8 갈래 자유)');
+      assert(g.recent.includes('a test place — standing') && g.recent.length === 7, key + ' 최근 장면 + 같은 묶음 장면 여섯'); }
     assert.equal(new Set(res.cuts.filter(c => !c.sfree).map(c => c.era)).size, 4, key + ' ' + w + ' 네 시대 다');
     { const cs = res.cuts.map(c => c.color).filter(Boolean); assert.equal(new Set(cs).size, cs.length, key + ' ' + w + ' 옷 색 갈래가 겹치지 않는다');
       const sh = res.cuts.map(c => c.shade).filter(Boolean); assert.equal(sh.length, cs.length, key + ' ' + w + ' 색 묶음마다 shade'); assert.equal(new Set(sh).size, sh.length, key + ' ' + w + ' shade 가 겹치지 않는다'); }
@@ -243,6 +245,10 @@ assert(dn.fit >= 5 && dn.set / dn.fit > 0.3 && dn.set / dn.fit < 0.9, '데니어
   const old = six.map(c => ({ ...c, old: true })), more = C.plan(cd, [7], old, { seed: 2 });
   assert.equal(more.cuts.length, 1); assert(more.cuts[0].n === 7 && more.cuts[0].gfree && more.cuts[0].sfree, '일곱째 칸만 — 갈래 자유');
   assert.deepEqual(C.check(more.cuts, cd, old), [], '옛 여섯 장 + 일곱째');
+  /* 옛 일곱 장 묶음(2026-11-30 전 — 장면 컷 다섯 + 6 옷 자유 · 7 갈래 자유)은 그대로 통과 · 여덟 장 새 묶음은 장면 컷 여섯 + 7 · 8 자유 설계 */
+  assert.deepEqual(C.check(all, cd, []), [], '옛 일곱 장 묶음 통과'); assert.deepEqual(all.filter(c => c.sfree).map(c => c.n), [6, 7], '옛 일곱 장 — 자유 설계 칸 6 · 7');
+  assert.equal(C.CASUAL_N, 8, '새 계획 여덟 장');
+  { const reg = C.registered(cd, 'fantasy'); if (!reg.length) assert.deepEqual(C.freeSlots(cd, 'fantasy'), EIGHT, '새 판에 일상컷이 없는 세계 — 빈 칸 여덟'); }
   const g = all.find(c => c.gfree), ex = all.find(c => C.EXPOSE_TYPES.includes(C.requiredType(c)));
   assert(C.check([{ ...g, gfree: ex.ofam }], cd, six).some(e => /노출 갈래 컷과 같다/.test(e)), '같은 갈래를 잡는다');
   const sixS = six.map(c => ({ ...c })), gen = sixS.find(c => !c.sfree && !C.requiredType(c) && !C.isCosplay(c)); sixS.forEach(c => delete c.situ); gen.situ = 'wet';
@@ -276,4 +282,4 @@ try {
   for (const [g, free, v] of [['gpt1', true, undefined], ['gpt2', true, undefined], ['gpt_free', true, undefined], ['ours2', false, 2], ['ours1', false, undefined], ['', false, undefined]]) {
     put(g); assert.equal(C.refFree(key, w, C.STYLE, tmp), free, 'refFree ' + g); assert.equal(C.refVariant(key, w, C.STYLE, tmp), v, 'refVariant ' + g); }
   fs.rmSync(tmp, { recursive: true }); }
-console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(카드 ${pickKeys.length} × 세계 × 씨앗 하나)이 일곱 장 · 묶음 규칙 · 정해 둔 세 갈래(노출 · 나라 안 · 게임 코스프레 — 옛 묶음은 상황 노출) · 자유 설계 칸 둘(옷 자유 · 갈래 자유) · 옛 여섯 장 + 일곱째 · 새 계열 · 네 시대 · 옷 색 · 데니어 · 상황 줄 · 짧은 일상컷 · 기록 꼴, 있는 두 장 위에 세 장 · 같은 씨앗 같은 답`);
+console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(카드 ${pickKeys.length} × 세계 × 씨앗 하나)이 여덟 장(장면 여섯 + 자유 설계 둘 · 인물 사건 한 장) · 옛 일곱 장 통과 · 묶음 규칙 · 정해 둔 세 갈래(노출 · 나라 안 · 게임 코스프레 — 옛 묶음은 상황 노출) · 자유 설계 칸 둘(옷 자유 · 갈래 자유) · 옛 여섯 장 + 일곱째 · 새 계열 · 네 시대 · 옷 색 · 데니어 · 상황 줄 · 짧은 일상컷 · 기록 꼴, 있는 두 장 위에 세 장 · 같은 씨앗 같은 답`);

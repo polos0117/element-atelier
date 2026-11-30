@@ -5,8 +5,8 @@
 
    node tools/prompt-snapshot.cjs save <out.json> [--styles live|all|default] [--kinds world,casual,gpt] [--scenes <앞 스냅샷.json>]
      world  — 카드 × 사는 세계 × 화풍 × 안(1 · 2 — 2안은 look.alt 가 있을 때) × 노출(EXPOSURE_KEYS 넷)  — build
-     casual — 카드 × 사는 세계 × 안 × 표본 장면 일곱 + 캐릭터만의 컷(90, data/casual-own.json 에 줄이 있으면), 기본 화풍만 — buildCasual
-              표본 장면은 세계 × 층(근본 · 가문주 · 주민)마다 그 층 첫 카드로 계획기(tools/casual-plan.cjs plan, 씨앗 고정 · 쓴 기록 없이)를 한 번 돌린 일곱 장.
+     casual — 카드 × 사는 세계 × 안 × 표본 장면 여덟(2026-11-30 — 전엔 일곱) + 캐릭터만의 컷(90, data/casual-own.json 에 줄이 있으면), 기본 화풍만 — buildCasual
+              표본 장면은 세계 × 층(근본 · 가문주 · 주민)마다 그 층 첫 카드로 계획기(tools/casual-plan.cjs plan, 씨앗 고정 · 쓴 기록 없이)를 한 번 돌린 여덟 장(일상컷 묶음 장수 — tools/casual-plan.cjs CASUAL_N).
               --scenes 를 주면 그 스냅샷의 장면을 그대로 쓴다 — 전후 대조는 늘 「save after.json --scenes before.json」(표본 카드의 설계를 고쳐도 장면이 안 흔들린다)
      gpt    — 카드 × 사는 세계 × 화풍의 GPT 설계 주문(<세계>-free.txt — buildWorldFree, 비슷한 등록작 near · 앞 설계 prior 없이)
      --styles live(기본 — retired 아닌 화풍) · all(옛 판까지) · default(기본 화풍 하나)
@@ -25,7 +25,7 @@ const ROOT = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const HASH_LEN = 24;   /* sha256 앞 24자(96비트) — 열쇠 3만여 개에 겹칠 일이 없고 파일이 작다 */
-const SEED = 20261130, CUTS = [1, 2, 3, 4, 5, 6, 7], KINDS = ['world', 'casual', 'gpt'];
+const SEED = 20261130, KINDS = ['world', 'casual', 'gpt'];
 
 function load() {
   const ctx = { window: {}, console }; vm.createContext(ctx);
@@ -53,7 +53,7 @@ function planScenes(L, PLAN) {
       const ref = L.P.cards(L.D).find(k => L.P.card(L.D, k).tier === tier && L.P.worldsOf(L.D, k).includes(w));
       if (!ref) continue;
       const cd = PLAN.cardOf(ref); cd.world = w;
-      const res = PLAN.plan(cd, CUTS, [], { seed: SEED, usage: {}, others: [], recent: [], cosplayUsed: [], shadeUsed: {} });
+      const res = PLAN.plan(cd, Array.from({ length: PLAN.CASUAL_N }, (_, i) => i + 1), [], { seed: SEED, usage: {}, others: [], recent: [], cosplayUsed: [], shadeUsed: {} });
       out[w][tier] = { ref, cuts: (res.cuts || []).map(c => JSON.parse(JSON.stringify(c))) };
     }
   }
