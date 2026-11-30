@@ -70,6 +70,8 @@
 직접 고른 외형이 설계 묶음을 이긴다. 새 나라를 설계하면 `look` 도 같이 적고 `node tests/look-spec.cjs` 로 어휘를 맞춘다.
 **우리 2안**(2026-11-29 — 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」): 그 카드 제 `look.alt`(1안과 다른 값만, 꼴은 `look` 과 같고 세계 실루엣은 `look.alt.worlds.<세계>.sil`)와 고른 안 `look.pick`(`{<세계>: 2}`). 2안은 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르고 머리 · 눈 색은 팔레트 안(`lib/prompt-element.js` paletteColors). `python3 tools/element-design.py alt`(기본 화풍 새 판에 그림 없는 카드 — 2026-11-29 새 판 때 모든 카드 198 이 2안을 받았다 · 새 판에 그린 카드는 시킬 때 `alt <카드>`. 「그린 카드」 는 1안 = 어느 판이든 그림이 있으면 잠김, 2안 = 새 판에 그림이 있을 때만 잠김 — drawn_any · drawn_new) · `pick <카드> <세계> <1|2>` 로만 적고 손으로 쓰지 않는다. 외형을 읽는 곳은 다 `lookOf` · `silOf`(또는 `lookFor(D, 카드, 세계, 안)`) 한 곳을 거친다 — 고른 안이 기본, `variant` 로 다른 안. 2안은 아래 층으로 안 내려간다. 세계컷 여섯 장 차례는 `docs/IMAGE_AUTOMATION.md` 0-1.
 **가르마 · 머리 길이**(2026-11-29 — 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘」, core v10): 세계마다 `look.worlds.<세계>.silhouette` 의 `parting`(center · off_center · deep_side · none) · `hair_length`(chin · shoulder · mid_back · waist), 2안은 `look.alt.worlds.<세계>.silhouette`. 길이는 헤어스타일 글에 길이가 없는 스타일에만(`tools/element-design.py` LENGTH_FOR — 어휘 글에서 가른 열둘, 올림머리 · 뿔 가닥 빼고), 가르마는 앞머리가 가르마를 드러낼 때만(PARTING_BANGS — 앞머리 없음 · 옆머리 · 넘긴 머리 · 옆 앞머리 · 한쪽 눈 · 비대칭, 일자 · 베이비 · 들쭉날쭉 · 시스루 · 커튼 · 가른 앞머리엔 없음 · PARTING_HAIR). 앞머리처럼 그 사람 것만(아래 층이 안 물려받는다). 지시문은 「<헤어스타일>, <길이> with <앞머리> and <가르마>」(구조판은 「헤어스타일, 길이, 앞머리, 가르마」 한글 — `STRUCT.ko.parting` · `hair_length`), 비면 아무것도 안 붙는다. 생성기에서 머리 길이 · 가르마(앞머리도)를 직접 고르면 설계 값이 빠진다. GPT 설계는 헤어스타일 칸 자유 글에 길이 · 가르마를 같이 쓴다(칸이 우리 길이 · 가르마까지 덮는다). `python3 tools/element-design.py hairdetail`(그림 없는 카드 1안 · 2안, 한 번만 — `look.hairdetail`) · `hairdetail --only2`(2안이 있고 새 판에 그림 없는 카드 전부의 2안만 다시) · `hairdetail <카드> [--only2]`(그린 카드는 시킬 때만) 로만 적는다 — 고르게(적힌 수가 적은 값부터, 같으면 카드 열쇠 + 세계 + 안 해시). `alt` 가 새 2안을 지으면 같이 채운다. `check` 가 어휘 · 길이 없는 스타일 · 드러나는 앞머리를 본다.
+**세계컷 확장 — 실루엣 · 체형 · 헤어 · 의상 디테일**(2026-11-29 — 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」, core v11): 체형 여섯 · 헤어스타일 열둘은 `tools/port-look-spec.cjs` EXTRA · `lib/look-spec.js` 에 열쇠를 두고 core sync(글은 core), 한글은 `STRUCT.ko.hair` · `STRUCT.body`(여덟 칸), 고르는 목록은 `tools/element-design.py` HAIR_POOL · HAIR_WORLD · ALT_GLAM · LENGTH_FOR(길이 없는 둘 — high_ponytail · french_braid) · PARTING_HAIR · UPDO(bun_tails) · 머리 갈래(`WORLD_FREE.hairFamilies`) · 스팀펑크 묶은 머리(`tiedHair`). 실루엣은 세계마다 여덟 더(`lib/prompt-spec.js` *_SILHOUETTES — 판타지 22 · 스팀펑크 22 · 메카 26) · 묶음(`SIL_POOLS`)도 넓혔다(1안 `sil` 은 그대로 — `sil-spread.py` 를 다시 돌리지 않는다). **의상 디테일**(`OUTFIT_DETAILS` — 부위 여덟 × 세계마다 여섯 ~ 일곱, `not` · `partNot` = 부딪치는 실루엣): 설계표 1안 `look.worlds.<세계>.outfit_detail` · 2안 `look.alt.worlds.<세계>.outfit_detail` = `['<부위>.<열쇠>' 둘]`, 다른 부위 둘 · 실루엣과 안 부딪침 · 2안은 1안 디테일과 하나도 안 겹침 · 그 사람 것만(아래 층에 안 내려간다). **주민은 물건이 의상을 이끈다** — 주민 디테일은 마감 부위(소매 · 목선 · 허리 · 다리)만이고 줄 머리도 「small accents only — her object still leads the costume」(머리 장식 · 등 · 어깨 · 아랫단은 물건 모양이 쥔다). 지시문은 실루엣 줄 뒤 한 줄(구조판은 3절 상의 칸 끝 한글), 비면 아무것도 — 노출은 노출 칸 하나가 정한다(디테일에 살 드러내는 말 없음, `tests/prompt-element.cjs`). 생성기에서 다른 실루엣을 골라 부딪치면 그 디테일은 빠진다. `python3 tools/element-design.py alt --redo`(2안 다시 — 고른 안 그대로) · `outfitdetail [<카드>] [--only2]`(그림 없는 카드 1안 · 새 판에 그림 없는 카드 2안)로만 적는다. GPT 주문은 `[COSTUME DETAILS: …]` 칸.
+**전경은 옛 판 그대로**(2026-11-30 사용자 「전경은 옛 판 그대로 둬」) — 판 줄(기본 화풍 → `edition.of`) 어느 판에든 전경이 있으면 찬 자리, 새 판으로 다시 그리지 않는다. 빈 자리는 `node tools/vista-prompt.cjs --todo`, 찬 자리 지시문은 멈춘다(`--force` 는 사용자가 시킬 때만). 화면(`vistaOf`)은 새 판에 없으면 옛 판 전경 그대로(`node tests/vista-todo.cjs`).
 세계컷 설계(근본 · 가문주 · 주민의 `look.face`)엔 크게 웃는 표정(`laughing` · `laughing_open`)과 웃는 입(`wide_smile`)을 두지 않는다 — 옅은 미소(`soft_smile` · `half_smile` · `cold_smile` · `proud`)는 된다. `tools/element-design.py check` 가 잡는다(사용자 2026-11-18 「원소 세계컷 설계에 러더포듐같이 웃는 표정 좀 없애줘」). 일상컷 표정은 따로다.
 
 ### 1-3. 구조판 지시문(기본 화풍 mmorpg2d · 그 전 semireal)
@@ -119,7 +121,7 @@
 ## 검사
 
 ```bash
-python3 tools/element-design.py check   # 설계표 — 빈칸·열쇠 꼴·세계 셋·가문의 원소·겹치는 가문·사실 칸 118 · 우리 2안(1안과 다 다른지 · 고른 안) · 가르마 · 머리 길이(어휘 · 길이 없는 스타일 · 드러나는 앞머리)
+python3 tools/element-design.py check   # 설계표 — 빈칸·열쇠 꼴·세계 셋·가문의 원소·겹치는 가문·사실 칸 118 · 우리 2안(1안과 다 다른지 · 고른 안) · 가르마 · 머리 길이(어휘 · 길이 없는 스타일 · 드러나는 앞머리) · 의상 디테일(표 · 다른 부위 · 주민 부위 · 실루엣 부딪침 · 2안이 1안과 안 겹침)
 python3 tests/element-design.py         # 검사기가 규칙마다 거는지
 node tests/prompt-element.cjs           # 지시문 — 모든 카드 × 사는 세계, 뼈대 줄, 입는 물건, 메카 설계, 덧붙임, 기록, 파일 이름 · 일상컷 버전2 줄
 python3 tests/style-compare.py           # 화풍 비교 묶음 — 열쇠 꼴 · 겹침 · 목록의 화풍 · 그림 저장소 파일
@@ -138,6 +140,7 @@ python3 tests/make-thumbs.py            # 썸네일 도구
 node tests/img-shards.cjs               # 그림 주소·등록기·워크플로·.gitignore 가 같은 저장소 차례
 python3 tools/world-map.py check        # 월드맵 배치표(2026-11-24) — 나라 118 한 번씩 · 지역 · 이웃 · 동맹 · 지도 자리
 node tests/world-map.cjs                # 배치표 검사기가 규칙마다 거는지
+node tests/vista-todo.cjs               # 전경 빈 자리(2026-11-30) — 옛 판에 있으면 찬 자리 · 빈 자리는 새 판 이름 · 찬 자리 지시문 멈춤 · 세계컷 빈 자리에 전경 없음
 node tests/prompt-vista.cjs             # 전경 지시문(2026-11-24) — 나라 × 세계 × 화풍, 사람 · 그녀 · 글자 없음 · Avoid · 400 낱말 · 파일 이름 · 철 그린 글 = 조립기
 
 # 브라우저 — ESM_DIR 에 preact 가 든 node_modules, CHROMIUM_PATH 에 브라우저

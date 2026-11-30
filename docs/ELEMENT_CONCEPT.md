@@ -257,6 +257,7 @@ CONCEPT(층마다 한 문장) → ELEMENT TRAITS(나라 성질 + 팔레트) → 
   세계마다 사람이 달라도 이 성향은 같다 — 생성기 외형 칸(세계마다 따로)에서 직접 고른 값이 이긴다. 일상컷은 참고 그림이 있어 외형 칸이 없다.
 
 - **세계마다 옷 뼈대가 다르다(2026-10-30)**: 판타지는 판금 견갑·고르젯·사슬/비늘·타바드나 로브·서클릿·망토(코르셋·버슬·빅토리아 재단 금지), 스팀펑크는 하이넥 블라우스·조끼나 연미 코트·장갑·작업 앞치마·고글·짧은 버슬 + 승마 바지·끈 부츠(갑옷판·망토·왕관 금지 — 입는 물건 주민은 예외). 과감 노출도 세계마다 제 문장(코르셋 말 없이), 기본 빛은 판타지 햇빛·마법 빛, 스팀펑크 가스등·연기 낀 흐린 하늘(시간대를 고르면 그것). 철 가문주 첫 묶음에서 둘이 같은 코르셋 + 트임 치마로 나와 갈랐다.
+- **실루엣 · 의상 디테일(2026-11-29 세계컷 확장)**: 실루엣은 세계마다 여덟 더 — 판타지 `valkyrie` · `rune_sorceress` · `desert_nomad` · `split_tabard` · `witch_hat` · `bard` · `beast_tamer` · `veiled_oracle`(코르셋 · 현대 소재 없이), 스팀펑크 `diving_suit` · `promenade_dress` · `cycling_bloomers` · `lineworker` · `automaton_doll` · `balloon_skirt` · `astronomer_gown` · `miner_lamp`(망토 · 관 · 코르셋 없이), 메카 `idol_stage` · `sode_plates` · `diving_armor` · `racing_suit` · `sniper_cloak` · `shield_arm` · `canopy_visor` · `ribbon_thrusters`(판이지 천이 아니다). 실루엣 줄 뒤 의상 디테일 둘(`OUTFIT_DETAILS` — 소매 · 목선 · 허리 · 아랫단 · 어깨 · 등 · 머리 장식 · 다리), 주민은 마감 부위 넷만(물건이 의상을 이끈다). 2안 · 그림 없는 1안에만(그린 카드 1안은 그대로).
 - 주민은 「물건을 들지도 지니지도 않는다 — 모티브로만」. 입는 물건(갑옷·헬멧·금관)은 `wear: true` 로 「입은 것 그대로 전신 크기」(myth 공방에서 배운 것).
 - 지시문은 생성기가 고른 값으로만 짓는다. 손으로 고치지 않고 덧붙임 칸에 적는다.
 

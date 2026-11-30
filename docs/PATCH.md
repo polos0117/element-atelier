@@ -11,6 +11,17 @@ Total output lines: 1252
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-29 · claude · 세계컷 확장 — 실루엣 · 체형 · 헤어 · 의상 디테일
+- 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자.」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자.」 · 2026-11-30 「전경은 옛 판 그대로 둬」
+- tools/port-look-spec.cjs · lib/look-spec.js — VOCAB_EN.body 여섯(athletic_hourglass · soft_plush · long_legged_curvy · muscular_curvy · wasp_waist · top_heavy_slim) · hair 열둘(high_ponytail … side_shaved_braid) 열쇠, core v11 sync(블록 글이 덮는다 — style-atelier core/v11)
+- lib/prompt-spec.js — core v11 블록 · STRUCT.ko.hair 열둘 · STRUCT.body 여섯(여덟 칸, 「탄탄 · 근육 결」 없이) · 스팀펑크 tiedHair · 머리 갈래 hairFamilies 에 새 머리 · 실루엣 세계마다 여덟 더(판타지 22 · 스팀펑크 22 · 메카 26) · SIL_POOLS 넓힘 · OUTFIT_DETAILS(부위 여덟 × 세계 셋, 148 줄 — not · partNot · 주민 부위) · STRUCT.words.detail · GPT 주문 fill.detail · 검사 말 detail_*
+- lib/prompt-element.js — 의상 디테일(detailKeys · detailsOf · detailLine — 그 사람 것만 · 실루엣과 부딪치면 빠짐 · 주민은 「small accents only — her object still leads the costume」 · 마감 부위만): 긴 줄 · 짧은 판 · 칸 꼴 · kv 는 실루엣 줄 뒤 한 줄, 구조판은 3절 상의 칸 끝 한글, 기록 outfit_detail. GPT 틀 [COSTUME DETAILS: …] 칸 · 주문 목록(not with silhouette N) · worldFillErrors(목록 글 · 둘 · 다른 부위 · 우리 짝 · 실루엣 부딪침 · 두 설계 같은 짝) · UPDO 에 bun_tails
+- tools/element-design.py — HAIR_POOL 열둘 · HAIR_WORLD · ALT_GLAM 여섯 · LENGTH_FOR(high_ponytail · french_braid) · PARTING_HAIR 다섯 · UPDO bun_tails · check_outfit_detail · outfitdetail 명령 · alt --redo(2안 다시 — 고른 안 그대로, 새 2안에 디테일)
+- data/element-design.json — `alt --redo` 로 카드 198 · 카드 × 세계 549 의 2안을 다시(새 머리 109 자리 · 새 체형 65 카드 · 새 실루엣 279 자리), 2안 모두 의상 디테일 둘, 그림 없는 주민 13 의 1안에도 디테일 둘(look.outfitdetail). look.pick 은 없었다(그대로). 그린 카드 1안 지시문은 모든 화풍에서 글자 하나 안 바뀐다(9,880 대조)
+- tools/vista-prompt.cjs — 전경은 옛 판 그대로: 판 줄(default → edition.of) 어느 판에든 있으면 찬 자리 · --todo(빈 자리, 새 판 이름) · 찬 자리 지시문은 멈춤(세계 하나 종료 3, --force 는 시킬 때만)
+- tests/prompt-element.cjs · tests/element-design.py — 의상 디테일 칸 · 규칙 검사, 바뀐 2안 값을 규칙으로 / tests/vista-todo.cjs — 전경 빈 자리(새 검사)
+- tools/world-fill-check.cjs · AGENTS.md · IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · docs/ELEMENT_CONCEPT.md — 위 규칙 몇 줄 · index.html · prompt.html — ?v=worldx
+
 ## 2026-11-29 · claude · 기본 화풍 새 판 · 그린 사람에게도 2안
 - 사용자 「세계컷도 그렇고 일상컷도 그렇고, 처음 만들었을 때보다, 이미지 생성 룰이나 옵션, 장면, 조건 등이 많아져서 기존 이미지들을 세계컷부터 다시 만들고 싶은데」 → 「새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」 · 「B는 화풍 버전을 올리면 이전 이미지는 화풍 셀렉트에 따라서, 어차피 옮겨가서 비워도 괜찮을거 같아」(네 공방 — pkm · 원소 · 삼국지 · 도시).
 - data/style.json — 새 판 jp_paint_anime_r2(「일본 유화 애니 · 2판」, edition.of jp_paint_anime) — 판 글 · 칸은 jp_paint_anime 그대로(이름 · edition 빼고 같다), default 를 새 판으로. 옛 그림 4,000여 장은 jp_paint_anime 에 그대로 — 새 판 목록 · 표 장수 · 신규 생성 · 지도 켜짐은 비어서 시작(대표 그림 · 전경 · 합성은 전처럼 옛 판으로 메운다). 지금까지 새 그림은 전부 jp_paint_anime 였다(등록부 — 다른 갈래 · API 판 없음).

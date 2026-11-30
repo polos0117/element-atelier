@@ -7,6 +7,8 @@
     python3 tools/element-design.py reface    # 외형 문구 늘리기(2026-11-29, core v9) — 그림이 하나도 없는 카드만: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다(한 번만)
     python3 tools/element-design.py alt       # 우리 2안(2026-11-29) — 기본 화풍(새 판)에 그림이 없는 카드에 look.alt 를 짓는다(이미 있으면 건너뛴다, 1안은 안 건드린다 — 옛 판에 그림이 있는 카드는 2안에만 가르마 · 길이)
     python3 tools/element-design.py alt <카드> …   # 새 판에 그린 카드라도 이름을 준 카드에 2안을 더한다(다시 그릴 때 — 사용자가 시킬 때만)
+    python3 tools/element-design.py alt --redo   # 2안 다시(2026-11-29 세계컷 확장 — 넓힌 머리 · 체형 · 실루엣 목록으로) — 새 판에 그림 없는 카드 전부, 1안 · 고른 안(look.pick)은 그대로
+    python3 tools/element-design.py outfitdetail [<카드> …] [--only2]   # 의상 디테일(2026-11-29) — 그림 없는 카드 1안 · 새 판에 그림 없는 카드 2안에 몸 부위 디테일 둘(이름을 주면 그 카드, --only2 면 2안만)
     python3 tools/element-design.py pick <카드> <세계> <1|2>   # 그 세계에서 고른 안을 적는다(2 → look.pick.<세계> = 2, 1 → 지운다)
     python3 tools/element-design.py pick --records <그림 저장소 records>   # 기본 화풍 세계 그림 기록의 generation.design(ours2 · ours1 …)으로 look.pick 을 맞춘다(그림 등록 워크플로)
     python3 tools/element-design.py hairdetail   # 가르마 · 머리 길이(2026-11-29, core v10) — 그림이 하나도 없는 카드의 1안 · 2안에 채운다(한 번만 — look.hairdetail)
@@ -30,6 +32,8 @@
   가르마는 앞머리가 가르마를 드러낼 때만(PARTING_BANGS · PARTING_HAIR). 둘 다 그 사람 것만(물려받지 않는다). 2안도 같은 규칙(1안과 달라야 하는 칸은 아니다).
 - 우리 2안(2026-11-29) — look.alt(1안과 다른 값만, 꼴은 look 과 같고 세계 실루엣은 alt.worlds.<세계>.sil — 빈 글은 「2안엔 없음」) · look.pick({세계: 2}).
   2안은 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르다(광대 · 눈 간격 · 눈매 디테일은 1안에 있을 때만). 나이 · 표정은 같아도 된다.
+- 의상 디테일(2026-11-29) — look.worlds.<세계>.outfit_detail(1안) · look.alt.worlds.<세계>.outfit_detail(2안) = ['<부위>.<열쇠>' 둘], 표는 lib/prompt-spec.js OUTFIT_DETAILS.
+  다른 부위 둘, 그 세계 실루엣과 부딪치지 않게(not · partNot), 주민은 마감 부위만(물건이 의상을 이끈다), 2안은 1안 디테일과 하나도 겹치지 않게. 그 사람 것만.
 - 가문이 여러 나라에 걸치면(elements 둘 이상) 그 나라들 모두에 같은 열쇠의 가문이 있어야 하는 것은 아니다 — 있으면 도감이 잇는다. 다만 elements 에 적힌 원소는 전부 있어야 한다.
 """
 import re
@@ -78,7 +82,7 @@ def check_struct(where, st, lives, errs):
 
 
 # 위로 올려 묶는 머리 — 스팀펑크엔 두지 않는다(2026-11-16 삼국지에서 옮긴 올림머리 일곱도. lib/prompt-element.js UPDO 와 같다)
-UPDO = ("updo_bun", "double_buns", "chignon", "messy_bun", "topknot_tails", "twin_loops", "cloud_updo", "tilted_bun")
+UPDO = ("updo_bun", "double_buns", "chignon", "messy_bun", "topknot_tails", "twin_loops", "cloud_updo", "tilted_bun", "bun_tails")   # bun_tails(2026-11-29 core v11 — 머리 위 두 번)도 올림머리
 FACE_DESIGN = {"face": ("age", "impression", "skin_tone", "eye_size", "eye_tilt", "mark", "expr"), "silhouette": ("bangs", "parting", "hair_length")}   # 가르마 · 머리 길이(2026-11-29 core v10) — 있을 때만, check_hair_detail
 # 광대 · 눈 간격 · 눈매 디테일(2026-11-29 core v9 — 사용자 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」) — 있으면 본다, 비어도 된다(그린 카드는 비어 있다). 광대는 세계마다(얼굴형 따라)
 FACE_OPT = ("cheeks", "eye_spacing", "eye_detail")
@@ -127,7 +131,7 @@ def check_look(where, look, full, errs):
                 if not box.get(k):
                     errs.append("%s look.%s.%s 가 비었다" % (where, grp, k))
     for k in look:
-        if k not in ("face", "silhouette", "why", "worlds", "reface", "alt", "pick", "hairdetail"):   # hairdetail — 가르마 · 머리 길이를 채운 날(2026-11-29) · reface — 외형 문구 늘리기를 한 날(2026-11-29) · alt · pick — 우리 2안(2026-11-29, check_alt)
+        if k not in ("face", "silhouette", "why", "worlds", "reface", "alt", "pick", "hairdetail", "outfit_detail", "outfitdetail"):   # outfit_detail — 그 세계 의상 디테일 둘 · outfitdetail — 채운 날(2026-11-29, check_outfit_detail) · hairdetail — 가르마 · 머리 길이를 채운 날(2026-11-29) · reface — 외형 문구 늘리기를 한 날(2026-11-29) · alt · pick — 우리 2안(2026-11-29, check_alt)
             errs.append("%s look 의 %r 는 모르는 칸" % (where, k))
     # 세계마다 다른 사람(2026-10-30) — 나라는 세 세계 다, 머리·얼굴형·눈이 차고 세 세계가 서로 다르다. 가문은 있으면 본다
     ws = look.get("worlds")
@@ -242,6 +246,7 @@ def check(doc):
         check_face_design(here, n.get("look"), ("fantasy", "steampunk", "mecha"), errs)
         check_alt(here, n.get("look"), list(WORLDS), [n.get("look")], n.get("sil") or {}, errs)
         check_hair_detail(here, n.get("look"), list(WORLDS), [n.get("look")], errs)
+        check_outfit_detail(here, n.get("look"), list(WORLDS), False, n.get("sil") or {}, errs)
         ws = n.get("worlds") or {}
         for w in worlds:
             if w not in ws:
@@ -268,6 +273,7 @@ def check(doc):
             check_designed(fhere, f.get("look"), ("fantasy", "steampunk", "mecha"), True, errs)
             check_alt(fhere, f.get("look"), list(WORLDS), [f.get("look")], f.get("sil") or {}, errs)
             check_hair_detail(fhere, f.get("look"), list(WORLDS), [f.get("look")], errs)
+            check_outfit_detail(fhere, f.get("look"), list(WORLDS), False, f.get("sil") or {}, errs)
             fe = f.get("elements") or []
             if k not in fe:
                 errs.append(fhere + " elements 에 제 나라 %s 가 없다" % k)
@@ -298,6 +304,7 @@ def check(doc):
                 check_designed(chere, c.get("look"), [w for w in ("fantasy", "steampunk", "mecha") if w in (c.get("worlds") or [])], False, errs)
                 check_alt(chere, c.get("look"), [w for w in WORLDS if w in (c.get("worlds") or [])], [c.get("look"), f.get("look")], {}, errs)
                 check_hair_detail(chere, c.get("look"), [w for w in WORLDS if w in (c.get("worlds") or [])], [c.get("look"), f.get("look")], errs)
+                check_outfit_detail(chere, c.get("look"), [w for w in WORLDS if w in (c.get("worlds") or [])], True, {}, errs)
                 en(chere + " object.en", (c.get("object") or {}).get("en"), 12)
                 cw = c.get("worlds") or []
                 check_struct(chere, c.get("struct"), cw, errs)
@@ -351,12 +358,17 @@ HAIR_POOL = ("short_crop", "bob", "ponytail", "long_straight", "long_wavy", "upd
              "mermaid_waves", "flipped_shoulder", "low_ponytail", "shag_layers",
              "side_ponytail", "braided_crown", "double_buns", "chignon", "long_layered", "lob", "messy_bun",
              "topknot_tails", "twin_loops", "cloud_updo", "tilted_bun", "ribbon_low_tail", "segmented_tail",
-             "drill_curls", "giant_twin_tails", "giant_braid", "floor_length", "spiky_wild", "lion_mane", "jellyfish_cut", "windswept_long", "triple_tails", "horn_locks")
+             "drill_curls", "giant_twin_tails", "giant_braid", "floor_length", "spiky_wild", "lion_mane", "jellyfish_cut", "windswept_long", "triple_tails", "horn_locks",
+             # 2026-11-29 core v11 — 헤어스타일 열둘(사용자 「가장 눈에 띄는 변화는 … 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고」)
+             "high_ponytail", "braided_pigtails", "french_braid", "bubble_ponytail", "bun_tails", "butterfly_layers", "blunt_long", "crimped_waves", "bob_tails", "wavy_bob", "half_up_buns", "side_shaved_braid")
 HAIR_WORLD = {
-    "fantasy": ("braids", "giant_braid", "braided_crown", "mermaid_waves", "long_curly", "drill_curls", "long_wavy", "floor_length", "lion_mane", "cloud_updo"),
-    "steampunk": ("finger_waves", "slicked_back", "asymmetric_bob", "lob", "ribbon_low_tail", "side_braid", "flipped_shoulder", "low_ponytail", "drill_curls", "shag_layers"),
+    "fantasy": ("braids", "giant_braid", "braided_crown", "mermaid_waves", "long_curly", "drill_curls", "long_wavy", "floor_length", "lion_mane", "cloud_updo",
+                "french_braid", "braided_pigtails", "crimped_waves", "butterfly_layers"),   # v11 — 땋은 머리 · 크림프 · 버터플라이
+    "steampunk": ("finger_waves", "slicked_back", "asymmetric_bob", "lob", "ribbon_low_tail", "side_braid", "flipped_shoulder", "low_ponytail", "drill_curls", "shag_layers",
+                  "wavy_bob", "half_up_buns", "french_braid", "bob_tails"),   # v11 — 웨이브 단발 · 반묶음 번 · 프렌치 브레이드 · 단발 꼬리
     "mecha": ("long_straight", "hime_cut", "jellyfish_cut", "asymmetric_bob", "twin_tails", "giant_twin_tails", "triple_tails", "segmented_tail",
-              "windswept_long", "undercut_sweep", "spiky_wild", "horn_locks", "twin_loops"),
+              "windswept_long", "undercut_sweep", "spiky_wild", "horn_locks", "twin_loops",
+              "high_ponytail", "bubble_ponytail", "blunt_long", "side_shaved_braid", "bob_tails"),   # v11 — 하이 · 버블 포니테일 · 일자 · 한쪽 민 땋은 머리
 }
 FAVOR = 1.8
 HAIR_BAL, HAIR_BAL_W, HAIR_NOISE = 1.0, 0.6, 1.2   # 전체 고르게 · 세계 안에서도 고르게 · 흔들기(삼국지와 같은 값)
@@ -560,7 +572,8 @@ def reface(dry=False):
 # 빈 글('')은 「2안엔 없음」(1안의 광대 · 눈 간격 · 눈매 디테일을 뺀다). 고른 안은 look.pick = {세계: 2}. 조립기(lookOf · silOf)가 고른 안을 쓴다.
 ALT_FACE = ("impression", "skin_tone", "face_shape", "eyes", "eye_color", "brows", "nose", "lips", "eye_size", "eye_tilt", "mark")
 ALT_OPT = ("cheeks", "eye_spacing", "eye_detail")   # 1안에 있을 때만 달라야 한다(비우는 것도 다른 것)
-ALT_GLAM = ("curvy", "hourglass", "voluptuous", "busty_slender", "curvy_athletic", "tall_curvy", "strong_curvy", "petite_curvy", "pear_curvy", "willowy_curvy", "petite_voluptuous", "lean_toned")
+ALT_GLAM = ("curvy", "hourglass", "voluptuous", "busty_slender", "curvy_athletic", "tall_curvy", "strong_curvy", "petite_curvy", "pear_curvy", "willowy_curvy", "petite_voluptuous", "lean_toned",
+            "athletic_hourglass", "soft_plush", "long_legged_curvy", "muscular_curvy", "wasp_waist", "top_heavy_slim")   # 체형 여섯(2026-11-29 core v11)
 ALT_MARK_NO = ("freckles", "scar")   # 2안 표식엔 주근깨 · 흉터를 두지 않는다(철 근본 「흉터 뺌」)
 EYE_CLASH = (("eye_size", "small", ("round_large", "almond_wide", "doe", "double_lid")), ("eye_size", "large", ("narrow_upturned", "phoenix", "monolid_long", "fox", "sleepy")),
              ("eye_tilt", "down", ("narrow_upturned", "phoenix", "cat", "fox")), ("eye_tilt", "up", ("droopy_soft",)))   # tests/look-spec.cjs CLASH 와 같은 짝
@@ -648,7 +661,7 @@ def check_alt(where, look, lived, chain, sil1, errs):
             errs.append("%s look.alt.worlds 의 %r 는 사는 세계가 아니다" % (where, w)); continue
         vals(sub, ".worlds." + w)
         for k in sub:
-            if k not in ("face", "silhouette", "sil"):
+            if k not in ("face", "silhouette", "sil", "outfit_detail"):
                 errs.append("%s look.alt.worlds.%s 의 %r 는 모르는 칸" % (where, w, k))
     sig = []
     for w in lived:
@@ -758,8 +771,9 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
     return {"face": face, "silhouette": sil, "worlds": worlds}
 
 
-def alt(keys=None, dry=False):
-    """우리 2안을 짓는다 — keys 가 없으면 기본 화풍(새 판)에 그림이 없는 카드 전부(look.alt 가 이미 있으면 건너뛴다 — 옛 판 그림만 있는 카드도, 2026-11-29), 있으면 그 카드들(새 판에 그린 카드도 — 다시 그릴 때)"""
+def alt(keys=None, dry=False, redo=False):
+    """우리 2안을 짓는다 — keys 가 없으면 기본 화풍(새 판)에 그림이 없는 카드 전부(look.alt 가 이미 있으면 건너뛴다 — 옛 판 그림만 있는 카드도, 2026-11-29), 있으면 그 카드들(새 판에 그린 카드도 — 다시 그릴 때).
+    redo(--redo, 2026-11-29 세계컷 확장) — 이미 있는 2안도 다시 짓는다(넓힌 머리 · 체형 · 실루엣 목록으로). 새 판에 그린 카드는 이름을 줄 때만. 고른 안(look.pick)은 건드리지 않는다"""
     import json
     d = roster.design()
     img = roster.read("img").get("img", {})
@@ -772,7 +786,11 @@ def alt(keys=None, dry=False):
         rows = [r for r in rows if r[0] in keys]
     else:
         rows = [r for r in rows if not drawn_new(img, r[0])]
-    rows = [r for r in rows if not r[1].get("alt")]
+    if not redo:
+        rows = [r for r in rows if not r[1].get("alt")]
+    else:
+        for r in rows:
+            r[1].pop("alt", None)   # pick 은 그대로(2안이 다시 지어져도 고른 세계는 2안)
     if not rows:
         print("2안 — 지을 카드가 없다(이미 있거나 그림이 있는 카드)"); return 0
     info = bridge([r[0] for r in rows])
@@ -782,7 +800,7 @@ def alt(keys=None, dry=False):
         ci = info["cards"][key]
         d1 = {w: ci["worlds"][w]["look"] for w in lived}
         a = make_alt(key, lk, chain, lived, ci, V, FD, fams, d1)
-        a["why"] = "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로"
+        a["why"] = "2026-11-29 우리 2안(tools/element-design.py alt — 사용자 「세계컷은 세계별 1안 2장, 2안 2장」) — 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르게, 머리 · 눈 색은 팔레트 안, 나이 · 표정 · 성질 · 팔레트 · 노출은 그대로" + (" · 2026-11-29 세계컷 확장으로 다시(alt --redo — 넓힌 머리 · 체형 · 실루엣 목록, 의상 디테일 둘)" if redo else "")
         lk["alt"] = a
         errs = []
         check_alt(key, lk, lived, chain, {w: ci["worlds"][w]["sil"] for w in lived}, errs)
@@ -791,11 +809,17 @@ def alt(keys=None, dry=False):
         made.append(key)
     # 가르마 · 머리 길이(2026-11-29) — 새 2안에도. 1안은 그림이 없고 아직 안 채운 카드만(어느 판이든 그린 카드의 1안은 기록 그대로)
     done = {r[0] for r in rows if r[1].get("hairdetail")}
+    rows_by = {r[0]: r[1] for r in rows}
     hd = hair_fill(d, {k: ({1, 2} if not drawn_any(img, k) and k not in done else {2}) for k in made})
+    # 의상 디테일(2026-11-29) — 새 2안에도. 1안은 그림이 없고 아직 안 채운 카드만
+    od = detail_fill(d, {k: ({1, 2} if not drawn_any(img, k) and not rows_by[k].get("outfitdetail") else {2}) for k in made})
+    errs, _ = check(d)
+    if errs:
+        print("규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs[:40])); return 1
     if not dry:
         with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
             fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
-    print("우리 2안%s — %d 카드: %s · %s" % (" (보기만)" if dry else "", len(made), " ".join(made), hair_summary(hd)))
+    print("우리 2안%s%s — %d 카드: %s · %s · %s" % (" 다시" if redo else "", " (보기만)" if dry else "", len(made), " ".join(made) if len(made) <= 20 else " ".join(made[:20]) + " …", hair_summary(hd), detail_summary(od)))
     return 0
 
 
@@ -815,13 +839,17 @@ LENGTH_FOR = {   # 길이 없는 스타일 → 어울리는 길이(앞이 먼저
     "side_braid": ("mid_back", "waist"), "slicked_back": ("shoulder", "mid_back"), "low_ponytail": ("shoulder", "mid_back", "waist"),
     "shag_layers": ("chin", "shoulder"), "side_ponytail": ("mid_back", "waist"), "drill_curls": ("shoulder", "mid_back", "waist"),
     "spiky_wild": ("chin", "shoulder"), "lion_mane": ("shoulder", "mid_back"), "triple_tails": ("shoulder", "mid_back"),
+    # 2026-11-29 core v11 — 새 열둘 가운데 글에 길이가 없는 둘(나머지 열은 long · bob · chin-length 가 글에 있다, bun_tails 는 올림머리)
+    "high_ponytail": ("shoulder", "mid_back", "waist"), "french_braid": ("mid_back", "waist"),
 }   # side_braid · side_ponytail 은 글에 「over one shoulder」 가 있어 어깨 길이는 두지 않는다
 PARTING_ALL = ("center", "off_center", "deep_side", "none")
 PARTING_BANGS = {"none": PARTING_ALL, "side_locks": PARTING_ALL, "swept_back": ("none", "center"),
                  "side_swept": ("off_center", "deep_side"), "one_eye": ("off_center", "deep_side"), "asymmetric": ("off_center", "deep_side")}
 PARTING_HAIR = {"slicked_back": ("none",), "undercut_sweep": ("deep_side",), "side_swept": ("off_center", "deep_side"), "asymmetric_bob": ("off_center", "deep_side"),
                 "windswept_long": ("off_center", "deep_side"), "twin_tails": ("center", "none"), "giant_twin_tails": ("center", "none"), "double_buns": ("center", "none"),
-                "twin_loops": ("center", "none"), "triple_tails": ("center", "none"), "horn_locks": ("center", "none"), "hime_cut": ("center", "off_center")}
+                "twin_loops": ("center", "none"), "triple_tails": ("center", "none"), "horn_locks": ("center", "none"), "hime_cut": ("center", "off_center"),
+                # 2026-11-29 core v11 — 좌우 대칭 묶음은 가운데 · 안 보임, 한쪽을 민 머리는 깊은 옆 가르마, 단발 꼬리는 가운데 · 살짝 비낌
+                "braided_pigtails": ("center", "none"), "bun_tails": ("center", "none"), "half_up_buns": ("center", "none"), "side_shaved_braid": ("deep_side",), "bob_tails": ("center", "off_center")}
 HAIR_DETAIL = ("parting", "hair_length")
 _HV = {}
 
@@ -977,6 +1005,172 @@ def hairdetail_cmd(keys=None, only2=False, dry=False):
     return 0
 
 
+# ── 의상 디테일(2026-11-29) ──────────────────────────────────────────────────────
+# 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자.」
+# 실루엣 하나가 의상 전체를 정하던 것에 몸 부위 디테일 둘(lib/prompt-spec.js OUTFIT_DETAILS — 부위 여덟 × 세계마다 여섯 ~ 일곱)을 더한다.
+# 1안 look.worlds.<세계>.outfit_detail · 2안 look.alt.worlds.<세계>.outfit_detail = ['<부위>.<열쇠>', '<부위>.<열쇠>'] — 다른 부위 둘, 그 세계 실루엣과 부딪치지 않는 것(not · partNot).
+# 주민은 물건이 의상을 이끈다 — 마감 부위(citizen: true — 소매 · 목선 · 허리 · 다리)에서만. 2안은 1안과 같은 디테일을 하나도 두지 않는다. 그 사람 것만(아래 층이 안 물려받는다).
+# 1안은 그림이 하나도 없는 카드만(그린 카드 1안 지시문은 기록 그대로), 2안은 새 판에 그림 없는 카드 전부. 고르기는 hair_fill 처럼 적힌 수가 적은 것부터(같으면 해시).
+_OD = {}
+
+
+def detail_vocab():
+    """OUTFIT_DETAILS(lib/prompt-spec.js) — node 한 번, 담아 둔다"""
+    if not _OD:
+        import json, subprocess
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        js = ("const fs=require('fs'),vm=require('vm'),path=require('path'),R=process.argv[1];const ctx={window:{}};vm.createContext(ctx);"
+              "for(const f of ['lib/prompt-spec.js','lib/look-spec.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),ctx);"
+              "const T=ctx.window.AtelierSpec;process.stdout.write(JSON.stringify(T.OUTFIT_DETAILS||{}))")
+        r = subprocess.run(["node", "-e", js, root], capture_output=True, text=True, check=True)
+        od = json.loads(r.stdout)
+        rows = {}
+        for w in WORLDS:
+            for pt in od.get("parts") or []:
+                for o in (od.get(w) or {}).get(pt["key"]) or []:
+                    rows[(w, pt["key"] + "." + o["key"])] = {"part": pt["key"], "citizen": bool(pt.get("citizen")),
+                                                            "not": set(o.get("not") or []) | set(((od.get("partNot") or {}).get(w) or {}).get(pt["key"]) or [])}
+        _OD.update({"rows": rows, "parts": [pt["key"] for pt in od.get("parts") or []]})
+    return _OD
+
+
+def detail_ok(w, ids, sil, citizen):
+    """한 안의 디테일 — 오류 글 목록(빈 것이 옳다)"""
+    rows, out = detail_vocab()["rows"], []
+    if not isinstance(ids, list) or len(ids) != 2 or not all(isinstance(x, str) for x in ids):
+        return ["둘(['<부위>.<열쇠>', …])이어야 한다 — %r" % (ids,)]
+    rs = [rows.get((w, x)) for x in ids]
+    for x, r in zip(ids, rs):
+        if not r:
+            out.append("%s 는 %s 디테일 표에 없다" % (x, w))
+        elif citizen and not r["citizen"]:
+            out.append("%s — 주민은 마감 부위(소매 · 목선 · 허리 · 다리)만(물건이 의상을 이끈다)" % x)
+        elif sil and sil in r["not"]:
+            out.append("%s 는 실루엣 %s 와 부딪친다" % (x, sil))
+    if all(rs) and rs[0]["part"] == rs[1]["part"]:
+        out.append("둘이 같은 부위(%s)" % rs[0]["part"])
+    return out
+
+
+def detail_sils(look, w, sil1):
+    """(1안 실루엣, 2안 실루엣) — 근본 · 가문주는 sil.<세계>, 주민 1안은 없음, 2안은 alt.worlds.<세계>.sil(없으면 1안 것)"""
+    one = (sil1 or {}).get(w) or ""
+    two = ((((look.get("alt") or {}).get("worlds") or {}).get(w) or {}).get("sil")) or one
+    return one, two
+
+
+def check_outfit_detail(where, look, lived, citizen, sil1, errs):
+    """의상 디테일 — 꼴 · 표 · 다른 부위 · 주민 부위 · 실루엣 부딪침 · 2안은 1안과 겹치는 디테일 없음"""
+    if not isinstance(look, dict):
+        return
+    for w in lived:
+        one, two = detail_sils(look, w, sil1)
+        d1 = (((look.get("worlds") or {}).get(w) or {}).get("outfit_detail"))
+        d2 = ((((look.get("alt") or {}).get("worlds") or {}).get(w) or {}).get("outfit_detail"))
+        if d1 is not None:
+            errs += ["%s %s 의상 디테일 %s" % (where, w, e) for e in detail_ok(w, d1, one, citizen)]
+        if d2 is not None:
+            errs += ["%s 2안 %s 의상 디테일 %s" % (where, w, e) for e in detail_ok(w, d2, two, citizen)]
+            if isinstance(d1, list) and isinstance(d2, list) and set(d1) & set(d2):
+                errs.append("%s 2안 %s 의상 디테일이 1안과 겹친다 — %s" % (where, w, ", ".join(sorted(set(d1) & set(d2)))))
+
+
+def detail_rows(d):
+    """(카드 열쇠, 제 look, 사는 세계, 주민인가, 1안 sil 표)"""
+    out = []
+    for n in d["nations"]:
+        out.append((n["key"], n["look"], list(WORLDS), False, n.get("sil") or {}))
+        for f in n.get("families") or []:
+            fk = n["key"] + roster.SEP + f["key"]
+            out.append((fk, f["look"], list(WORLDS), False, f.get("sil") or {}))
+            for c in f.get("citizens") or []:
+                out.append((fk + roster.SEP + c["key"], c["look"], [w for w in WORLDS if w in (c.get("worlds") or [])], True, {}))
+    return out
+
+
+def detail_fill(d, which):
+    """which = {카드 열쇠: {1, 2}} — 그 안의 사는 세계마다 의상 디테일 둘을 새로 적는다(있던 값은 지우고). 바뀐 수 {부위: 수}"""
+    od = detail_vocab()
+    rows = {r[0]: r for r in detail_rows(d)}
+    for k, vs in which.items():
+        lk = rows[k][1]
+        for w in rows[k][2]:
+            if 1 in vs:
+                (((lk.get("worlds") or {}).get(w)) or {}).pop("outfit_detail", None)
+            if 2 in vs:
+                ((((lk.get("alt") or {}).get("worlds") or {}).get(w)) or {}).pop("outfit_detail", None)
+    cnt = {}
+    for key, lk, lived, cit, sil1 in rows.values():
+        for w in lived:
+            for box in (((lk.get("worlds") or {}).get(w) or {}), ((((lk.get("alt") or {}).get("worlds") or {}).get(w)) or {})):
+                for x in box.get("outfit_detail") or []:
+                    cnt[(w, x)] = cnt.get((w, x), 0) + 1
+    made = {}
+    slots = sorted(((k, w) for k in which for w in rows[k][2]), key=lambda t: hkey(t[0] + "|" + t[1] + "|detail"))
+    for k, w in slots:
+        key, lk, lived, cit, sil1 = rows[k]
+        one, two = detail_sils(lk, w, sil1)
+        for v in sorted(which[k]):
+            if v == 2 and not lk.get("alt"):
+                continue
+            sil = one if v == 1 else two
+            avoid = set((((lk.get("worlds") or {}).get(w) or {}).get("outfit_detail")) or []) if v == 2 else set()
+            cand = [x for (ww, x), r in od["rows"].items() if ww == w and x not in avoid and (not cit or r["citizen"]) and not (sil and sil in r["not"])]
+            order = lambda x: (cnt.get((w, x), 0), hkey("%s|%s|%d|%s" % (k, w, v, x)))
+            a = min(cand, key=order)
+            b = min([x for x in cand if od["rows"][(w, x)]["part"] != od["rows"][(w, a)]["part"]], key=order)
+            pick = sorted([a, b], key=lambda x: od["parts"].index(x.split(".")[0]))   # 부위 차례(소매 → … → 다리)
+            for x in pick:
+                cnt[(w, x)] = cnt.get((w, x), 0) + 1
+                made[x.split(".")[0]] = made.get(x.split(".")[0], 0) + 1
+            box = lk.setdefault("worlds", {}).setdefault(w, {}) if v == 1 else lk["alt"].setdefault("worlds", {}).setdefault(w, {})
+            box["outfit_detail"] = pick
+        if 1 in which[k] and not lk.get("outfitdetail"):
+            lk["outfitdetail"] = "2026-11-29"
+            lk["why"] = (lk.get("why") or "").rstrip() + " · 2026-11-29 의상 디테일(tools/element-design.py outfitdetail — 실루엣 뒤 몸 부위 디테일 둘)"
+    return made
+
+
+def detail_summary(made):
+    return "의상 디테일 — " + (" ".join("%s %d" % x for x in sorted(made.items())) or "없음")
+
+
+def outfitdetail_cmd(keys=None, only2=False, dry=False):
+    """의상 디테일 채우기 — 이름이 없으면 그림이 하나도 없는 카드의 1안(아직 안 채운 것) · 2안이 있고 새 판에 그림 없는 카드 전부의 2안(--only2 면 2안만), 이름을 주면 그 카드(그린 카드도 — 시킬 때만)"""
+    import json
+    d = roster.design()
+    img = roster.read("img").get("img", {})
+    rows = detail_rows(d)
+    if keys:
+        known = {r[0] for r in rows}
+        bad = [k for k in keys if k not in known]
+        if bad:
+            print("모르는 카드: " + " ".join(bad)); return 1
+        which = {k: ({2} if only2 else {1, 2}) for k in keys}
+    else:
+        which = {}
+        for k, lk, lived, cit, sil1 in rows:
+            vs = set()
+            if not only2 and not drawn_any(img, k) and not lk.get("outfitdetail"):
+                vs.add(1)
+            if lk.get("alt") and not drawn_new(img, k):
+                vs.add(2)
+            if vs:
+                which[k] = vs
+    if not which:
+        print("의상 디테일 — 채울 카드가 없다"); return 0
+    made = detail_fill(d, which)
+    errs, _ = check(d)
+    if errs:
+        print("규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs[:40])); return 1
+    if not dry:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    n1 = sum(1 for v in which.values() if 1 in v)
+    print("%s%s — %d 카드(1안 %d · 2안 %d)" % (detail_summary(made), " (보기만)" if dry else "", len(which), n1, sum(1 for v in which.values() if 2 in v)))
+    return 0
+
+
 def set_pick(d, key, world, v):
     """look.pick.<세계> — 2 면 적고 1 이면 지운다. 바뀌었으면 True"""
     rows = {r[0]: r for r in todo_cards(d)}
@@ -1047,7 +1241,9 @@ def main(argv):
     if len(argv) >= 2 and argv[1] == "reface":
         reface(dry="--dry" in argv); return 0
     if len(argv) >= 2 and argv[1] == "alt":
-        return alt([a for a in argv[2:] if not a.startswith("--")] or None, dry="--dry" in argv)
+        return alt([a for a in argv[2:] if not a.startswith("--")] or None, dry="--dry" in argv, redo="--redo" in argv)
+    if len(argv) >= 2 and argv[1] == "outfitdetail":
+        return outfitdetail_cmd([a for a in argv[2:] if not a.startswith("--")] or None, only2="--only2" in argv, dry="--dry" in argv)
     if len(argv) >= 2 and argv[1] == "pick":
         return pick_cmd(argv[2:])
     if len(argv) >= 2 and argv[1] == "hairdetail":

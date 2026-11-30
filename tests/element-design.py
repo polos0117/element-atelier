@@ -136,6 +136,7 @@ stored = copy.deepcopy({k: v for k, v in c0["look"]["alt"].items() if k != "why"
 for w in lived:   # 가르마 · 머리 길이는 hair_fill 이 따로 얹는다(2026-11-29)
     for ax in ed.HAIR_DETAIL:
         stored["worlds"][w]["silhouette"].pop(ax, None)
+    stored["worlds"][w].pop("outfit_detail", None)   # 의상 디테일도 detail_fill 이 따로(2026-11-29)
 assert again == stored, "2안을 다시 지으면 다르다"
 print("PASS 고른 안 적기: 2 적기 · 같으면 그대로 · 1 지우기 · 2안 없는 카드 · 안 사는 세계 · 그림 기록에서 · 2안 다시 지어도 같다")
 
@@ -145,7 +146,8 @@ assert ed.length_free(hv["hair"]) == set(ed.LENGTH_FOR) and "horn_locks" not in 
 assert ed.parting_opts("long_wavy", "straight") == () and ed.parting_opts("slicked_back", "swept_back") == ("none",) and ed.parting_opts("triple_tails", "one_eye") == ()
 d = copy.deepcopy(doc)
 cs = alt_cit(d)["look"]
-assert cs["hairdetail"] and cs["alt"]["worlds"]["fantasy"]["silhouette"].get("hair_length") == "waist", "c-steel-charcoal 2안 판타지 사이드 포니테일 — 허리 길이"
+assert cs["hairdetail"] and all((x["silhouette"].get("hair_length") in ed.LENGTH_FOR[x["silhouette"]["hair"]]) if x["silhouette"]["hair"] in ed.LENGTH_FOR else not x["silhouette"].get("hair_length")
+                               for x in cs["alt"]["worlds"].values()), "c-steel-charcoal 2안 — 길이는 길이 없는 스타일에만(2026-11-29 alt --redo 뒤 값이 바뀌어 규칙으로 본다)"
 made = ed.hair_fill(d, {"c-steel-charcoal": {1, 2}})
 assert made and not ed.check(d)[0], "다시 채워도 규칙 안"
 d = copy.deepcopy(doc)
@@ -184,3 +186,42 @@ import subprocess
 _r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools', 'sil-spread.py'), '--check'], capture_output=True, text=True)
 assert _r.returncode == 0 and '실루엣 통과' in _r.stdout, _r.stdout + _r.stderr
 print('PASS 실루엣 분배: ' + _r.stdout.strip().splitlines()[-1])
+
+# 의상 디테일(2026-11-29 세계컷 확장 — 사용자 「실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」) — 진짜 표는 통과, 망가뜨리면 걸린다.
+# 2안은 모두(새 판에 그림이 없다), 1안은 그림 없는 카드만 · 그린 카드 1안엔 없다
+rows = ed.detail_rows(doc)
+assert all(all((((lk.get("alt") or {}).get("worlds") or {}).get(w) or {}).get("outfit_detail") for w in lived) for k, lk, lived, cit, sil in rows), "모든 2안 세계에 의상 디테일"
+assert all(not any(((lk.get("worlds") or {}).get(w) or {}).get("outfit_detail") for w in lived) for k, lk, lived, cit, sil in rows if img.get(k)), "그린 카드 1안엔 없다"
+assert all(all(((lk.get("worlds") or {}).get(w) or {}).get("outfit_detail") for w in lived) for k, lk, lived, cit, sil in rows if not img.get(k)), "그림 없는 카드 1안엔 있다"
+def cit0(d):
+    return fe(d)["families"][0]["citizens"][0]
+def alt_w(lk, w):
+    return lk["alt"]["worlds"][w]
+cw = cit0(doc)["worlds"][0]
+first_of = lambda w, pt: sorted(x for (ww, x) in ed.detail_vocab()["rows"] if ww == w and x.startswith(pt + "."))[0]
+dcases = {
+    "디테일 하나뿐": lambda d: alt_w(fe(d)["look"], "fantasy").__setitem__("outfit_detail", ["sleeves.chain_sleeves"]),
+    "표에 없는 디테일": lambda d: alt_w(fe(d)["look"], "fantasy").__setitem__("outfit_detail", ["sleeves.chain_sleeves", "waist.laser_belt"]),
+    "다른 세계 디테일": lambda d: alt_w(fe(d)["look"], "fantasy").__setitem__("outfit_detail", ["sleeves.chain_sleeves", "waist.ring_belt"]),
+    "같은 부위 둘": lambda d: alt_w(fe(d)["look"], "fantasy").__setitem__("outfit_detail", ["sleeves.chain_sleeves", "sleeves.scale_arms"]),
+    "실루엣과 부딪침": lambda d: (alt_w(fe(d)["look"], "fantasy").__setitem__("sil", "full_plate"), alt_w(fe(d)["look"], "fantasy").__setitem__("outfit_detail", ["sleeves.bell", "waist.chain_belt"])),
+    "1안 실루엣과 부딪침": lambda d: (fe(d)["look"]["worlds"]["fantasy"].__setitem__("outfit_detail", ["back.long_cape", "waist.chain_belt"]), fe(d).setdefault("sil", {}).__setitem__("fantasy", "paladin_cape")),
+    "주민 못 쓰는 부위": lambda d: alt_w(cit0(d)["look"], cw).__setitem__("outfit_detail", [first_of(cw, "headpiece"), first_of(cw, "waist")]),
+    "2안이 1안과 겹침": lambda d: (fe(d)["look"]["worlds"]["mecha"].__setitem__("outfit_detail", list(alt_w(fe(d)["look"], "mecha")["outfit_detail"]))),
+    "모르는 칸 이름": lambda d: alt_w(fe(d)["look"], "fantasy").__setitem__("outfit_details", ["sleeves.bell", "waist.chain_belt"]),
+}
+for name, mut in dcases.items():
+    e = broken(mut)
+    assert e, "의상 디테일 — 안 걸린다: " + name
+od = ed.detail_vocab()
+assert sorted(od["parts"]) == sorted(["sleeves", "neckline", "waist", "hem", "shoulders", "back", "headpiece", "legs"]), od["parts"]
+for w in ed.WORLDS:
+    for pt in od["parts"]:
+        n = sum(1 for (ww, x) in od["rows"] if ww == w and x.startswith(pt + "."))
+        assert 5 <= n <= 8, "%s %s 디테일 %d (5 ~ 8)" % (w, pt, n)
+# 다시 채워도 같은 규칙 · 그린 카드 1안은 손대지 않는다
+d = copy.deepcopy(doc)
+fe1 = json.dumps(fe(d)["look"]["worlds"], sort_keys=True)
+ed.detail_fill(d, {"fe": {2}})
+assert json.dumps(fe(d)["look"]["worlds"], sort_keys=True) == fe1 and not ed.check(d)[0], "2안만 다시 채워도 1안 그대로"
+print("PASS 의상 디테일: 부위 %d × 세계 3 (%d 줄) · 2안 %d 카드 · 그림 없는 1안 · 걸림 %d" % (len(od["parts"]), len(od["rows"]), len(rows), len(dcases)))

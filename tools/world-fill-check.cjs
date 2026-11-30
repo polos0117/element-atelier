@@ -10,6 +10,8 @@
    [BUILD: …](우리 것 말고 — B9), 얼굴 칸 열하나(광대 · 눈 간격 · 눈매 디테일 — B8, 수수한 값도 된다 · 피부 · 눈 색은 우리 것도 된다). 사는 세계 전부의 우리 1안 · 2안과도
    헤어스타일 · 실루엣이 같거나 얼굴 칸 넷 이상 같으면 틀린다(설계표에서 바로 — 파일 없이).
 
+   2026-11-29 세계컷 확장 — [COSTUME DETAILS: …](의상 디테일 목록 글 그대로 둘 · 다른 부위 · 우리 1안 · 2안과 같은 짝 아님 · 고른 실루엣과 부딪치지 않음 · 두 설계가 같은 짝 아님 · 주민은 마감 부위만).
+
    node tools/world-fill-check.cjs <카드> <세계> <채운 글> [--style <화풍>] [--other <다른 GPT 설계 글>] [--prior-dir <폴더>] */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
