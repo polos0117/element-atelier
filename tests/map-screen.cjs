@@ -20,7 +20,7 @@ const H = require('./lib/harness.cjs');
 const D = require('../data/element-design.json'), WM = require('../data/world-map.json'), ST = require('../data/style.json')['default'], REAL = require('../data/img.json');
 const M = WM.map.fantasy, PHONE = { width: 390, height: 844 }, FOLD = { width: 884, height: 1104 }, DESK = { width: 1280, height: 800 };
 /* 가짜 등록부 — 크로뮴(cr) 나라의 카드를 모두 뺀다 */
-const REG = JSON.parse(JSON.stringify(REAL));
+const REG = H.redrawn(REAL);   /* 기본 화풍 새 판이 비었으면 옛 판 그림을 얹은 사본(2026-11-29) */
 for (const k of Object.keys(REG.img)) if (k === 'cr' || k.startsWith('cr-')) delete REG.img[k];
 /* 켜짐 셈(walk-data litOf 와 같은 규칙) — 그 나라 카드 가운데 판타지 기본 화풍에 세계 그림 · 전경 · 그 세계 일상컷이 하나라도 */
 const cardKeys = n => [n.key, ...(n.families || []).flatMap(f => [n.key + '-' + f.key, ...(f.citizens || []).map(c => n.key + '-' + f.key + '-' + c.key)])];

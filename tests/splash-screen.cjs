@@ -11,7 +11,7 @@ const H = require('./lib/harness.cjs');
 const D = require('../data/element-design.json'), ST = require('../data/style.json')['default'], REAL = require('../data/img.json');
 const WORLDS = D.vocab.worlds, FE = D.nations.find(n => n.key === 'fe'), FEL = D.elements.find(e => e.key === 'fe'), WN = { fantasy: '판타지', steampunk: '스팀펑크', mecha: '메카' };
 const V = w => `fe_${w}_${ST}_vista.webp`;
-const REG = JSON.parse(JSON.stringify(REAL));
+const REG = H.redrawn(REAL);   /* 기본 화풍 새 판이 비었으면 옛 판 그림을 얹은 사본(2026-11-29) */
 for (const w of WORLDS) { const b = REG.img.fe.byStyle[ST].byForm; (b[w] = b[w] || {}).vista = V(w); }
 for (const k of Object.keys(REG.img)) if (k !== 'fe') for (const b of Object.values(REG.img[k].byStyle || {})) for (const f of Object.values(b.byForm || {})) delete f.vista;   /* 전경은 철만 */
 const WIDE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3a2a5a"/><stop offset="1" stop-color="#c98a4a"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>';

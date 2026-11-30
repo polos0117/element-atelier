@@ -11,6 +11,16 @@ Total output lines: 1252
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-11-29 · claude · 기본 화풍 새 판 · 그린 사람에게도 2안
+- 사용자 「세계컷도 그렇고 일상컷도 그렇고, 처음 만들었을 때보다, 이미지 생성 룰이나 옵션, 장면, 조건 등이 많아져서 기존 이미지들을 세계컷부터 다시 만들고 싶은데」 → 「새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」 · 「B는 화풍 버전을 올리면 이전 이미지는 화풍 셀렉트에 따라서, 어차피 옮겨가서 비워도 괜찮을거 같아」(네 공방 — pkm · 원소 · 삼국지 · 도시).
+- data/style.json — 새 판 jp_paint_anime_r2(「일본 유화 애니 · 2판」, edition.of jp_paint_anime) — 판 글 · 칸은 jp_paint_anime 그대로(이름 · edition 빼고 같다), default 를 새 판으로. 옛 그림 4,000여 장은 jp_paint_anime 에 그대로 — 새 판 목록 · 표 장수 · 신규 생성 · 지도 켜짐은 비어서 시작(대표 그림 · 전경 · 합성은 전처럼 옛 판으로 메운다). 지금까지 새 그림은 전부 jp_paint_anime 였다(등록부 — 다른 갈래 · API 판 없음).
+- tools/element-design.py — DEFAULT_STYLE 을 style.json default 에서. 「그린 카드」 둘: drawn_any(어느 판이든 — 1안 잠금: reface · hairdetail 1안 · rehair 는 이제 어느 판 그림이든 그 세계 머리를 둔다) · drawn_new(새 판에 그림 — 2안 잠금: alt 를 이름 없이 돌리면 새 판에 그림 없는 카드). hairdetail --only2 를 이름 없이 — 2안이 있고 새 판에 그림 없는 카드 전부의 2안만. 2안 머리 · 눈 색은 팔레트 안 색이 1안 것뿐이면 loose 목록에서(에르븀 눈 — rose 하나).
+- lib/prompt-element.js — paletteColors(D, c, axis, loose) — loose 면 색 낱말이 하나라도 팔레트에 있으면(안 주면 그대로). index.html · prompt.html ?v=redraw.
+- data/element-design.json — element-design.py alt 로 옛 판에 그린 카드 185(근본 118 · 가문주 24 · 주민 43)에 2안(look.alt — 얼굴 칸 v9 · 광대 · 눈 간격 · 눈매 디테일 · 가르마 · 길이까지, 1안과 다 다르게 · check 통과). 2안 13 → 198 카드(29 → 549 카드 × 세계), 세계컷은 모두 여섯 장. 1안은 그대로 — 1안 지시문 · 기록 · 일상컷(카드 × 세계 × 화풍 18 · 21,960 개)이 전후 글자 하나 다르지 않고, 새 판 지시문 = 옛 판 지시문(1안 · 2안 · GPT 주문 · 일상컷). 2안은 아래 층으로 안 내려간다(lookBase 는 1안끼리).
+- tools/casual-plan.cjs — 쓴 수 읽기의 기록 이름 꼴 [a-z_]+ → [a-z0-9_]+(새 판 열쇠의 숫자).
+- tests/element-design.py · tests/prompt-element.cjs — 새 판 · 1안 잠금 · 2안 잠금 · 모든 카드 2안 · loose 팔레트. tests/lib/harness.cjs — redrawn(새 판이 빈 카드에 옛 판 그림을 얹은 등록부) · useRegistry. tests/walk-table.cjs · walk-card.cjs · map-screen.cjs · vista-screen.cjs · splash-screen.cjs — 그 등록부로(walk-table 은 실제 등록부의 빈 칸도). tests/walk-list.cjs · dex-holo.cjs · dex-turn.cjs — 그림 있는 화풍(옛 판)으로 연다. tests/prompt-pack-screen.cjs — 그린 카드도 여섯 장.
+- AGENTS.md · IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md(0-0) · tools/prompt-pack.cjs — 새 판 열쇠 · 옛 판은 「일본 유화 애니」 에 · 세계컷부터 다시(일상컷은 새 판 세계 그림을 고른 뒤) · 모두 여섯 장.
+
 ## 2026-11-29 · claude · 가르마 · 머리 길이 설계
 - 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘.」 — 네 공방 공통(core v10).
 - lib/prompt-spec.js — FACE_DESIGN.parting · hair_length(core v10 글 그대로) · param(parting · hair length), STRUCT.ko 한글(가르마 넷 · 길이 넷), GPT 헤어스타일 줄 끝 「state its length, and its parting when the bangs leave it visible」. core:v10 블록(sync).

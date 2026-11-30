@@ -74,7 +74,7 @@ cases.update({   # 우리 2안(2026-11-29) — 1안과 같은 칸 · 꼴 · 고�
     "2안 눈 부딪침": lambda d: (alt_cit(d)["look"]["alt"]["worlds"]["fantasy"]["face"].__setitem__("eyes", "round_large"), alt_cit(d)["look"]["alt"]["worlds"]["fantasy"]["face"].__setitem__("eye_size", "small")),
     "고른 안 모르는 값": lambda d: alt_cit(d)["look"].__setitem__("pick", {"fantasy": 3}),
     "고른 안 안 사는 세계": lambda d: alt_cit(d)["look"].__setitem__("pick", {"mecha": 2}),
-    "2안 없이 고른 안 2": lambda d: fe(d)["look"].__setitem__("pick", {"fantasy": 2}),
+    "2안 없이 고른 안 2": lambda d: (fe(d)["look"].pop("alt", None), fe(d)["look"].__setitem__("pick", {"fantasy": 2})),   # 2026-11-29 부터 모든 카드에 2안 — 뺀 사본
     # 가르마 · 머리 길이(2026-11-29 core v10) — 어휘 밖 값 · 길이 있는 스타일에 길이 · 맞지 않는 길이 · 덮는 앞머리에 가르마 · 앞머리와 맞지 않는 가르마 · 2안도
     "머리 길이 어휘 밖": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].__setitem__("hair_length", "ankle"),
     "가르마 어휘 밖": lambda d: fe(d)["look"]["worlds"]["fantasy"]["silhouette"].__setitem__("parting", "zigzag"),
@@ -106,6 +106,7 @@ d = copy.deepcopy(doc)
 assert ed.set_pick(d, "c-steel-charcoal", "fantasy", 2) and alt_cit(d)["look"]["pick"] == {"fantasy": 2}
 assert not ed.set_pick(d, "c-steel-charcoal", "fantasy", 2)
 assert ed.set_pick(d, "c-steel-charcoal", "fantasy", 1) and "pick" not in alt_cit(d)["look"]
+fe(d)["look"].pop("alt", None)   # 2026-11-29 부터 모든 카드에 2안 — 2안 없는 카드는 뺀 사본으로
 for args in (("fe", "fantasy", 2), ("c-steel-charcoal", "mecha", 2)):
     try:
         ed.set_pick(d, *args)
@@ -122,6 +123,7 @@ with tempfile.TemporaryDirectory() as td:
             json.dump({"generation": {"design": design} if design else {}}, fo)
     rec("c-steel-charcoal", "fantasy", "ours2"); rec("c-steel-castpot", "mecha", None); rec("fe", "fantasy", "ours2")
     d = copy.deepcopy(doc)
+    fe(d)["look"].pop("alt", None)
     assert ed.picks_from_records(d, td) == ["c-steel-charcoal fantasy 2"], "ours2 기록 → 2안(2안 없는 fe 는 그대로)"
     rec("c-steel-charcoal", "fantasy", "gpt1")
     assert ed.picks_from_records(d, td) == ["c-steel-charcoal fantasy 1"] and "pick" not in alt_cit(d)["look"], "GPT 기록 → 지움"
@@ -147,14 +149,35 @@ assert cs["hairdetail"] and cs["alt"]["worlds"]["fantasy"]["silhouette"].get("ha
 made = ed.hair_fill(d, {"c-steel-charcoal": {1, 2}})
 assert made and not ed.check(d)[0], "다시 채워도 규칙 안"
 d = copy.deepcopy(doc)
+fe(d)["look"].pop("alt", None)   # 2026-11-29 부터 모든 카드에 2안이 있다 — 2안을 뺀 사본으로
 fe_before = json.dumps(fe(d)["look"], sort_keys=True)
 ed.hair_fill(d, {"fe": {2}})
 assert json.dumps(fe(d)["look"], sort_keys=True) == fe_before, "2안 없는 그린 카드에 2안만 — 아무것도 안 바뀐다"
+d = copy.deepcopy(doc)
+one = lambda lk: json.dumps({k: v for k, v in lk.items() if k != "alt"}, sort_keys=True)
+fe_one = one(fe(d)["look"])
+ed.hair_fill(d, {"fe": {2}})
+assert one(fe(d)["look"]) == fe_one and not ed.check(d)[0], "그린 카드 2안만 다시 채워도 1안은 그대로"
 img = roster.read("img").get("img", {})
 undrawn = [r for r in ed.todo_cards(doc) if not img.get(r[0])]
 assert undrawn and all(r[1].get("hairdetail") for r in undrawn), "그림 없는 카드는 다 채웠다"
 assert not any(r[1].get("hairdetail") for r in ed.todo_cards(doc) if img.get(r[0])), "그린 카드는 그대로"
 print("PASS 가르마 · 머리 길이: 길이 없는 스타일 %d · 가르마 앞머리 규칙 · 다시 채우기 · 그린 카드 그대로 · 그림 없는 카드 %d 다 채움" % (len(ed.LENGTH_FOR), len(undrawn)))
+
+# 기본 화풍 새 판(2026-11-29 — 사용자 「2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」) — 「그린 카드」 는 둘로 갈린다:
+# 1안 잠금 = 어느 판이든 그림이 있으면(drawn_any), 2안 잠금 = 새 판(style.json default)에 그림이 있을 때만(drawn_new)
+st = roster.read("style")
+assert ed.DEFAULT_STYLE == st["default"] and st["default"] != "jp_paint_anime", "기본 화풍은 style.json default(새 판)"
+fake = {"a": {"byStyle": {"jp_paint_anime": {"byForm": {"fantasy": {"f": "a_fantasy_jp_paint_anime_f.webp"}}}}},
+        "b": {"byStyle": {ed.DEFAULT_STYLE: {"byForm": {"mecha": {"casual": {"f": ["b_mecha_%s_f_casual1.webp" % ed.DEFAULT_STYLE]}}}}}}}
+assert ed.drawn_any(fake, "a") and not ed.drawn_new(fake, "a"), "옛 판 그림만 — 1안 잠금 · 2안은 열림"
+assert ed.drawn_any(fake, "b") and ed.drawn_new(fake, "b"), "새 판 일상컷 하나도 — 그린 카드"
+assert not ed.drawn_any(fake, "c") and not ed.drawn_new(fake, "c")
+rows = ed.todo_cards(doc)
+assert all(r[1].get("alt") for r in rows), "모든 카드에 2안 — 세계컷 여섯 장"
+assert not any(r[1].get("pick") for r in rows if not ed.drawn_new(img, r[0])), "새 판에 그림이 없으면 고른 안도 없다"
+assert not any(r[1].get("hairdetail") or r[1].get("reface") for r in rows if img.get(r[0])), "옛 판 그린 카드의 1안은 그대로(reface · 가르마 없음)"
+print("PASS 기본 화풍 새 판: 1안 잠금(어느 판) · 2안 잠금(새 판) · 모든 카드 %d 에 2안 · 옛 판 그린 카드 1안 그대로" % len(rows))
 
 # 세계 그림 실루엣(2026-11-09 「원소 특징에 맞게 분배」) — 근본 · 가문주 · 세계마다 표의 갈래가 있고, 모든 갈래가 어느 원소 성격 묶음에 들어 있다
 import subprocess

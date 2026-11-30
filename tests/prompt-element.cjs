@@ -501,7 +501,9 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
   /* ══ 짧은 판(2026-11-09 삼국지 공방에서 — 사용자 「element 쪽도 생성기 구조 sam 쪽에 맞추자. 간결버전에 일상컷도 간결」) ══
    기본 mmorpg_cg · worldShort — 세계 그림은 머리말(1024×1536 · CONCEPT) · 화풍 단락 · 얼굴 · 얼굴 비율 · 원소 · 세계와 차림 · 노출 · 구도 · 빛 · 끝 줄, 400~800낱말. 구조판은 그대로 */
 {
-  assert.equal(SN.default, 'jp_paint_anime'); assert(P.worldShortOn(SN, SN.default) && P.casualShortOn(SN, SN.default) && !P.worldShortOn(SN, 'mmorpg2d'), '짧은 판 켜짐 · 구조판은 끔');
+  assert.equal(SN.default, 'jp_paint_anime_r2');   /* 2026-11-29 새 판 — 옛 판 jp_paint_anime 을 글자 하나 다르지 않게 옮긴 열쇠(edition.of) */
+  { const o = JSON.parse(JSON.stringify(SN.styles.jp_paint_anime)), n = JSON.parse(JSON.stringify(SN.styles[SN.default])); assert.equal(n.edition.of, 'jp_paint_anime'); delete n.edition; n.name = o.name; assert.equal(JSON.stringify(n), JSON.stringify(o), '새 판은 옛 판 그대로(이름 · edition 빼고)');
+    for (const k of ['fe', 'fe-steel', 'c-steel-charcoal']) for (const w of P.worldsOf(D, k)) for (const v of [1, 2]) assert.equal(P.build(D, SN, k, w, { style: SN.default, variant: v }), P.build(D, SN, k, w, { style: 'jp_paint_anime', variant: v }), k + ' ' + w + ' ' + v + '안 — 새 판 지시문 = 옛 판'); } assert(P.worldShortOn(SN, SN.default) && P.casualShortOn(SN, SN.default) && !P.worldShortOn(SN, 'mmorpg2d'), '짧은 판 켜짐 · 구조판은 끔');
   /* 기본은 칸 꼴(2026-11-11 3단계 — tests/prompt-sections.cjs). 짧은 판은 worldSections 를 끈 판에서 그대로 본다 */
   assert(P.worldSectionsOn(SN, SN.default), '기본은 칸 꼴'); const SNs = Object.assign({}, SN, { worldSections: false }); assert(!P.worldSectionsOn(SNs, SNs.default) && P.worldShortOn(SNs, SNs.default), '칸 꼴을 끄면 짧은 판');
   let nw = 0;
@@ -607,7 +609,10 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
       assert.equal(a.face.age, b.face.age, key + ' 나이는 그대로'); assert.equal(a.face.expr, b.face.expr, key + ' 표정은 그대로');
       const s1 = P.silOf(P.card(D, key, { variant: 1 }), w), s2 = P.silOf(P.card(D, key, { variant: 2 }), w);
       assert(s2 && (!s1 || s1.key !== s2.key), key + ' ' + w + ' 2안 실루엣');
-      assert(hp.includes(b.silhouette.hair_color) && ep.includes(b.face.eye_color), key + ' ' + w + ' 2안 머리 · 눈 색은 팔레트 안(A2)');
+      /* 팔레트 안 색이 1안 것뿐이면 loose(색 낱말 하나라도 겹침 — 2026-11-29 에르븀 눈) */
+      const one = ax => P.worldsOf(D, key).map(x => ax === 'eye_color' ? P.lookFor(D, key, x, 1).face.eye_color : P.lookFor(D, key, x, 1).silhouette.hair_color);
+      const inPal = (ax, list, v) => list.includes(v) || (!list.some(x => !one(ax).includes(x)) && P.paletteColors(D, c, ax, true).includes(v));
+      assert(inPal('hair_color', hp, b.silhouette.hair_color) && inPal('eye_color', ep, b.face.eye_color), key + ' ' + w + ' 2안 머리 · 눈 색은 팔레트 안(A2)');
       const p1 = P.build(D, SN, key, w, { style: SN.default }), p2 = P.build(D, SN, key, w, { style: SN.default, variant: 2 });
       assert.equal(p1, P.build(D, SN, key, w, { style: SN.default, variant: 1 }), key + ' 안 고르면 1안');
       assert(p1 !== p2 && p2.includes(T.VOCAB_EN.hair_color[b.silhouette.hair_color]) && p2.includes(s2.en.split(' — ')[0]), key + ' ' + w + ' 2안 지시문');
@@ -616,7 +621,7 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
     }
   }
   /* 고른 안(look.pick) — 그 세계만 2안, 지시문 · 일상컷 체형 줄 · 설계 요약 · 머리 열쇠가 다 2안. 2안은 아래 층으로 안 내려간다 */
-  const D2 = JSON.parse(JSON.stringify(D)), key = withAlt[0], [w1, w2] = P.worldsOf(D, key);
+  const D2 = JSON.parse(JSON.stringify(D)), key = withAlt.find(k => P.card(D, k).citizen && P.worldsOf(D, k).length >= 2), [w1, w2] = P.worldsOf(D, key);   /* 2026-11-29 부터 모든 카드에 2안 — 두 세계에 사는 주민 */
   P.card(D2, key).citizen.look.pick = { [w1]: 2 };
   assert.equal(P.build(D2, SN, key, w1, { style: SN.default }), P.build(D, SN, key, w1, { style: SN.default, variant: 2 }), '고른 세계는 2안');
   assert.equal(P.build(D2, SN, key, w2, { style: SN.default }), P.build(D, SN, key, w2, { style: SN.default }), '안 고른 세계는 1안');

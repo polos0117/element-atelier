@@ -154,7 +154,9 @@ const D = require('../data/element-design.json'), S = require('../data/style.jso
     await v.page.click('.row-head .shared a[href="index.html?n=o&mode=list"]'); await v.page.waitForURL(/n=o&mode=list/);
     assert(await noOverflow(v.page)); assert.deepEqual(v.errors, []); checks += 4; await v.ctx.close();
     /* 그림이 다 404(B1) — 썸네일 → 원본 한 번씩만, load 가 온다, 마지막 실패면 숨긴다 */
-    v = await open(br, base, '/index.html?n=fe&mode=list', { failURL: /\.(webp|png)(\?.*)?$/ }); await v.page.waitForSelector('.dex-head'); await v.page.waitForTimeout(2000);
+    /* 그림이 있는 화풍으로 — 기본 화풍 새 판(2026-11-29)은 비어 있을 수 있어 옛 판(edition.of) */
+    const PREV = worldN(S.default) ? '' : (((S.styles[S.default] || {}).edition || {}).of || '');
+    v = await open(br, base, '/index.html?n=fe&mode=list' + (PREV ? '&st=' + PREV : ''), { failURL: /\.(webp|png)(\?.*)?$/ }); await v.page.waitForSelector('.dex-head'); await v.page.waitForTimeout(2000);
     { const per = {}; for (const u of v.requests.filter(u => /\.(webp|png)(\?|$)/.test(u))) per[u] = (per[u] || 0) + 1;
       assert(Math.max(0, ...Object.values(per)) <= 2, '그림 부르기 ' + JSON.stringify(Object.entries(per).sort((a, b) => b[1] - a[1]).slice(0, 2)));
       const seen = await v.page.locator('.slot .face img').evaluateAll(es => es.filter(e => e.complete && e.getBoundingClientRect().top < innerHeight).map(e => getComputedStyle(e).visibility));

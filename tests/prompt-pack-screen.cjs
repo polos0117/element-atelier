@@ -59,7 +59,10 @@ const server = http.createServer((q, s) => {
     /* 세계컷 여섯 장(2026-11-29) — 2안이 없는 카드는 prompt2 없이 INDEX 에 「1 · 2 1안 / 3 · 4 GPT」, 2안이 있는 카드는 <세계>-prompt2.txt · -ui2.json(2안 기록)을 쓰고
        그 저장값을 생성기에 넣으면 2안 지시문이 · 1안 저장값은 1안 지시문이 나온다. INDEX 는 여섯 장 번호 */
     { const one = path.join(tmp, 'fe-steel-sword');
-      assert(!fs.readdirSync(one).some(f => /-prompt2\.txt$/.test(f)) && /시트 3 · 4번, 설계마다 한 장/.test(fs.readFileSync(path.join(one, 'INDEX.md'), 'utf8')), '2안 없는 카드 — prompt2 없음 · GPT 3 · 4번');
+      /* 2026-11-29 기본 화풍 새 판 — 그린 카드에도 2안이 생겨 모든 카드가 여섯 장(2안 없는 카드의 네 장 길은 설계표에 2안이 없을 때만) */
+      const cc = C.cardOf('fe-steel-sword').c, hasAlt = !!((cc.citizen || cc.family || cc.nation).look || {}).alt;
+      if (hasAlt) assert(fs.readdirSync(one).some(f => /-prompt2\.txt$/.test(f)) && /시트 5 · 6번, 설계마다 한 장/.test(fs.readFileSync(path.join(one, 'INDEX.md'), 'utf8')), '그린 카드도 2안 — prompt2 · GPT 5 · 6번');
+      else assert(!fs.readdirSync(one).some(f => /-prompt2\.txt$/.test(f)) && /시트 3 · 4번, 설계마다 한 장/.test(fs.readFileSync(path.join(one, 'INDEX.md'), 'utf8')), '2안 없는 카드 — prompt2 없음 · GPT 3 · 4번');
       const key = 'c-steel-charcoal', card = C.cardOf(key), dir = path.join(tmp, key); fs.mkdirSync(dir);
       fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify(K.initSettings(card, [])));
       const log = console.log; console.log = () => {};

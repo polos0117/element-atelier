@@ -2,8 +2,10 @@
    옛 전시관 한 장 주소의 뒤로 가기(한 장 → 가문 → 궤도 → 주기율표) · 옛 전시관 첫 주소 → 주기율표.
    Run: NODE_PATH=<playwright 가 든 node_modules> node tests/walk-card.cjs */
 const assert = require('node:assert/strict');
-const { COVER, WIDE, serve, launch, open, noOverflow, shot } = require('./lib/harness.cjs');
-const D = require('../data/element-design.json'), IMGJ = require('../data/img.json'), S = require('../data/style.json');
+const { COVER, WIDE, serve, launch, open, noOverflow, shot, redrawn, useRegistry } = require('./lib/harness.cjs');
+/* 기본 화풍 새 판(2026-11-29)이 비었어도 — 옛 판 그림을 새 판 자리에 얹은 등록부로(생성기 단추 · 화풍 건너기를 본다) */
+const D = require('../data/element-design.json'), IMGJ = redrawn(require('../data/img.json')), S = require('../data/style.json');
+useRegistry(IMGJ);
 const anyPic = k => Object.values(((IMGJ.img[k] || {}).byStyle) || {}).some(b => Object.values(b.byForm || {}).some(f => f.f));
 const stylePic = (k, st) => Object.values((((IMGJ.img[k] || {}).byStyle || {})[st] || {}).byForm || {}).some(f => f.f);
 /* 한 화풍에 세 세계 그림이 다 있는 첫 카드와 그 화풍 */

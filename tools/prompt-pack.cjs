@@ -10,7 +10,7 @@
    node tools/prompt-pack.cjs build --dir <작업 폴더>
      settings.json 을 읽어 자리마다 <자리>-prompt.txt · <자리>-ui.json 과 차례표 INDEX.md 를 쓴다.
      세계 그림 자리는 여섯 장 몫(2026-11-29 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」) — <세계>-prompt.txt · -ui.json(우리 1안, 늘 1안),
-     카드에 2안(설계표 look.alt)이 있으면 <세계>-prompt2.txt · -ui2.json(우리 2안), GPT 설계 주문 <세계>-free.txt. 2안이 없으면(그린 카드) 1안 둘 + GPT 둘 — 2안은 python3 tools/element-design.py alt <카드>.
+     카드에 2안(설계표 look.alt)이 있으면 <세계>-prompt2.txt · -ui2.json(우리 2안), GPT 설계 주문 <세계>-free.txt. 2안이 없으면(2026-11-29 기본 화풍 새 판 뒤로는 없다 — 모든 카드에 2안) 1안 둘 + GPT 둘 — 2안은 python3 tools/element-design.py alt <카드>.
      일상컷 자리는 설계표의 고른 안(look.pick)으로 짓는다 — 2안을 골랐으면 element-design.py pick 뒤에 다시 build.
      틀린 칸(없는 열쇠 · 표에 없는 값 · 사유 없는 직접 입력 · 그 카드가 안 사는 세계 · 계획에 없는 컷)이 하나라도 있으면 아무것도 쓰지 않고 1 로 끝난다.
 

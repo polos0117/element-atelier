@@ -14,7 +14,7 @@ const D = require('../data/element-design.json'), ST = require('../data/style.js
 const WORLDS = D.vocab.worlds, FE = D.nations.find(n => n.key === 'fe');
 const V = w => `fe_${w}_${ST}_vista.webp`;
 /* 가짜 등록부 — 지금 등록부 + 철 세 세계 전경(셋째 그림 저장소), 피 가문주 그림은 빼 빈 카드 길을 본다 */
-const REG = JSON.parse(JSON.stringify(REAL));
+const REG = H.redrawn(REAL);   /* 기본 화풍 새 판이 비었으면 옛 판 그림을 얹은 사본(2026-11-29) */
 for (const w of WORLDS) { const b = REG.img.fe.byStyle[ST].byForm; (b[w] = b[w] || {}).vista = V(w); REG.where[V(w)] = 2; }
 delete REG.img['fe-blood'];
 const SHARD = path.join(H.ROOT, '..', 'element-atelier-img-3', 'img');

@@ -5,11 +5,12 @@
     python3 tools/element-design.py check     # 빈칸·열쇠 꼴·세계·가문의 원소·겹치는 가문·사실 칸
     python3 tools/element-design.py rehair    # 기본 화풍 세계 그림이 없는 세계의 머리를 마흔일곱 가지에서 고르게 다시 고른다(2026-11-16)
     python3 tools/element-design.py reface    # 외형 문구 늘리기(2026-11-29, core v9) — 그림이 하나도 없는 카드만: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다(한 번만)
-    python3 tools/element-design.py alt       # 우리 2안(2026-11-29) — 그림이 하나도 없는 카드에 look.alt 를 짓는다(이미 있으면 건너뛴다, 1안은 안 건드린다)
-    python3 tools/element-design.py alt <카드> …   # 그린 카드라도 이름을 준 카드에 2안을 더한다(다시 그릴 때 — 사용자가 시킬 때만)
+    python3 tools/element-design.py alt       # 우리 2안(2026-11-29) — 기본 화풍(새 판)에 그림이 없는 카드에 look.alt 를 짓는다(이미 있으면 건너뛴다, 1안은 안 건드린다 — 옛 판에 그림이 있는 카드는 2안에만 가르마 · 길이)
+    python3 tools/element-design.py alt <카드> …   # 새 판에 그린 카드라도 이름을 준 카드에 2안을 더한다(다시 그릴 때 — 사용자가 시킬 때만)
     python3 tools/element-design.py pick <카드> <세계> <1|2>   # 그 세계에서 고른 안을 적는다(2 → look.pick.<세계> = 2, 1 → 지운다)
     python3 tools/element-design.py pick --records <그림 저장소 records>   # 기본 화풍 세계 그림 기록의 generation.design(ours2 · ours1 …)으로 look.pick 을 맞춘다(그림 등록 워크플로)
     python3 tools/element-design.py hairdetail   # 가르마 · 머리 길이(2026-11-29, core v10) — 그림이 하나도 없는 카드의 1안 · 2안에 채운다(한 번만 — look.hairdetail)
+    python3 tools/element-design.py hairdetail --only2   # 2안이 있고 기본 화풍(새 판)에 그림이 없는 카드 전부의 2안에만 다시 채운다(1안은 그대로)
     python3 tools/element-design.py hairdetail <카드> … [--only2]   # 그린 카드라도 이름을 준 카드에(사용자가 시킬 때만) — --only2 면 2안에만(1안 지시문은 기록 그대로)
 
 규칙(docs/ELEMENT_CONCEPT.md):
@@ -359,8 +360,21 @@ HAIR_WORLD = {
 }
 FAVOR = 1.8
 HAIR_BAL, HAIR_BAL_W, HAIR_NOISE = 1.0, 0.6, 1.2   # 전체 고르게 · 세계 안에서도 고르게 · 흔들기(삼국지와 같은 값)
-DEFAULT_STYLE = "jp_paint_anime"
+DEFAULT_STYLE = roster.read("style")["default"]   # 기본 화풍 — data/style.json default(2026-11-29 새 판 jp_paint_anime_r2. 옛 판 jp_paint_anime 그림은 그 열쇠에 남는다)
 WORLDS = ("fantasy", "steampunk", "mecha")
+
+
+# ── 「그린 카드」(2026-11-29 기본 화풍 새 판 — 사용자 「2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」) ──
+# 1안 잠금은 그림이 한 장이라도 있으면(어느 화풍 · 판이든) — 1안은 옛 그림 기록과 같아야 한다(reface · hairdetail 의 1안 · rehair).
+# 2안 잠금은 기본 화풍(새 판)에 그림이 있을 때만 — 옛 판 그림은 2안 설계를 막지 않는다(alt · hairdetail --only2).
+def drawn_any(img, key):
+    return bool(img.get(key))
+
+
+def drawn_new(img, key):
+    """기본 화풍(새 판)에 그 카드 그림이 한 장이라도(어느 세계든 · 세계 그림이든 일상컷이든) 있나"""
+    b = (((img.get(key) or {}).get("byStyle") or {}).get(DEFAULT_STYLE) or {})
+    return any((f or {}).get("f") or ((f or {}).get("casual") or {}).get("f") for f in (b.get("byForm") or {}).values()) or bool(b.get("f") or b.get("casual"))
 
 
 def hkey(s):
@@ -386,10 +400,10 @@ def rehair(dry=False):
     def hair_of(look, w):
         return (((look.get("worlds") or {}).get(w) or {}).get("silhouette") or {}).get("hair") or (look.get("silhouette") or {}).get("hair")
 
-    def keep(key, w, st):
-        drawn = ((((img.get(key) or {}).get("byStyle") or {}).get(DEFAULT_STYLE) or {}).get("byForm") or {}).get(w) or {}
+    def keep(key, w, st):   # 1안 머리 — 그 세계 그림이 어느 화풍 · 판에라도 있으면 그대로(2026-11-29 1안 잠금. 그 전엔 기본 화풍만 봤다)
+        drawn = any((((b.get("byForm") or {}).get(w) or {}).get("f")) for b in (((img.get(key) or {}).get("byStyle") or {}).values()))
         hand = any("헤어스타일" in (((st or {}).get(w) or {}).get(sec) or {}) for sec in ("2", "c2"))
-        return bool(drawn.get("f")) or hand
+        return bool(drawn) or hand
     cnt, cw = {h: 0 for h in HAIR_POOL}, {w: {} for w in WORLDS}
     todo, used = [], {}
     for key, w, look, st in slots:
@@ -484,7 +498,7 @@ def reface(dry=False):
             todo.append((fk, f["look"], list(WORLDS)))
             for c in f.get("citizens") or []:
                 todo.append((fk + roster.SEP + c["key"], c["look"], [w for w in WORLDS if w in (c.get("worlds") or [])]))
-    todo = [t for t in todo if not img.get(t[0]) and not t[1].get("reface")]
+    todo = [t for t in todo if not drawn_any(img, t[0]) and not t[1].get("reface")]   # 1안을 다듬는다 — 어느 판이든 그림이 있으면 그대로
     cnt = {}
 
     def bump(x):
@@ -560,7 +574,8 @@ for (const a of Object.keys(T.VOCAB_EN)) out.vocab[a] = Object.keys(T.VOCAB_EN[a
 for (const a of Object.keys(T.FACE_DESIGN)) if (a !== 'head' && a !== 'param') out.fd[a] = Object.keys(T.FACE_DESIGN[a]);
 for (const k of keys) {
   const c = P.card(D, k, { variant: 1 }); if (!c) continue;
-  const o = { worlds: {}, hair_pal: P.paletteColors(D, c, 'hair_color'), eye_pal: P.paletteColors(D, c, 'eye_color') };
+  const o = { worlds: {}, hair_pal: P.paletteColors(D, c, 'hair_color'), eye_pal: P.paletteColors(D, c, 'eye_color'),
+    hair_loose: P.paletteColors(D, c, 'hair_color', true), eye_loose: P.paletteColors(D, c, 'eye_color', true) };
   for (const w of P.worldsOf(D, k)) {
     const s = P.silOf(c, w), lord = c.family ? P.silOf(P.card(D, c.nation.key + '-' + c.family.key, { variant: 1 }), w) : null;
     o.worlds[w] = { look: P.lookOf(c, w), sil: s ? s.key : '', lordSil: lord ? lord.key : '', pool: P.silPool(c, w).map(x => x.key) };
@@ -689,10 +704,13 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
     expr = f1c.get("expr")
     face["lips"] = pick("lips", V["lips"], all1("face", "lips") | set(NO_LAUGH_LIPS) | ({"downturned"} if expr in SMILE_EXPR else set()))
     face["mark"] = pick("mark", FD["mark"], all1("face", "mark") | set(ALT_MARK_NO))
-    face["eye_color"] = pick("eye", info["eye_pal"], all1("face", "eye_color"), top=4) or pick("eye", V["eye_color"], all1("face", "eye_color"))
+    # 팔레트 안 색이 1안 것뿐이면 팔레트 색 낱말이 하나라도 겹치는 색(loose — 2026-11-29 에르븀 눈), 그것도 없을 때만 어휘 전체
+    face["eye_color"] = (pick("eye", info["eye_pal"], all1("face", "eye_color"), top=4) or pick("eye", info.get("eye_loose") or [], all1("face", "eye_color"), top=4)
+                         or pick("eye", V["eye_color"], all1("face", "eye_color")))
     face["eye_size"] = pick("size", [x for x in FD["eye_size"]], {f1c.get("eye_size")})
     face["eye_tilt"] = pick("tilt", [x for x in FD["eye_tilt"]], {f1c.get("eye_tilt")})
-    sil = {"hair_color": pick("hc", info["hair_pal"], all1("silhouette", "hair_color"), top=4) or pick("hc", V["hair_color"], all1("silhouette", "hair_color")),
+    sil = {"hair_color": pick("hc", info["hair_pal"], all1("silhouette", "hair_color"), top=4) or pick("hc", info.get("hair_loose") or [], all1("silhouette", "hair_color"), top=4)
+           or pick("hc", V["hair_color"], all1("silhouette", "hair_color")),
            "body": pick("body", ALT_GLAM if hkey(key + "|alt|glam") % 100 < 80 else V["body"], all1("silhouette", "body")) or pick("body2", V["body"], all1("silhouette", "body"))}
     fam_of = {h: f["key"] for f in fams for h in f["keys"]}
     worlds, used_h = {}, set()
@@ -741,7 +759,7 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
 
 
 def alt(keys=None, dry=False):
-    """우리 2안을 짓는다 — keys 가 없으면 그림이 하나도 없는 카드 전부(look.alt 가 이미 있으면 건너뛴다), 있으면 그 카드들(그린 카드도 — 다시 그릴 때)"""
+    """우리 2안을 짓는다 — keys 가 없으면 기본 화풍(새 판)에 그림이 없는 카드 전부(look.alt 가 이미 있으면 건너뛴다 — 옛 판 그림만 있는 카드도, 2026-11-29), 있으면 그 카드들(새 판에 그린 카드도 — 다시 그릴 때)"""
     import json
     d = roster.design()
     img = roster.read("img").get("img", {})
@@ -753,7 +771,7 @@ def alt(keys=None, dry=False):
             print("모르는 카드: " + " ".join(bad)); return 1
         rows = [r for r in rows if r[0] in keys]
     else:
-        rows = [r for r in rows if not img.get(r[0])]
+        rows = [r for r in rows if not drawn_new(img, r[0])]
     rows = [r for r in rows if not r[1].get("alt")]
     if not rows:
         print("2안 — 지을 카드가 없다(이미 있거나 그림이 있는 카드)"); return 0
@@ -771,9 +789,9 @@ def alt(keys=None, dry=False):
         if errs:
             print("2안이 규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs)); return 1
         made.append(key)
-    # 가르마 · 머리 길이(2026-11-29) — 새 2안에도. 1안은 그림이 없고 아직 안 채운 카드만(그린 카드의 1안은 기록 그대로)
+    # 가르마 · 머리 길이(2026-11-29) — 새 2안에도. 1안은 그림이 없고 아직 안 채운 카드만(어느 판이든 그린 카드의 1안은 기록 그대로)
     done = {r[0] for r in rows if r[1].get("hairdetail")}
-    hd = hair_fill(d, {k: ({1, 2} if not img.get(k) and k not in done else {2}) for k in made})
+    hd = hair_fill(d, {k: ({1, 2} if not drawn_any(img, k) and k not in done else {2}) for k in made})
     if not dry:
         with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
             fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
@@ -929,7 +947,8 @@ def hair_summary(made):
 
 
 def hairdetail_cmd(keys=None, only2=False, dry=False):
-    """가르마 · 머리 길이 채우기 — 이름이 없으면 그림이 하나도 없고 아직 안 채운(look.hairdetail 없는) 카드의 1안 · 2안, 이름을 주면 그 카드(그린 카드도 — 시킬 때만)"""
+    """가르마 · 머리 길이 채우기 — 이름이 없으면 그림이 하나도 없고 아직 안 채운(look.hairdetail 없는) 카드의 1안 · 2안(--only2 면 2안이 있고 기본 화풍 새 판에 그림이 없는 카드 전부의 2안만),
+    이름을 주면 그 카드(그린 카드도 — 시킬 때만)"""
     import json
     d = roster.design()
     img = roster.read("img").get("img", {})
@@ -941,7 +960,10 @@ def hairdetail_cmd(keys=None, only2=False, dry=False):
             print("모르는 카드: " + " ".join(bad)); return 1
         which = {k: ({2} if only2 else {1, 2}) for k in keys}
     else:
-        which = {r[0]: ({2} if only2 else {1, 2}) for r in rows if not img.get(r[0]) and not r[1].get("hairdetail")}
+        if only2:   # 2안만 — 옛 판 그림은 2안을 막지 않는다(2026-11-29 기본 화풍 새 판)
+            which = {r[0]: {2} for r in rows if r[1].get("alt") and not drawn_new(img, r[0])}
+        else:
+            which = {r[0]: {1, 2} for r in rows if not drawn_any(img, r[0]) and not r[1].get("hairdetail")}
     if not which:
         print("가르마 · 머리 길이 — 채울 카드가 없다(이미 채웠거나 그림이 있는 카드)"); return 0
     made = hair_fill(d, which)

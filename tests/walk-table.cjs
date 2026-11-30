@@ -2,8 +2,10 @@
    나라 카드(가문 · 주민 수, 들어가기 · 목록 44px, Esc) · 「들어가기」 두 번에 역사 한 칸 · PixiJS 안 받음 · 옛 hall.html · 효과 ④(숨쉬기 · 불꽃)와 움직임 줄이기/끄기.
    Run: NODE_PATH=<playwright 가 든 node_modules> node tests/walk-table.cjs */
 const assert = require('node:assert/strict');
-const { COVER, WIDE, serve, launch, open, noOverflow, shot, contrast } = require('./lib/harness.cjs');
+const { COVER, WIDE, serve, launch, open, noOverflow, shot, contrast, redrawn, useRegistry } = require('./lib/harness.cjs');
 const D = require('../data/element-design.json');
+/* 기본 화풍 새 판(2026-11-29)이 비었어도 그림 있는 표를 보게 — 옛 판 그림을 새 판 자리에 얹은 등록부(실제 등록부는 끝에서 따로) */
+const REAL = require('../data/img.json'), REG = redrawn(REAL); useRegistry(REG);
 
 (async () => {
   const { base, close } = await serve(), br = await launch();
@@ -72,7 +74,7 @@ const D = require('../data/element-design.json');
     await m.ctx.close();
     // 나라 판(2026-11-13) — 타일 = 나라 수 · 덮개에서 누를 만한 크기 · 장수는 기본 화풍만 · 거르개 · 타일 → 카드(세계별 장수) · 그림 없는 나라는 표에서 테두리만
     const b = await open(br, base, '/index.html', { now: Date.parse('2100-01-01T00:00:00Z') }); await b.page.waitForSelector('.w-tile');   /* 먼 뒤로 — 신규 생성 묶음 없이 나라 판만 본다 */
-    const IMGS = require('../data/img.json').img, ST = require('../data/style.json').default, WS = D.vocab.worlds;
+    const IMGS = REG.img, ST = require('../data/style.json').default, WS = D.vocab.worlds;
     const count = n => { let done = 0, all = 0, cas = 0; const one = (k, ws) => { const f = ((IMGS[k] || {}).byStyle || {})[ST]; const m = (f && f.byForm) || {};
         for (const w of ws) { all++; if (m[w] && m[w].f) done++; } for (const w of WS) cas += (((m[w] || {}).casual || {}).f || []).length; };
       one(n.key, WS); for (const f of n.families || []) { one(n.key + '-' + f.key, WS); for (const c of f.citizens || []) one(n.key + '-' + f.key + '-' + c.key, c.worlds || []); }
@@ -95,7 +97,7 @@ const D = require('../data/element-design.json');
     await b.page.click('.w-filter [data-f="none"]'); await b.page.locator('.pcell.on[data-n="h"]').click(); await b.page.waitForSelector('.w-tiles .w-ncard[data-n="h"]');
     assert.equal(await b.page.locator('.w-tile').count(), D.nations.length); assert.deepEqual(b.errors, []); await b.ctx.close();
     // 신규 생성(2026-11-15 「'가' 로 1일 기준」) — 시계를 가장 늦게 등록된 때 + 1시간으로: 그 하루 안 기본 화풍 그림이 있는 나라가 표 칸 · 알칼리 위 묶음(시간순) · 갈래 타일 N 에 나온다
-    { const ADD = require('../data/img.json').added || {}, at = s => !s ? 0 : Date.parse(/T/.test(s) ? s : s + 'T23:59+09:00') || 0;
+    { const ADD = REG.added || {}, at = s => !s ? 0 : Date.parse(/T/.test(s) ? s : s + 'T23:59+09:00') || 0;
       const last = Math.max(...Object.values(ADD).map(at)), NOW = last + 3600e3;
       const filesOf = (k, ws) => { const m = ((((IMGS[k] || {}).byStyle || {})[ST]) || {}).byForm || {}, out = []; for (const w of ws) if (m[w] && m[w].f) out.push(m[w].f); for (const w of WS) out.push(...(((m[w] || {}).casual || {}).f || [])); return out; };
       const fresh = D.nations.map(n => { const fs = filesOf(n.key, WS); for (const f of n.families || []) { fs.push(...filesOf(n.key + '-' + f.key, WS)); for (const c of f.citizens || []) fs.push(...filesOf(n.key + '-' + f.key + '-' + c.key, c.worlds || [])); }
@@ -117,6 +119,13 @@ const D = require('../data/element-design.json');
     assert(await w.page.evaluate(() => document.querySelector('.pcell').getBoundingClientRect().width <= 56.5), '넓으면 칸 최대 56px');
     assert(await noOverflow(w.page)); assert.deepEqual(w.errors, []);
     await shot(w.page, 'table-wide'); await w.ctx.close();
+    /* 실제 등록부 — 표의 장수 · 켜짐은 기본 화풍(새 판)만 센다(사용자 2026-11-13 「현재의 기본 화풍 기준」) — 새 판에 그림이 없는 나라는 빈 칸(bare), 옛 판 그림은 목록의 화풍 고르개로 */
+    useRegistry(null);
+    { const ST = require('../data/style.json').default, cards = n => [n.key, ...(n.families || []).flatMap(f => [n.key + '-' + f.key, ...(f.citizens || []).map(c => n.key + '-' + f.key + '-' + c.key)])];
+      const art = n => cards(n).some(k => { const m = ((((REAL.img[k] || {}).byStyle || {})[ST]) || {}).byForm || {}; return Object.values(m).some(f => f.f || ((f.casual || {}).f || []).length); });
+      const r0 = await open(br, base, '/index.html'); await r0.page.waitForSelector('.pcell.on');
+      assert.equal(await r0.page.locator('.pcell.on.bare').count(), D.nations.filter(n => !art(n)).length, '새 판에 그림 없는 나라는 빈 칸');
+      assert.deepEqual(r0.errors, []); await r0.ctx.close(); }
     console.log('PASS walk-table: 118칸 · 나라 ' + D.nations.length + ' · 범례 11(신규 생성 맨 앞) · 신규 생성(표 칸 · 알칼리 위 묶음 시간순 · 갈래 타일 N) · 가로 스크롤 없음 · 흐린 칸 → 가까운 나라 · 나라 카드(수 · 44px · Esc) · 두 번 눌러도 역사 한 칸 · PixiJS 0 · 옛 hall.html · ④ 숨쉬기 · 불꽃 · 움직임 줄이기/끄기 · ' + COVER.width + ' · ' + WIDE.width);
   } finally { await br.close(); close(); }
 })().catch(e => { console.error(e); process.exit(1); });

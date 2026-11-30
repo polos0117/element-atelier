@@ -25,8 +25,21 @@ function serve() {
 }
 const launch = () => chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
+/* 기본 화풍 새 판(2026-11-29 — style.json default 의 edition.of 가 옛 판)이 아직 빈 카드에 옛 판 그림을 새 판 자리에도 얹은 등록부 사본 — 그림이 있는 화면을 보는 검사용
+   (새 판에 그림이 있는 카드는 그대로, 파일 이름 · where · added 도 그대로). 판이 없으면 그냥 사본 */
+function redrawn(real) {
+  const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'style.json'), 'utf8')), def = S['default'], of = ((S.styles[def] || {}).edition || {}).of;
+  const reg = JSON.parse(JSON.stringify(real));
+  if (of) for (const e of Object.values(reg.img || {})) { const bs = e.byStyle || {}; if (bs[of] && !bs[def]) bs[def] = JSON.parse(JSON.stringify(bs[of])); }
+  return reg;
+}
+/* 이 검사의 모든 open 이 data/img.json 을 이 등록부로 받는다(opt.fulfill 이 먼저) — useRegistry(redrawn(REAL)) */
+let REGISTRY = null;
+const useRegistry = reg => { REGISTRY = reg ? [{ url: /\/data\/img\.json/, body: JSON.stringify(reg), contentType: 'application/json' }] : null; };
+
 async function open(browser, base, url, opt = {}) {
-  const { viewport = COVER, reduced = false, noWebGL = false, blockPixi = false, failURL = null, pref = null, slowImg = 0, now = 0, fulfill = [], touch = false, scale = 0 } = opt;
+  const { viewport = COVER, reduced = false, noWebGL = false, blockPixi = false, failURL = null, pref = null, slowImg = 0, now = 0, touch = false, scale = 0 } = opt;
+  const fulfill = (opt.fulfill || []).concat(REGISTRY || []);
   const ctx = await browser.newContext({ viewport, ...(reduced ? { reducedMotion: 'reduce' } : {}), ...(touch ? { hasTouch: true, isMobile: true } : {}), ...(scale ? { deviceScaleFactor: scale } : {}) });
   /* 시계 옮기기(2026-11-15 — 도감 「신규 생성」 은 지금부터 1일 안이라 검사가 날짜에 따라 바뀌지 않게). now = 그 페이지의 Date.now() 가 될 때(ms) */
   if (now) await ctx.addInitScript(t => { const real = Date.now.bind(Date), off = t - real(); Date.now = () => real() + off; }, now);
@@ -80,4 +93,4 @@ const contrast = (page, sel) => page.locator(sel).evaluateAll(els => {
     return [el.textContent.trim().slice(0, 16), +((Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05)).toFixed(2)];
   });
 });
-module.exports = { ROOT, ESM_DIR, contrast, COVER, WIDE, serve, launch, open, noOverflow, shot };
+module.exports = { ROOT, ESM_DIR, contrast, COVER, WIDE, serve, launch, open, noOverflow, shot, redrawn, useRegistry };

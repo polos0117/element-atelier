@@ -13,6 +13,9 @@ const ESM = { 'https://esm.sh/preact@10.24.3': 'preact/dist/preact.mjs', 'https:
 /* 그림 — 차가운 은빛 비탈(github.io 처럼 Access-Control-Allow-Origin: *) */
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
   '<stop offset="0" stop-color="#e4e8f0"/><stop offset=".5" stop-color="#8a96a8"/><stop offset="1" stop-color="#3a3f4a"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>';
+/* 철 근본 그림이 든 화풍 — 기본 화풍 새 판(2026-11-29)이 아직 비었으면 옛 판(edition.of)으로 목록을 연다 */
+const PICK_ST = (() => { const S = require('../data/style.json'), I = require('../data/img.json'), b = (((I.img.fe || {}).byStyle || {})[S['default']] || {}).byForm || {};
+  const of = ((S.styles[S['default']] || {}).edition || {}).of; return Object.values(b).some(f => f.f) || !of ? '' : '&st=' + of; })();
 const server = http.createServer((q, s) => {
   const p = decodeURIComponent(new URL(q.url, BASE).pathname), file = path.join(ROOT, p === '/' ? 'index.html' : p);
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { s.writeHead(404); return s.end(); }
@@ -33,7 +36,7 @@ const server = http.createServer((q, s) => {
     });
     const page = await ctx.newPage(), errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(BASE + '/index.html?n=fe&mode=list');
+    await page.goto(BASE + '/index.html?n=fe&mode=list' + PICK_ST);
     await page.click('#c-fe .worlds.main .slot >> nth=0'); await page.waitForSelector('.lightbox img');
     await page.locator('.lightbox img').evaluate(i => i.decode());
     return { ctx, page, errors };

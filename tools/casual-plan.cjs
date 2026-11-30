@@ -1030,7 +1030,7 @@ function sceneUsage(dir, skip) {
   const evWhen = [];
   for (const k of fs.readdirSync(dir)) {
     if (k === skip || !fs.statSync(path.join(dir, k)).isDirectory()) continue;
-    for (const f of fs.readdirSync(path.join(dir, k)).filter(x => /-casual\d+\.[a-z_]+-ui\.json$/.test(x))) {
+    for (const f of fs.readdirSync(path.join(dir, k)).filter(x => /-casual\d+\.[a-z0-9_]+-ui\.json$/.test(x))) {
       let rec, sc; try { rec = JSON.parse(fs.readFileSync(path.join(dir, k, f), 'utf8')); sc = rec.scene; } catch (e) { continue; }
       if (!sc) continue;
       /* 사건(2026-11-29) — 사건 무리 · 종류의 쓴 수, 최근 기록(올린 날 늦은 차례)의 사건 무리 */
