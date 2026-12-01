@@ -142,7 +142,7 @@ function recordOf(card, set, s, variant) {
   if (x.color) { if (x.color !== scene.color) delete scene.shade; scene.color = x.color; }   /* 옷 색 · 데니어 · 상황(2026-11-09 삼국지에서). 묶음을 바꾸면 계획의 shade 는 버린다 — 조립부가 카드 · 세계 · 번호로 그 묶음 안 하나(2026-11-16) */
   if (x.denier === 'none') delete scene.denier; else if (x.denier) scene.denier = x.denier;
   if (x.situ === 'none') { delete scene.situ; delete scene.gsitu; }
-  return { ...P.casualRecord(D, S, card.key, scene, { world: s.world, style: STYLE, tree, tree2, cosplay: PLAN.COSPLAY }, n), record: PLAN.recordRel(card.key, s.world, n), storage: storageOf(card, s, x, scene) };
+  return { ...P.casualRecord(D, S, card.key, scene, { world: s.world, style: STYLE, tree, tree2, cosplay: PLAN.COSPLAY, refFree: PLAN.refFree(card.key, s.world), variant: PLAN.refVariant(card.key, s.world) }, n), record: PLAN.recordRel(card.key, s.world, n), storage: storageOf(card, s, x, scene) };
 }
 
 const hasAlt = card => !!P.altOf(P.card(D, card.key));

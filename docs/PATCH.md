@@ -9,6 +9,9 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-01 · gpt · 일상컷 묶음에 선택한 세계 설계 전달
+- tools/prompt-pack.cjs — 일상컷 조립에도 기록의 refFree와 refVariant를 전달해 GPT 설계·우리 2안의 체형을 유지. 수소 24컷의 계획기/묶음 지시문 일치 확인
+
 ## 2026-12-01 · claude · 코스프레 — 애니 · 만화 번갈아 · 재단 스물넷 · 상징 소품
 - data/game-cosplay.json · data/anime-cosplay.json — game-atelier 원본을 그대로 받음(게임에 FGO · 재단 스물넷 · 덮는 재단 en_adult · text.modest · modest_text / 애니 · 만화 작품 서른다섯 · 캐릭터 이백셋, 수위 낮춤 스물일곱)
 - tools/casual-plan.cjs — 코스프레 한 장을 게임 / 애니 · 만화가 번갈아(cosSourceFor — 그 카드의 쓴 코스프레를 출처마다 세어 적은 쪽, 같으면 카드 해시 + 세계 차례) · scene.cosplay.source · 재단 cutsFor(수위 낮춤은 덮는 재단만) · pickCut(성인 덮는 재단 넷에 하나 · 원작 그대로 먼저) · 덮는 재단 성인 판 옷(cosItemOf) · 성인 코스프레 컷 상황 노출 · 수영복 버전은 물가만 · check(수위 낮춤 · 성인 판 · 출처) · 캐릭터 · 게임 찾기 색인(속도)
