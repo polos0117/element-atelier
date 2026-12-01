@@ -1,0 +1,81 @@
+/* 전체 목록 도감(list.html · lib/list-view.js, 2026-12-01). 색은 고른 공간의 토큰(lib/workspace.css), 분류 색은 lib/element.css 의 --cat.
+   줄 = 이름 칸 + 세계 칸 셋(자리 고정, 2:3). 칸 크기가 처음부터 정해져 그림이 늦게 와도 줄이 밀리지 않는다. 폰 16px 둘레 · 옆 스크롤 없음 · 누르는 곳 44px */
+.list-page .wrap {max-width:1040px}
+.ls {--slot:clamp(56px,18vw,112px);--gapx:6px}
+.ls[data-one="1"] {--slot:clamp(96px,30vw,180px)}
+.ls-wait,.ls-empty {padding:24px 0;color:var(--muted);text-align:center}
+
+/* 조작 — 찾기 · 화풍 · 세계 · 갈래 · 걸러 보기 */
+.ls-ctrl {display:grid;gap:8px;margin:0 0 10px}
+.ls-find,.ls-pick select {width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:15px}
+.ls-pick {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
+.ls-pick select {min-width:0;text-overflow:ellipsis}
+.ls-line {display:flex;align-items:center;gap:8px;min-width:0}
+.ls-lab {flex:none;width:5em;white-space:nowrap;font-size:12px;font-weight:700;color:var(--muted)}
+.ls-chips {display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.ls .ls-chips button {min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600}
+.ls .ls-chips button[aria-pressed="true"] {background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media (min-width:720px) {
+  .ls-ctrl {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ls-line {grid-column:auto}
+}
+
+.ls-count {display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 6px;font-size:13px;color:var(--muted)}
+.ls-count b {color:var(--text)}
+.ls .ls-reset {min-height:44px;margin-left:auto;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:13px}
+
+/* 세계 머리 줄 — 줄의 세계 칸과 같은 자리, 위에 붙는다 */
+.ls-cols,.ls-row {display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--nw),var(--slot));column-gap:var(--gapx)}
+.ls-cols {position:sticky;top:0;z-index:5;padding:6px 0;margin:0 0 4px;background:var(--bg);border-bottom:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--muted)}
+.ls-cols span {text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 나라 묶음 — 왼쪽 분류 색 줄 */
+.ls-nation {margin:0 0 8px;padding:2px 0 2px 8px;border-left:3px solid var(--cat,var(--accent))}
+.ls-nhead {display:flex;align-items:center;gap:6px;margin:4px 0;font-size:13px;font-weight:700}
+.ls-nhead small {font-weight:400;color:var(--muted)}
+.ls-sym {display:inline-grid;place-items:center;min-width:30px;height:26px;padding:0 4px;border-radius:7px;background:color-mix(in srgb,var(--cat,var(--accent)) 18%,var(--card));color:var(--text);
+  border:1px solid color-mix(in srgb,var(--cat,var(--accent)) 60%,transparent);font-size:13px;font-weight:700;line-height:1}
+
+/* 한 줄 */
+.ls-row {align-items:start;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.ls-row:first-of-type,.ls-nhead + .ls-row {border-top:0}
+.ls .ls-who {display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;min-height:44px;height:100%;padding:2px 4px 2px 0;border:0;border-radius:8px;background:none;color:var(--text);font:inherit;font-weight:400;text-align:left}
+.ls .ls-who:not(:disabled):hover .ls-more {border-color:var(--accent)}
+.ls .ls-who:disabled {opacity:1;cursor:default}
+.ls-id {display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.ls-id b {min-width:0;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.ls-tier,.ls-more,.ls-fresh {font-size:11.5px;line-height:1.35;color:var(--muted)}
+.ls-more {margin-top:auto;padding:2px 8px;border:1px solid var(--line);border-radius:999px;color:var(--text);font-weight:600}
+.ls-who[aria-expanded="true"] .ls-more {background:var(--accent-soft,var(--card2))}
+.ls-fresh {color:var(--signal);font-weight:700}
+.ls .tier-lord .ls-who {padding-left:12px}
+.ls .tier-citizen .ls-who {padding-left:24px}
+.tier-lord .ls-id b {font-size:13.5px}
+.tier-citizen .ls-id b {font-size:13px;font-weight:600}
+.tier-lord .ls-sym,.tier-citizen .ls-sym {min-width:24px;height:20px;font-size:11px;background:none}
+.ls-slots {display:contents}
+
+/* 세계 칸 — 2:3 고정 */
+.ls-slot {display:flex;flex-direction:column;gap:2px;min-width:0}
+.ls-face {position:relative;display:block;width:100%;aspect-ratio:2/3;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--card2)}
+.ls-face img {display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+a.ls-face:hover {border-color:var(--accent)}
+.ls-slot.none .ls-face {display:grid;place-items:center;border-style:dashed;background:transparent}
+.ls-slot.none i {font-style:normal;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--muted) 55%,transparent)}
+.ls-slot.off {visibility:hidden}
+.ls-cap {height:15px;font-size:10.5px;line-height:15px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden}
+.ls-badge {position:absolute;left:0;right:0;bottom:0;padding:8px 3px 2px;background:linear-gradient(0deg,#000b,transparent);color:#fff;font-size:9.5px;line-height:1.2;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ls-new {position:absolute;top:3px;right:3px;min-width:16px;padding:1px 4px;border-radius:999px;background:var(--signal);color:#fff;font-size:10px;font-weight:700;line-height:1.3;text-align:center}
+
+/* 펼친 일상컷 — 줄 아래 전체 폭 */
+.ls-cas {grid-column:1 / -1;display:grid;gap:8px;margin:8px 0 4px;padding:8px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.ls-cas-g p {margin:0 0 4px;font-size:12px;font-weight:700;color:var(--muted)}
+.ls-cas-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.ls-cpic {display:flex;flex-direction:column;gap:2px;min-width:0;color:var(--muted);text-decoration:none}
+.ls-cface {position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--card2)}
+.ls-cface img {display:block;width:100%;height:100%;object-fit:contain}
+.ls-cpic.own .ls-cface {border-color:var(--accent)}
+.ls-ccap {font-size:10.5px;text-align:center;line-height:1.3}
+.ls-cpic.own .ls-ccap {color:var(--accent);font-weight:700}
+@media (min-width:720px) {.ls-cas-grid {grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}

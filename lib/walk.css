@@ -411,6 +411,8 @@ html[data-motion="off"] .w-shift {display:none}
 .w-first button {min-height:44px;min-width:76px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--w-mute);font-size:14px;font-weight:600;cursor:pointer}
 .w-first button[aria-pressed="true"] {background:var(--w-acc);color:var(--w-on-acc)}
 .w-table-layer > .w-first {margin:0 0 10px}
+.w-alllist {display:inline-flex;align-items:center;min-height:44px;margin:0 0 10px 8px;padding:0 16px;border:1px solid var(--w-line);border-radius:999px;background:#0b0d14cc;color:var(--w-ink);font-size:14px;font-weight:600;text-decoration:none;vertical-align:top;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}   /* 전체 목록 도감으로(2026-12-01) */
+.w-alllist:hover {border-color:var(--w-acc)}
 .w-map-soon {margin:0 0 10px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--w-acc) 45%,transparent);border-radius:12px;background:#ffffff0a;font-size:13.5px}
 html[data-layer="map"] .w-main {max-width:none;padding:0}
 html[data-layer="map"] .w-scenery::after {opacity:.8}

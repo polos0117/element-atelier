@@ -9,6 +9,13 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-01 · claude · 원소 전체 목록 도감
+- 사용자 「원소공방도 전체 목록형 도감이 하나 있었으면 좋겠어. 지금은 탭을 눌러서 다 들어가봐야 이미지 조회가 되서 한번에 뭔가를 보기가 어렵네」 — 삼국지 공방 목록 도감 정리판의 생각을 옮김
+- list.html · lib/list-view.js · lib/list.css — 새 화면 「전체 목록」: 카드 198 장을 주기율표 차례로 한 줄씩(나라 → 가문주 → 주민 들여쓰기), 줄마다 기호 · 이름 · 갈래와 세계 그림 셋(판타지 · 스팀펑크 · 메카 자리 고정, 썸네일 · 늦게 받기), 칸 아래 「일상 n」, 이름 칸을 누르면 일상컷(고유 컷 90 포함)이 펼쳐진다. 찾기 · 세계 · 갈래 · 그림 있는 것만 · 없는 것만 · 새 그림만(등록 1일 안) · 화풍 고르개(기본 → 그림 있는 화풍 → 모든 판 — 판 줄 차례로 가장 새 그림, 기본이 아니면 화풍 이름 표). 기본 판이 아직 비었으면 처음은 모든 판. 거르기는 주소 ?q=&w=&tier=&only=&st=
+- lib/walk.js — 목록에서 그림을 눌러 온 한 장(넘기기 표 element_list_to)은 조상 층을 심지 않고 {list:1} 칸 — 닫기 · Esc · 뒤로 가기가 목록 제자리로(스크롤 · 펼친 줄은 element_list_back)
+- lib/toolbox.js — 도구 상자 첫 칸 「전체 목록」 · lib/walk-table.js · lib/walk.css — 주기율표 위 「전체 목록 ›」
+- lib/words.js — list.* 낱말 · tests/list-screen.cjs 새 검사 · tests/walk-tools.cjs 판 일곱 칸 · ?v= 올림(words 43 · toolbox 5 · walk 26 · walk.css 25 · walk-table 12 · walk-map 3)
+
 ## 2026-12-01 · claude · 기본 화풍 셋째 판 anime_25d_paint(애니 2.5D · 유화 배경)
 - 사용자 원소 그림결 · 얼굴 · 칠 · 옷 · 빛 · 피부 · 배경 · 색을 칸마다 골라 섞은 시험 → 「기존에는 케릭터가 다 비슷비슷 밋밋했는데. 이게 좀 더 나은거 같아」 → 자연광 줄을 세계 빛으로 → 「응 이대로 바꾼걸로 기본 화풍값 변경해줘」
 - data/style.json — anime_25d_paint 새 화풍(text · casual 같은 글, check · vista, shortMax 200, edition.of jp_paint_anime_r2 — 전경은 옛 판 그대로라 판 줄로 잇는다)을 default 로. 2판 그림(여섯 카드)은 jp_paint_anime_r2 에 그대로

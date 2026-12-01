@@ -1,5 +1,5 @@
 /* 「들어가는 곳」 도구 상자(lib/toolbox.js) · 도구 화면의 가는 막대 — 탭 줄 없음 · 들어오기 전 층으로 돌아가기 · 도구 칸을 지나와도 뒤로 가기가 헛돌지 않음 ·
-   판 여섯 칸 · 44px · 닫기 셋(Esc · 판 밖 · 뒤로) · 설정(공간 · 움직임) · 즐겨찾기 수 · 패치 기록.
+   판 일곱 칸(전체 목록 — 2026-12-01) · 44px · 닫기 셋(Esc · 판 밖 · 뒤로) · 설정(공간 · 움직임) · 즐겨찾기 수 · 패치 기록.
    Run: NODE_PATH=<playwright 가 든 node_modules> node tests/walk-tools.cjs */
 const assert = require('node:assert/strict');
 const { COVER, WIDE, serve, launch, open, noOverflow, shot } = require('./lib/harness.cjs');
@@ -41,10 +41,10 @@ const { COVER, WIDE, serve, launch, open, noOverflow, shot } = require('./lib/ha
       await a.page.goBack(); await a.page.waitForFunction(() => document.documentElement.dataset.layer === 'family', null, { timeout: 5000 });
       assert.deepEqual(a.errors, []); await a.ctx.close();
     }
-    // 판 — 여섯 칸, 44px, 닫기 셋
+    // 판 — 일곱 칸, 44px, 닫기 셋
     await p.click('button.tb-open');
-    assert.deepEqual(await p.locator('.tb-sheet [data-tool]').evaluateAll(e => e.map(x => x.dataset.tool)), ['alchemy', 'styles', 'prompt', 'fav', 'settings', 'patch']);
-    assert.deepEqual(await p.locator('.tb-sheet a[data-tool]').evaluateAll(e => e.map(x => x.getAttribute('href'))), ['alchemy.html', 'styles.html', 'prompt.html', '/favorites.html']);
+    assert.deepEqual(await p.locator('.tb-sheet [data-tool]').evaluateAll(e => e.map(x => x.dataset.tool)), ['list', 'alchemy', 'styles', 'prompt', 'fav', 'settings', 'patch']);
+    assert.deepEqual(await p.locator('.tb-sheet a[data-tool]').evaluateAll(e => e.map(x => x.getAttribute('href'))), ['list.html', 'alchemy.html', 'styles.html', 'prompt.html', '/favorites.html']);
     for (const b of await p.locator('.tb-sheet a, .tb-sheet button, .tb-sheet select, button.tb-open').all()) assert((await b.boundingBox()).height >= 44, await b.evaluate(e => e.outerHTML.slice(0, 80)));
     await shot(p, 'toolbox-open');
     // 초점은 판 안에서 돈다(B3) — Tab · Shift+Tab 을 판의 칸 수보다 많이 눌러도 뒤 화면으로 나가지 않는다
@@ -81,6 +81,6 @@ const { COVER, WIDE, serve, launch, open, noOverflow, shot } = require('./lib/ha
     assert.deepEqual(await r.page.locator('.tb-motion [data-motion]').evaluateAll(b => b.map(x => x.disabled)), [true, true]);
     assert.match(await r.page.locator('.tb-motion-note').textContent(), /동작 줄이기/); await r.ctx.close();
     assert(await noOverflow(p)); assert.deepEqual(errors, []);
-    console.log('PASS walk-tools: 도구 화면 셋 가는 막대(' + COVER.width + ' · ' + WIDE.width + ') · 들어오기 전 층으로 · 도구 칸 지나 뒤로 가기 · 판 여섯 칸 44px · 닫기 셋 · 즐겨찾기 수 · 공간 · 움직임 끄기(기억) · 패치 기록');
+    console.log('PASS walk-tools: 도구 화면 셋 가는 막대(' + COVER.width + ' · ' + WIDE.width + ') · 들어오기 전 층으로 · 도구 칸 지나 뒤로 가기 · 판 일곱 칸(전체 목록 — 2026-12-01) 44px · 닫기 셋 · 즐겨찾기 수 · 공간 · 움직임 끄기(기억) · 패치 기록');
   } finally { await br.close(); close(); }
 })().catch(e => { console.error(e); process.exit(1); });
