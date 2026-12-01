@@ -53,6 +53,13 @@ const HOOKS = new Set([...CATS, ...D.elements.map(e => e.key), ...D.elements.map
     for (const ty of r.types || []) assert(HOOKS.has(ty), w + ' 인물 걸쇠 ' + ty);
     assert((r.weather || ['']).includes('') && (r.times || ['']).includes(''), w + ' 날씨 · 시간대 조건엔 빈 값이 있어야 한다(계획기가 안 맞으면 비운다)');
   }
+  /* 표정 — 크게 웃음 · 비명 · 눈 질끈 글과 laughing 표정 없음(2026-12-01 사용자 「이전에 삭제한 눈을 감고 크게 웃는 등의 과도한 표정 등을 덜 써줬으면 해」 — 공통 · 인물 사건 · 틀 전부) */
+  const LAUGH = /laugh|giggl|shriek|scream|squeal|gasp|\byell(?!ow)|mouth (wide|open)|eyes (squeezed|shut|closed)|jaw drop/i;
+  for (const r of EV.concat(TP)) {
+    assert(!LAUGH.test(r.en + ' ' + (r.world || '')), '사건 ' + r.key + ' 글에 과한 표정 — ' + (r.en + ' ' + (r.world || '')).match(LAUGH));
+    assert(!/크게 웃|웃음을 터|깔깔|폭소|비명|소리 ?지르/.test(r.ko), '사건 ' + r.key + ' 한글에 과한 표정');
+    assert(!r.exprs.includes('laughing'), '사건 ' + r.key + ' 표정 laughing');
+  }
   for (const k of kinds) assert(EV.filter(r => r.kind === k).length >= 3, '종류 ' + k + ' 의 사건이 셋은 돼야 돌려 쓴다');
   for (const o of tree.required.outfits) assert(EV.filter(r => (r.ofams || []).includes(o)).length >= 8, '필수 노출 갈래 ' + o + ' 의 사건');
   /* 나라 갈래 사건 — 갈래마다 둘 ~ 셋, 그 갈래 캐릭터에게만 */
@@ -87,6 +94,7 @@ const HOOKS = new Set([...CATS, ...D.elements.map(e => e.key), ...D.elements.map
 const CARDS = ['na', 'ca', 'fe', 'al', 'si', 'c', 'cl', 'he', 'ce', 'u', 'fe-magnet', 'c-oil-oillamp'];
 const SEVEN = [1, 2, 3, 4, 5, 6, 7], EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];   /* 새 계획은 여덟 장(2026-11-30) · 일곱은 옛 묶음 */
 let worlds = 0, planned = 0, total = 0, typeN = 0, tplN = 0, ofN = 0, reqN = 0, sameCard = 0, commonN = 0;
+const WEAR = { fit: 0, picked: 0, any: 0 };   /* 옷 활동 사건 — 옷마다 사건이 되는 공통 사건 컷 · 그 가운데 옷 사건 · 옷 사건(계열 포함) 전부 */
 const fams = new Set(), samples = {}, D7 = { multi: 0, mixed: 0, closeSets: 0, closeN: 0, cos: 0, cosEv: 0, cosClose: 0, situ: 0, situMo: 0, sets: [] };   /* 7절(거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간) 셈 */
 for (const key of CARDS) {
   const card = C.cardOf(key), sub = C.subjectOf(card), cat = card.c.element.category, others = [];
@@ -125,6 +133,8 @@ for (const key of CARDS) {
       assert(!r.ofams || r.ofams.includes(x.ofam), n + '옷 갈래 사건은 그 옷 갈래 컷에만');
       assert(!x.expr || (r.exprs.includes(x.expr) && C.EXPR_EVENT.includes(x.expr)), n + '표정은 사건의 exprs 에서(없으면 빈 칸) — ' + x.expr);
       assert.equal(x.aspect, C.aspectOf(x), n + '넓힌 프레이밍의 화면비');
+      if (!r.types && C.wearFits(x)) { WEAR.fit++; if (C.isWearEvent(r)) WEAR.picked++; } if (C.isWearEvent(r) || C.isFamWearEvent(r)) WEAR.any++;   /* 옷 활동 사건(2026-12-01) */
+      assert(!r.exprs.includes('laughing') && x.expr !== 'laughing', n + '사건 표정에 laughing');
       if (r.types) typeN++; if (x.event.includes('.')) tplN++; if (r.ofams) ofN++; if (C.requiredType(x)) reqN++;
       if (others.some(o => o.event && C.evFamily(o.event) === C.evFamily(x.event))) sameCard++;
       fams.add(C.evFamily(x.event));
@@ -136,6 +146,9 @@ for (const key of CARDS) {
 }
 const share = total / worlds / 8;
 assert(share >= 0.4 && share <= 0.65, '사건 컷(자유 설계 칸 종류 포함)은 여덟에 40 ~ 60 % 안팎 — ' + (share * 100).toFixed(0) + '%');
+/* 옷 활동 사건 먼저(2026-12-01 — 도시 공방 첫 판은 사건 컷 145 에 하나뿐이었다): 옷마다 사건이 되는 공통 사건 컷의 셋에 하나 넘게 옷 사건 */
+assert(WEAR.fit >= 4 && WEAR.picked / WEAR.fit >= 1 / 3, '옷 활동 사건 ' + WEAR.picked + ' / ' + WEAR.fit);
+console.log('  옷 활동 사건 — 옷마다 사건이 되는 공통 사건 컷 ' + WEAR.fit + ' 가운데 ' + WEAR.picked + '(' + Math.round(100 * WEAR.picked / WEAR.fit) + '%) · 옷 사건 전부(계열 포함) ' + WEAR.any);
 assert(planned / worlds >= 1.2, '장면 컷 사건이 세계마다 평균 1.2 장은 — ' + (planned / worlds).toFixed(2));
 assert(typeN === worlds && commonN >= worlds / 3 && tplN >= 1 && ofN >= 1 && reqN >= worlds / 2, '인물 사건 ' + typeN + '/' + worlds + ' · 공통 사건 ' + commonN + ' · 틀 사건 ' + tplN + ' · 옷 갈래 사건 ' + ofN + ' · 필수 갈래 컷 사건 ' + reqN);
 assert(sameCard <= 1, '같은 카드 다른 세계엔 다른 사건 — 겹침 ' + sameCard);

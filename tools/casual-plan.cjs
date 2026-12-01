@@ -674,6 +674,15 @@ function momentize(cuts, old = [], ra = Math.random, usage = null) {
 const EVENT_ROWS = tree2.events || [], EVENT_KINDS = (tree2.event_kinds || []).map(k => k.key);
 const CHAR_FRESH_TRIES = 60;   /* 인물 사건 — 같은 카드 다른 세계가 쓴 것을 다시 쓰기 전에 다른 묶음으로 다시 짜 보는 수(2026-11-30) */
 const EVENT_MIN = 2, EVENT_N = 3, REQ_EVENT_MAX = 2, TYPE_EVENT_MAX = 1, EVENT_FRAMES = C2.EVENT_FRAMES || ['environmental', 'full_body', 'three_quarter'];
+/* 옷 활동 사건(2026-12-01 사용자 「농구저지나 비치발리(수영복,유니폼 등)을 입었을 땐 공 돌리기, 남이 던진 공을 잡기위해 뛰었는데 손이 안닿거나 바닥에 엎어지는 등」) — 표 outfit 에 act_* 특징.
+   옷마다 붙인 특징(outfit_features.add — wear_* 사건)과 의상 계열 특징(defaults — fam_* 사건). 공통 사건을 얹는 컷의 옷에 맞는 옷 사건이 있으면 OUTFIT_EVENT_RATE 로 그 가운데서 먼저(옷마다 특징),
+   계열 특징 사건은 조금 낮게(OUTFIT_FAM_RATE). 공통 사건을 얹을 컷을 고를 때도 옷 사건이 되는 컷을 조금 먼저. 묶음 규칙(인물 사건 한 장 · 가까운 사건 한도 · 종류 안 겹침 · 필수 갈래 한도)은 그대로 */
+const OUTFIT_EVENT_RATE = 0.7, OUTFIT_FAM_RATE = 0.45;
+const ACT_FAM_TAGS = new Set(Object.values((tree2.outfit_features || {}).defaults || {}).flat().filter(x => /^act_/.test(x)));
+const actTags = r => ((r && r.outfit) || []).filter(x => /^act_/.test(x));
+const isWearEvent = r => actTags(r).some(x => !ACT_FAM_TAGS.has(x)), isFamWearEvent = r => !isWearEvent(r) && actTags(r).length > 0;
+/* 그 컷의 옷에 맞는 옷마다 특징 사건이 있나(넓은 컷 · 제 프레이밍 — 장소 · 시대 · 옷 그대로) */
+const wearFits = c => EVENT_ROWS.some(r => isWearEvent(r) && !r.types && [c.frame, ...EVENT_FRAMES].some(f => C2.eventOk(T2, { ...c, frame: f, weather: '', time: '' }, r)));
 /* 사건 컷 거리 섞기(2026-11-30 사용자 「액션이라고 해서 몸 전체가 나오는 구도만 쓰는것도 좀 심심할거 같기한게」 → 「1~3번 추천대로 해줘」) — 사건 줄마다 제 거리(표 frames):
    가까이도 되는 줄(표정 · 손 · 얼굴 · 가슴 가까운 작은 소품으로 읽히는 것 — 원인과 반응이 다 한 장에)은 가슴 위 · 허리 위(얼굴만으로 읽히면 얼굴 클로즈업)에도, 나머지(frames 없음)는 넓은 컷만(EVENT_FRAMES).
    가까운 컷(CLOSE_EVENT_FRAMES)은 프레이밍을 넓히지 않고 가까이도 되는 사건을 받고, 넓은 컷만 되는 사건은 예전처럼 넓히거나 맞바꾼다. 가까운 사건은 묶음에 CLOSE_EVENT_MAX 장까지(check),
@@ -743,8 +752,8 @@ function eventize(cuts, card, old = [], others = [], usage = null, ra = Math.ran
   const hereKinds = old.map(eventKindOf).filter(Boolean), hereEv = old.filter(c => c.event).map(c => evFamily(c.event)), picked = [];
   let typeEv = old.filter(c => (eventRow(c.event) || {}).types).length, reqEv = old.filter(c => c.event && reqLike(c)).length, closeEv = old.filter(isCloseEvent).length;
   let need = EVENT_MIN + Math.floor(ra() * (EVENT_N - EVENT_MIN + 1)) - old.filter(c => c.event && !(charApart && isCharEvent(c))).length;   /* 공통 사건 수(여덟 장 새 계획은 인물 사건을 따로 — 2026-11-30) */
-  const rank = c => (reqLike(c) ? 0 : 10) + (EVENT_FRAMES.includes(c.frame) ? EVENT_FRAMES.indexOf(c.frame) : EVENT_FRAMES.length);   /* 필수 갈래 컷(게임 코스프레 포함 — 2026-11-30) 먼저 */
-  const elig = cuts.filter(c => !eventSkip(c)).map(c => ({ c, k: ra() })).sort((a, b) => rank(a.c) - rank(b.c) || a.k - b.k).map(x => x.c);
+  const rank = c => (reqLike(c) ? 0 : 10) + (EVENT_FRAMES.includes(c.frame) ? EVENT_FRAMES.indexOf(c.frame) : EVENT_FRAMES.length) - (wearFits(c) ? 1.5 : 0);   /* 필수 갈래 컷(게임 코스프레 포함 — 2026-11-30) 먼저 · 옷 사건이 되는 컷 조금 먼저(2026-12-01) */
+  const elig = cuts.filter(c => !eventSkip(c)).map(c => ({ c, k: ra(), w: rank(c) })).sort((a, b) => a.w - b.w || a.k - b.k).map(x => x.c);
   /* 한 컷에 사건 하나 — charOnly 면 인물 사건만(strict 면 같은 카드 다른 세계 묶음이 쓴 사건은 빼고). 얹으면 true */
   const sameCard = new Set(others.filter(o => o && o.event).map(o => evFamily(o.event)));
   /* closeOnly(2026-11-30 거리 섞기) — 가까운 컷을 제 프레이밍 그대로만(넓히지 않는다). 가까운 컷은 가까운 사건이 CLOSE_EVENT_MAX 장 차기 전엔 제 프레이밍부터(가까이도 되는 사건 — 표 frames), 그 뒤엔 넓혀만 본다 */
@@ -764,7 +773,11 @@ function eventize(cuts, card, old = [], others = [], usage = null, ra = Math.ran
       if (tr.donor && (!dcand || (dcand.situ && !situAtPlace(dcand.situ, dcand)))) continue;   /* 상황 노출 컷과 맞바꾸면 그 상황이 새 몸 · 프레이밍에도 맞아야 */
       const list0 = C2.eventCands(T2, { ...cand, weather: '', time: '' }, ra, sub).filter(r => (!charOnly || r.types) && !(strict && sameCard.has(evFamily(r.key))) && !hereKinds.includes(r.kind) && !hereEv.includes(evFamily(r.key)) && !(r.types && typeEv >= TYPE_EVENT_MAX) && eventCosOk(cand, r));
       if (!list0.length) continue;
-      const fresh = list0.filter(r => !recent.has(evFamily(r.key))), list = fresh.length ? fresh : list0;
+      /* 옷 활동 사건 먼저(2026-12-01) — 옷마다 특징 사건이 있으면 OUTFIT_EVENT_RATE 로 그것만, 아니면 계열 특징 사건을 OUTFIT_FAM_RATE 로 */
+      let listO = list0;
+      if (!charOnly) { const wear = list0.filter(isWearEvent), famW = list0.filter(isFamWearEvent);
+        if (wear.length && ra() < OUTFIT_EVENT_RATE) listO = wear; else if (famW.length && ra() < OUTFIT_FAM_RATE) listO = famW; }
+      const fresh = listO.filter(r => !recent.has(evFamily(r.key))), list = fresh.length ? fresh : listO;
       const score = r => (evUse[evFamily(r.key)] || 0) + 0.5 * (kindUse[r.kind] || 0) - (r.ofams ? 0.5 : 0) - (r.types && !typeEv ? 1 + evOwn(r, sub) : 0) + (r.types && hooksUsed.has(hookOf(r, sub)) ? 0.3 : 0);   /* 그 옷 갈래 사건 · 인물 사건은 조금 먼저(그 사람 몫 걸쇠가 조금 더 — evOwn), 다른 세계가 쓴 걸쇠는 조금 뒤로 */
       const lo = Math.min(...list.map(score)), pool = list.filter(r => score(r) - lo < 1e-9), row = pool[Math.floor(ra() * pool.length)];
       const usedEx = new Set([...old, ...cuts].filter(x => x !== c && !x.sfree).map(x => x.expr).filter(Boolean));
@@ -1301,5 +1314,5 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, reqLike, evOwn, momentize, momentSituOk, MOMENT_RATE, MOMENT_MAX, SITU_MOMENT_RATE, eventize, kindize, eventAmbience, reframe, eventRow, eventKindOf, evFamily, subjectOf, hookOf, isCharEvent, charRows, CHAR_FROM, GFREE_FROM, eventSkip, EVENT_MIN, EVENT_N, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT, RECENT_EVENTS, aspectOf, shadeUsage, shadeize, shadeRow, cosplayReposOk, cosplayOpen, recosplayList, pendingCosplay, recosplayCut, planFilesOf, COSPLAY, COS_FAM, cosPlace, cosplayPaths, COS_SWIM, COSPLAY_ROOTS, isCosplay, cosItem, cutOfItem, cosplayRow, cosplayUsage, cosplayTally, cosplayFull, pickCosplay, cosplayAgain, withAgain, againScene, againPrompt, SITU_RATE, refFree, refDesign, refVariant, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
+module.exports = { OUTFIT_EVENT_RATE, OUTFIT_FAM_RATE, isWearEvent, isFamWearEvent, wearFits, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, reqLike, evOwn, momentize, momentSituOk, MOMENT_RATE, MOMENT_MAX, SITU_MOMENT_RATE, eventize, kindize, eventAmbience, reframe, eventRow, eventKindOf, evFamily, subjectOf, hookOf, isCharEvent, charRows, CHAR_FROM, GFREE_FROM, eventSkip, EVENT_MIN, EVENT_N, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT, RECENT_EVENTS, aspectOf, shadeUsage, shadeize, shadeRow, cosplayReposOk, cosplayOpen, recosplayList, pendingCosplay, recosplayCut, planFilesOf, COSPLAY, COS_FAM, cosPlace, cosplayPaths, COS_SWIM, COSPLAY_ROOTS, isCosplay, cosItem, cutOfItem, cosplayRow, cosplayUsage, cosplayTally, cosplayFull, pickCosplay, cosplayAgain, withAgain, againScene, againPrompt, SITU_RATE, refFree, refDesign, refVariant, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

@@ -435,7 +435,8 @@ def check(doc, v1):
     for fam, feats in of["defaults"].items():
         ref("의상 특징 기본값", fam, fam1, "의상 계열")
         for x in feats:
-            ref(f"의상 특징 {fam}", x, FEATURES, "특징")
+            if not x.startswith("act_"):   # 옷 활동 특징(사건 전용 outfit 조건, 2026-12-01)
+                ref(f"의상 특징 {fam}", x, FEATURES, "특징")
     for fam in fam1:
         if fam not in of["defaults"]:
             err.append(f"의상 계열 {fam} 의 특징 기본값이 없다")
@@ -443,7 +444,8 @@ def check(doc, v1):
         for item, feats in of.get(part, {}).items():
             ref(f"의상 특징 {part}", item, items1, "옷")
             for x in feats:
-                ref(f"의상 특징 {item}", x, FEATURES, "특징")
+                if not x.startswith("act_"):
+                    ref(f"의상 특징 {item}", x, FEATURES, "특징")
     for x in {h["outfit"] for h in doc["hands"] + doc["prop_uses"] + doc["postures"] + doc["legs"] + doc.get("moments", []) if h.get("outfit")} - ACCESSORY:
         if not any(x in v for v in of["defaults"].values()) and not any(x in v for v in of.get("add", {}).values()):
             err.append(f"의상 특징 {x} 를 가진 옷이 없다")

@@ -50,8 +50,8 @@ const out = {};
     const f = by(tree.outfits, k); assert(f, '새 갈래 ' + k);
     assert(f.ko && HAN.test(f.ko) && f.en && !HAN.test(f.en), k + ' 이름');
     assert(f.items.length >= 15 && f.items.length <= 20, k + ' 옷 ' + f.items.length);
-    for (const it of f.items) { assert(it.ko && HAN.test(it.ko) && it.en && !HAN.test(it.en) && it.start_median, k + '.' + it.key + ' 글 · start_median'); for (const x of [...(OF.add[it.key] || []), ...(OF.remove[it.key] || [])]) assert(C2.FEATURES.includes(x), it.key + ' 특징 ' + x); }
-    assert(Array.isArray(OF.defaults[k]) && OF.defaults[k].every(x => C2.FEATURES.includes(x)), k + ' 옷 특징 기본값');
+    for (const it of f.items) { assert(it.ko && HAN.test(it.ko) && it.en && !HAN.test(it.en) && it.start_median, k + '.' + it.key + ' 글 · start_median'); for (const x of [...(OF.add[it.key] || []), ...(OF.remove[it.key] || [])]) assert((C2.FEATURES.includes(x) || /^act_/.test(x)), it.key + ' 특징 ' + x); }
+    assert(Array.isArray(OF.defaults[k]) && OF.defaults[k].every(x => (C2.FEATURES.includes(x) || /^act_/.test(x))), k + ' 옷 특징 기본값');
     /* 닿는가 — 시대 → 장소 → 갈래 */
     let n = 0; for (const era of C2.choices(t, {}, 'era', null)) for (const pl of C2.choices(t, { era }, 'place', null)) if (C2.choices(t, { era, place: pl }, 'ofam', null).includes(k)) n++;
     assert(n >= 10, k + ' 이 닿는 시대 × 장소 ' + n);
