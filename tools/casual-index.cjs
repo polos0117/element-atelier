@@ -4,7 +4,7 @@
    게임코스튬 때 쓴 게임, 케릭터, 의상갈래 정도만 알 수 있으면 좋겠는데」 → 「응 그렇게 진행해줘. 우리쪽에서 고르는건 한글로 표시되게 해줘. gpt 쪽은 영어로 설계하니까 그건 어쩔 수 없이 놔두고」.
    세 공방(삼국지 · 원소 · pkm)이 같은 꼴을 쓰고 허브 casual.html 이 그 꼴만 읽는다:
      { version: 1, atelier: "element", built, source: [그림 저장소], rows: [{ card, name, world, worldKo, n, date, style, path, required, requiredKo,
-       family, familyKo, item, itemKo, shade, shadeKo, cosplay: null|{ game, gameKo, character, characterKo, cut, cutKo, by, round }, free: null|{ kind, kindKo, outfit } }] }
+       family, familyKo, item, itemKo, shade, shadeKo, cosplay: null|{ game, gameKo, character, characterKo, cut, cutKo, by, round, source }(source — game · anime, 2026-12-01 애니 · 만화 번갈아. 작품 · 캐릭터 한글은 data/anime-cosplay.json), free: null|{ kind, kindKo, outfit } }] }
      s(2026-11-25, 있을 때만 — 장면 풀이: 장소 · 하는 일 · 구도 + 더 보기 칸, 빈 칸은 뺀다)는 tools/casual-detail.cjs(네 공방 같은 파일)가 짓는다.
    - 기록: records/<카드>/<세계>-casualN.<화풍>-ui.json(옛 세계 없는 casualN.<화풍>-ui.json 도). 같은 카드 · 세계 · 번호 · 화풍의 곁가지(-ui 앞뒤에 꼬리가 붙은 것 — 다시 그림 · 막힘 · bold …)는
      한 컷으로 합친다(꼬리 없는 것이 먼저, 없으면 날짜 늦은 것). history · revisions 같은 아래 폴더는 안 본다.
@@ -59,7 +59,7 @@ function clsOf(fam, k) {
 const itemKo = (fam, k) => (fam && k) ? ((CT.item(tree, fam, k) || {}).ko || null) : null;
 const SHADES = new Map(); for (const g of (T.CASUAL.colors || [])) for (const s of (g.shades || [])) SHADES.set(s.key, s.ko);
 const situKo = k => { const s = (T.CASUAL.situations || []).find(x => x.key === k); return s ? String(s.ko).split(' — ')[0] : k; };
-const gameOf = k => (COSPLAY.games || []).find(g => g.key === k) || null;
+const gameOf = k => CP.cosGame(k);   /* 게임 + 애니 · 만화 작품(2026-12-01 — 열쇠가 안 겹친다) */
 const cutKo = k => ((COSPLAY.cuts || []).find(c => c.key === k) || {}).ko || null;
 /* 캐릭터 한글 — (1) 그 게임 목록 characters[].ko (2) 주인공 하나 게임이면 character_ko (3) null */
 function characterKo(game, name) {
@@ -120,7 +120,7 @@ const tokensOf = p => p ? String(p.r.required || '').split('·').map(t => trim(t
 /* 필수 갈래 — [열쇠, 한글] 또는 [null, null] */
 function requiredOf(cut, scene, rec, plan) {
   if (cut.n === 90 || scene.own || rec.own) return ['own', '캐릭터만의 컷'];
-  if (CP.isCosplay(scene)) return ['cosplay', '게임 코스프레'];
+  if (CP.isCosplay(scene)) return ['cosplay', CP.cosSourceOf(scene.cosplay) === 'anime' ? '애니 · 만화 코스프레' : '게임 코스프레'];
   if (scene.sfree || scene.ofree) return [null, null];
   const tok = tokensOf(plan), rt = CP.requiredType(scene);
   if (rt && (!tok || tok.includes(rt))) return EXPOSE.includes(rt) ? [rt, '노출 갈래(' + (famKo(rt) || rt) + ')'] : [rt, '나라 안'];
@@ -148,7 +148,7 @@ function rowOf(cardKey, cut, plan, source) {
   if (CP.isCosplay(sc) && (s || g)) {
     const sChar = trim(s && s.character), game = (s && s.game) || (g && g.game) || null, character = sChar || trim(g && g.character) || null, cut2 = (s && s.cut) || (g && g.cut) || null;
     row.cosplay = { game, gameKo: (gameOf(game) || {}).ko || null, character, characterKo: characterKo(game, character), cut: cut2, cutKo: cutKo(cut2),
-      by: sChar ? 'planner' : 'gpt', round: s && s.round != null ? s.round : null };
+      by: sChar ? 'planner' : 'gpt', round: s && s.round != null ? s.round : null, source: CP.cosSourceOf({ game, source: (s && s.source) || (g && g.source) }) };   /* 출처(2026-12-01) — 옛 기록은 game */
   }
   const det = DETAIL(sc, rec, cardKey); if (det) row.s = det;
   return row;

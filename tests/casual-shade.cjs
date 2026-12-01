@@ -79,7 +79,7 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(q
   assert(errs({ shade: 'nope' }).some(e => /묶음 .* 에 없다/.test(e)), '묶음에 없는 shade');
   const pink = P.shadesOf(c0.color).find(s => s.hue === 'pink'); if (pink) assert(errs({ shade: pink.key }).some(e => /머리색과 같은 갈래/.test(e)), '머리색 갈래');
   assert(C.check([c0, { ...c0, n: 9, place: 'x_other' }], card, rest).some(e => /옷 색 shade .* 2 번/.test(e)), 'shade 겹침');
-  const cc = cuts.find(C.isCosplay); assert(C.check([{ ...cc, shade: 'cobalt' }], card, cuts.filter(c => c !== cc)).some(e => /옷 색 · 데니어 · 상황/.test(e)), '코스프레의 shade');
+  const cc = cuts.find(C.isCosplay); assert(C.check([{ ...cc, shade: 'cobalt' }], card, cuts.filter(c => c !== cc)).some(e => /옷 색 · 데니어/.test(e)), '코스프레의 shade');
   /* 옛 기록 · 옛 계획(shade 없이 color 만) 통과 */
   assert.deepEqual(C.check(cuts.map(c => { const x = { ...c }; delete x.shade; return x; }), card, []), [], '옛 묶음(shade 없음) 통과'); }
 

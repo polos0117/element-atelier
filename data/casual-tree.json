@@ -13800,6 +13800,126 @@
      "ko": "니트 원피스",
      "en": "a daring adult cosplay of a game character, cut as a cozy off-shoulder knit mini dress",
      "cut": "knit"
+    },
+    {
+     "key": "gc_micro_bikini",
+     "ko": "마이크로 비키니",
+     "en": "a daring adult cosplay of a game or anime character, cut as a string micro bikini in the costume's colours, its signature accessory kept",
+     "cut": "micro_bikini"
+    },
+    {
+     "key": "gc_sheer_robe",
+     "ko": "비치는 로브 + 란제리",
+     "en": "a daring adult cosplay of a game or anime character, cut as a sheer short robe left open over matching lace lingerie",
+     "cut": "sheer_robe"
+    },
+    {
+     "key": "gc_cutout_dress",
+     "ko": "컷아웃 미니",
+     "en": "a daring adult cosplay of a game or anime character, cut as a bodycon mini dress with bold side and underbust cut-outs",
+     "cut": "cutout_dress"
+    },
+    {
+     "key": "gc_backless",
+     "ko": "등 파인 홀터 미니",
+     "en": "a daring adult cosplay of a game or anime character, cut as a backless halter mini dress, the back bare to the waist",
+     "cut": "backless"
+    },
+    {
+     "key": "gc_latex",
+     "ko": "라텍스 캣수트",
+     "en": "a daring adult cosplay of a game or anime character, cut as a glossy latex catsuit unzipped to the sternum",
+     "cut": "latex"
+    },
+    {
+     "key": "gc_bunny",
+     "ko": "바니 레오타드",
+     "en": "a daring adult cosplay of a game or anime character, cut as a strapless bunny-style leotard with sheer tights, wrist cuffs and a collar in the costume's colours",
+     "cut": "bunny"
+    },
+    {
+     "key": "gc_faithful",
+     "ko": "원작 그대로",
+     "en": "a cosplay of a game or anime character, cut as the costume as designed — a faithful replica, nothing shortened or opened",
+     "cut": "faithful"
+    },
+    {
+     "key": "gc_street",
+     "ko": "일상 버전",
+     "en": "a cosplay of a game or anime character, cut as an everyday street version in the costume's colours — a short jacket or top with trousers, shorts or a skirt; it may show the legs (shorts or a skirt above the knee) or a little midriff (a cropped top), only one of the two, the character's emblem or signature accessory kept",
+     "cut": "street"
+    },
+    {
+     "key": "gc_winter",
+     "ko": "겨울 버전",
+     "en": "a cosplay of a game or anime character, cut as a winter version — a short coat over a knit, scarf and gloves in the costume's colours, with a skirt above the knee and boots or with trousers, the signature accessory or emblem kept",
+     "cut": "winter"
+    },
+    {
+     "key": "gc_festival",
+     "ko": "축제 유카타 버전",
+     "en": "a cosplay of a game or anime character, cut as a summer-festival version — a yukata in the costume's colours and motifs, the obi tied at the waist, its hem may be cut short to show the legs, the signature accessory kept",
+     "cut": "festival"
+    },
+    {
+     "key": "gc_formal",
+     "ko": "예복 버전",
+     "en": "a cosplay of a game or anime character, cut as a formal version — a long-sleeved, high-necked gown in the costume's colours with its signature trim and emblem, a slit or a hem above the knee may show the legs",
+     "cut": "formal"
+    },
+    {
+     "key": "gc_sporty",
+     "ko": "트레이닝 버전",
+     "en": "a cosplay of a game or anime character, cut as a sporty version — a zip-up track jacket in the costume's colours with track trousers or running shorts, or a short sports top showing a little midriff with full-length trousers — only one of legs or midriff shown, the emblem kept",
+     "cut": "sporty"
+    },
+    {
+     "key": "gc_swim",
+     "ko": "수영복 버전",
+     "en": "a cosplay of a game or anime character, cut as a swimsuit version — an ordinary one-piece swimsuit, or a bikini worn with a sarong or board shorts, in the costume's colours with its signature motif (trim, cape-like wrap or emblem) kept; not micro, not high-cut",
+     "cut": "swim"
+    },
+    {
+     "key": "gc_street_adult",
+     "ko": "일상 버전 · 성인",
+     "en": "a daring adult cosplay of a game or anime character, cut as a daring street version in the costume's colours — a tiny cropped top or bralette under an open short jacket with micro shorts or a micro mini skirt, the character's emblem or signature accessory kept",
+     "cut": "street",
+     "adult": true
+    },
+    {
+     "key": "gc_winter_adult",
+     "ko": "겨울 버전 · 성인",
+     "en": "a daring adult cosplay of a game or anime character, cut as a daring winter version — an open short coat over a cropped knit or bralette, a micro mini skirt and thigh-high boots, scarf and gloves in the costume's colours, the signature accessory kept",
+     "cut": "winter",
+     "adult": true
+    },
+    {
+     "key": "gc_festival_adult",
+     "ko": "축제 유카타 버전 · 성인",
+     "en": "a daring adult cosplay of a game or anime character, cut as a daring festival version — a short off-shoulder yukata in the costume's colours and motifs, the hem high on the thigh, the obi tied at the waist, the signature accessory kept",
+     "cut": "festival",
+     "adult": true
+    },
+    {
+     "key": "gc_formal_adult",
+     "ko": "예복 버전 · 성인",
+     "en": "a daring adult cosplay of a game or anime character, cut as a daring formal version — a backless gown in the costume's colours with a plunging neckline and a thigh-high slit, its signature trim and emblem kept",
+     "cut": "formal",
+     "adult": true
+    },
+    {
+     "key": "gc_sporty_adult",
+     "ko": "트레이닝 버전 · 성인",
+     "en": "a daring adult cosplay of a game or anime character, cut as a daring sporty version — a sports bra and tiny running shorts in the costume's colours, an open track jacket slipping off the shoulders, the emblem kept",
+     "cut": "sporty",
+     "adult": true
+    },
+    {
+     "key": "gc_swim_adult",
+     "ko": "수영복 버전 · 성인",
+     "en": "a daring adult cosplay of a game or anime character, cut as a daring swimsuit version — a string bikini or a high-cut one-piece in the costume's colours with its signature motif (trim, cape-like wrap or emblem) kept",
+     "cut": "swim",
+     "adult": true
     }
    ]
   }
@@ -17970,6 +18090,6 @@
   "not_frames": [
    "face_close"
   ],
-  "note": "게임 코스프레(2026-11-15 사용자 — 세 공방 일상컷 필수 갈래, 게임공방의 주인공·마스코트 코스튬을 옮김). 묶음마다 한 장(필수 셋의 셋째 — 전엔 상황 노출). 시대는 지금 현실 · 무대·환상만(나라 안 · 쓰임의 현장은 세계 시대와 부딪친다 — 게임공방도 지금 · 무대·환상에만), 장소는 코스프레 행사 · 테마 행사장 · 오락실 · 거실 · 침실 · 화보 스튜디오 · 무대(댄스 · 별빛), 물가(수영장 · 해변)는 비키니 · 원피스 수영복 재단만(tools/casual-plan.cjs · lib/studio.js). not_frames — 얼굴 클로즈업은 코스튬이 안 보인다(게임공방 · pkm 과 같다). 게임 · 캐릭터 · 재단 글은 data/game-cosplay.json"
+  "note": "게임 코스프레(2026-11-15 사용자 — 세 공방 일상컷 필수 갈래, 게임공방의 주인공·마스코트 코스튬을 옮김). 묶음마다 한 장(필수 셋의 셋째 — 전엔 상황 노출). 시대는 지금 현실 · 무대·환상만(나라 안 · 쓰임의 현장은 세계 시대와 부딪친다 — 게임공방도 지금 · 무대·환상에만), 장소는 코스프레 행사 · 테마 행사장 · 오락실 · 거실 · 침실 · 화보 스튜디오 · 무대(댄스 · 별빛), 물가(수영장 · 해변)는 비키니 · 원피스 수영복 재단만(tools/casual-plan.cjs · lib/studio.js). not_frames — 얼굴 클로즈업은 코스튬이 안 보인다(게임공방 · pkm 과 같다). 게임 · 캐릭터 · 재단 글은 data/game-cosplay.json · 2026-12-01 — 한 장을 게임 / 애니 · 만화(data/anime-cosplay.json)가 번갈아 맡는다(사용자 「A안으로 해줘」), 재단 스물넷(노출 열일곱 + 덮는 일곱 modest_ok — 옷 gc_<재단>). 덮는 「수영복 버전」(swim)은 물가에서만, 물가엔 수영복 재단(비키니 · 원피스 · 마이크로 비키니 · 수영복 버전)만 · 덮는 재단 여섯(일상 · 겨울 · 축제 · 예복 · 트레이닝 · 수영복 버전)은 성인 캐릭터 판 옷 gc_<재단>_adult(목록 en_adult — 사용자 「성인케릭터는 덮는재단 의상쪽의 수위를 기존 성인케릭 재단정도로 높여서도 나오게 해줘」, allure 받음)를 따로 두고, 수위 낮춤 캐릭터는 gc_<재단>(en)만"
  }
 }

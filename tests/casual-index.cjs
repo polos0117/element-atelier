@@ -49,6 +49,9 @@ put('fe-steel', 'steampunk-casual2.game_keyart-ui.json', { ...R('steampunk', 2, 
 /* 주인공 하나 게임 — character_ko, 자유 설계 칸이 「…」 그대로 */
 put('fe-steel', 'steampunk-casual3.game_keyart-ui.json', { ...R('steampunk', 3, '2026-11-15', { sfree: true, ofree: true }, { free_design: 'Place: …\nOutfit: …' }, { card: 'fe-steel' }), style: 'game_keyart' });
 put('fe-steel', 'steampunk-casual4.game_keyart-ui.json', { ...R('steampunk', 4, '2026-11-15', { era: 'now', place: 'home_living', ofam: 'game_cosplay', item: 'gc_bikini', cosplay: { game: 'legend_of_zelda', character: 'Link', cut: 'bikini', round: 1 } }, {}, { card: 'fe-steel' }), style: 'game_keyart' });
+/* 애니 · 만화 코스프레(2026-12-01) — 작품 열쇠 · source: 'anime' · 그린 기록엔 source 없이(열쇠로 안다). 작품 · 캐릭터 한글은 data/anime-cosplay.json */
+put('fe-steel', 'mecha-casual3.jp_paint_anime-ui.json', R('mecha', 3, '2026-11-12', { era: 'now', place: 'home_living', ofam: 'game_cosplay', item: 'gc_street_adult', cosplay: { game: 'demon_slayer', character: 'Mitsuri Kanroji', cut: 'street', round: 1, source: 'anime' } },
+  { cosplay: { game: 'demon_slayer', character: 'Mitsuri Kanroji', cut: 'street' } }, { card: 'fe-steel' }));
 fs.mkdirSync(path.join(rec, 'fe', 'history'), { recursive: true }); fs.writeFileSync(path.join(rec, 'fe', 'history', 'fantasy-casual1.jp_paint_anime-ui.json'), '{}');   /* 아래 폴더는 안 본다 */
 
 const ix = I.build({ img });
@@ -73,10 +76,10 @@ for (const r of ix.rows) {
   sShape(r);
   assert.deepEqual(Object.keys(r).filter((k) => k !== 's' && k !== 'cls' && k !== 'clsKo'), KEYS, r.path);
   if ('s' in r) assert.equal(Object.keys(r).pop(), 's', 's 는 줄 끝');
-  if (r.cosplay) assert.deepEqual(Object.keys(r.cosplay), ['game', 'gameKo', 'character', 'characterKo', 'cut', 'cutKo', 'by', 'round']);
+  if (r.cosplay) assert.deepEqual(Object.keys(r.cosplay), ['game', 'gameKo', 'character', 'characterKo', 'cut', 'cutKo', 'by', 'round', 'source']);
   if (r.free) assert.deepEqual(Object.keys(r.free), ['kind', 'kindKo', 'outfit']);
 }
-assert.equal(ix.rows.length, 13, '컷 열셋(곁가지 · 막힘 · history 빼고)');
+assert.equal(ix.rows.length, 14, '컷 열넷(애니 코스프레 하나 더 — 곁가지 · 막힘 · history 빼고)');
 
 /* 2. 한글 — 우리 값은 표의 ko */
 const ko = s => typeof s === 'string' && /[가-힣]/.test(s);
@@ -106,7 +109,11 @@ assert.equal(at('fe', 'fantasy', 6).required, null); assert.equal(at('fe', 'fant
 
 /* 5. 코스프레 by · 캐릭터 한글 */
 const c3 = at('fe', 'fantasy', 3).cosplay;
-assert.deepEqual(c3, { game: 'war_of_genesis_3', gameKo: '창세기전 3 · 파트 2', character: 'scheherazade', characterKo: '셰라자드', cut: 'crop_set', cutKo: '크롭 투피스', by: 'planner', round: 1 });
+assert.deepEqual(c3, { game: 'war_of_genesis_3', gameKo: '창세기전 3 · 파트 2', character: 'scheherazade', characterKo: '셰라자드', cut: 'crop_set', cutKo: '크롭 투피스', by: 'planner', round: 1, source: 'game' });   /* 옛 기록(source 없음) = game */
+const a3 = at('fe-steel', 'mecha', 3);
+assert.deepEqual(a3.cosplay, { game: 'demon_slayer', gameKo: '귀멸의 칼날', character: 'Mitsuri Kanroji', characterKo: '칸로지 미츠리', cut: 'street', cutKo: '일상 버전', by: 'planner', round: 1, source: 'anime' }, '애니 · 만화 코스프레 — 작품 · 캐릭터 한글');
+assert.equal(a3.required, 'cosplay'); assert.equal(a3.requiredKo, '애니 · 만화 코스프레');
+assert.equal(I.characterKo('demon_slayer', 'mitsuri kanroji'), '칸로지 미츠리');
 const c2 = at('fe-steel', 'steampunk', 2).cosplay;
 assert.equal(c2.by, 'gpt', '장면 캐릭터 빈 칸 → GPT'); assert.equal(c2.character, 'Tifa Lockhart', 'GPT 가 고른 이름은 영어 그대로');
 assert.equal(c2.characterKo, I.characterKo('final_fantasy_7', 'Tifa Lockhart'), '목록 ko 가 있으면 그것, 없으면 null');

@@ -9,6 +9,16 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-01 · claude · 코스프레 — 애니 · 만화 번갈아 · 재단 스물넷 · 상징 소품
+- data/game-cosplay.json · data/anime-cosplay.json — game-atelier 원본을 그대로 받음(게임에 FGO · 재단 스물넷 · 덮는 재단 en_adult · text.modest · modest_text / 애니 · 만화 작품 서른다섯 · 캐릭터 이백셋, 수위 낮춤 스물일곱)
+- tools/casual-plan.cjs — 코스프레 한 장을 게임 / 애니 · 만화가 번갈아(cosSourceFor — 그 카드의 쓴 코스프레를 출처마다 세어 적은 쪽, 같으면 카드 해시 + 세계 차례) · scene.cosplay.source · 재단 cutsFor(수위 낮춤은 덮는 재단만) · pickCut(성인 덮는 재단 넷에 하나 · 원작 그대로 먼저) · 덮는 재단 성인 판 옷(cosItemOf) · 성인 코스프레 컷 상황 노출 · 수영복 버전은 물가만 · check(수위 낮춤 · 성인 판 · 출처) · 캐릭터 · 게임 찾기 색인(속도)
+- lib/prompt-element.js · lib/prompt-spec.js — 작품 목록(opts.cosplay.anime) · 수위 낮춤 text.modest + 노출 보통 · 성인은 en_adult · 성인 코스프레 상황 줄 · 상징 소품 줄 Signature(T.CASUAL.cosplay.signature, 세 꼴) · 작품이면 「anime or manga character」
+- data/casual-tree.json · data/casual-tree-v2.json — game_cosplay 옷 gc_<재단> 열셋 + 성인 판 gc_<재단>_adult 여섯 · 노출 재단 · 성인 판 allure(수영복 swimsuit · legwear · heels), 덮는 재단엔 allure 없음
+- lib/studio.js · lib/words.js — 생성기 코스프레 칸에 애니 · 만화 작품도 · *.html ?v=cos2
+- tools/casual-index.cjs — 작품 · 캐릭터 한글(애니 목록) · cosplay.source · 「애니 · 만화 코스프레」
+- tools/prompt-pack.cjs · IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · AGENTS.md — 번갈기 · 재단 · 수위 낮춤 · Signature 줄 안내
+- tests/casual-cosplay.cjs(새) · tests/casual-plan.cjs · tests/casual-index.cjs · tests/casual-events.cjs · tests/casual-shade.cjs · tests/screen.cjs — 새 규칙에 맞춤
+
 ## 2026-12-01 · claude · 사건 검사 — 사건 전 조립기 대조는 shortMax 앞 판으로
 - tests/casual-events.cjs — 「사건 없는 컷은 사건 전과 같다」 대조의 짧은 꼴 화풍: 기본 화풍 anime_25d_paint 는 shortMax(사건 전 조립기 1fc74d0 에 없다)를 써서 글이 달라 실패했다(c3eb9f7 때부터) → shortMax 가 있으면 앞 판 jp_paint_anime_r2 로 견준다. 통과
 

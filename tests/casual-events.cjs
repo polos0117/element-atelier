@@ -258,7 +258,7 @@ assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWor
         if (OLD) { if (bare.ostyle) { bare.ostyle = { ...bare.ostyle }; delete bare.ostyle.pattern; } if (NEW_COLORS.includes(bare.color)) { delete bare.color; delete bare.shade; } }   /* 무늬 · 새 색 묶음(2026-11-29)은 사건 전 조립기에 없다 — 빼고 견준다 */
         const now = build(W, key, w, bare, style, long);
         assert(!/^EVENT — |^ACTION: she is caught|her eyes are on whatever the event|Show it clearly|^Event \(required/m.test(now), key + ' ' + w + ' ' + c.n + '번 사건 없는 컷에 사건 줄');
-        if (OLD) { assert.equal(now, build(OLD, key, w, bare, style, long), key + ' ' + w + ' ' + c.n + '번 ' + style + ' 사건 없는 컷은 사건 전과 같다'); n++; }
+        if (OLD && !C.isCosplay(c)) { assert.equal(now, build(OLD, key, w, bare, style, long),   /* 코스프레 컷은 2026-12-01 에 바뀌었다(상징 소품 줄 · 작품 · 수위 낮춤 · 성인 상황) — tests/casual-cosplay.cjs 가 본다 */ key + ' ' + w + ' ' + c.n + '번 ' + style + ' 사건 없는 컷은 사건 전과 같다'); n++; }
       } } }
   console.log(OLD ? '  사건 없는 컷 ' + n + '개 — 사건 전 조립기(' + BASE + ')와 같다' : '  (git 이 없어 사건 전 조립기 대조는 건너뜀)'); }
 

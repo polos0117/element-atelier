@@ -19206,7 +19206,7 @@
   }
  ],
  "outfit_features": {
-  "note": "손 자세가 옷에 기대는 것 — pocket(주머니에 손) · strap(끈 잡기) · collar(옷깃 잡기). 계열 기본값(defaults)에 옷마다 더하기(add)·빼기(remove). 없는 옷에 그 손 자세는 걸러진다 · glasses(안경)는 옷이 아니라 장면의 「안경」 표시로만 sportswear(운동복 계열 — 요가 · 조깅 팔) · swimsuit(수영복 · 휴양지 — 헤엄 · 물에 뜨기 · 공기매트) · cleavage(2026-11-25) — 목선이 열린 옷(가슴 사이에 물건을 끼우거나 얹는 소품 동작의 outfit). 수영복 · 란제리는 계열 기본(목까지 덮는 옷은 remove), 휴양지 · 운동복 · 저녁 · 역할극은 목선이 열린 옷만 add. 평상복 · 전통 · 웨딩 · 작업복 같은 덮인 옷엔 없다. · allure(2026-11-27) — 핀업 · 화보 자세(허리 젖혀 돌아보기 · 문틀에 기대기 · 의자 거꾸로 앉기 · 무릎 꿇고 젖히기 · 입술에 손끝 …)를 받는 옷: 란제리 · 수영복 · 목욕 · 저녁 · 화보 · 드레이프 · 역할극 · undies — 속옷 위로 윗옷을 입거나 벗는 손(란제리 · 수영복) · heels — 하이힐(저녁 · 화보 · 웨딩 기본, 글에 heels 가 든 옷) · legwear — 스타킹 · 타이츠(글에 든 옷) · 2026-11-29 갈래 여섯(스트리트 · 테크웨어 pocket · 오피스 · 비즈니스 pocket · collar · 아웃도어 · 캠핑 pocket · 클럽 · 파티 allure · heels · 겨울 아우터 · 니트 · 고딕 · 다크 allure)과 얇은 갈래 옷 다섯씩 — 옷마다 더하기 · 빼기는 같은 규칙(끈 · 깃 · 목선 · 스타킹 · 하이힐) · 2026-12-01 옷 활동 특징 act_*(사건 전용 — 자세 · 손 · 다리는 안 쓴다, 사건 outfit 조건만): act_evening 이브닝 차림 · act_homewear 홈웨어 · act_bath 목욕 차림 · act_traditional 전통 의상 · act_office 오피스 · 작업복 · act_active 운동복 · act_bridal 웨딩 · act_winter_knit 겨울 니트 · 아우터 · act_editorial 에디토리얼 · act_ball 공놀이 옷(농구 · 비치발리 · 응원) · act_racket 라켓 운동복(테니스) · act_golf 골프웨어 · act_run 러닝 · 육상복 · act_glide 롤러 · 피겨 스케이트 옷 · act_board 스케이트보드 옷 · act_climb 클라이밍복 · act_box 복싱복 · act_yoga 요가복 · act_fence 펜싱복 · act_archery 양궁복 · act_dance 발레 · 댄스 연습복 · act_ski 스키복 · act_coverup 사롱 · 커버업 · act_rash 래시가드 · 웻슈트 · act_lifeguard 라이프가드 · act_apron 앞치마(제빵 · 꽃집 · 공방 · 다이너 · 메이드) · act_uniform 승무원 · 비서 · 교사 · 사서 · act_mech 정비 · 레이싱 · act_stage 무대 의상(아이돌 · 댄스 크루 · 카바레 · 바니 · 마조렛) · act_dealer 카지노 딜러 · 바텐더 · act_robe 한복 · 한푸 · 기모노 · 유카타 · act_sari 사리 · 레헹가 · 아오자이 · act_train 긴 자락 · 트레인 · act_veil 베일 · act_gloves 긴 장갑 · act_sequin 시퀸 · 비즈 · act_fringe 프린지 · act_feather 깃털 장식 · act_rain 우비 · 장화 · act_coat 롱코트 · 머플러 · act_padding 패딩 · act_overalls 멜빵 작업복 · act_camp 캠핑 · 등산복 · act_toolbelt 공구 벨트 · 안전 조끼 · act_wings 날개 · act_tail 꼬리 · act_ears 동물 귀 · act_hat 뾰족 모자 · act_cape 망토 · act_mummy 미라 붕대 · act_lasso 카우걸 밧줄 · act_explore 탐험 차림(나침반 · 고글) · act_chiton 키톤 · 월계관 · act_biker 바이커 · 록 · act_goth 고딕 · 로리타",
+  "note": "손 자세가 옷에 기대는 것 — pocket(주머니에 손) · strap(끈 잡기) · collar(옷깃 잡기). 계열 기본값(defaults)에 옷마다 더하기(add)·빼기(remove). 없는 옷에 그 손 자세는 걸러진다 · glasses(안경)는 옷이 아니라 장면의 「안경」 표시로만 sportswear(운동복 계열 — 요가 · 조깅 팔) · swimsuit(수영복 · 휴양지 — 헤엄 · 물에 뜨기 · 공기매트) · cleavage(2026-11-25) — 목선이 열린 옷(가슴 사이에 물건을 끼우거나 얹는 소품 동작의 outfit). 수영복 · 란제리는 계열 기본(목까지 덮는 옷은 remove), 휴양지 · 운동복 · 저녁 · 역할극은 목선이 열린 옷만 add. 평상복 · 전통 · 웨딩 · 작업복 같은 덮인 옷엔 없다. · allure(2026-11-27) — 핀업 · 화보 자세(허리 젖혀 돌아보기 · 문틀에 기대기 · 의자 거꾸로 앉기 · 무릎 꿇고 젖히기 · 입술에 손끝 …)를 받는 옷: 란제리 · 수영복 · 목욕 · 저녁 · 화보 · 드레이프 · 역할극 · undies — 속옷 위로 윗옷을 입거나 벗는 손(란제리 · 수영복) · heels — 하이힐(저녁 · 화보 · 웨딩 기본, 글에 heels 가 든 옷) · legwear — 스타킹 · 타이츠(글에 든 옷) · 2026-11-29 갈래 여섯(스트리트 · 테크웨어 pocket · 오피스 · 비즈니스 pocket · collar · 아웃도어 · 캠핑 pocket · 클럽 · 파티 allure · heels · 겨울 아우터 · 니트 · 고딕 · 다크 allure)과 얇은 갈래 옷 다섯씩 — 옷마다 더하기 · 빼기는 같은 규칙(끈 · 깃 · 목선 · 스타킹 · 하이힐) · 2026-12-01 옷 활동 특징 act_*(사건 전용 — 자세 · 손 · 다리는 안 쓴다, 사건 outfit 조건만): act_evening 이브닝 차림 · act_homewear 홈웨어 · act_bath 목욕 차림 · act_traditional 전통 의상 · act_office 오피스 · 작업복 · act_active 운동복 · act_bridal 웨딩 · act_winter_knit 겨울 니트 · 아우터 · act_editorial 에디토리얼 · act_ball 공놀이 옷(농구 · 비치발리 · 응원) · act_racket 라켓 운동복(테니스) · act_golf 골프웨어 · act_run 러닝 · 육상복 · act_glide 롤러 · 피겨 스케이트 옷 · act_board 스케이트보드 옷 · act_climb 클라이밍복 · act_box 복싱복 · act_yoga 요가복 · act_fence 펜싱복 · act_archery 양궁복 · act_dance 발레 · 댄스 연습복 · act_ski 스키복 · act_coverup 사롱 · 커버업 · act_rash 래시가드 · 웻슈트 · act_lifeguard 라이프가드 · act_apron 앞치마(제빵 · 꽃집 · 공방 · 다이너 · 메이드) · act_uniform 승무원 · 비서 · 교사 · 사서 · act_mech 정비 · 레이싱 · act_stage 무대 의상(아이돌 · 댄스 크루 · 카바레 · 바니 · 마조렛) · act_dealer 카지노 딜러 · 바텐더 · act_robe 한복 · 한푸 · 기모노 · 유카타 · act_sari 사리 · 레헹가 · 아오자이 · act_train 긴 자락 · 트레인 · act_veil 베일 · act_gloves 긴 장갑 · act_sequin 시퀸 · 비즈 · act_fringe 프린지 · act_feather 깃털 장식 · act_rain 우비 · 장화 · act_coat 롱코트 · 머플러 · act_padding 패딩 · act_overalls 멜빵 작업복 · act_camp 캠핑 · 등산복 · act_toolbelt 공구 벨트 · 안전 조끼 · act_wings 날개 · act_tail 꼬리 · act_ears 동물 귀 · act_hat 뾰족 모자 · act_cape 망토 · act_mummy 미라 붕대 · act_lasso 카우걸 밧줄 · act_explore 탐험 차림(나침반 · 고글) · act_chiton 키톤 · 월계관 · act_biker 바이커 · 록 · act_goth 고딕 · 로리타 · 2026-12-01 게임 · 애니 코스프레 재단 스물넷(gc_*) — 성인 노출 재단 열일곱엔 allure(핀업 · 화보 자세 · 도발 표정, 사용자 「성인케릭터는 더 풀어줘」), 수영복 재단(비키니 · 원피스 · 마이크로 비키니 · 수영복 버전)엔 swimsuit, 스타킹 · 하이힐 글이 든 재단엔 legwear · heels. 덮는 재단 일곱(원작 그대로 · 일상 · 겨울 · 축제 · 예복 · 트레이닝 · 수영복 버전 — 수위 낮춤 캐릭터도 입는다)엔 allure 없음 · 덮는 재단의 성인 판 gc_<재단>_adult(en_adult)엔 allure — 성인 캐릭터만 입는다",
   "defaults": {
    "everyday": [
     "pocket"
@@ -19864,16 +19864,21 @@
     "act_chiton"
    ],
    "gc_bodysuit": [
-    "legwear"
+    "legwear",
+    "allure"
    ],
    "gc_lingerie": [
-    "legwear"
+    "legwear",
+    "allure"
    ],
    "gc_leotard": [
-    "legwear"
+    "legwear",
+    "allure"
    ],
    "gc_slit_gown": [
-    "legwear"
+    "legwear",
+    "allure",
+    "heels"
    ],
    "sw_hoodie_cargo": [
     "strap"
@@ -20725,6 +20730,72 @@
    ],
    "gt_lace_dress": [
     "act_goth"
+   ],
+   "gc_mini_dress": [
+    "allure"
+   ],
+   "gc_crop_set": [
+    "allure"
+   ],
+   "gc_corset": [
+    "allure"
+   ],
+   "gc_bikini": [
+    "allure",
+    "swimsuit"
+   ],
+   "gc_one_piece": [
+    "allure",
+    "swimsuit"
+   ],
+   "gc_idol": [
+    "allure"
+   ],
+   "gc_knit": [
+    "allure"
+   ],
+   "gc_micro_bikini": [
+    "allure",
+    "swimsuit"
+   ],
+   "gc_sheer_robe": [
+    "allure"
+   ],
+   "gc_cutout_dress": [
+    "allure"
+   ],
+   "gc_backless": [
+    "allure"
+   ],
+   "gc_latex": [
+    "allure"
+   ],
+   "gc_bunny": [
+    "allure",
+    "legwear",
+    "heels"
+   ],
+   "gc_swim": [
+    "swimsuit"
+   ],
+   "gc_street_adult": [
+    "allure"
+   ],
+   "gc_winter_adult": [
+    "allure"
+   ],
+   "gc_festival_adult": [
+    "allure"
+   ],
+   "gc_formal_adult": [
+    "allure"
+   ],
+   "gc_sporty_adult": [
+    "allure"
+   ],
+   "gc_swim_adult": [
+    "allure",
+    "swimsuit"
    ]
   },
   "remove": {

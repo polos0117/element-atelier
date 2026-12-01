@@ -210,9 +210,9 @@ const lineOf = (txt, head) => (String(txt).split('\n').find(l => l.startsWith(he
     if (!(await p.locator('#panel .opt[data-pick="home_living"]').count()) && mob) await p.click('#panel [data-gtab=""]');
     await p.click('#panel .opt[data-pick="home_living"]');
     await p.click('[data-open="ofam"]'); await p.click('#panel .opt[data-pick="game_cosplay"]'); assert.equal(await openOf(p), 'item', '코스프레 계열 다음 옷(재단)');
-    assert.equal(await p.locator('#panel .opt[data-pick^="gc_"]').count(), 11, '재단 열하나');
+    assert.equal(await p.locator('#panel .opt[data-pick^="gc_"]').count(), JSON.parse(fs.readFileSync(path.join(ROOT, 'data/casual-tree.json'), 'utf8')).outfits.find(o => o.key === 'game_cosplay').items.length, '재단 — 트리 옷 수(2026-12-01 스물넷 + 덮는 재단 성인 판 여섯)');
     await p.click('#panel .opt[data-pick="gc_bikini"]'); assert.equal(await openOf(p), 'cosplay', '옷 다음 게임');
-    assert.equal(await p.locator('#panel .opt[data-pick]').count(), JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')).games.length + 1, '목록의 게임 + 안 고름');   /* 게임 수는 목록에서(2026-11-17 — 열아홉 → 스물넷, 박아 둔 20 이 깨졌다) */
+    assert.equal(await p.locator('#panel .opt[data-pick]').count(), JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')).games.length + JSON.parse(fs.readFileSync(path.join(ROOT, 'data/anime-cosplay.json'), 'utf8')).games.length + 1, '목록의 게임 + 애니 · 만화 작품(2026-12-01) + 안 고름');   /* 게임 수는 목록에서(2026-11-17 — 열아홉 → 스물넷, 박아 둔 20 이 깨졌다) */
     await p.click('#panel .opt[data-pick="legend_of_zelda"]'); assert.equal(await openOf(p), 'hair', '게임 다음은 머리 — 옷 색 · 데니어 · 상황 칸이 없다');
     assert.equal(await p.locator('.hchip[data-open="color"], .hchip[data-open="denier"], .hchip[data-open="situ"]').count(), 0, '코스프레엔 옷 색 · 데니어 · 상황 칩이 없다');
     await randAll(p, 'hair'); await toDone(p);   /* 장소 · 계열이 바뀌어 몸 쪽이 비었다 — 머리부터 랜덤(앞 칸 · 게임은 잠긴다) */
