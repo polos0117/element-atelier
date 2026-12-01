@@ -247,11 +247,13 @@ assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWor
   } }
 /* 사건이 없는 컷은 그대로 — 사건 칸을 뗀 장면과 같은 글, 사건 전 조립기(BASE)와 글자 하나 다르지 않다(git 이 있을 때) */
 { const BASE = '1fc74d0', NEW_COLORS = ['metallic', 'neon', 'dusty', 'deep'];
+  /* 2026-12-01 기본 화풍 셋째 판 anime_25d_paint 는 shortMax(사건 전 조립기에 없다)를 쓴다 — 짧은 꼴 대조는 그 앞 판(jp_paint_anime_r2)으로 */
+  const SHORT_OLD = +(((SJ.styles[SHORT] || {}).versions || [])[0] || {}).shortMax ? 'jp_paint_anime_r2' : SHORT;
   let OLD = null; try { OLD = load(LIBS.map(f => [f, /prompt-(spec|element)\.js$/.test(f) ? cp.execFileSync('git', ['-C', R, 'show', BASE + ':' + f], { stdio: ['ignore', 'pipe', 'ignore'] }).toString() : read(f)])); } catch (e) { OLD = null; }
   let n = 0;
   for (const key of ['na', 'he', 'u']) { const card = C.cardOf(key);
     for (const w of card.worlds) { card.world = w;
-      for (const c of C.plan(card, SEVEN, [], { seed: 21 }).cuts) for (const [style, long] of [[SHORT, false], [LONG, true], [STRUCT, false]]) {
+      for (const c of C.plan(card, SEVEN, [], { seed: 21 }).cuts) for (const [style, long] of [[SHORT_OLD, false], [LONG, true], [STRUCT, false]]) {
         const bare = { ...c }; delete bare.event; delete bare.evkind;
         if (OLD) { if (bare.ostyle) { bare.ostyle = { ...bare.ostyle }; delete bare.ostyle.pattern; } if (NEW_COLORS.includes(bare.color)) { delete bare.color; delete bare.shade; } }   /* 무늬 · 새 색 묶음(2026-11-29)은 사건 전 조립기에 없다 — 빼고 견준다 */
         const now = build(W, key, w, bare, style, long);
