@@ -36,7 +36,7 @@ const T = ctx.window.AtelierSpec, CT = ctx.window.AtelierCasualTree, C2 = ctx.wi
 const D = JSON.parse(process.env.ELEMENT_DESIGN_FILE ? fs.readFileSync(process.env.ELEMENT_DESIGN_FILE, 'utf8') : read('data/element-design.json')), S = JSON.parse(read('data/style.json'));   /* ELEMENT_DESIGN_FILE — 검사용 설계표 사본(2026-11-30, tools/prompt-snapshot.cjs · tests/prompt-snapshot.cjs — 삼국지 SAM_DESIGN_FILE 과 같이) */
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
 /* 2026-11-30 여덟 장(사용자 「…최대 생성 이미지수를 한장씩 더 만드는걸로 할까?」 — 보통 장면 컷 하나 더, 필수 갈래 · 자유 설계 칸은 그대로). 전엔 일곱(2026-11-11 「…그럼 일상컷은 총 7장 되는거야」 — 일곱째는 갈래 자유 칸),
-   그 전 여섯(2026-11-09 「일상컷 생성수를 6장으로 늘려줘」) · 다섯. 이 수는 기본 화풍(새 판 jp_paint_anime_r2 — 아직 일상컷이 없다)의 새 계획 몫이다 — 옛 판의 일곱 장 묶음은 계획기가 안 본다 */
+   그 전 여섯(2026-11-09 「일상컷 생성수를 6장으로 늘려줘」) · 다섯. 이 수는 기본 화풍(2026-12-01 셋째 판 anime_25d_paint — 아직 일상컷이 없다)의 새 계획 몫이다 — 옛 판의 일곱 장 묶음은 계획기가 안 본다 */
 const T2 = C2.make(tree2, tree), STYLE = S['default'], CASUAL_N = 8;
 /* 상황 노출 · 옷 자유는 여섯 장 묶음부터(옛 다섯 장 묶음은 그 전), 갈래 자유는 일곱 장 묶음부터(옛 여섯 장 묶음은 그대로 통과 — 다음 계획 때 일곱째 칸만 짠다),
    인물 사건 필수는 여덟 장 묶음부터(CHAR_FROM — 2026-11-30 새 계획. 옛 일곱 장 이하 묶음은 없어도 통과) */

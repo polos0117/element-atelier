@@ -9,6 +9,15 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-01 · claude · 기본 화풍 셋째 판 anime_25d_paint(애니 2.5D · 유화 배경)
+- 사용자 원소 그림결 · 얼굴 · 칠 · 옷 · 빛 · 피부 · 배경 · 색을 칸마다 골라 섞은 시험 → 「기존에는 케릭터가 다 비슷비슷 밋밋했는데. 이게 좀 더 나은거 같아」 → 자연광 줄을 세계 빛으로 → 「응 이대로 바꾼걸로 기본 화풍값 변경해줘」
+- data/style.json — anime_25d_paint 새 화풍(text · casual 같은 글, check · vista, shortMax 200, edition.of jp_paint_anime_r2 — 전경은 옛 판 그대로라 판 줄로 잇는다)을 default 로. 2판 그림(여섯 카드)은 jp_paint_anime_r2 에 그대로
+- lib/prompt-element.js shortStyle — 화풍 판의 shortMax(없으면 120 그대로). 새 화풍 글이 120 낱말에서 잘려 빛 · 피부 · 배경이 빠졌다 — 시험 지시문과 글자 그대로(fe · ne 메카 · h 스팀펑크 대조)
+- tools/element-design.py — 2안 잠금(drawn_new)은 NEW_STYLES(기본 화풍 · jp_paint_anime_r2) 어느 쪽에 그림이 있어도
+- index.html · prompt.html — prompt-element.js ?v=paint25
+- IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · .claude/skills/design-expand/SKILL.md · tools/casual-plan.cjs · tools/vista-prompt.cjs(설명) · tests/prompt-element.cjs(기본 화풍 열쇠)
+- 검사: element-design.py 통과 · element-design check 오류 0. prompt-element.cjs 는 고치기 전부터 116행(c 색 · 체형 공통)에서 멈춘다
+
 ## 2026-11-30 · gpt · 붕소 메카 직업컷 구도 중복으로 인한 누락 수정
 - data/casual-own.json — 메카 파티시에를 camera_shot(서서 두 손으로 유리 접시 들기)으로 바꿔 스팀펑크 counter_work와의 구도 중복 검사로 90번이 생략되지 않게 함. 직업·장소·도구·의상은 그대로. 세 세계 직업컷 생성·기록 확인
 

@@ -7,7 +7,7 @@
      --style <화풍>                                         기본은 data/style.json 의 default
      node tools/vista-prompt.cjs --todo                     빈 전경 자리(설계된 나라 × 세계) — JSON. 전경은 옛 판 그대로(아래)
 
-   전경은 옛 판 그대로(2026-11-30 사용자 「전경은 옛 판 그대로 둬」) — 기본 화풍의 판 줄(default → edition.of → …, 지금 jp_paint_anime_r2 → jp_paint_anime) 어느 판에든
+   전경은 옛 판 그대로(2026-11-30 사용자 「전경은 옛 판 그대로 둬」) — 기본 화풍의 판 줄(default → edition.of → …, 지금 anime_25d_paint → jp_paint_anime_r2 → jp_paint_anime) 어느 판에든
    그 나라 그 세계 전경이 있으면 찬 자리다. 새 판(<나라>_<세계>_jp_paint_anime_r2_vista.webp)으로 다시 그리지 않는다 — --todo 가 그 자리를 내지 않고,
    찬 자리의 지시문은 기본 화풍으로 묻으면 멈춘다(세계 하나 — 종료 3, 여럿 — 그 세계를 건너뛴다. 다시 그리려면 사용자가 시킬 때만 --force).
    화면(lib/walk-orbit.js vistaOf)은 그대로 — 고른 화풍 → 기본 화풍 → 아무 화풍이라 새 판에 없으면 옛 판 전경을 보인다. 일상컷 · 세계컷 빈 자리(tools/image-claim.cjs)는 전경을 세지 않는다.

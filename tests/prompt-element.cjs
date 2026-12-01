@@ -501,7 +501,7 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
   /* ══ 짧은 판(2026-11-09 삼국지 공방에서 — 사용자 「element 쪽도 생성기 구조 sam 쪽에 맞추자. 간결버전에 일상컷도 간결」) ══
    기본 mmorpg_cg · worldShort — 세계 그림은 머리말(1024×1536 · CONCEPT) · 화풍 단락 · 얼굴 · 얼굴 비율 · 원소 · 세계와 차림 · 노출 · 구도 · 빛 · 끝 줄, 400~800낱말. 구조판은 그대로 */
 {
-  assert.equal(SN.default, 'jp_paint_anime_r2');   /* 2026-11-29 새 판 — 옛 판 jp_paint_anime 을 글자 하나 다르지 않게 옮긴 열쇠(edition.of) */
+  assert.equal(SN.default, 'anime_25d_paint'); assert.equal(SN.styles.anime_25d_paint.edition.of, 'jp_paint_anime_r2');   /* 2026-12-01 셋째 판 — 화풍 글이 바뀐 새 화풍(판 줄은 전경 때문에 잇는다) */   /* 2026-11-29 새 판 — 옛 판 jp_paint_anime 을 글자 하나 다르지 않게 옮긴 열쇠(edition.of) */
   { const o = JSON.parse(JSON.stringify(SN.styles.jp_paint_anime)), n = JSON.parse(JSON.stringify(SN.styles[SN.default])); assert.equal(n.edition.of, 'jp_paint_anime'); delete n.edition; n.name = o.name; assert.equal(JSON.stringify(n), JSON.stringify(o), '새 판은 옛 판 그대로(이름 · edition 빼고)');
     for (const k of ['fe', 'fe-steel', 'c-steel-charcoal']) for (const w of P.worldsOf(D, k)) for (const v of [1, 2]) assert.equal(P.build(D, SN, k, w, { style: SN.default, variant: v }), P.build(D, SN, k, w, { style: 'jp_paint_anime', variant: v }), k + ' ' + w + ' ' + v + '안 — 새 판 지시문 = 옛 판'); } assert(P.worldShortOn(SN, SN.default) && P.casualShortOn(SN, SN.default) && !P.worldShortOn(SN, 'mmorpg2d'), '짧은 판 켜짐 · 구조판은 끔');
   /* 기본은 칸 꼴(2026-11-11 3단계 — tests/prompt-sections.cjs). 짧은 판은 worldSections 를 끈 판에서 그대로 본다 */

@@ -11,7 +11,7 @@ description: 원소 공방 세계컷 설계를 넓힐 때 쓴다 — 새 외형 
 ## 0. 먼저
 
 - `git pull --rebase origin main`. `AGENTS.md` 1-2(외형 · 2안 · 가르마 · 의상 디테일) · 1-3(구조판) 을 읽는다.
-- **1안은 잠겨 있다**: 그림이 한 장이라도 있는 카드(어느 화풍 · 판이든 — `drawn_any`)의 1안 지시문은 글자 하나 안 바뀌어야 한다. 2안은 기본 화풍 새 판(`data/style.json` default, 지금 `jp_paint_anime_r2`)에 그림이 있는 카드(`drawn_new`)만 잠긴다. 그린 카드를 바꾸려면 사용자에게 먼저 묻는다.
+- **1안은 잠겨 있다**: 그림이 한 장이라도 있는 카드(어느 화풍 · 판이든 — `drawn_any`)의 1안 지시문은 글자 하나 안 바뀌어야 한다. 2안은 2안이 생긴 뒤 판(`data/style.json` default — 2026-12-01 부터 `anime_25d_paint` — 와 2판 `jp_paint_anime_r2`)에 그림이 있는 카드(`drawn_new`, NEW_STYLES)만 잠긴다. 그린 카드를 바꾸려면 사용자에게 먼저 묻는다.
 
 ## 1. 공통 낱말이면 화풍공방 core 부터
 

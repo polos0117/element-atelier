@@ -372,7 +372,8 @@ HAIR_WORLD = {
 }
 FAVOR = 1.8
 HAIR_BAL, HAIR_BAL_W, HAIR_NOISE = 1.0, 0.6, 1.2   # 전체 고르게 · 세계 안에서도 고르게 · 흔들기(삼국지와 같은 값)
-DEFAULT_STYLE = roster.read("style")["default"]   # 기본 화풍 — data/style.json default(2026-11-29 새 판 jp_paint_anime_r2. 옛 판 jp_paint_anime 그림은 그 열쇠에 남는다)
+DEFAULT_STYLE = roster.read("style")["default"]   # 2026-12-01 셋째 판 anime_25d_paint(애니 2.5D · 유화 배경). 기본 화풍 — data/style.json default(2026-11-29 새 판 jp_paint_anime_r2. 옛 판 jp_paint_anime 그림은 그 열쇠에 남는다)
+NEW_STYLES = [DEFAULT_STYLE] + [k for k in ("jp_paint_anime_r2",) if k != DEFAULT_STYLE]   # 2안이 생긴 뒤 판(2026-11-29 2판부터) — 2안 잠금(drawn_new)
 WORLDS = ("fantasy", "steampunk", "mecha")
 
 
@@ -384,9 +385,13 @@ def drawn_any(img, key):
 
 
 def drawn_new(img, key):
-    """기본 화풍(새 판)에 그 카드 그림이 한 장이라도(어느 세계든 · 세계 그림이든 일상컷이든) 있나"""
-    b = (((img.get(key) or {}).get("byStyle") or {}).get(DEFAULT_STYLE) or {})
-    return any((f or {}).get("f") or ((f or {}).get("casual") or {}).get("f") for f in (b.get("byForm") or {}).values()) or bool(b.get("f") or b.get("casual"))
+    """2안이 있은 뒤의 판(NEW_STYLES — 기본 화풍 · 2판)에 그 카드 그림이 한 장이라도(어느 세계든 · 세계 그림이든 일상컷이든) 있나.
+    2026-12-01 기본 화풍이 anime_25d_paint(3판)로 바뀌어도 2판에서 2안으로 그린 카드는 2안을 잠근다"""
+    for st in NEW_STYLES:
+        b = (((img.get(key) or {}).get("byStyle") or {}).get(st) or {})
+        if any((f or {}).get("f") or ((f or {}).get("casual") or {}).get("f") for f in (b.get("byForm") or {}).values()) or bool(b.get("f") or b.get("casual")):
+            return True
+    return False
 
 
 def hkey(s):
