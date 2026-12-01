@@ -30,7 +30,9 @@ const launch = () => chromium.launch({ executablePath: process.env.CHROMIUM_PATH
 function redrawn(real) {
   const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'style.json'), 'utf8')), def = S['default'], of = ((S.styles[def] || {}).edition || {}).of;
   const reg = JSON.parse(JSON.stringify(real));
-  if (of) for (const e of Object.values(reg.img || {})) { const bs = e.byStyle || {}; if (bs[of] && !bs[def]) bs[def] = JSON.parse(JSON.stringify(bs[of])); }
+  /* 판 줄 전체(2026-12-01 셋째 판 anime_25d_paint → jp_paint_anime_r2 → jp_paint_anime) — 기본 화풍이 빈 카드엔 줄에서 가장 가까운 판의 그림을 얹는다 */
+  const chain = []; for (let k = of; k && S.styles[k] && !chain.includes(k); k = ((S.styles[k] || {}).edition || {}).of) chain.push(k);
+  for (const e of Object.values(reg.img || {})) { const bs = e.byStyle || {}; const src = chain.find(k => bs[k]); if (src && !bs[def]) bs[def] = JSON.parse(JSON.stringify(bs[src])); }
   return reg;
 }
 /* 이 검사의 모든 open 이 data/img.json 을 이 등록부로 받는다(opt.fulfill 이 먼저) — useRegistry(redrawn(REAL)) */

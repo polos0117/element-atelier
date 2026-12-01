@@ -1,8 +1,11 @@
 /* 「들어가는 곳」 껍데기(index.html · lib/walk.js) — 어두운 한 화면 · 탭 줄 없음 · 깊은 주소의 뒤로 가기 한 층씩 · 낡은 열쇠 · 기억된 보기 · 세계는 하나의 상태 · 길 표시.
    Run: NODE_PATH=<playwright 가 든 node_modules> node tests/walk-shell.cjs */
 const assert = require('node:assert/strict');
-const { COVER, WIDE, serve, launch, open, noOverflow, shot } = require('./lib/harness.cjs');
-const D = require('../data/element-design.json'), IMGJ = require('../data/img.json');
+const { COVER, WIDE, serve, launch, open, noOverflow, shot, useRegistry } = require('./lib/harness.cjs');
+const D = require('../data/element-design.json'), IMGJ = JSON.parse(JSON.stringify(require('../data/img.json')));
+/* 그림 없는 나라가 하나는 있어야 하는 검사(빈 자리에서 목록으로) — 2026-12-01 모든 나라에 그림이 생겨 마지막 나라의 그림을 뺀 등록부로 본다 */
+{ const has = k => Object.values(((IMGJ.img[k] || {}).byStyle) || {}).some(b => Object.values(b.byForm || {}).some(f => f.f));
+  if (D.nations.every(n => has(n.key))) { delete IMGJ.img[D.nations[D.nations.length - 1].key]; useRegistry(IMGJ); } }
 const anyPic = k => Object.values(((IMGJ.img[k] || {}).byStyle) || {}).some(b => Object.values(b.byForm || {}).some(f => f.f));
 
 (async () => {
