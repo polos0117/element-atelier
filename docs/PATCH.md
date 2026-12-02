@@ -9,6 +9,11 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-02 · claude · core v13 — 갈색 눈(노랗게 그리지 않게)
+- 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」
+- lib/prompt-spec.js · lib/look-spec.js — style-atelier core v13 블록: dark_brown 「…, not amber or gold」, hazel 「green-brown, not yellow」(이 공방 표에 있는 열쇠만 덮는다 — 새 열쇠 chestnut_brown · black_brown · soft_brown · grey_brown 은 공방 표에 넣을 때 쓴다)
+- index.html · prompt.html — ?v=core13
+
 ## 2026-12-01 · gpt · 일상컷 묶음에 선택한 세계 설계 전달
 - tools/prompt-pack.cjs — 일상컷 조립에도 기록의 refFree와 refVariant를 전달해 GPT 설계·우리 2안의 체형을 유지. 수소 24컷의 계획기/묶음 지시문 일치 확인
 
