@@ -15,6 +15,7 @@
     python3 tools/element-design.py hairdetail --only2   # 2안이 있고 기본 화풍(새 판)에 그림이 없는 카드 전부의 2안에만 다시 채운다(1안은 그대로)
     python3 tools/element-design.py hairdetail <카드> … [--only2]   # 그린 카드라도 이름을 준 카드에(사용자가 시킬 때만) — --only2 면 2안에만(1안 지시문은 기록 그대로)
     python3 tools/element-design.py eyes [--dry]   # 눈 색 노란 계열 줄이기(2026-12-02) — 그림 없는 1안 · 새 판에 그림 없는 2안의 노란 계열 눈 색(EYE_YELLOW)을 다시 고른다(색이 정체인 나라 EYE_YELLOW_NATIONS 는 그대로)
+    python3 tools/element-design.py eyes --unlock-drawn [--dry]   # 그린 카드 1안의 눈 색 칸만 잠금을 풀어 같이 고른다(사용자 2026-12-02 「응 그 칸만 풀어서 바꿔줘」 — 1안 다른 칸은 그대로)
 
 규칙(docs/ELEMENT_CONCEPT.md):
 - 나라 열쇠는 elements 의 key(기호 소문자)와 같다. 가문·주민 열쇠는 소문자·숫자만(하이픈·밑줄 없음 — 카드 열쇠를 하이픈으로 잇는다).
@@ -784,7 +785,7 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
 # 나머지는 팔레트 안 노랗지 않은 색에서, 팔레트가 갈색을 허락하면 core v13 갈색 넷(chestnut_brown · black_brown · soft_brown · grey_brown · dark_brown)을 먼저.
 # 그린 카드는 손대지 않는다(1안 drawn_any · 2안 drawn_new). check 는 안마다 노란 계열 몫이 EYE_YELLOW_MAX 를 넘으면 경고, 그때 잠기지 않은 설계에 정체 아닌 노랑이 있으면 오류.
 EYE_YELLOW = ("amber", "gold", "honey", "rust_amber", "sodium_yellow", "pale_citrine", "chartreuse", "hazel", "phosphor_amber", "zircon_fire", "dysprosium_mirage")   # lib/prompt-spec.js WORLD_FREE.fill.eyeYellow 와 같다
-EYE_YELLOW_NATIONS = ("na", "au", "cd", "tb", "dy", "cf")
+EYE_YELLOW_NATIONS = ("na", "au", "cd", "tb", "dy", "cf", "cl", "f", "y", "zr")   # 나트륨등 · 금 · 카드뮴 옐로 · 터븀 형광 · 디스프로슘 아지랑이 · 캘리포늄 햇금 · 염소 · 플루오린 노란 연둣빛 기체 · 이트륨 LED 형광체 · 지르콘 보석 불꽃(원소 몫 눈 색)
 EYE_BROWNS = ("chestnut_brown", "soft_brown", "black_brown", "grey_brown", "dark_brown")
 EYE_YELLOW_MAX = 12.0   # %
 
@@ -849,16 +850,19 @@ def check_eye_yellow(doc, errs, warns):
             errs.append("눈 색 %d안 — 노란 계열이 %.1f%% 인데 그림 없는 설계가 정체 아닌 노란 눈: %s(python3 tools/element-design.py eyes)" % (v, pct, " ".join(bad)))
 
 
-def eyes_cmd(dry=False):
-    """그림 없는 1안(근본 · 가문주 — 주민 눈 색은 가문 핏줄) · 새 판에 그림 없는 2안의 정체 아닌 노란 계열 눈 색을 다시 고른다. 1안 ≠ 2안은 그대로"""
+def eyes_cmd(dry=False, unlock_drawn=False):
+    """그림 없는 1안(근본 · 가문주 — 주민 눈 색은 가문 핏줄) · 새 판에 그림 없는 2안의 정체 아닌 노란 계열 눈 색을 다시 고른다. 1안 ≠ 2안은 그대로.
+    unlock_drawn(--unlock-drawn, 사용자 2026-12-02 「응 그 칸만 풀어서 바꿔줘」) — 그린 카드 1안도 눈 색 칸만 다시 고른다(다른 칸은 그대로).
+    가문주 1안 눈 색은 그 가문 주민 1안이 물려받으므로 주민들의 2안 눈 색과도 다르게 고른다"""
     import json
     d = roster.design()
     img = roster.read("img").get("img", {})
     before = eye_share(d)
-    todo = [r for r in todo_cards(d) if not yellow_ok(r[0])]
+    todo_all = todo_cards(d)
+    todo = [r for r in todo_all if not yellow_ok(r[0])]
     want = {}
     for key, lk, chain, lived, tier in todo:
-        if tier != "citizen" and (lk.get("face") or {}).get("eye_color") in EYE_YELLOW and not drawn_any(img, key):
+        if tier != "citizen" and (lk.get("face") or {}).get("eye_color") in EYE_YELLOW and (unlock_drawn or not drawn_any(img, key)):
             want.setdefault(key, set()).add(1)
         if (((lk.get("alt") or {}).get("face")) or {}).get("eye_color") in EYE_YELLOW and not drawn_new(img, key):
             want.setdefault(key, set()).add(2)
@@ -873,6 +877,8 @@ def eyes_cmd(dry=False):
         ci = info["cards"][key]
         if 1 in want[key]:
             two = {(((lk.get("alt") or {}).get("face")) or {}).get("eye_color")}
+            if tier == "lord":   # 주민 1안이 이 눈 색을 물려받는다 — 주민 2안과 같으면 안 된다
+                two |= {(((r[1].get("alt") or {}).get("face")) or {}).get("eye_color") for r in todo_all if r[0].startswith(key + roster.SEP)}
             pal = [x for x in ci["eye_pal"] if x not in EYE_YELLOW and x not in two]
             br = [x for x in pal if x in EYE_BROWNS]
             pal = br or pal[:4] or [x for x in V["eye_color"] if x not in EYE_YELLOW and x not in two]
@@ -1373,7 +1379,7 @@ def main(argv):
     if len(argv) >= 2 and argv[1] == "hairdetail":
         return hairdetail_cmd([a for a in argv[2:] if not a.startswith("--")] or None, only2="--only2" in argv, dry="--dry" in argv)
     if len(argv) >= 2 and argv[1] == "eyes":
-        return eyes_cmd(dry="--dry" in argv)
+        return eyes_cmd(dry="--dry" in argv, unlock_drawn="--unlock-drawn" in argv)
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__); return 2
     doc = roster.design()

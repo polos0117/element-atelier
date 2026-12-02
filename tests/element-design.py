@@ -251,11 +251,18 @@ e, w = ed.check((lambda d: (many_amber(d, False), d)[1])(copy.deepcopy(doc)))
 assert any("눈 색 2안" in x for x in e) and any("눈 색 2안" in x for x in w), "2안 노란 계열이 넘치는데 안 걸린다"
 e, w = ed.check((lambda d: (many_amber(d, True), d)[1])(copy.deepcopy(doc)))
 assert not any("눈 색" in x for x in e), "정체 나라(금 · 나트륨 …)의 노란 눈은 걸리지 않는다: %s" % [x for x in e if "눈 색" in x]
+assert sh[1][2] <= ed.EYE_YELLOW_MAX, "1안 노란 계열 %.1f%%" % sh[1][2]
+def many_amber1(d):   # 근본 1안 스무 나라를 노랗게 — 1안이 12% 를 넘는다
+    for n in [n for n in d["nations"] if not ed.yellow_ok(n["key"])][:20]:
+        if (((n["look"].get("alt") or {}).get("face")) or {}).get("eye_color") != "amber":
+            n["look"]["face"]["eye_color"] = "amber"
 _da = ed.drawn_any
-ed.drawn_any = lambda img_, k: False   # 1안이 다 그림 없는 셈 — 1안은 21% 라 정체 아닌 노란 눈이 다 걸린다
+ed.drawn_any = lambda img_, k: False   # 1안이 다 그림 없는 셈
 try:
-    e1 = [x for x in ed.check(copy.deepcopy(doc))[0] if "눈 색 1안" in x]
+    e1 = [x for x in ed.check((lambda d: (many_amber1(d), d)[1])(copy.deepcopy(doc)))[0] if "눈 색 1안" in x]
 finally:
     ed.drawn_any = _da
-assert e1 and " pb " not in e1[0] and " au " not in e1[0] and " w " in e1[0], e1
+assert e1 and " au " not in e1[0], e1
+e1 = [x for x in ed.check((lambda d: (many_amber1(d), d)[1])(copy.deepcopy(doc)))[0] if "눈 색 1안" in x]
+assert not e1, "그린 카드 1안은 경고만 — %s" % e1
 print("PASS 눈 색: 노란 계열 1안 %.1f%% · 2안 %.1f%% · 정체 나라 %d · 넘치면 경고 · 그림 없는 설계는 오류" % (sh[1][2], sh[2][2], len(ed.EYE_YELLOW_NATIONS)))

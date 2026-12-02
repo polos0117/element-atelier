@@ -9,6 +9,14 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-02 · claude · 눈 색 — 그린 카드 1안 눈 색 칸만 풀어 다시 고름
+- 사용자 「응 그 칸만 풀어서 바꿔줘」 — 그린 카드 1안의 노란 계열 눈 색(제 눈 색 31 중 정체 아닌 21)만 다시, 1안 다른 칸은 그대로. 1안 노란 계열 116/549(21.1%) → 35/549(6.4%), 2안 5.8% 그대로
+- tools/element-design.py — eyes --unlock-drawn(그린 카드 1안의 눈 색 칸만 잠금을 푼다 · 가문주 1안 눈 색은 그 가문 주민 1안이 물려받아 주민 2안 눈 색과도 다르게) · EYE_YELLOW_NATIONS 에 cl(염소 연둣빛 기체) · f(플루오린 옅은 노란 기체) · y(이트륨 LED 형광체 눈) · zr(지르콘 보석 불꽃 눈) 더함 — 노랑이 그 원소 정체라 그대로
+- data/element-design.json — 1안 21: fe-rust rust_amber→grey_brown · h-star gold→blue_flame · h-oil gold→blue_flame · c-fire amber→chlorophyll_green · w amber→ember · i amber→dark_brown · b hazel→soft_brown · as honey→graphite_grey · k honey→violet · pu amber→cinnabar · v gold→anodized_violet · rn pale_citrine→ice_blue · te gold→soft_brown · sb amber→steel_blue · cm rust_amber→radium_blue · am gold→storm_grey · fm honey→cinnabar · no gold→obsidian · rf amber→soft_brown · rg gold→ice_blue · ts chartreuse→steel_blue(팔레트 안 · 갈색이 팔레트에 있으면 갈색 먼저). 1안 노랑 그대로(정체 10): na · au · au-coin · cl · f · y · zr · tb · dy · cf
+- 대조: 그린 카드 1안 world 1,848 열쇠(28 카드 — 가문주를 물려받는 주민 포함) · GPT 주문 54 바뀜, 일상컷 · 2안 바뀜 0. 바뀐 world 1안 1,944 · GPT 486 지시문을 글로 견줘 다 눈 색 글(영어 · 한글)만 다름을 확인
+- tests/element-design.py — 1안 몫 12% 이하 · 1안 넘침 경고 · 오류 검사를 새 몫에 맞춤
+- AGENTS.md — 눈 색 줄에 그린 카드 1안 눈 색 칸 풀기 · 정체 나라 넷
+
 ## 2026-12-02 · claude · 눈 색 — 노란 계열 줄이기
 - 사용자 「기분탓인지 모르겠는데 4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」. 노란 계열 자리(카드 × 사는 세계 549): 1안 116(21.1%) → 그대로(제 노란 1안 서른하나가 다 그린 카드 — 잠김), 2안 50(9.1%) → 32(5.8%)
 - tools/port-look-spec.cjs · lib/look-spec.js — core v13 갈색 넷(chestnut_brown · black_brown · soft_brown · grey_brown) 열쇠를 EXTRA 에 두고 다시 씀(글은 core 블록), core sync 다시 · --check 같음. 다시 쓰며 game 표의 차례 · 옛 글도 따라왔다(core 가 덮어 지시문은 그대로)
