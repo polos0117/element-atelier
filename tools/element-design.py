@@ -14,6 +14,7 @@
     python3 tools/element-design.py hairdetail   # 가르마 · 머리 길이(2026-11-29, core v10) — 그림이 하나도 없는 카드의 1안 · 2안에 채운다(한 번만 — look.hairdetail)
     python3 tools/element-design.py hairdetail --only2   # 2안이 있고 기본 화풍(새 판)에 그림이 없는 카드 전부의 2안에만 다시 채운다(1안은 그대로)
     python3 tools/element-design.py hairdetail <카드> … [--only2]   # 그린 카드라도 이름을 준 카드에(사용자가 시킬 때만) — --only2 면 2안에만(1안 지시문은 기록 그대로)
+    python3 tools/element-design.py eyes [--dry]   # 눈 색 노란 계열 줄이기(2026-12-02) — 그림 없는 1안 · 새 판에 그림 없는 2안의 노란 계열 눈 색(EYE_YELLOW)을 다시 고른다(색이 정체인 나라 EYE_YELLOW_NATIONS 는 그대로)
 
 규칙(docs/ELEMENT_CONCEPT.md):
 - 나라 열쇠는 elements 의 key(기호 소문자)와 같다. 가문·주민 열쇠는 소문자·숫자만(하이픈·밑줄 없음 — 카드 열쇠를 하이픈으로 잇는다).
@@ -346,6 +347,7 @@ def check(doc):
         if len(ns) > 1:
             errs.append("가문 %s 의 주민 %r 가 %s 나라에 다 있다 — 같은 물질도 나라마다 다른 주민" % (fk, ck, "·".join(ns)))
     errs += hair_vocab_errors()
+    check_eye_yellow(doc, errs, warns)
     return errs, warns
 
 
@@ -723,8 +725,7 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
     face["lips"] = pick("lips", V["lips"], all1("face", "lips") | set(NO_LAUGH_LIPS) | ({"downturned"} if expr in SMILE_EXPR else set()))
     face["mark"] = pick("mark", FD["mark"], all1("face", "mark") | set(ALT_MARK_NO))
     # 팔레트 안 색이 1안 것뿐이면 팔레트 색 낱말이 하나라도 겹치는 색(loose — 2026-11-29 에르븀 눈), 그것도 없을 때만 어휘 전체
-    face["eye_color"] = (pick("eye", info["eye_pal"], all1("face", "eye_color"), top=4) or pick("eye", info.get("eye_loose") or [], all1("face", "eye_color"), top=4)
-                         or pick("eye", V["eye_color"], all1("face", "eye_color")))
+    face["eye_color"] = alt_eye(key, info, V, all1("face", "eye_color"))
     face["eye_size"] = pick("size", [x for x in FD["eye_size"]], {f1c.get("eye_size")})
     face["eye_tilt"] = pick("tilt", [x for x in FD["eye_tilt"]], {f1c.get("eye_tilt")})
     sil = {"hair_color": pick("hc", info["hair_pal"], all1("silhouette", "hair_color"), top=4) or pick("hc", info.get("hair_loose") or [], all1("silhouette", "hair_color"), top=4)
@@ -774,6 +775,124 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
         elif old:
             face[ax] = ""
     return {"face": face, "silhouette": sil, "worlds": worlds}
+
+
+# ── 눈 색 — 노란 계열 줄이기(2026-12-02) ─────────────────────────────────────────────
+# 사용자 「기분탓인지 모르겠는데 4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」.
+# 그림 모델은 따뜻한 눈을 금 · 노랑으로 그린다 — 원소 1안은 549 자리 중 116(21%)이 노란 계열이었다(호박 · 금 · 꿀 · 녹슨 호박 · 나트륨 노랑 · 시트린 · 샤르트뢰즈 · 헤이즐 · 원소 몫 셋).
+# 눈 색은 팔레트 안(paletteColors) — 노란 계열은 색이 그 원소의 정체인 나라(EYE_YELLOW_NATIONS — 나트륨등 · 금 · 카드뮴 옐로 · 터븀 형광 · 디스프로슘 아지랑이 금 · 캘리포늄 햇금)만 둔다.
+# 나머지는 팔레트 안 노랗지 않은 색에서, 팔레트가 갈색을 허락하면 core v13 갈색 넷(chestnut_brown · black_brown · soft_brown · grey_brown · dark_brown)을 먼저.
+# 그린 카드는 손대지 않는다(1안 drawn_any · 2안 drawn_new). check 는 안마다 노란 계열 몫이 EYE_YELLOW_MAX 를 넘으면 경고, 그때 잠기지 않은 설계에 정체 아닌 노랑이 있으면 오류.
+EYE_YELLOW = ("amber", "gold", "honey", "rust_amber", "sodium_yellow", "pale_citrine", "chartreuse", "hazel", "phosphor_amber", "zircon_fire", "dysprosium_mirage")   # lib/prompt-spec.js WORLD_FREE.fill.eyeYellow 와 같다
+EYE_YELLOW_NATIONS = ("na", "au", "cd", "tb", "dy", "cf")
+EYE_BROWNS = ("chestnut_brown", "soft_brown", "black_brown", "grey_brown", "dark_brown")
+EYE_YELLOW_MAX = 12.0   # %
+
+
+def yellow_ok(key):
+    return key.split(roster.SEP)[0] in EYE_YELLOW_NATIONS
+
+
+def alt_eye(key, info, V, avoid):
+    """2안 눈 색 — 팔레트 안 색(앞 넷 중 해시), 없으면 loose, 그것도 없으면 어휘 전체(make_alt 와 eyes 가 같은 것을 쓴다 — 다시 돌려도 같다).
+    정체 아닌 나라는 노란 계열을 빼고, 남은 팔레트 색에 갈색이 있으면 갈색에서(2026-12-02)"""
+    no = set(avoid) | (set() if yellow_ok(key) else set(EYE_YELLOW))
+    for pool in (info["eye_pal"], info.get("eye_loose") or [], V["eye_color"]):
+        xs = [x for x in pool if x and x not in no]
+        if not xs:
+            continue
+        br = [x for x in xs if x in EYE_BROWNS]
+        xs = br or xs[:4]
+        return xs[hkey(key + "|alt|eye") % len(xs)]
+    return None
+
+
+def eye_rows(doc):
+    """(카드, 층, 사는 세계, {1: 제 1안 눈 색 · 2: 제 2안 눈 색}, {1: [(세계, 눈 색)] · 2: …}) — 자리는 조립기처럼(주민 1안 눈 색은 가문 핏줄)"""
+    out = []
+    try:
+        rows = todo_cards(doc)
+    except (KeyError, TypeError, AttributeError):   # 꼴이 망가진 표 — 다른 검사가 걸린다
+        return out
+    for key, lk, chain, lived, tier in rows:
+        if not isinstance(lk, dict) or not all(isinstance(x, dict) for x in chain):
+            continue
+        own = {1: (lk.get("face") or {}).get("eye_color") if tier != "citizen" else None,
+               2: (((lk.get("alt") or {}).get("face")) or {}).get("eye_color")}
+        seats = {1: [(w, eff_look(chain, w)["face"].get("eye_color")) for w in lived],
+                 2: [(w, alt_look(chain, w)["face"].get("eye_color")) for w in lived] if lk.get("alt") else []}
+        out.append((key, tier, lived, own, seats))
+    return out
+
+
+def eye_share(doc):
+    """안마다 (노란 계열 자리, 모든 자리, %)"""
+    out = {}
+    for v in (1, 2):
+        seats = [e for r in eye_rows(doc) for _, e in r[4][v]]
+        y = sum(1 for e in seats if e in EYE_YELLOW)
+        out[v] = (y, len(seats), 100.0 * y / len(seats) if seats else 0.0)
+    return out
+
+
+def check_eye_yellow(doc, errs, warns):
+    img = roster.read("img").get("img", {})
+    share = eye_share(doc)
+    for v in (1, 2):
+        y, n, pct = share[v]
+        if pct <= EYE_YELLOW_MAX:
+            continue
+        warns.append("눈 색 %d안 — 노란 계열 %d/%d 자리(%.1f%%)가 %.0f%% 를 넘는다(그린 카드는 그대로 — 새 설계는 노랗지 않게)" % (v, y, n, pct, EYE_YELLOW_MAX))
+        locked = drawn_any if v == 1 else drawn_new
+        bad = [r[0] for r in eye_rows(doc) if r[3][v] in EYE_YELLOW and not yellow_ok(r[0]) and not locked(img, r[0])]
+        if bad:
+            errs.append("눈 색 %d안 — 노란 계열이 %.1f%% 인데 그림 없는 설계가 정체 아닌 노란 눈: %s(python3 tools/element-design.py eyes)" % (v, pct, " ".join(bad)))
+
+
+def eyes_cmd(dry=False):
+    """그림 없는 1안(근본 · 가문주 — 주민 눈 색은 가문 핏줄) · 새 판에 그림 없는 2안의 정체 아닌 노란 계열 눈 색을 다시 고른다. 1안 ≠ 2안은 그대로"""
+    import json
+    d = roster.design()
+    img = roster.read("img").get("img", {})
+    before = eye_share(d)
+    todo = [r for r in todo_cards(d) if not yellow_ok(r[0])]
+    want = {}
+    for key, lk, chain, lived, tier in todo:
+        if tier != "citizen" and (lk.get("face") or {}).get("eye_color") in EYE_YELLOW and not drawn_any(img, key):
+            want.setdefault(key, set()).add(1)
+        if (((lk.get("alt") or {}).get("face")) or {}).get("eye_color") in EYE_YELLOW and not drawn_new(img, key):
+            want.setdefault(key, set()).add(2)
+    if not want:
+        print("눈 색 — 다시 고를 설계가 없다"); return 0
+    info = bridge(sorted(want))
+    V = info["vocab"]
+    rows = {r[0]: r for r in todo}
+    made = []
+    for key in sorted(want, key=lambda k: [r[0] for r in todo].index(k)):
+        _, lk, chain, lived, tier = rows[key]
+        ci = info["cards"][key]
+        if 1 in want[key]:
+            two = {(((lk.get("alt") or {}).get("face")) or {}).get("eye_color")}
+            pal = [x for x in ci["eye_pal"] if x not in EYE_YELLOW and x not in two]
+            br = [x for x in pal if x in EYE_BROWNS]
+            pal = br or pal[:4] or [x for x in V["eye_color"] if x not in EYE_YELLOW and x not in two]
+            new = pal[hkey(key + "|eye1") % len(pal)]
+            made.append("%s 1안 %s→%s" % (key, lk["face"]["eye_color"], new)); lk["face"]["eye_color"] = new
+        if 2 in want[key]:
+            one = {ci["worlds"][w]["look"]["face"].get("eye_color") for w in lived} | {lk.get("face", {}).get("eye_color")}
+            new = alt_eye(key, ci, V, {x for x in one if x})
+            made.append("%s 2안 %s→%s" % (key, lk["alt"]["face"]["eye_color"], new)); lk["alt"]["face"]["eye_color"] = new
+    errs, _ = check(d)
+    if errs:
+        print("규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs[:40])); return 1
+    after = eye_share(d)
+    if not dry:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    print("눈 색%s — %d 자리: %s" % (" (보기만)" if dry else "", len(made), " · ".join(made)))
+    for v in (1, 2):
+        print("  %d안 노란 계열 %d/%d(%.1f%%) → %d/%d(%.1f%%)" % ((v,) + before[v] + after[v]))
+    return 0
 
 
 def alt(keys=None, dry=False, redo=False):
@@ -1253,6 +1372,8 @@ def main(argv):
         return pick_cmd(argv[2:])
     if len(argv) >= 2 and argv[1] == "hairdetail":
         return hairdetail_cmd([a for a in argv[2:] if not a.startswith("--")] or None, only2="--only2" in argv, dry="--dry" in argv)
+    if len(argv) >= 2 and argv[1] == "eyes":
+        return eyes_cmd(dry="--dry" in argv)
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__); return 2
     doc = roster.design()

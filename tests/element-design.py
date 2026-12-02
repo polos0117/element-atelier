@@ -225,3 +225,37 @@ fe1 = json.dumps(fe(d)["look"]["worlds"], sort_keys=True)
 ed.detail_fill(d, {"fe": {2}})
 assert json.dumps(fe(d)["look"]["worlds"], sort_keys=True) == fe1 and not ed.check(d)[0], "2안만 다시 채워도 1안 그대로"
 print("PASS 의상 디테일: 부위 %d × 세계 3 (%d 줄) · 2안 %d 카드 · 그림 없는 1안 · 걸림 %d" % (len(od["parts"]), len(od["rows"]), len(rows), len(dcases)))
+
+# 눈 색 노란 계열(2026-12-02 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」) — 표가 화면 목록과 같고, 안마다 몫이 12% 를 넘으면 경고,
+# 그때 그림 없는 설계에 정체 아닌 노란 눈이 있으면 오류. 정체 나라(금 · 나트륨 …)는 걸리지 않는다
+import subprocess as _sp
+_js = _sp.run(["node", "-e", "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync('lib/prompt-spec.js','utf8'),c);"
+               "process.stdout.write(JSON.stringify(c.window.AtelierSpec.WORLD_FREE.fill.eyeYellow))"], capture_output=True, text=True, check=True,
+              cwd=os.path.dirname(HERE)).stdout
+assert json.loads(_js) == list(ed.EYE_YELLOW), "EYE_YELLOW 가 lib/prompt-spec.js WORLD_FREE.fill.eyeYellow 와 다르다"
+sh = ed.eye_share(doc)
+assert sh[2][2] <= ed.EYE_YELLOW_MAX, "2안 노란 계열 %.1f%%" % sh[2][2]
+free2 = [r for r in ed.todo_cards(doc) if not ed.drawn_new(img, r[0]) and r[1].get("alt")]
+assert not [r[0] for r in free2 if (r[1]["alt"].get("face") or {}).get("eye_color") in ed.EYE_YELLOW and not ed.yellow_ok(r[0])], "그림 없는 2안에 정체 아닌 노란 눈"
+
+
+def many_amber(d, ok):
+    for key, lk, chain, lived, tier in ed.todo_cards(d):
+        if not ed.drawn_new(img, key) and lk.get("alt") and ed.yellow_ok(key) == ok:
+            lk["alt"]["face"]["eye_color"] = "honey" if (lk.get("face") or {}).get("eye_color") == "amber" else "amber"
+        if not ok and len([1 for k2, l2, *_ in ed.todo_cards(d) if (((l2.get("alt") or {}).get("face")) or {}).get("eye_color") in ed.EYE_YELLOW]) > 40:
+            break
+
+
+e, w = ed.check((lambda d: (many_amber(d, False), d)[1])(copy.deepcopy(doc)))
+assert any("눈 색 2안" in x for x in e) and any("눈 색 2안" in x for x in w), "2안 노란 계열이 넘치는데 안 걸린다"
+e, w = ed.check((lambda d: (many_amber(d, True), d)[1])(copy.deepcopy(doc)))
+assert not any("눈 색" in x for x in e), "정체 나라(금 · 나트륨 …)의 노란 눈은 걸리지 않는다: %s" % [x for x in e if "눈 색" in x]
+_da = ed.drawn_any
+ed.drawn_any = lambda img_, k: False   # 1안이 다 그림 없는 셈 — 1안은 21% 라 정체 아닌 노란 눈이 다 걸린다
+try:
+    e1 = [x for x in ed.check(copy.deepcopy(doc))[0] if "눈 색 1안" in x]
+finally:
+    ed.drawn_any = _da
+assert e1 and " pb " not in e1[0] and " au " not in e1[0] and " w " in e1[0], e1
+print("PASS 눈 색: 노란 계열 1안 %.1f%% · 2안 %.1f%% · 정체 나라 %d · 넘치면 경고 · 그림 없는 설계는 오류" % (sh[1][2], sh[2][2], len(ed.EYE_YELLOW_NATIONS)))

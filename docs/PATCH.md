@@ -9,6 +9,18 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-02 · claude · 눈 색 — 노란 계열 줄이기
+- 사용자 「기분탓인지 모르겠는데 4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」. 노란 계열 자리(카드 × 사는 세계 549): 1안 116(21.1%) → 그대로(제 노란 1안 서른하나가 다 그린 카드 — 잠김), 2안 50(9.1%) → 32(5.8%)
+- tools/port-look-spec.cjs · lib/look-spec.js — core v13 갈색 넷(chestnut_brown · black_brown · soft_brown · grey_brown) 열쇠를 EXTRA 에 두고 다시 씀(글은 core 블록), core sync 다시 · --check 같음. 다시 쓰며 game 표의 차례 · 옛 글도 따라왔다(core 가 덮어 지시문은 그대로)
+- lib/prompt-spec.js — STRUCT.ko.eye_color 갈색 넷 한글 · WORLD_FREE.fill.eyeYellow(노란 계열 열하나 — tools/element-design.py EYE_YELLOW 와 같다)
+- lib/prompt-element.js — palWords 가 「not amber or gold」 같은 부정 구절을 색 낱말로 안 센다(갈색이 갈색 팔레트에 든다 — 녹 · 나무 · 기름 · 소금 · 구리 … 24 카드) · GPT 얼굴 칸 눈 색 목록은 팔레트에 노랑 · 금 · 호박 낱말이 있을 때만 노란 계열을 싣는다(우리 것은 늘 — 목록 노란 몫 16.9% → 8.0%), 갈색 넷은 늘
+- tools/element-design.py — eyes 명령(그림 없는 1안 · 새 판에 그림 없는 2안의 정체 아닌 노란 눈을 팔레트 안 노랗지 않은 색으로, 갈색이 팔레트에 있으면 갈색 먼저) · alt_eye(make_alt 와 같은 고르개) · 정체 나라 EYE_YELLOW_NATIONS(na · au · cd · tb · dy · cf) · check 에 노란 계열 몫 12% 넘으면 경고, 그때 그림 없는 설계에 정체 아닌 노란 눈이면 오류
+- data/element-design.json — eyes: 2안 여섯 pb amber→ice_blue · cr chartreuse→ember · os chartreuse→forest_green · th amber→ice_blue · fm zircon_fire→obsidian · rg chartreuse→forest_green. 노란 2안 그대로(정체): na-salt · au · au-coin · au-coin-bar · au-jewel · au-jewel-crown · cd · tb · dy · cf
+- tests/element-design.py — 눈 색 검사(표 = 화면 목록 · 2안 몫 · 넘치면 경고 · 오류 · 정체 나라 안 걸림)
+- 그린 카드 1안 지시문 그대로(스냅샷 39,528 열쇠 diff --drawn --variant 1 · --variant 2 바뀜 0). 그림 없는 2안 world 432 열쇠(6 카드), GPT 주문 3,294(눈 색 목록 · build 목록 차례) 바뀜
+- index.html · prompt.html — ?v=eyes1
+- AGENTS.md · .claude/skills/design-expand/SKILL.md — 눈 색 규칙 한 줄
+
 ## 2026-12-02 · claude · core v13 — 갈색 눈(노랗게 그리지 않게)
 - 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」
 - lib/prompt-spec.js · lib/look-spec.js — style-atelier core v13 블록: dark_brown 「…, not amber or gold」, hazel 「green-brown, not yellow」(이 공방 표에 있는 열쇠만 덮는다 — 새 열쇠 chestnut_brown · black_brown · soft_brown · grey_brown 은 공방 표에 넣을 때 쓴다)
