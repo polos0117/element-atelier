@@ -956,10 +956,10 @@
     "full_body",
     "environmental"
    ],
-   "legs_en": "legs stacked as she lies — her lower left leg straight along the ground, her upper right knee bent slightly forward over it, both feet together at the far end of her body",
+   "legs_en": "legs stacked as she lies — her lower left leg straight along the ground, her upper right leg resting on top of it, hips stacked one above the other, both feet together at the far end of her body",
    "legs_turn": {
-    "near": "her knees pointing toward the camera with her chest",
-    "far": "her knees pointing away from the camera with her hips"
+    "near": "the upper knee bent a little toward the camera, in front of her body",
+    "far": "both legs kept straight and long, one on top of the other — no bent knee"
    },
    "lookback_not_bodies": [
     "back"
@@ -3005,7 +3005,7 @@
    "feet": false,
    "en": "one knee drawn up, the other leg resting flat",
    "by_posture": {
-    "lie_side": "legs stacked as she lies — her lower left leg straight along the ground, her upper right knee bent slightly forward over it, both feet together at the far end of her body",
+    "lie_side": "legs stacked as she lies — her lower left leg straight along the ground, her upper right leg resting on top of it, hips stacked one above the other, both feet together at the far end of her body",
     "recline": "one knee drawn up with that foot flat beside her other leg, the other leg stretched out straight, both legs side by side from her hips"
    },
    "note_by_posture": "2026-12-03 사용자 「몸은 뒤를 보고 누웠는데 … 다리도 이상하네」 → 「아 정확히는 다리가 이상한거네」(삼국 유선 일상7 — 옆으로 누운 뒷태에 한쪽 무릎만 세우라 하니 다른 다리가 몸 뒤로 접혀 한 몸으로 안 읽혔다)"

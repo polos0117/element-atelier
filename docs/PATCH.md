@@ -9,6 +9,10 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+
+## 2026-12-03 · claude · 옆으로 누운 다리 — 등 보일 땐 곧게 겹치기
+- data/casual-tree-v2.json — 사용자 「무릎 방향이 반대야」: 옆으로 눕기 다리 글에서 「무릎을 앞으로」를 빼고 몸 방향에 맡김. 등을 보이는(far) 컷은 「두 다리를 곧게 겹치기 — 굽힌 무릎 없음」, 앞을 보이는(near) 컷만 「위 무릎을 카메라 쪽으로 살짝」. 「종아리 뒤 · 발바닥이 보인다」 꼴은 엎드리기로 그려져 뺐다(시험 그림 넷)
+
 ## 2026-12-03 · claude · 기질 4판 — 세계컷 쥐는 꼴 · 받침 말 · 눈 말 빼기
 - data/temper.json · tools/temper-table.py · lib/temper.js(네 공방 같은 사본) — 다시 그리기 시험(sam 유선 잔은 엉덩이 높이로 내려왔는데 거의 안 기울고, city 하노이 국수 그릇은 Prop 줄 「a warming ring glowing softly beneath it」 때문에 손바닥 위 수평, 유선 FACE 줄 「eyes fully open」 이 졸음과 싸움) 뒤 사용자 「그렇게 해줘」. 세계컷 그릇 · 작은 물건(과 haughty · aloof · mischievous 의 무기 · 도구 · 빈손 몇) 쥐는 법을 높이 + 물건이 놓인 꼴로(졸린 그릇 「dangling at her hip from the slack fingertips of one limp hand, rim tipped toward the ground, its contents about to slop over the edge」), 졸린 도구 · 그릇 · 작은 물건 행에 「her eyelids drooping half shut」, curious 그릇 행 겹말 꼬리 뗌. 표 strip_prop(받침 · 수평 말) · strip_face{drowsy · shy · aloof}(어긋나는 눈 말) · strip_face_lines, 엔진 stripProp · stripFace · worldFace · worldGrips
 - lib/prompt-element.js — 기질 세계컷이면 worldLines look 줄(얼굴)의 어긋나는 눈 말을 뺀다(빈손이라 받침 말은 없다). 빈손 쥐는 법은 낱말 수를 안 늘려 칸 꼴 1000 · 짧은 판 880 새로 넘는 컷 없음
