@@ -9,6 +9,9 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-03 · claude · 일상컷 색인 읽기 맞추기(포켓몬 판)
+- tools/casual-detail.cjs — 포켓몬 공방의 새 판(GPT 자유 칸 글 덩이 · Scene note · 곁 파일에서 장소 · 하는 일 · 구도를 더 읽는 `proseDesign`)을 그대로 옮겨 네 공방 같은 파일로. 이 공방은 하는 일 빈 자유 칸이 0이라 결과는 같다(예전 꼴로 나오면 새 길을 안 탄다)
+
 ## 2026-12-03 · claude · 그림 저장소 넷째 element-atelier-img-4 연결
 - 사용자 「응 둘 다 옮겨줘」 — 셋째 element-atelier-img-3 이 거의 차서 새 그림은 넷째 element-atelier-img-4(3 번)에, 셋째는 이제 닫힘(이미 있는 이름의 교체만). 기록 · 잠금은 그대로 첫 저장소. sam 의 넷째 연결(2026-11-30)과 같은 꼴
 - lib/img.js — BASES 끝에 element-atelier-img-4(3 번)
