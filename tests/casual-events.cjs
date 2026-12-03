@@ -62,8 +62,11 @@ const HOOKS = new Set([...CATS, ...D.elements.map(e => e.key), ...D.elements.map
   }
   for (const k of kinds) assert(EV.filter(r => r.kind === k).length >= 3, '종류 ' + k + ' 의 사건이 셋은 돼야 돌려 쓴다');
   for (const o of tree.required.outfits) assert(EV.filter(r => (r.ofams || []).includes(o)).length >= 8, '필수 노출 갈래 ' + o + ' 의 사건');
-  /* 나라 갈래 사건 — 갈래마다 둘 ~ 셋, 그 갈래 캐릭터에게만 */
-  for (const ty of CATS) { const n = EV.filter(r => (r.types || []).includes(ty)).length; assert(n >= 2 && n <= 3, '나라 갈래 ' + ty + ' 사건 ' + n); }
+  /* 나라 갈래 사건 — 갈래마다 여섯(2026-12-03 — 셋에서 늘림), 그 갈래 캐릭터에게만. 갈래 모두에게 맞는 일만 — 몇 원소에만 맞는 줄은 그 원소들 걸쇠로(아래 5절) */
+  for (const ty of CATS) { const n = EV.filter(r => (r.types || []).includes(ty)).length; assert(n === 6, '나라 갈래 ' + ty + ' 사건 ' + n); }
+  /* 자석 사건(2026-12-03 사용자 「자석 사건 고쳐」) — 자석에 붙는 건 철 · 코발트 · 니켈뿐(구리 · 아연 · 크롬 · 망가니즈 · 타이타늄 · 바나듐 · 스칸듐은 아니다) */
+  assert.deepEqual(row('el_tr_magnet').types, ['fe', 'co', 'ni'], '자석 사건은 철 · 코발트 · 니켈만');
+  assert.deepEqual(row('el_tr_sparks').types, ['fe', 'ti', 'zr'], '갈면 불똥은 철 · 타이타늄 · 지르코늄만');
   { const r = EV.find(x => x.types), cc = { place: 'street_park', era: 'now', ofam: 'everyday', frame: 'environmental', weather: '', time: '' };
     assert(!C2.eventOk(T2, cc, r) && !C2.eventOk(T2, cc, r, { types: ['__'] }), '갈래가 다르면 나라 갈래 사건 안 됨'); }
   assert(!/Pok[eé]mon/i.test(JSON.stringify([EV, TP])), '포켓몬 글이 남았다');
@@ -275,7 +278,7 @@ const charOut = {};
   const cards = P.cards(D).map(k => C.cardOf(k)), subs = cards.map(c => ({ key: c.key, sub: C.subjectOf(c) }));
   const hookType = x => CATS.includes(x) ? 'category' : x.startsWith('state:') ? 'state' : x === 'synthetic' ? 'synthetic' : x.startsWith('fam:') ? 'family' : x.startsWith('obj:') ? 'citizen' : 'element';
   const NEWEV = EV.filter(r => r.types && r.types.some(x => hookType(x) !== 'category'));
-  assert(NEWEV.length >= 390 && NEWEV.length <= 460, '인물 사건 390 ~ 460(2026-11-30 70 → 397 — 개인 사건 늘리기) — ' + NEWEV.length);
+  assert(NEWEV.length >= 390 && NEWEV.length <= 1200, '인물 사건 390 ~ 1200(2026-11-30 70 → 397 — 개인 사건 늘리기 · 2026-12-03 원소마다 여섯으로) — ' + NEWEV.length);
   const byHook = {}; for (const r of NEWEV) { const h = hookType(r.types[0]); byHook[h] = (byHook[h] || 0) + 1; }
   assert(byHook.element >= 25 && byHook.state >= 4 && byHook.synthetic >= 2 && byHook.family >= 10 && byHook.citizen >= 8, '걸쇠 갈래마다 ' + JSON.stringify(byHook));
   assert(new Set(NEWEV.map(r => r.kind)).size >= 12, '인물 사건 종류가 퍼진다');
@@ -308,7 +311,9 @@ const charOut = {};
     const few = cards.filter(c => own(c) < 3);
     assert.equal(few.length, 0, '그 원소 · 그 주민 물건 사건이 셋이 안 되는 카드 — ' + few.map(c => c.key).join(' · '));
     const elRows = EV.filter(r => (r.types || []).some(t => hookType(t) === 'element'));
-    assert(elRows.every(r => r.types.filter(t => hookType(t) === 'element').length === 1), '원소 열쇠 사건은 원소 하나에만');
+    /* 원소 열쇠 사건은 원소 하나에만 — 옛 나라 갈래 줄을 맞는 원소 몇에만 좁힌 줄(2026-12-03 — 자석 철 · 코발트 · 니켈 …)만 같은 갈래 원소 여럿 */
+    const narrowed = r => /^el_(alk|ae|tr|pt|ln|ac|md|nm|ng|hl)_/.test(r.key) && new Set(r.types.filter(t => hookType(t) === 'element').map(t => D.elements.find(e => e.key === t).category)).size === 1;
+    assert(elRows.every(r => r.types.filter(t => hookType(t) === 'element').length === 1 || narrowed(r)), '원소 열쇠 사건은 원소 하나에만(좁힌 갈래 줄만 같은 갈래 여럿) — ' + elRows.filter(r => r.types.filter(t => hookType(t) === 'element').length > 1 && !narrowed(r)).map(r => r.key));
     assert(new Set(elRows.map(r => r.en)).size === elRows.length && new Set(elRows.map(r => r.ko)).size === elRows.length, '원소 열쇠 사건 글이 겹친다');
     const ks = {}; for (const r of elRows) ks[r.kind] = (ks[r.kind] || 0) + 1;
     assert(Object.keys(ks).length >= 14 && Math.max(...Object.values(ks)) <= elRows.length * 0.25, '원소 열쇠 사건 종류가 퍼진다 ' + JSON.stringify(ks));
@@ -335,8 +340,20 @@ const charOut = {};
   }
   assert.equal(withChar, sets, '인물 사건이 있는 묶음 ' + withChar + '/' + sets + ' — 늘(2026-11-30)');
   assert(newHook >= sets / 3, '새 걸쇠(원소 · 상태 · 가문 · 주민) 사건 ' + newHook + '/' + sets);
-  assert(rotate >= multiHook * 0.6, '걸쇠를 돌려 가며 — ' + rotate + '/' + multiHook);
-  charOut.plan = sets + ' 묶음 · 인물 사건 ' + withChar + ' 묶음(묶음마다 딱 한 장) · 새 걸쇠 ' + newHook + ' · 걸쇠 돌림 ' + rotate + '/' + multiHook;
+  /* 걸쇠 돌림은 없앴다(2026-12-03 사용자 「자석 사건 고쳐」 — 같은 걸쇠 벌점 때문에 2 · 3세계가 나라 갈래 사건으로 밀렸다). 세계끼리는 사건만 다르면 되고(위), 그 사람 몫 사건이 먼저 */
+  charOut.plan = sets + ' 묶음 · 인물 사건 ' + withChar + ' 묶음(묶음마다 딱 한 장) · 새 걸쇠 ' + newHook + ' · 걸쇠 여럿 ' + rotate + '/' + multiHook;
+  /* 개인 사건 먼저(2026-12-03) — 원소 사건이 여섯인 전이 금속은 세 세계 모두 그 원소(또는 좁힌 갈래 줄) 사건, 세계끼리 다른 사건. 자석은 철 · 코발트 · 니켈에만 */
+  { const OWNC = ['ti', 'cu', 'v', 'cr', 'zn'];
+    let own = 0, n = 0;
+    for (const key of OWNC) { const card = C.cardOf(key), sub = C.subjectOf(card), others = [], got = [];
+      for (const w of card.worlds) { card.world = w;
+        const cuts = C.plan(card, EIGHT, [], { seed: 33, others: others.slice() }).cuts, ch = cuts.find(C.isCharEvent), r = row(ch.event), h = C.hookOf(r, sub);
+        assert(ch.event !== 'el_tr_magnet', key + ' ' + w + ' 자석 사건은 철 · 코발트 · 니켈만');
+        n++; if (hookType(h) === 'element') own++; got.push(C.evFamily(ch.event)); others.push(...cuts); }
+      assert.equal(new Set(got).size, got.length, key + ' 세계끼리 다른 인물 사건 — ' + got); }
+    assert(own >= n - 1, '원소 사건이 여섯인 카드는 2 · 3세계도 원소 사건 — ' + own + '/' + n);
+    assert.deepEqual(C.OWN_FIRST.map(x => x[1]), [2, 1, 0, 0], '인물 사건 차례 — 안 쓴 개인 사건 → 개인 사건 → 인물 사건 → 다시 쓰기');
+    charOut.plan += ' · 개인 사건 먼저 ' + own + '/' + n; }
   /* check 가 둘째 인물 사건을 잡는다 */
   { const card = C.cardOf('fe-magnet-compass'); let cuts = [], c1 = null, c2 = null;
     for (const w of card.worlds) for (const seed of [33, 21, 4, 7, 11]) { if (c1 && c2) break; card.world = w; cuts = C.plan(card, EIGHT, [], { seed }).cuts; c1 = cuts.find(x => x.event && row(x.event).types); c2 = cuts.find(x => x.event && !row(x.event).types); }
