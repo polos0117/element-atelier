@@ -725,6 +725,35 @@ for k, (gv, gi) in WORLD2.items():
     add(k, 'world.vessel', WORLD2_EN.get((k, 'world.vessel'), tool['en']), tool['ko'].split(' · ')[0] + ' · 그릇', tool['expr'], 1, grip=gv)
     add(k, 'world.item', WORLD2_EN.get((k, 'world.item'), tool['en']), tool['ko'].split(' · ')[0] + ' · 작은 물건', tool['expr'], 1, grip=gi)
 
+# 세계컷 고개(2026-12-03 사용자 「세계컷에서는 너무 고개 돌리는건 안될거 같은데. 샌프란시스코 판타지 보면 일상컷이 다 세계컷 고개돌린 이미지를 따라가」 —
+# 세계컷은 일상컷의 참고 그림이라 고개 숙임 · 갸웃 · 비낀 눈 · 어깨 너머 보기가 일상컷마다 옮는다. 세계컷 행은 고개를 세우고 얼굴은 보는 이 쪽 — 기질은 몸 · 손 · 쥐는 법 · 얼굴 표정으로)
+WORLD_HEAD = [
+ ('standing half-turned with her shoulders drawn in', 'standing with her shoulders drawn in and her knees together'),
+ (', chin dipped, her eyes sliding sideways away from the viewer', ', her face toward the viewer with a small bashful smile and a faint blush'),
+ ('her chin raised and her body turned a little aside', 'her chin raised slightly and one shoulder turned a little aside'),
+ (', looking down at the viewer from the corners of her eyes', ', one brow raised at the viewer'),
+ ('and her head tilted a little', 'and a soft smile'),
+ ('standing with her head cocked and her upper body leaning forward', 'standing with her upper body leaning forward, eyes wide with interest'),
+ (' and her head tilted lazily', ''),
+ (' and her head lolling to one side', ''),
+ ('her body turned three-quarters away', 'her body turned a little aside'),
+ (', looking back at the viewer over it', ', a cool, indifferent look at the viewer'),
+ (', peering closely at it', ', looking eagerly at the viewer'),
+ (', peering at it', ', looking eagerly at the viewer'),
+ (', not looking at it', ', her eyes on the viewer, not on it'),
+]
+WORLD_HEAD_GRIP = [
+ ('lifted close to her face to inspect', 'lifted up in front of her chest, turned to show it off'),
+ ('lifted to eye level and tipped toward her face so she can peer inside', 'lifted to chest height and tipped toward the viewer to show what is inside'),
+ ("held up at eye level a hand's width from her face, turned sideways", 'held up at shoulder height beside her face, turned sideways'),
+ ('held at chin height in front of her mouth, half hiding her face', 'held at chest height in both hands, close against her'),
+]
+for r in R:
+    if str(r['sit']).startswith('world'):
+        for a, b in WORLD_HEAD: r['en'] = r['en'].replace(a, b)
+        for a, b in WORLD_HEAD_GRIP:
+            if r.get('grip'): r['grip'] = r['grip'].replace(a, b)
+
 # 표정 고르게(2026-12-03 — 명랑 행이 다 laughing_open 이라 장부 표정이 계획 표정으로 돌아갔다. 장부 열쇠 안에서 흩는다)
 EXPR = {
  'cheerful.camera.1': 'laughing', 'cheerful.stranger.1': 'laughing', 'cheerful.ev.festive': 'playful', 'cheerful.any.1': 'soft_smile',
