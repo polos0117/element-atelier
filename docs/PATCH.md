@@ -9,6 +9,11 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-03 · claude · 기질 3판 — 끊긴 사건 글 · 반응 없는 사건 컷 표정 · 세계컷 손 높이
+- data/temper.json · lib/temper.js · tools/temper-table.py — 기질 3판(v2 다시 짓기에서 남은 것, 사용자 「응 고쳐주고」, 네 공방 같은 사본): 사건 글 기분 · 응시 말 빼기가 자리표(\u0001)를 남기고 그 자리에서만 문장을 다듬는다 — 꼬리 and · then · is · she is · while · 쉼표, 「and ,」 · 겹친 띄어쓰기, 기능어 끝이면 절째로 뺌. 다른 사람 · 둘레 것들(all · everyone)의 말은 안 뺌(주어 찾기), 응시를 빼면 반이 안 남으면 응시는 남김. 반응 없는 사건 컷 표정은 그 사건 줄 exprs 안에서(묶음이 안 쓴 것, 없으면 비움 — pkm 핑복 11번). 세계컷 그릇 · 작은 물건 줄과 도구 · 무기 손 몇 줄을 높이 · 자리 말로(「held at chest height …」), 든 것 글이 스스로 손 자리를 정하면(held.placed — held up · over her shoulder · at her belt …) 손 말을 안 붙임. 먹보 사건 행 둘(볼 가득 · 먹을 것 쪽으로 고개 — 몸 · 얼굴 닻), 무언가 하는 중인 가까운 사이 행 열둘은 needs work(컷 꼴 work · hold — 드는 것만인 컷엔 안 나옴). 표 428행
+- prompt.html — ?v=temper3(lib/temper.js)
+- tests/casual-events.cjs · tests/prompt-temper.cjs — 사건 행 모두 × 보통 · 눈 감은 반응 + ACTION 틀 빼기, 반응 없는 사건 컷 표정, 꼴 열쇠 work · hold
+
 ## 2026-12-03 · claude · 기질 2판 — 꼴에 맞는 반응 · 반응 몫 70% · 남은 기분 말 빼기 · 든 것 갈래
 - data/temper.json · lib/temper.js · tools/temper-table.py — 기질 2판(실제 묶음 시험에서 드러난 것, 사용자 「응 고쳐주고」, 네 공방 같은 사본): 행마다 needs · forbid 를 컷 꼴(`cutTags` — 앉음 · 누움 · 기댐 · 가까움 · 옆 · 뒤 · 두 손 · 브이 · 사건 바쁨 · 입 · 조용 · 사람 · 장난 친 쪽)과 견줘 자세 · 받침이 안 맞는 행은 안 고름, 얼굴만 행 · 사람 없는 사건 행 · 둘째 기질 행(2~3 → 7~8) · 기분 반전 행 더해 248 → 427행, 시선이 카메라인 컷은 camera, 날씨 사고 → mishap · 조용한 일 · 손일 사건엔 큰 웃음 없음 · 장난 친 쪽은 ev.prank, 세계컷 든 것을 무기 · 도구 · 그릇 · 작은 물건 · 빈손으로(`heldKind`), 한 묶음 안 같은 행 되풀이 없음 · 계획 표정 = 반응 표정
 - data/temper.json — 반응 몫 0.7(일상컷 70%, 상황별 덮어쓰기 없음 — 카메라 컷도 70%) 사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」. 몫 밖 컷은 reaction null · reactionWhy rate 로 원래 줄 그대로

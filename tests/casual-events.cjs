@@ -547,6 +547,35 @@ let tmEv = 0, tmPlain = 0, tmFree = 0;
   for (const r of EV) { const x = TM.stripEvent(r.en); assert(x.split(' ').length >= 6 && !/(,\s*,|—\s*$|,\s*$|\bwith\s*[,.]|\band\s*$|\ba\s*$)/.test(x), '기질 말 빼기 ' + r.key + ' — ' + x); }
   assert.equal(TM.stripEvent('she yelps — she is blinking hard behind one raised hand, with a squeak'), 'she yelps', '빼기 견본');
   assert.equal(TM.stripEvent('she spins round in surprise, cheeks pink, with a startled grin'), 'she spins round', '빼기 견본 2');
+  /* 기질 말 빼기 3판(2026-12-03 v2 다시 짓기 — 「응 고쳐주고」) — 사건 행(틀 풀이 포함) 모두를 보통 반응 · 눈 감은 반응 두 갈래로 빼고, ACTION 틀의 사건 표정 말도 빼 본다.
+     기능어(and · is · she · the …)로 끝나거나, 접속사 뒤 구두점 · 겹친 쉼표 · 겹친 줄표 · 겹친 낱말이 원문보다 늘거나, 원문의 4할 아래로 줄면 안 된다 */
+  {
+    const FW = /\b(?:and|then|or|but|while|as|is|are|was|were|has|have|had|she|the|a|an|with|to|of|into|toward|towards|at|from|by|for|so|that|its|their)\s*$/i;
+    const PUN = [/\b(?:and|then|or|but|while|as|with|she is|is)\s*[,;—.]/gi, /,\s*,/g, /\s,/g, / {2}/g, /—\s*—/g, /,\s*—|—\s*,/g, /^[\s,;—]/g, /[,;—]\s*$/g, /\b(\w+)\s+\1\b/gi];
+    const cnt = (re, s) => (s.match(re) || []).length;
+    const bad = (o, s) => (FW.test(s) && s.slice(-24) !== o.slice(-24) ? ['끝 ' + s.match(FW)[0].trim()] : []).concat(PUN.filter(re => cnt(re, s) > cnt(re, o)).map(re => re.source), s.length < 0.4 * o.length ? ['짧아짐'] : []);
+    const MODES = [['보통', { en: 'she leans in' }], ['눈 감음', { en: 'her eyes half closed with bliss' }]];
+    const ROWS3 = tree2.events.map(r => [r.key, r.en]).concat((tree2.event_templates || []).map(x => [x.key, String(x.en).replace(/\{her(?:_gift)?\}/g, 'her lantern')]));
+    let n3 = 0;
+    for (const [k, en] of ROWS3) for (const [m, rx] of MODES) { if (!en) continue; const s = TM.stripEvent(en, rx), d = bad(en, s); assert(!d.length, '기질 말 빼기 3판 ' + m + ' ' + k + ' [' + d.join(' · ') + '] — ' + s); n3++; }
+    const acts = [...fs.readFileSync(path.join(__dirname, '../lib/prompt-spec.js'), 'utf8').matchAll(/"(ACTION: [^"]*Her face shows what the event makes her feel\.[^"]*)"/g)].map(x => x[1]);
+    assert(acts.length >= 1, 'ACTION 틀(사건 표정 말)');
+    for (const a of acts) { const s = TM.stripAction(a), d = bad(a, s); assert(!s.includes('Her face shows') && !d.length, '사건 표정 말 빼기 [' + d.join(' · ') + '] — ' + s); n3++; }
+    const glow = 'the water has started to glow where she touched it — she is crouched at the edge, trailing her fingers through it and staring at the blue light spreading in rings';
+    assert.equal(TM.stripEvent(glow, MODES[1][1]), 'the water has started to glow where she touched it — she is crouched at the edge, trailing her fingers through it', '눈 감음 — 「… and staring at」 통째로(끝 and 없음)');
+    assert.equal(TM.stripEvent('someone has called out that her costume looks real — she has stopped mid-step and is glancing down at it, the corner of her mouth lifting', MODES[1][1]), 'someone has called out that her costume looks real — she has stopped mid-step', '눈 감음 — 「and is …」 통째로(끝 is 없음)');
+    assert.equal(TM.stripEvent('the lantern has just flickered on — she is staring at the lantern', { en: 'her eyelids droop shut' }), 'the lantern has just flickered on', '눈 감음 — 응시 절 빼기');
+    assert(/staring at/.test(TM.stripEvent('she is staring at the lantern', { en: 'her eyelids droop shut' })), '응시가 사건 글 거의 전부면 남긴다');
+    assert(/all looking up at her/.test(TM.stripEvent('the pigeons have gathered round her feet, all looking up at her', MODES[1][1])), '둘레 것들(all · everyone)의 응시는 그대로');
+    console.log('  기질 말 빼기 3판 — ' + n3 + '번(사건 ' + ROWS3.length + ' × 보통 · 눈 감음 + ACTION 틀 ' + acts.length + ') 끊김 0');
+  }
+  /* 반응 없는 사건 컷의 표정(3판 — pkm 핑복 11번) — 그 사건 줄 exprs 안에서 고르거나 비운다(앞 반응이 남긴 표정 그대로 두지 않는다) */
+  {
+    const ev3 = tree2.events.filter(r => (r.exprs || []).length >= 2).slice(0, 16), cuts3 = ev3.map((r, i) => ({ n: i + 1, event: r.key, expr: '__old' }));
+    TM.assignCuts({ cast: { base: 'cheerful', second: '' }, cuts: cuts3, seed: 'ev-expr-3', tree2, eventRowOf: k => ev3.find(r => r.key === k) || null });
+    const bare = cuts3.filter(x => !x.reaction);
+    assert(bare.length >= 2 && bare.every(x => x.expr === '' || ev3.find(r => r.key === x.event).exprs.includes(x.expr)), '반응 없는 사건 컷 표정은 사건 줄 exprs 안 — ' + JSON.stringify(bare.map(x => [x.event, x.expr])));
+  }
 }
 console.log('  기질 — 사건 컷 반응 ' + tmEv + ' · 보통 컷 반응 ' + tmPlain + ' · 자유 설계 칸 ' + tmFree);
 console.log('  인물 사건 ' + charOut.total + '(' + Object.entries(charOut.byHook).map(([k, v]) => k + ' ' + v).join(' · ') + ') · ' + charOut.own + ' · ' + charOut.plan);
