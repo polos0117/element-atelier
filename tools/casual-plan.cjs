@@ -765,9 +765,10 @@ const subjectOf = card => { const c = (card && card.c) || {}, e = c.element || {
 /* 그 사건을 부른 걸쇠 — 인물 사건이 그 사람 걸쇠 가운데 무엇으로 맞았나(같은 카드 다른 세계 묶음이 쓴 걸쇠는 뒤로 — 돌려 가며) */
 const hookOf = (r, sub) => ((r && r.types) || []).find(x => sub.types.includes(x)) || '';
 /* 그 사람 몫 걸쇠의 무게(2026-11-30 — 삼국지 evOwn 처럼, 사용자 개인 사건이 더 나오게): 원소 열쇠 · 주민 물건(obj:) 0.2 · 가문(fam:) 0.1 · 나라 갈래 · 상태 · 합성 0.
-   점수에서 뺀다(낮을수록 먼저) — 다른 세계 묶음이 쓴 걸쇠의 돌림 벌점(0.3)보다 작게 두어 돌림이 먼저다 */
+   점수에서 뺀다(낮을수록 먼저) — 다른 세계 묶음이 쓴 걸쇠의 돌림 벌점(0.3)보다 작게 두어 돌림이 먼저다.
+   2026-12-03 — 원소 사건이 여섯이 되자 주민 카드의 제 물건 사건(하나 ~ 둘)이 원소 사건에 묻혀 안 나와, 주민 물건을 0.25 로 조금 더 먼저(그 카드에 가장 좁은 걸쇠 — 한 세계가 쓰면 돌림 벌점으로 다음 세계는 원소 사건) */
 const ELEMENT_KEYS = new Set((D.elements || []).map(e => e.key));
-const evOwn = (r, sub) => { const h = r && r.types ? hookOf(r, sub) : ''; return !h ? 0 : ELEMENT_KEYS.has(h) || h.startsWith('obj:') ? 0.2 : h.startsWith('fam:') ? 0.1 : 0; };
+const evOwn = (r, sub) => { const h = r && r.types ? hookOf(r, sub) : ''; return !h ? 0 : h.startsWith('obj:') ? 0.25 : ELEMENT_KEYS.has(h) ? 0.2 : h.startsWith('fam:') ? 0.1 : 0; };
 /* 인물 사건 컷인가 — 사건 줄에 걸쇠(types)가 있다 */
 const isCharEvent = c => !!(c && c.event && (eventRow(c.event) || {}).types);
 /* 인물 사건을 찾는 차례(2026-12-03) — [같은 카드 다른 세계가 쓴 사건 빼기, 그 사람 몫 걸쇠만(2 — 기록에 아직 없는 것 · 1 — 다)]:

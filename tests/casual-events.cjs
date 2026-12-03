@@ -244,7 +244,7 @@ for (const { key, w, x } of Object.values(samples)) {
   const sact = C.CLOSE_EVENT_FRAMES.includes(x.frame) ? EVT.actionClose : EVT.action;
   assert(s.includes(r.en) && s.includes(sact.replace(/^ACTION: /, '').replace(/\.$/, '')) && s.includes(EVT.gaze.replace(/^GAZE: /, '').replace(/\.$/, '')), tag + '구조판 — 액션 · 시선 칸');
   assert(s.includes(x.expr ? KS.exprTailEvent : KS.exprNoneEvent + KS.exprTailEvent) && !s.includes(KS.exprTail), tag + '구조판 표정 — 분명하게');
-  if (r.world) assert(s.includes(KS.textEvent.replace('{world}', r.world)), tag + '구조판 배경 — 주변의 반응');
+  if (r.world && !C2.companionAt(T2, x.place) && !C2.animalsAt(T2, x.place)) assert(s.includes(KS.textEvent.replace('{world}', r.world)), tag + '구조판 배경 — 주변의 반응');   /* 동물 · 동료 장소는 그 배경 줄이 이긴다(prompt-element creatureKind — 2026-12-03 표본에 처음 나옴) */
   if (r.world) seenWorld++; if (x.frame === 'environmental') seenWide++;
 }
 assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWorld + ' · 환경 컷 ' + seenWide);
@@ -384,10 +384,10 @@ const must = {};
       sets++; others.push(...cuts); } }
   assert(pick.length >= 8 && sets >= 18, '표본 ' + pick.length + ' 카드 · ' + sets + ' 묶음');
   assert(Object.keys(hooks).length >= 3, '걸쇠가 여럿 — ' + JSON.stringify(hooks));
-  /* 그 사람 몫 걸쇠(2026-11-30 evOwn — 원소 열쇠 · 주민 물건 0.2 · 가문 0.1, 돌림 벌점 0.3 보다 작게): 개인 사건(나라 갈래 밖 걸쇠)이 이 표본 묶음의 반은 넘는다 */
+  /* 그 사람 몫 걸쇠(2026-11-30 evOwn — 원소 열쇠 0.2 · 주민 물건 0.25(2026-12-03) · 가문 0.1, 돌림 벌점 0.3 보다 작게): 개인 사건(나라 갈래 밖 걸쇠)이 이 표본 묶음의 반은 넘는다 */
   const personal = (sets - (hooks.category || 0)) / sets;
   assert(personal >= 0.5, '개인 사건(원소 · 상태 · 합성 · 가문 · 주민 물건 걸쇠)이 묶음의 반은 — ' + (personal * 100).toFixed(0) + '%');
-  assert(C.evOwn({ types: ['fe'] }, { types: ['transition', 'fe'] }) === 0.2 && C.evOwn({ types: ['obj:x'] }, { types: ['obj:x'] }) === 0.2 && C.evOwn({ types: ['fam:y'] }, { types: ['fam:y'] }) === 0.1 && C.evOwn({ types: ['transition'] }, { types: ['transition'] }) === 0 && C.evOwn({ types: ['fe'] }, { types: ['fe'] }) < 0.3, 'evOwn 무게');
+  assert(C.evOwn({ types: ['fe'] }, { types: ['transition', 'fe'] }) === 0.2 && C.evOwn({ types: ['obj:x'] }, { types: ['obj:x'] }) === 0.25 && C.evOwn({ types: ['fam:y'] }, { types: ['fam:y'] }) === 0.1 && C.evOwn({ types: ['transition'] }, { types: ['transition'] }) === 0 && C.evOwn({ types: ['fe'] }, { types: ['fe'] }) < 0.3, 'evOwn 무게');
   must.personal = (personal * 100).toFixed(0) + '%';
   must.sample = pick.length + ' 카드 · ' + sets + ' 묶음(' + Object.entries(hooks).map(([k, v]) => k + ' ' + v).join(' · ') + ' — 개인 사건 ' + must.personal + ')';
   /* 모든 카드에 걸쇠가 맞는 인물 사건이 있다(나라 갈래 사건이 모두에게) */
