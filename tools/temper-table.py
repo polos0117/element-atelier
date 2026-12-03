@@ -38,15 +38,18 @@ FAMILIES = {
  'stranger': {'ko': '남들 앞 — 사람이 있는 곳'},
  'familiar': {'ko': '익숙한 것 — 자기 소품 · 취미 · 집'},
  'ev.mishap': {'ko': '사건 — 실수 · 고장', 'kinds': ['mishap', 'craft_fail', 'breakdown']},
- 'ev.encounter': {'ko': '사건 — 만남 · 설렘 · 장난', 'kinds': ['encounter', 'romance', 'prank']},
+ 'ev.encounter': {'ko': '사건 — 만남 · 설렘', 'kinds': ['encounter', 'romance']},
+ 'ev.prank': {'ko': '사건 — 장난(그가 거는 쪽)', 'kinds': ['prank']},
  'ev.festive': {'ko': '사건 — 축제 · 축하 · 계절', 'kinds': ['festival', 'celebration', 'seasonal']},
  'ev.challenge': {'ko': '사건 — 승부 · 서두름 · 일', 'kinds': ['challenge', 'rush', 'work_moment']},
  'ev.wonder': {'ko': '사건 — 날씨 · 발견 · 고요', 'kinds': ['weather', 'discovery', 'stillness']},
  'world.weapon': {'ko': '세계컷 — 무기를 든 손'},
  'world.tool': {'ko': '세계컷 — 도구를 든 손'},
+ 'world.vessel': {'ko': '세계컷 — 잔 · 그릇 · 먹을 것을 든 손'},
+ 'world.item': {'ko': '세계컷 — 작은 물건(부채 · 두루마리 · 꽃 …)을 든 손'},
  'world.empty': {'ko': '세계컷 — 빈손 · 손에서 나는 힘'},
 }
-EV = ['ev.mishap', 'ev.encounter', 'ev.festive', 'ev.challenge', 'ev.wonder']
+EV = ['ev.mishap', 'ev.encounter', 'ev.festive', 'ev.challenge', 'ev.wonder']   # 처음 다섯 갈래(EVB 차례) — 장난(ev.prank)은 아래 PRANK
 
 # 행: (기질, 자리, 영어, 한글, 표정, 손 수[, 덧칸])
 R = []
@@ -480,6 +483,316 @@ for k, v in EVB.items():
     w = ANY2[k]
     R[at:at] = [dict(trait=k, sit='any', en=v[5][0], ko=v[5][1], expr=v[5][2], hands=0, id=k + '.any.1'),
                 dict(trait=k, sit='any', en=w[0], ko=w[1], expr=w[2], hands=0, id=k + '.any.2')]
+# ── 고쳐 쓰기 2(2026-12-03 실제 묶음 시험 — 사용자 「응 고쳐주고」) ─────────────────────────────────────────────
+#   반응이 컷의 자세 · 받침 · 손 · 사람과 부딪혔다(서 있는 컷에 「물건 위에 엎어짐」, 두 손으로 모서리를 짚은 컷에 「손에 볼 괴기」, 사람 없는 컷에 「옆 사람부터」).
+#   행마다 needs(컷에 있어야 할 꼴) · forbid(컷에 있으면 안 되는 꼴)를 단다 — 꼴 이름은 lib/temper.js cutTags(아래 표 tags):
+#     stand · sit · lie · float(자세 계열) · upright(서거나 앉음) · rest(앉거나 눕거나 기댈 곳) · surface(앞에 엎드릴 곳) · lean(등 · 옆을 기댈 곳)
+#     close(얼굴 가까이) · profile(옆모습) · back(돌아보기 · 뒤) · both(두 손이 다 찬 컷) · v(브이 손) · event · busy(사건이 몸을 움직이게 한다)
+#     mouth(입이 바쁘다) · quiet(조용히 집중하는 사건) · perp(장난을 거는 쪽) · person(곁에 사람) · crowd(둘레에 사람)
+NUMBERED = ('camera', 'stranger', 'familiar', 'any', 'face')
+def add(t, s, en, ko, ex, h, **kw):
+    n = sum(1 for r in R if r['trait'] == t and r['sit'] == s)
+    rid = t + '.' + s + ('.' + str(n + 1) if s in NUMBERED or n else '')
+    R.append(dict(trait=t, sit=s, en=en, ko=ko, expr=ex, hands=h, id=rid, **kw))
+
+# 얼굴 행(face — 고개 · 얼굴 · 어깨만, 손 0). 사건이 몸을 움직이는 컷 · 얼굴 가까운 컷 · 돌아보는 컷에서 몸 행이 안 될 때 마지막으로
+FACE = {
+ 'shy': [("her chin has dipped and her eyes slide shyly away, a blush spreading across her cheeks and her shoulders drawn up a little", '고개 숙이고 눈 피함 · 볼 붉음', 'flustered'),
+         ("she peeks out from under her lashes with her head ducked low and a small embarrassed smile, her shoulders drawn in", '고개 숙여 눈만 들어 봄', 'soft_smile')],
+ 'bold': [("her chin is up and her eyes are steady and direct, her shoulders squared, not a trace of hesitation", '턱 들고 똑바로', 'confident'),
+          ("she has tossed her head with a wide, cocky grin, her eyebrows raised in a challenge", '고개 휙 · 자신만만한 웃음', 'proud')],
+ 'calm': [("her face stays perfectly composed, her eyes level and unhurried and her shoulders loose and still", '얼굴 고요 · 어깨 그대로', 'calm'),
+          ("she lets out one slow breath through her nose, her brows smooth and her head held level", '숨 한 번 · 눈썹 평평', 'pensive')],
+ 'cheerful': [("her face lights up with a bright open smile, her eyes creased into happy crescents and her head tipped to one side", '환한 웃음 · 눈이 반달', 'soft_smile'),
+              ("she is grinning from ear to ear, her eyebrows high and her shoulders scrunched up with glee", '입이 귀에 걸림 · 어깨 으쓱', 'playful')],
+ 'haughty': [("her chin is lifted and she looks down her nose from under half-lowered lids, one eyebrow arched", '턱 들고 내려다봄 · 눈썹 아치', 'cold_smile'),
+             ("she turns her face slightly aside with her nose in the air, her lips pressed in a thin unimpressed line", '고개 비끼고 코 높이 · 입 꾹', 'unimpressed')],
+ 'gentle': [("her head is tilted with a soft, warm look, her eyes gentle and her shoulders relaxed and rounded", '고개 기울이고 따뜻한 눈', 'gentle'),
+            ("a tender little smile softens her whole face, her brows lifted kindly and her head inclined", '다정한 작은 웃음', 'soft_smile')],
+ 'mischievous': [("one eyebrow is cocked and a sly lopsided smirk tugs at her mouth, her eyes narrowed with a plan", '눈썹 치켜듦 · 비뚜름한 웃음', 'knowing_smirk'),
+                 ("she shoots a sidelong glance with a wicked little grin, her shoulders hitched up gleefully", '옆눈질 · 장난 웃음', 'mischievous')],
+ 'curious': [("her head is cocked sharply to one side, her eyes wide and bright and her brows raised with interest", '고개 갸웃 · 눈 반짝', 'curious'),
+             ("she squints at it with her brows knitted in fascination, her head pushed a little forward", '눈 가늘게 · 고개 내밂', 'candid')],
+ 'drowsy': [("her eyelids hang heavy and half closed, her head tipped lazily to one side and her shoulders loose", '눈꺼풀 무겁게 · 고개 기울어짐', 'heavy_lidded'),
+            ("she is stifling a big yawn, her eyes squeezed shut and watering, her head lolling", '하품 참기 · 눈 질끈', 'sleepy')],
+ 'fiery': [("her brows are slammed down in a fierce scowl, her jaw set and her nostrils flared", '눈썹 내리꽂고 턱 꽉', 'mildly_annoyed'),
+           ("her eyes blaze and her teeth are bared, her shoulders bunched tight with impatience", '눈 이글 · 이 드러냄', 'determined')],
+ 'aloof': [("her face is cool and blank, her eyes half-lidded and turned slightly away, not a flicker of interest", '무심한 얼굴 · 눈 비낌', 'bored'),
+           ("she gives it one flat sideways glance from the corner of her eye, her chin level and her mouth unmoved", '옆눈질 한 번 · 입 그대로', 'unimpressed')],
+ 'earnest': [("her brows are drawn together in total concentration, her eyes fixed and her lips pressed firmly together", '눈썹 모으고 집중', 'focused'),
+             ("she gives one small determined nod, her head lifted and her eyes steady and serious", '작게 끄덕 · 진지한 눈', 'serious')],
+}
+FACE2 = {
+ 'glutton': ("her cheeks are round and full as she chews, her eyes half closed with bliss", '오물오물 · 행복한 눈', 'relieved'),
+ 'elegant': ("she lowers her lashes with a refined little smile, her chin tipped at a graceful angle", '속눈썹 내리고 품위 있는 웃음', 'soft_smile'),
+ 'defiant': ("her chin juts out and she stares straight back, her brows drawn hard", '턱 내밀고 마주 노려봄', 'determined'),
+ 'sulky': ("her cheeks are puffed out and her lower lip pushed into a pout, her eyes sliding away", '볼 부풂 · 입 삐죽', 'unimpressed'),
+ 'nimble': ("her eyes dart quickly to the side, already tracking the next thing, her brows lifted and alert", '눈이 재빨리 다음으로', 'focused'),
+ 'wary': ("her eyes have narrowed and her chin has pulled back a little, her brows knitted in suspicion", '눈 가늘게 · 턱 당김', 'serious'),
+ 'bravado': ("she puts on a big confident grin while one eyebrow twitches nervously", '큰소리 웃음 · 눈썹 떨림', 'confident'),
+ 'frugal': ("her face is plain and content, with only a small modest smile", '수수한 만족 · 작은 웃음', 'calm'),
+ 'charming': ("her head is tilted right over with a pinched dimple of a smile, her eyes wide and coaxing", '고개 갸웃 · 보조개 웃음', 'playful'),
+ 'tenacious': ("her jaw is clenched and her eyes locked on, her brows set in stubborn lines", '이 악물고 눈 고정', 'determined'),
+ 'clumsy': ("she has frozen with her eyes wide and her mouth in a startled little 'o', her brows shot up", '눈 동그랗게 · 입 오', 'surprised'),
+ 'tidy': ("her brows have pinched in at the mess, her lips pursed in neat disapproval", '어질러진 데 눈살 · 입 오므림', 'mildly_annoyed'),
+ 'collector': ("her eyes have caught on something small and shiny, lit up with a covetous sparkle", '작고 반짝이는 데 눈 꽂힘', 'curious'),
+ 'timid': ("her eyes are wide and anxious and her shoulders have crept up toward her ears", '불안한 눈 · 어깨 솟음', 'flustered'),
+ 'caring': ("her brows are lifted with concern, her head tilted gently as if checking that all is well", '걱정스러운 눈썹 · 고개 기울임', 'gentle'),
+}
+for k, rows in FACE.items():
+    for en, ko, ex in rows: add(k, 'face', en, ko, ex, 0)
+for k, (en, ko, ex) in FACE2.items(): add(k, 'face', en, ko, ex, 0)
+
+# 카메라 몸 행(브이 없이 — 렌즈를 보는 컷, 손이 안 비는 컷) — 기질마다 둘
+CAM0 = {
+ 'shy': [("she peeks at the lens over her own raised shoulder, her chin dipped and her cheeks pink", '어깨 너머로 렌즈를 살짝', 'flustered'),
+         ("she hides the lower half of her face behind her raised shoulder, only her shy eyes meeting the lens", '어깨로 얼굴 반 가리고 눈만', 'soft_smile')],
+ 'bold': [("she meets the lens head-on with her chin up and her shoulders squared, wearing a wide confident grin", '렌즈 정면 · 턱 듦 · 활짝', 'confident'),
+          ("she tips her head back a little and looks down the lens with a cocky smile, her shoulders thrown back", '고개 살짝 젖히고 거만한 웃음', 'smug')],
+ 'calm': [("she faces the lens squarely with her shoulders level and her head perfectly straight, utterly composed", '렌즈를 반듯이 · 고요', 'calm'),
+          ("she regards the lens with a quiet, level look, her shoulders still and her head unhurried", '조용히 렌즈를 봄', 'serious')],
+ 'cheerful': [("she beams straight into the lens with her head tipped to one side and her shoulders scrunched up high", '렌즈에 활짝 · 어깨 으쓱', 'amused'),
+              ("she laughs straight at the lens with her eyes squeezed into crescents and her shoulders shaking", '렌즈 보며 깔깔', 'laughing')],
+ 'haughty': [("she lifts her chin and regards the lens down her nose, her face turned a little aside", '턱 들고 렌즈를 내려다봄', 'cold_smile'),
+             ("she glances at the lens from the corner of her eye with one eyebrow arched, as if it had to earn her attention", '눈꼬리로 렌즈 · 눈썹 아치', 'unimpressed')],
+ 'gentle': [("she tilts her head toward the lens with a soft warm smile, her shoulders rounded and relaxed", '렌즈 쪽으로 고개 · 다정한 웃음', 'gentle'),
+            ("she gives the lens a soft, fond look with her head inclined, as if greeting an old friend", '오랜 벗 보듯 렌즈를', 'soft_smile')],
+ 'mischievous': [("she tips her head into the frame with one eye squeezed shut in a wink and the tip of her tongue poking out", '윙크 · 혀 살짝', 'wink'),
+                 ("she flashes the lens a sly sideways smirk with one eyebrow cocked, as if sharing a secret", '비밀 나누듯 비뚜름한 웃음', 'knowing_smirk')],
+ 'curious': [("she peers into the lens with her head cocked and her eyes wide, as if trying to see inside it", '렌즈 속을 들여다보듯', 'curious'),
+             ("she has tilted her head almost sideways to study the lens, her brows raised and her eyes bright", '고개 옆으로 꺾고 렌즈 관찰', 'candid')],
+ 'drowsy': [("she blinks at the lens with heavy, half-closed eyes, her head drooping to one side", '반쯤 감긴 눈으로 렌즈', 'heavy_lidded'),
+            ("she gives the lens a slow, sleepy half-smile, her head resting against her own shoulder", '졸린 반웃음 · 고개 어깨에', 'sleepy')],
+ 'fiery': [("she glares into the lens with her chin thrust forward and her shoulders bunched, as if daring it", '턱 내밀고 렌즈를 노려봄', 'determined'),
+           ("she scowls at the lens with her brows slammed down, impatient for the shot to be over", '얼른 찍으라는 듯 찡그림', 'mildly_annoyed')],
+ 'aloof': [("she gives the lens a cool sideways look over her shoulder, her face turned three-quarters away", '어깨 너머 무심한 옆눈', 'unimpressed'),
+           ("she barely glances at the lens, her chin level and her face carefully bored", '렌즈를 겨우 한 번', 'bored')],
+ 'earnest': [("she looks straight into the lens with her chin level and a small polite smile, her shoulders square", '렌즈를 바로 · 예의 바른 웃음', 'serious'),
+             ("she holds very still for the lens with her shoulders squared and her eyes serious and steady", '꼼짝 않고 렌즈를', 'focused')],
+}
+for k, rows in CAM0.items():
+    for en, ko, ex in rows: add(k, 'camera', en, ko, ex, 0)
+
+# 기분 반전 — 몸만 된 행(손이 안 비어도 된다)
+GAP0 = {
+ 'shy': ("for once she is bursting with it: her chin up, her shoulders back and a huge proud grin on her face", '기분 반전 — 턱 들고 활짝 자랑', 'proud'),
+ 'bold': ("for once she shrinks a little, her shoulders drawn in and her chin ducked, suddenly bashful", '기분 반전 — 움츠리고 수줍음', 'flustered'),
+ 'calm': ("for once her composure cracks: her eyes fly wide and her shoulders jerk up", '기분 반전 — 눈 휘둥그레 · 어깨 튐', 'surprised'),
+ 'cheerful': ("for once she is quiet and thoughtful, her shoulders dropped and her eyes lowered", '기분 반전 — 조용히 생각에', 'pensive'),
+ 'haughty': ("for once her nose comes down: her whole face softens into an unguarded, delighted smile", '기분 반전 — 경계 풀린 환한 웃음', 'amused'),
+ 'gentle': ("for once she is cross: her brows knitted, her cheeks puffed and her chin set", '기분 반전 — 눈살 · 볼 부풂', 'mildly_annoyed'),
+ 'mischievous': ("for once she is the one caught out: her shoulders hunched, her eyes wide and guilty", '기분 반전 — 들킨 얼굴', 'flustered'),
+ 'curious': ("for once she could not care less, her eyes half-lidded and her head turned away", '기분 반전 — 관심 없음', 'bored'),
+ 'drowsy': ("for once she is wide awake: her eyes wide open, her chin up and her shoulders thrown back", '기분 반전 — 눈 번쩍 · 어깨 폄', 'surprised'),
+ 'fiery': ("for once she is soft and shy, her shoulders dropped and her cheeks pink", '기분 반전 — 수줍게 볼 붉음', 'soft_smile'),
+ 'aloof': ("for once she is openly delighted, her face lit up and her shoulders lifted", '기분 반전 — 대놓고 기쁨', 'laughing'),
+ 'earnest': ("for once she lets go completely: her head tipped back and her shoulders loose with a lazy grin", '기분 반전 — 고개 젖히고 늘어짐', 'relieved'),
+}
+for k, (en, ko, ex) in GAP0.items(): add(k, 'gap', en, ko, ex, 0, fits=['stranger', 'familiar', 'ev'])
+
+# 장난(ev.prank — 그가 장난을 거는 쪽) — 기질마다 몸만
+PRANK = {
+ 'shy': ("she has ducked her head with her shoulders drawn up, clearly in on it and trying hard not to give herself away", '고개 숙이고 시치미 · 들킬까 조마조마', 'flustered'),
+ 'bold': ("she owns it completely, her chin up and her shoulders back, as if daring anyone to object", '대놓고 · 턱 들고 어깨 폄', 'confident'),
+ 'calm': ("she keeps a perfectly straight face with her shoulders level, as if nothing at all is going on", '태연한 얼굴', 'calm'),
+ 'cheerful': ("she is barely holding in her giggles, her shoulders shaking and her eyes creased", '웃음 참느라 어깨 들썩', 'amused'),
+ 'haughty': ("she wears a superior little smirk with her chin raised, as if the joke were beneath her", '턱 들고 우쭐한 웃음', 'knowing_smirk'),
+ 'gentle': ("she has her head tilted with an apologetic little smile, her shoulders hunched sheepishly", '미안한 듯 고개 기울이고 웃음', 'soft_smile'),
+ 'mischievous': ("her shoulders are hunched up gleefully and her eyes glint, the very picture of guilty delight", '어깨 으쓱 · 눈 반짝', 'mischievous'),
+ 'curious': ("she has her head cocked to watch how it plays out, her eyes bright with interest", '어떻게 되나 고개 갸웃', 'curious'),
+ 'drowsy': ("she has joined in half-asleep, her eyelids drooping and her head lolling lazily to one side", '반쯤 졸며 끼어듦', 'heavy_lidded'),
+ 'fiery': ("she has thrown herself into it with her chin thrust out and her shoulders bunched, all in", '턱 내밀고 몸 던짐', 'determined'),
+ 'aloof': ("she plays it cool, her face blank and her eyes sliding away, as if she had nothing to do with it", '모른 척 · 눈 돌림', 'bored'),
+ 'earnest': ("she goes about it with a dead-serious face, her shoulders squared and her brows set", '진지한 얼굴로 장난', 'serious'),
+}
+for k, (en, ko, ex) in PRANK.items(): add(k, 'ev.prank', en, ko, ex, 0)
+
+# 둘째 기질이 이끄는 행 — 남들 앞 · 익숙한 것마다 손 하나 행 + 몸만 된 행, 사건 하나씩(사람 없이도 되는 것)
+SEC = {
+ 'glutton': {
+  'stranger': [("she nibbles the snack in {hand} while she watches the people around her, a crumb on her lip", '군것질하며 구경 · 입가 부스러기', 'amused', 1),
+               ("her nose has lifted toward the smell of food nearby, her head turning to follow it and her eyes bright", '음식 냄새 쪽으로 고개', 'curious', 0)],
+  'familiar': [("her shoulders are hunched happily over her snacks, her cheeks bulging as she chews", '간식 앞 어깨 으쓱 · 볼 빵빵', 'relieved', 0)],
+  'ev': [("her first glance has gone straight to the nearest food, her eyes lighting up even now", '이 와중에도 먹을 것부터', 'curious', 0)]},
+ 'elegant': {
+  'stranger': [("{hand} rests lightly at her collarbone with the little finger lifted, her back straight and her chin poised", '쇄골에 손 · 새끼손가락 · 꼿꼿', 'confident', 1),
+               ("she holds herself beautifully straight with her chin poised at a graceful angle, her shoulders smooth and low", '곧은 몸 · 우아한 턱', 'calm', 0)],
+  'familiar': [("she lifts a teacup by its handle in {hand}, little finger out, her head inclined", '찻잔 손잡이 · 새끼손가락', 'soft_smile', 1),
+               ("her neck is long and her shoulders lowered gracefully, every line of her posture poised", '긴 목 · 내린 어깨', 'gentle', 0)],
+  'ev': [("she keeps her poise through it, her chin at a graceful angle and her shoulders smooth and low", '흐트러짐 없는 자세', 'calm', 0)]},
+ 'defiant': {
+  'stranger': [("{hand} is planted on her hip with the elbow jutting out, her chin raised, staring back at anyone who looks", '허리에 손 · 턱 들고 마주 봄', 'determined', 1),
+               ("she squares her shoulders and juts out her chin, refusing to give the crowd an inch", '어깨 펴고 턱 내밂', 'mildly_annoyed', 0)],
+  'familiar': [("she grips her own thing tightly in {hand}, her chin jutted out as if someone might try to take it", '제 것 꽉 · 턱 내밂', 'determined', 1),
+               ("her chin juts out and her shoulders are squared over her own things, unwilling to be told how to do it", '어깨 펴고 고집', 'unimpressed', 0)]},
+ 'sulky': {
+  'stranger': [("she tugs her sleeve down hard over her knuckles with {hand}, her cheeks puffed and her eyes sliding away from the crowd", '소매 꾹 · 볼 부풂 · 눈 돌림', 'mildly_annoyed', 1),
+               ("she has turned one shoulder to the bustle with her lower lip pushed out, sulking", '어깨 돌리고 입 삐죽', 'unimpressed', 0)],
+  'familiar': [("she pokes at her own things with one finger of {hand}, her cheeks puffed out and her lower lip pushed out", '손가락으로 쿡 · 볼 부풂', 'mildly_annoyed', 1),
+               ("her chin is sunk low and her lower lip pushed out, sulking over her own things", '턱 묻고 삐죽', 'wistful', 0)],
+  'ev': [("her cheeks are puffed and her lower lip pushed out in a pout, even in the middle of it", '이 와중에도 입 삐죽', 'unimpressed', 0)]},
+ 'nimble': {
+  'stranger': [("she flicks a small coin up from {hand} and catches it again without looking, her shoulders light", '동전 튕겨 받기', 'playful', 1),
+               ("she is light on her feet, her weight on her toes and her shoulders loose, ready to slip through the crowd", '발끝에 무게 · 가뿐', 'focused', 0)],
+  'familiar': [("she spins a small tool across the knuckles of {hand} as she works, her shoulders light and loose", '손등 위로 도구 굴림', 'playful', 1),
+               ("her shoulders are light and her head quick, already turning to the next thing before the last is done", '벌써 다음으로 고개', 'focused', 0)]},
+ 'wary': {
+  'stranger': [("she clamps her bag strap tight to her side with {hand}, her eyes flicking across the people around her", '가방끈 꽉 · 눈으로 사람들 훑음', 'serious', 1),
+               ("she keeps herself pulled in tight with her chin drawn back, eyeing the crowd from the corner of her eye", '팔꿈치 붙이고 곁눈질', 'pensive', 0)],
+  'familiar': [("she keeps {hand} pressed flat over her own things, her eyes darting to the side as if someone might be watching", '제 것 손으로 덮고 눈치', 'serious', 1),
+               ("her shoulders are drawn in close around her own things and her chin pulled back, guarded", '어깨로 감싸고 경계', 'pensive', 0)]},
+ 'bravado': {
+  'stranger': [("she flexes {hand} into a fist up by her shoulder for the crowd, her jaw set while her other shoulder creeps up nervously", '주먹 불끈 · 한쪽 어깨는 움찔', 'confident', 1),
+               ("she puffs out her chest with her chin high, while her shoulders give a nervous little hitch", '가슴 펴고 턱 · 어깨 움찔', 'proud', 0)],
+  'familiar': [("she holds up her own thing in {hand} like a trophy, her chin high, while her smile wobbles a little", '트로피처럼 듦 · 웃음 흔들', 'proud', 1),
+               ("she puffs up her chest over her own things, chin high, trying to look far more confident than she feels", '가슴 펴고 허세', 'confident', 0)],
+  'ev': [("she puffs up her chest and lifts her chin as if it were all part of the plan, her smile a touch too wide", '다 계획이었다는 듯 가슴 폄', 'confident', 0)]},
+ 'frugal': {
+  'stranger': [("she holds a plain glass of water in {hand}, ignoring the stalls and offers all around her", '맹물 한 잔 · 둘레 유혹 외면', 'calm', 1),
+               ("she keeps herself small and plain, her shoulders neat, her eyes passing over the crowd without wanting anything", '수수하게 · 바라는 것 없음', 'pensive', 0)],
+  'familiar': [("she takes just one small piece with {hand} and leaves the rest neatly where it was", '하나만 집고 나머지 그대로', 'soft_smile', 1),
+               ("her shoulders are settled with quiet contentment, wanting nothing more than what is in front of her", '조용한 만족', 'relieved', 0)],
+  'ev': [("she takes it in her stride with a small contented nod, her shoulders settled", '작게 끄덕 · 담담', 'calm', 0)]},
+ 'charming': {
+  'stranger': [("she tilts her head right over with {hand} curled under her chin, giving the crowd a coaxing smile", '고개 갸웃 · 턱 밑 손 · 애교', 'playful', 1),
+               ("she tilts her head right over with a pinched dimple of a smile, her shoulders scrunched up cutely", '고개 갸웃 · 보조개 · 어깨 으쓱', 'wink', 0)],
+  'familiar': [("she pokes one fingertip of {hand} into her own cheek like a dimple, her head tilted over her own things", '손끝으로 볼 콕 · 고개 갸웃', 'amused', 1),
+               ("her head is tilted far to one side and her shoulders scrunched up cutely as she admires her own things", '고개 갸웃 · 어깨 으쓱', 'soft_smile', 0)],
+  'ev': [("she tilts her head right over with a sheepish dimpled smile, as if that could fix it", '멋쩍은 보조개 웃음', 'playful', 0)]},
+ 'tenacious': {
+  'stranger': [("she keeps a white-knuckled grip on her bag strap with {hand}, her jaw set, not giving the crowd an inch", '가방끈 하얗게 쥠 · 턱 꽉', 'determined', 1),
+               ("her jaw is set and her shoulders braced, holding her place in the crowd", '턱 꽉 · 어깨 버팀', 'serious', 0)],
+  'familiar': [("she grips her task white-knuckled in {hand}, her jaw clenched, refusing to put it down", '하얗게 움켜쥠 · 이 악묾', 'determined', 1),
+               ("her shoulders are set and her jaw clenched over her task, going at it one more time", '어깨 버티고 한 번 더', 'focused', 0)]},
+ 'clumsy': {
+  'stranger': [("something small is slipping out of {hand} as she turns, her eyes going wide", '돌다가 손에서 미끄러짐', 'surprised', 1),
+               ("she has just bumped her shoulder on the nearest thing and winces, off balance for a moment", '어깨 부딪쳐 휘청', 'flustered', 0)],
+  'familiar': [("her elbow has just knocked her own things askew and {hand} flies out to catch them", '팔꿈치로 툭 · 손 뻗어 잡음', 'flustered', 1),
+               ("she has just tipped her own things over with her shoulder and freezes, wincing", '어깨로 쏟고 얼음', 'surprised', 0)]},
+ 'tidy': {
+  'stranger': [("she smooths a crease out of her clothes with {hand}, her back straight, neat amid the bustle", '옷 주름 펴기 · 반듯', 'calm', 1),
+               ("she holds herself neat and straight, her shoulders squared and every fold of her clothes in place", '반듯 · 옷 주름 하나 없이', 'serious', 0)],
+  'familiar': [("she straightens one of her own things with {hand} until it sits exactly square", '하나를 반듯이 맞춤', 'focused', 1),
+               ("her head is tilted critically over her own things, checking that every one sits perfectly straight", '고개 기울여 줄 맞나 봄', 'serious', 0)],
+  'ev': [("her brows pinch at the mess of it, her shoulders drawn up primly", '어질러진 데 눈살', 'mildly_annoyed', 0)]},
+ 'collector': {
+  'stranger': [("she holds a small find up in {hand} to look at it, paying the people around her no mind", '주운 것을 들어 봄', 'curious', 1),
+               ("her eyes have caught on something small and shiny nearby, her head turning to follow it", '반짝이는 것 쪽으로 고개', 'candid', 0)],
+  'familiar': [("she gazes proudly over her treasures laid out in rows, her head tilted", '줄지은 보물 흐뭇하게', 'proud', 0)],
+  'ev': [("her eyes have already found the one small thing worth keeping in all of it", '이 와중에 챙길 것부터', 'curious', 0)]},
+ 'timid': {
+  'stranger': [("she clutches the hem of her top with {hand}, her shoulders crept up, keeping close to the nearest wall", '옷자락 꼭 · 어깨 솟음', 'flustered', 1),
+               ("her shoulders have crept up toward her ears and her chin is tucked, making herself small among the crowd", '어깨 솟고 턱 묻음', 'pensive', 0)],
+  'familiar': [("she holds her own things close with {hand}, her shoulders hunched as if expecting a fright", '제 것 끌어안고 움츠림', 'flustered', 1),
+               ("she hunches small over her own things with her shoulders crept up, peeking around nervously", '움츠려 두리번', 'candid', 0)],
+  'ev': [("her eyes are wide and her shoulders have crept up to her ears, bracing for whatever comes next", '눈 크게 · 어깨 솟음', 'flustered', 0)]},
+ 'caring': {
+  'stranger': [("she holds out a spare handkerchief in {hand}, ready to offer it to whoever needs it", '손수건 내밀 준비', 'gentle', 1),
+               ("her head is turned to check on the people around her, her brows lifted with concern", '둘레 사람 살피는 고개', 'gentle', 0)],
+  'familiar': [("she tends her own things with careful strokes of {hand}, as if looking after something alive", '살아 있는 것 돌보듯 쓰다듬음', 'soft_smile', 1),
+               ("she bends close over her own things with a tender, watchful look, as if checking they are all right", '다정하게 살펴봄', 'gentle', 0)],
+  'ev': [("she has turned first to whatever needs looking after nearby — a dropped thing, a startled animal, a wobbling cup — her brows lifted with concern", '사람 없으면 둘레 것부터 챙김', 'gentle', 0)]},
+}
+for k, fams in SEC.items():
+    for s, rows in fams.items():
+        for en, ko, ex, h in rows: add(k, s, en, ko, ex, h)
+
+# 세계컷 — 든 것을 더 잘게(그릇 · 작은 물건). 「손끝에 대롱」 이 국수 그릇 · 술잔에 붙었다
+WORLD2 = {  # 기질: (vessel 쥐는 법, item 쥐는 법)
+ 'shy': ('cradled close against her chest', 'held up in front of her mouth, half hiding her face'),
+ 'bold': ('raised high toward the viewer as if in a toast', "thrust out toward the viewer at arm's length"),
+ 'calm': ('held level and steady at chest height without a ripple', 'held upright and still in front of her waist'),
+ 'cheerful': ('raised high in a cheerful toast', 'waved high beside her head'),
+ 'haughty': ('held delicately by its rim with the little finger lifted', 'held lightly and languidly at her shoulder'),
+ 'gentle': ('cradled softly at her waist', 'held close to her heart'),
+ 'mischievous': ('tipped toward the viewer as if about to splash them', 'held up to hide half of her grin'),
+ 'curious': ('lifted close to her face as she peers into it', 'held up close to her face to inspect'),
+ 'drowsy': ('held loosely in her lazy fingers, tilted just short of spilling', 'drooping loosely from her fingers at her side'),
+ 'fiery': ('gripped hard and thrust forward as if about to slam it down', 'brandished in one fist'),
+ 'aloof': ('held loosely at her hip, not even glanced at', 'held low and loose at her side'),
+ 'earnest': ('held squarely in front of her chest', 'held squarely in front of her chest'),
+}
+for k, (gv, gi) in WORLD2.items():
+    tool = [r for r in R if r['trait'] == k and r['sit'] == 'world.tool'][0]
+    add(k, 'world.vessel', tool['en'], tool['ko'].split(' · ')[0] + ' · 그릇', tool['expr'], 1, grip=gv)
+    add(k, 'world.item', tool['en'], tool['ko'].split(' · ')[0] + ' · 작은 물건', tool['expr'], 1, grip=gi)
+
+# 표정 고르게(2026-12-03 — 명랑 행이 다 laughing_open 이라 장부 표정이 계획 표정으로 돌아갔다. 장부 열쇠 안에서 흩는다)
+EXPR = {
+ 'cheerful.camera.1': 'laughing', 'cheerful.stranger.1': 'laughing', 'cheerful.ev.festive': 'playful', 'cheerful.any.1': 'soft_smile',
+ 'cheerful.any.2': 'laughing', 'cheerful.world.empty': 'playful', 'cheerful.familiar.1': 'soft_smile',
+ 'drowsy.familiar.1': 'heavy_lidded', 'drowsy.ev.festive': 'heavy_lidded', 'drowsy.any.1': 'heavy_lidded', 'drowsy.ev.encounter': 'candid',
+ 'bold.ev.festive': 'proud', 'bold.any.1': 'proud', 'mischievous.any.1': 'knowing_smirk', 'haughty.any.2': 'smug',
+ 'aloof.any.1': 'unimpressed', 'earnest.any.1': 'serious', 'calm.any.1': 'serious', 'fiery.any.1': 'mildly_annoyed', 'gentle.any.1': 'gentle',
+}
+for r in R:
+    if r['id'] in EXPR: r['expr'] = EXPR[r['id']]
+
+# 사람이 있어야 되는 행 · 사람 없는 변형(caring 사건 · 옆 사람) — 아래 needs/forbid 가 가른다
+GAP_FITS = ['stranger', 'familiar', 'ev']
+for r in R:
+    if r['sit'] == 'gap': r['fits'] = GAP_FITS
+
+# 꼴 붙이기 — 글에서 읽고(아래 정규식) 몇은 손으로 고친다
+import re
+RX = {
+ 'big': r"\bslump|\bslouch|\bdraped|thrown (?:her )?head back|head thrown back|thrown her head back|head tipped back|tips? her head back|sways?\b|swaying|\brock(?:s|ing)\b|bounc|\bswing|\bswung|leans? (?:way|far|right|so far|her whole|back)|leaning (?:her )?whole|whole upper body|whole body|whole weight|from the waist|\bbow(?:s|ed)?\b|stagger|lurch|sprung|\bhop\b|shrunk back|shrinks? back|\bflops?\b|stretch|arched|\bspun\b|jerked her whole|jolted|\blunge|turned (?:her )?(?:body|back)|turned half away|turns? half away|curls small|hunches close|hunches small|cranes? forward|pushed right up|dug in|leans? (?:in|over|toward|into)|leaned|bends? (?:close|right down|toward)|bent (?:toward|a little toward)|thrust (?:her )?(?:head|chest)|off balance|her body angled|body (?:turned|angled|stays turned)",
+ 'mouth': r"yawn|\blaugh|tongue|\bgrin|shout|mouth open|open mouth|pastry|fork|cheeks? (?:puffed|bulging)|puffed out|lower lip|\bpout|bared|teeth|\bchews?\b|mouth in a|over her mouth|to her mouth|by her mouth|giggle|\bhumming",
+ 'loud': r"\blaugh|thrown (?:her )?head back|head thrown back|shout|cheer|bounc|\bswing|punching|flung|waving|wave\b|giggle|\bjoined right in|whole body moving",
+ 'person': r"\bthe person\b|person beside|their arm|their space|handshake|\bkissed\b",
+ 'person_weak': r"\bthem\b|\btheir\b|\bthey\b|the other side|\bthe others\b",
+ 'crowd': r"\bonlookers\b|\bcrowd\b|\bpeople\b|\bthe bustle\b|stalls and offers|\bsomeone\b(?! might)",
+ 'rest': r"propped under her cheek|props? her chin|chin on \{hand\}|leans her head on \{hand\}|cheek rests on her own forearm|head still resting on her other hand|propped her chin",
+ 'surface': r"slumps? half across|draped half across|cheek resting on them|cheek on her folded arms",
+ 'lean': r"against the nearest (?:support|post)|against the wall|shoulder against",
+ 'upright': r"back (?:perfectly |very )?straight|\bbow|squares? up|squared (?:up|her shoulders to)|drawn herself up|draws herself up|chest (?:out|pushed)|puffs? (?:out|up) her chest|at attention|heels|slouch|whole weight|from the waist|holds herself|stands?\b|standing",
+ 'stand': r"\bstep|(?<!in her )\bstride|plants? her feet|plant(?:s|ed)? herself|\bkick|shoves her way|\bhop\b|stagger|lurch|sprung|light on her feet|on her toes|heels dug|spun toward|spun around|jumped",
+ 'below': r"arm's length|\bhip\b|waistband|knees|\bfeet\b|\blegs\b|\btoes\b|\bheels\b|thumbs hooked|at her sides\b",
+ 'victim': r"away from it|back from it|clear of it|shrunk back|turned half away from it|ducked half behind|frozen with",
+ 'v': r"V sign",
+ 'face_to_lens': r"faces the lens squarely|meets the lens head-on|straight into the lens|straight at the lens|looks straight into the lens",
+}
+OVR = {  # id: (더할 needs, 더할 forbid) — 정규식이 못 잡는 것
+ 'drowsy.familiar.1': (['surface'], []),
+ 'drowsy.camera.1': (['rest'], []),
+ 'cheerful.stranger.2': (['upright'], []),
+ 'gentle.ev.festive': (['person'], []),
+ 'earnest.ev.festive': (['crowd'], []),
+ 'caring.ev': (['person'], []),
+ 'drowsy.familiar.2': ([], ['close']),
+ 'drowsy.ev.wonder': ([], ['busy']),
+ 'drowsy.ev.challenge': ([], ['busy']),
+ 'mischievous.familiar.1': ([], ['close', 'busy']),
+}
+TAGKEYS = ['big', 'mouth', 'loud', 'person', 'person_weak', 'crowd', 'rest', 'surface', 'lean', 'upright', 'stand', 'below', 'victim', 'v', 'face_to_lens']
+for r in R:
+    s = r['sit']
+    if s.startswith('world.') or s == 'accent': continue
+    en = r['en']; m = {k: bool(re.search(RX[k], en)) for k in TAGKEYS}
+    if m['person_weak'] and re.search(r"her own things|her task|over them|judging them|admire|on them\b|treasures", en): m['person_weak'] = False   # 「them」 이 제 물건
+    needs, forbid = [], []
+    if m['big']: forbid += ['busy', 'close', 'back', 'profile']
+    if m['mouth']: forbid += ['mouth']
+    if m['loud']: forbid += ['quiet']
+    if s != 'camera':   # 사람 — 곁에 닿는 사람(person) · 둘레 사람(crowd · 「someone just out of frame」) · 「them」 은 둘레 말이 없을 때만 곁 사람
+        if m['person']: needs += ['person']
+        elif m['crowd']: needs += ['crowd']
+        elif m['person_weak']: needs += ['person']
+    if m['surface']: needs += ['surface']
+    elif m['rest']: needs += ['rest']
+    if m['lean']: needs += ['lean']
+    if m['stand']: needs += ['stand']
+    elif m['upright']: needs += ['upright']
+    if m['below']: forbid += ['close']
+    if m['victim']: forbid += ['perp']
+    if m['v'] and s == 'camera': needs += ['v']
+    if m['face_to_lens']: forbid += ['back', 'profile']
+    a, b = OVR.get(r['id'], ([], []))
+    needs = [x for i, x in enumerate(needs + a) if x not in (needs + a)[:i]]
+    forbid = [x for i, x in enumerate(forbid + b) if x not in (forbid + b)[:i]]
+    if needs: r['needs'] = needs
+    if forbid: r['forbid'] = forbid
+
 for r in R:
     s = r['sit']
     if s.startswith('world.'): r['replaces'] = ['pose', 'hand', 'expr']
@@ -489,7 +802,7 @@ ids = [r['id'] for r in R]
 assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
 
 TABLE = {
- 'version': 1,
+ 'version': 2,
  'note': (
   "기질(2026-12-03 — 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」). pkm · sam · element · city 네 공방이 글자 하나 다르지 않은 사본을 쓴다(엔진 lib/temper.js 도 같다) — 한 곳에서 고치면 넷 다 고친다. "
   "캐릭터마다 기질 둘(base 기본 + second 둘째 — data/temper-cast.json { <계획기 캐릭터 id>: { base, second, src } }), 컷마다 그 둘에 맞는 반응 하나가 손 · 시선 · 표정 줄(세계컷은 자세 · 쥐는 법)을 대신한다(REACTION 줄 — 덧붙이면 고정 줄에 졌다). "
@@ -497,11 +810,38 @@ TABLE = {
   "lead = 이끄는 쪽 무게(base 기본 0.7 · camera 0.5 · 남들 앞과 base_events 갈래는 base 쪽 +to_base · familiar 와 그 캐릭터 사건은 second 쪽 +to_second · gap 기분 반전 · accent 둘째 덧손). hands.v · hands.idle = 반응이 대신할 수 있는 손 줄(브이 · 빈손). places = 장소 종류(표 has 의 k_*)로 자리 가르기. "
   "lines = 지시문 줄 틀({en} · {side} · {base} · {second}). strip = 반응이 있을 때 사건 글에서 빼는 기질 말(정규식, 대소문자 무시 — 앞 구분 기호까지). "
   "rows = [{ id, trait, sit(자리 · accent · gap · ev = 사건 다섯 갈래 다 · any = stranger · familiar · 사건 어디나 — 그 자리 행을 다 쓴 뒤), en(한 줄 — {hand} 반응이 쓰는 손 · {other} 다른 손), ko, expr(표정 장부 열쇠 — 공방 표 expressions), hands(쓰는 손 수 — 0 이면 몸만: 상체 · 어깨 · 고개, 발은 안 쓴다. 사건 컷은 0 만), replaces(hand · gaze · expr · pose), keepV?(브이 그대로), grip?(세계컷 — 든 것을 쥐는 법), fits?(gap 이 쓰이는 자리) }]. "
-  "규칙: 기질은 몸으로(자세 · 팔다리 · 큰 동작), 둘째는 소품 또는 따로 된 손 하나로. 시선 · 미세 표정만으로 된 반응은 광택 화풍의 기본 얼굴에 묻힌다 — 큰 동작으로. 한 줄에 but · yet 을 쓰지 않는다(뒤가 사라진다). 브이는 두 손가락이 분명히 선다(two fingers clearly up)."),
+  "규칙: 기질은 몸으로(자세 · 팔다리 · 큰 동작), 둘째는 소품 또는 따로 된 손 하나로. 시선 · 미세 표정만으로 된 반응은 광택 화풍의 기본 얼굴에 묻힌다 — 큰 동작으로. 한 줄에 but · yet 을 쓰지 않는다(뒤가 사라진다). 브이는 두 손가락이 분명히 선다(two fingers clearly up). "
+  "2판(2026-12-03 실제 묶음 시험 — 사용자 「응 고쳐주고」): 행의 needs · forbid(컷의 꼴 — lib/temper.js cutTags, 아래 tags 가 가른다: stand · sit · lie · float · upright · rest · surface · lean · close · profile · back · both · v · event · busy · mouth · quiet · perp · person · crowd)로 자세 · 받침 · 손 · 사람과 부딪히는 행은 안 고른다. "
+  "sit 에 face(고개 · 얼굴 · 어깨만 — 몸 행이 다 막힐 때 마지막) · ev.prank(장난을 거는 쪽) · world.vessel(잔 · 그릇 · 먹을 것) · world.item(부채 · 두루마리 · 꽃 같은 작은 물건)이 더해졌다. "
+  "rate.casual = 일상컷 가운데 반응을 받는 몫(씨앗으로 정한다 — 안 받는 컷은 reaction: null · reactionWhy, 표정 · 시선 줄 그대로), rate.by_situation = 자리마다 따로(비우면 casual). "
+  "event_rules = 사건 종류보다 먼저 보는 갈래 규칙(날씨 사고 → 실수). held = 세계컷 든 것 가르기(무기는 공방이 먼저). strip_scene = Scene note 에서 빼는 말, strip_gaze = 눈을 감는 반응일 때 사건 글에서 빼는 시선 말. lines.event_face = 반응이 있을 때 ACTION 줄에서 빼는 표정 말."),
  'base': {k: {'ko': ko, 'word': w, 'photo': p} for k, ko, w, p in BASE},
  'second': {k: {'ko': ko, 'word': w, 'photo': p} for k, ko, w, p in SECOND},
  'families': FAMILIES,
  'lead': {'base': 0.7, 'camera': 0.5, 'to_base': 0.2, 'to_second': 0.3, 'base_events': ['ev.mishap', 'ev.encounter'], 'gap': round(1 / 12, 4), 'accent': 0.5},
+ 'rate': {'casual': 0.7, 'by_situation': {}, 'why': "2026-12-03 사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」 — 자리마다 따로(by_situation)는 쓰지 않는다"},
+ 'tags': {
+  'families': {'stand': ['stand', 'walk'], 'sit': ['sit', 'low'], 'lie': ['lie'], 'float': ['swim', 'float']},
+  'surface': ['sit_lean', 'lean_counter', 'lean_rail', 'lie_front', 'float_front', 'chair_straddle'],
+  'lean': ['lean_wall', 'lean_rail', 'lean_counter', 'lean_vehicle', 'doorway_lean', 'sit_lean', 'recline'],
+  'lean_supports': ['back_wall', 'back_seat', 'back_vehicle', 'back_lounger'],
+  'close': ['face_close', 'detail'],
+  'busy': r"\b(?:dash|run|runs|running|race|racing|chas|jump|leap|duck|spin|spun|swing|swung|throw|threw|thrown|catch|caught|grab|lift|rais|hold|holding|held|wrestl|pull|push|carr|reach|climb|wav|dodg|sew|stitch|thread|knit|juggl|balanc|scrambl|sprint|hurr|stumbl|slip|trip|letting|releas|spread|open over|tug|yank|squeez|pour|stir|chop|mend|fix|wip|scrub|sweep|paddl|row|pedal|steer)\w*",
+  'mouth': r"between her (?:lips|teeth)|in her mouth|her mouth (?:full|stuffed)|\bsipp|\bblowing|\bbiting|\bchewing|whistl|\beating|\bdrinking|\blicking|\btasting|mouthful|\bsinging",
+  'quiet': r"\b(?:needle|thread|stitch|sew|knit|embroider|paint|ink|calligraph|glue|carv|whittl|focus|concentrat|careful|delicate|tiny|quiet|still|hush|silent|asleep|sleep|reading|writing|tuning|mending|fixing)\w*",
+  'person': r"\b(?:someone|somebody|people|person|crowd|friend|friends|stranger|strangers|child|children|kid|kids|vendor|vendors|guest|guests|customer|customers|passers-by|passersby|onlookers|audience|neighbou?rs?|staff|clerk|waiter|waitress|soldiers?|merchant|villagers?|dancers?|players?|partner|companion|rival|opponent|family|elder|monk|boy|girl|man|woman|men|women|couple|group|team|teammates?|classmates?|shopkeeper|stallholder|grandmother|grandfather|baby|he|his|him|they|them|their|others|everyone)\b",
+  'crowd': r"\b(?:people|crowds?|onlookers|audience|spectators|passers-?by|bustle|stalls?|everyone|strangers|customers|vendors|guests|the others|whole table|whole room|market|festival|parade|fair)\b",
+  'victim': r"\b(?:on her|at her|behind her|her back|startl|surpris|sneak(?:s|ed|ing)? up)\b|pranked|played on her"
+ },
+ 'event_rules': [
+  {'family': 'ev.mishap', 'kinds': ['prank'], 'rx': r"\b(?:on her|at her|behind her|her back|to scare her|startl|surpris|sneak(?:s|ed|ing)? up on)\b|pranked|played on her|bumped hers|jolted her"},
+  {'family': 'ev.mishap', 'kinds': ['weather'], 'rx': r"\b(?:flip|inside out|blown|blows? (?:off|away)|snatch|whip|soak|drench|splash|tangl|slip|tumbl|stuck|knock|torn|tear|rip|tug|yank|lost|gust|drip|puddle|sopping)\w*"}
+ ],
+ 'held': {
+  'vessel': r"\b(?:cups?|bowls?|goblets?|chalices?|jars?|teapots?|teacups?|pots?|flasks?|gourds?|bottles?|wine|tea|plates?|dish|dishes|glass|glasses|mugs?|tumblers?|ladles?|noodles?|soup|broth|buns?|cakes?|skewers?|dumplings?|food|drinks?|carafes?|pitchers?|ewers?|tankards?|beakers?|cocktail|coffee|latte|ramen|pho)\b",
+  'item': r"\b(?:fans?|scrolls?|flowers?|blossoms?|bouquets?|books?|letters?|seals?|pipes?|flutes?|zithers?|guqin|lutes?|pipa|instruments?|mirrors?|combs?|hairpins?|parasols?|umbrellas?|ribbons?|lanterns?|feathers?|bells?|cards?|maps?|compass|charms?|amulets?|beads|pendants?|necklaces?|lockets?|tokens?|coins?|tickets?|cameras?|phones?|crystals?|orbs?|gems?|stones?|shells?|leaf|leaves|branch(?:es)?|lotus(?:es)?|lil(?:y|ies)|roses?|peon(?:y|ies)|orchids?|chrysanthemums?|camellias?|sprigs?|brush(?:es)?|quills?|pens?|dice|chess|go stones|puppets?|dolls?|toys?|kites?)\b",
+  'nouns': {'weapon': 'her weapon', 'tool': 'her tool', 'vessel': 'her {word}', 'item': 'her {word}', 'empty': 'her open hand'}
+ },
  'hands': {'v': ['v_sign', 'v_side', 'gyaru_peace', 'v_eye'], 'idle': ['natural', 'down', 'hip', 'pocket', 'lap', 'chest_hand']},
  'places': {'familiar': ['k_private', 'k_nature'], 'stranger': ['k_public', 'k_street', 'k_stage', 'k_vehicle', 'k_water', 'k_work', 'k_kids']},
  'lines': {
@@ -510,7 +850,8 @@ TABLE = {
   'arm_both': 'Each arm is one unbroken arm from shoulder to hand, its forearm never hidden by a sleeve, bow or ornament.',
   'guard': 'Her face shape and features stay exactly as in the attached image.',
   'pair': 'Temperament: {base}, with a streak of {second} — show it through one clear body action (posture, a big move or what her hands do), not only her face.',
-  'world': '{en}; motion, effects and setting may be dramatic while her design stays readable.'
+  'world': '{en}; motion, effects and setting may be dramatic while her design stays readable.',
+  'event_face': ' Her face shows what the event makes her feel.'
  },
  'strip': [
   r"\s*—\s*she is blinking hard behind one raised hand",
@@ -536,6 +877,22 @@ TABLE = {
   r"^embarrassed,\s*",
   r"\bshy\s+(?=little\b)",
   r",?\s*(?:not quite|without quite|too shy to be) meeting (?:their|his|her|anyone's) eyes",
+  r",?\s*(?:and\s+)?(?:with\s+)?the corners? of her mouth (?:lifting|twitching|curling|tugging)(?:\s+up(?:ward)?)?",
+  r",?\s*ducking back(?:,\s*blinking)?",
+  r",?\s*(?:and\s+)?blinking(?: hard| fast| rapidly)?(?=\s*(?:[,.;]|$|—))",
+  r"\s+(?:happily|cheerfully|gleefully|merrily|shyly|sheepishly|nervously|excitedly|playfully|giddily|proudly|bashfully|lazily|sleepily|dreamily|eagerly|delightedly)\b",
+  r",?\s*(?:laughing|giggling|beaming|blushing)(?:\s+(?:at herself|at it|at them|softly|quietly))?(?=\s*(?:[,.;]|$|—))",
+ ],
+ 'strip_scene': [
+  r"\s+(?:happily|cheerfully|gleefully|merrily|shyly|sheepishly|nervously|excitedly|playfully|giddily|proudly|bashfully|lazily|sleepily|dreamily|eagerly|delightedly|warmly)\b",
+  r",?\s*(?:and\s+)?(?:with\s+)?an?\s+(?:[a-z-]+,?\s+){0,3}(?:smile|grin|laugh)\b",
+  r",?\s*(?:smiling|grinning|beaming|laughing|giggling|blushing)(?:\s+(?:to herself|at it|softly|quietly|warmly))?(?=\s*(?:[,.;]|$|—))",
+ ],
+ 'strip_gaze_when': r"eyelids|eyes (?:half )?closed|eyes squeezed shut|half-closed eyes|eyes shut|asleep|dozing",
+ 'strip_gaze': [
+  r",?\s*(?:she is\s+)?(?:staring|gazing|looking|peering|glancing)(?:\s+(?:up|down|over|back|straight|hard))?\s+(?:at|into|toward|towards)\s+[^,.;—]+",
+  r",?\s*(?:with\s+)?(?:her\s+)?(?:eyes|gaze)\s+(?:on|fixed on|locked on|following|glued to)\s+[^,.;—]+",
+  r",?\s*(?:her\s+)?eyes (?:wide|widening|shining)(?=\s*(?:[,.;]|$|—))",
  ],
  'rows': R,
 }

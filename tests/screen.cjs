@@ -133,7 +133,9 @@ const lineOf = (txt, head) => (String(txt).split('\n').find(l => l.startsWith(he
     assert.equal(await openOf(p), 'scene', '다 고른 뒤 고쳐도 바로 다음 칸(건너뛰지 않는다)');
     await toDone(p); assert.equal(await openOf(p), 'done', '「다 골랐다로」');
     const tf = await promptOf(p);
-    assert(!tf.includes('plating') && !tf.includes('MECHA DESIGN') && /\beyes\b/.test(lineOf(tf, 'Face — her own: ')) && /^World: a fantasy kingdom/.test(lineOf(tf, 'World: ')) && !tf.includes('hair color: silver') && !tf.includes('\nThis card: ') && !tf.includes('Scene note: ') && lineOf(tf, 'Pose: ').startsWith('Pose: ' + SH.pose + '.') && tf.includes('\nExposure (bold)'), '세계가 바뀌면 외형·장면 칸도 그 세계 것(판타지는 아직 설계표대로) ' + lineOf(tf, 'Pose: '));
+    /* 기질 세계컷(2026-12-03) — 그 카드 기질이 있으면 자세 줄은 기본 자세 대신 world.empty 행(첫 마디로 견준다 — 낱말 상한에 따라 짧은 꼴) */
+    const tmPose = await p.evaluate(() => { const TM = window.AtelierTemper, r = TM && (TM.worldFor('fe-steel-sword', 'empty') || TM.worldFor('fe', 'empty')); return r ? String(r.en).split(', ')[0] : ''; });
+    assert(!tf.includes('plating') && !tf.includes('MECHA DESIGN') && /\beyes\b/.test(lineOf(tf, 'Face — her own: ')) && /^World: a fantasy kingdom/.test(lineOf(tf, 'World: ')) && !tf.includes('hair color: silver') && !tf.includes('\nThis card: ') && !tf.includes('Scene note: ') && lineOf(tf, 'Pose: ').startsWith('Pose: ' + (tmPose || SH.pose + '.')) && tf.includes('\nExposure (bold)'), '세계가 바뀌면 외형·장면 칸도 그 세계 것(판타지는 아직 설계표대로) ' + lineOf(tf, 'Pose: '));
     assert.match(p.url(), /card=fe-steel-sword&o=world&world=fantasy/, '주소에 적힌다');
     checks += 22;
 

@@ -289,11 +289,12 @@ try {
     assert(/\n\s+기질 \S+ · (기본|둘째)/.test(a.stdout) && / · 기질 shy\+cheerful/.test(a.stdout), '보여 주는 줄에 기질\n' + a.stdout);
     const pa = JSON.parse(fs.readFileSync(path.join(tmpT, 'a/plan.json'), 'utf8')), pb = JSON.parse(fs.readFileSync(path.join(tmpT, 'b/plan.json'), 'utf8'));
     assert.deepEqual(pa.cuts, pb.cuts, '기질 — 같은 씨앗 같은 답');
-    assert(pa.cuts.every(c => c.temper && c.temper.base === 'shy' && c.temper.second === 'cheerful') && pa.cuts.filter(c => !c.sfree).every(c => c.reaction && c.reaction.id && c.reaction.en), '계획 파일의 칸마다 temper · 장면 컷마다 reaction');
+    assert(pa.cuts.every(c => c.temper && c.temper.base === 'shy' && c.temper.second === 'cheerful') && pa.cuts.filter(c => !c.sfree).every(c => (c.reaction && c.reaction.id && c.reaction.en) || (c.reaction === null && c.reactionWhy === 'rate')), '계획 파일의 칸마다 temper · 장면 컷마다 reaction(몫 밖은 null · rate)');
+    { const el = pa.cuts.filter(c => !c.sfree && c.reaction !== undefined); assert.equal(el.filter(c => c.reaction === null).length, Math.round(el.length * 0.3), '몫 0.7 — 반응 없는 컷(사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」)'); }
     const cd = C.cardOf('mg'); cd.world = 'fantasy';
     assert.deepEqual(C.check(pa.cuts, cd, []), [], '기질을 적은 묶음도 묶음 규칙 그대로');
     for (const c of pa.cuts) { const f = path.join(tmpT, 'a', `fantasy-casual${c.n}.${C.STYLE}-ui.json`), rec = JSON.parse(fs.readFileSync(f, 'utf8'));
-      assert(c.sfree || /^REACTION: /m.test(rec.prompt), c.n + '번 기록 지시문에 REACTION');
+      assert(c.sfree || !c.reaction || /^REACTION: /m.test(rec.prompt), c.n + '번 기록 지시문에 REACTION');
       rec.generation = c.sfree ? { free_prompt: 'FREE DESIGN: x\nPlace: a pier.\nActivity: fishing\nPose: sitting\nFraming: wide\nOutfit: a dress' } : C.isCosplay(c) ? { cosplay: { game: c.cosplay.game, character: c.cosplay.character, cut: c.cosplay.cut } } : {};
       fs.writeFileSync(f, JSON.stringify(rec)); }
     const ck = cp.spawnSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), 'mg', '--world', 'fantasy', '--check', path.join(tmpT, 'a')], { encoding: 'utf8' });

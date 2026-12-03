@@ -510,7 +510,7 @@ let tmEv = 0, tmPlain = 0, tmFree = 0;
   const W2 = load(['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/temper.js', 'lib/prompt-element.js'].map(f => [f, read(f)])), TM = W2.AtelierTemper;
   TM.use({ table: JSON.parse(read('data/temper.json')), cast: JSON.parse(read('data/temper-cast.json')) });
   const BODY = /^(POSTURE|SUPPORT|RIGHT HAND|LEFT HAND|BOTH HANDS|PROP|LEGS|LOOK-BACK): /m, words = t => (String(t).match(/\S+/g) || []).length, EVL = TS.CASUAL.event;
-  const bare = c => { const x = { ...c }; delete x.temper; delete x.reaction; return x; };
+  const bare = c => { const x = { ...c }; delete x.temper; delete x.reaction; delete x.reactionWhy; return x; };
   for (const key of ['mg', 'k', 'fe', 'fe-steel-sword', 'c-graphite', 'h-oil']) {
     const card = C.cardOf(key), cast = TM.castOf(key);
     assert(cast && C.TM.castOf(key), key + ' 기질(data/temper-cast.json)');
@@ -533,7 +533,7 @@ let tmEv = 0, tmPlain = 0, tmFree = 0;
           assert(!/^GAZE: /m.test(q) && !/^EXPRESSION: /m.test(q) && !q.includes(EVL.exprShort) && !q.includes(EVL.expr), tl + '시선 · 표정 줄(과 표정 꼬리)은 반응이 대신');
           if (x.event) {
             const r = row(x.event);
-            assert(q.includes(EVL.line.replace('{event}', TM.stripEvent(r.en))) && /^ACTION: she is caught/m.test(q) && !BODY.test(q) && !q.includes(EVL.gaze), tl + '사건 줄(기질 말 뺀 것) · 몸 줄 · 사건 시선 줄 없음');
+            assert(q.includes(EVL.line.replace('{event}', TM.stripEvent(r.en, TM.compose(x.reaction.id)))) && /^ACTION: she is caught/m.test(q) && !q.includes('Her face shows what the event makes her feel') && !BODY.test(q) && !q.includes(EVL.gaze), tl + '사건 줄(기질 말 뺀 것) · 몸 줄 · 사건 시선 줄 없음');
             assert(!/\b(hands?|arms?|fists?|fingers?)\b/.test(rx[0].split('. Her face')[0]), tl + '사건 반응은 몸만 — ' + rx[0]);
             assert(q.indexOf('REACTION: ') > q.indexOf('ACTION: she is caught'), tl + '반응은 ACTION 뒤(사건 시선 자리)');
           }
