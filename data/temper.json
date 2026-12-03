@@ -323,6 +323,22 @@
    "pocket",
    "lap",
    "chest_hand"
+  ],
+  "face": [
+   "cheek",
+   "shush",
+   "hair_tuck",
+   "chin_table",
+   "chin_rail",
+   "chin_knee",
+   "chin_both",
+   "v_sign",
+   "v_side",
+   "gyaru_peace",
+   "v_eye",
+   "wave",
+   "hair_lift_both",
+   "backrest_both"
   ]
  },
  "places": {
@@ -715,8 +731,8 @@
   {"trait": "collector", "sit": "face", "en": "her eyes have caught on something small and shiny, lit up with a covetous sparkle", "ko": "작고 반짝이는 데 눈 꽂힘", "expr": "curious", "hands": 0, "id": "collector.face.1", "replaces": ["gaze", "expr"]},
   {"trait": "timid", "sit": "face", "en": "her eyes are wide and anxious and her shoulders have crept up toward her ears", "ko": "불안한 눈 · 어깨 솟음", "expr": "flustered", "hands": 0, "id": "timid.face.1", "replaces": ["gaze", "expr"]},
   {"trait": "caring", "sit": "face", "en": "her brows are lifted with concern, her head tilted gently as if checking that all is well", "ko": "걱정스러운 눈썹 · 고개 기울임", "expr": "gentle", "hands": 0, "id": "caring.face.1", "replaces": ["gaze", "expr"]},
-  {"trait": "shy", "sit": "camera", "en": "she peeks at the lens over her own raised shoulder, her chin dipped and her cheeks pink", "ko": "어깨 너머로 렌즈를 살짝", "expr": "flustered", "hands": 0, "id": "shy.camera.3", "replaces": ["gaze", "expr"]},
-  {"trait": "shy", "sit": "camera", "en": "she hides the lower half of her face behind her raised shoulder, only her shy eyes meeting the lens", "ko": "어깨로 얼굴 반 가리고 눈만", "expr": "soft_smile", "hands": 0, "id": "shy.camera.4", "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "camera", "en": "she peeks at the lens over her own raised shoulder, her chin dipped and her cheeks pink", "ko": "어깨 너머로 렌즈를 살짝", "expr": "flustered", "hands": 0, "id": "shy.camera.3", "forbid": ["face_hand"], "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "camera", "en": "she hides the lower half of her face behind her raised shoulder, only her shy eyes meeting the lens", "ko": "어깨로 얼굴 반 가리고 눈만", "expr": "soft_smile", "hands": 0, "id": "shy.camera.4", "forbid": ["face_hand"], "replaces": ["gaze", "expr"]},
   {"trait": "bold", "sit": "camera", "en": "she meets the lens head-on with her chin up and her shoulders squared, wearing a wide confident grin", "ko": "렌즈 정면 · 턱 듦 · 활짝", "expr": "confident", "hands": 0, "id": "bold.camera.3", "forbid": ["mouth", "back", "profile"], "replaces": ["gaze", "expr"]},
   {"trait": "bold", "sit": "camera", "en": "she tips her head back a little and looks down the lens with a cocky smile, her shoulders thrown back", "ko": "고개 살짝 젖히고 거만한 웃음", "expr": "smug", "hands": 0, "id": "bold.camera.4", "forbid": ["busy", "close", "back", "profile"], "replaces": ["gaze", "expr"]},
   {"trait": "calm", "sit": "camera", "en": "she faces the lens squarely with her shoulders level and her head perfectly straight, utterly composed", "ko": "렌즈를 반듯이 · 고요", "expr": "calm", "hands": 0, "id": "calm.camera.3", "forbid": ["back", "profile"], "replaces": ["gaze", "expr"]},
@@ -735,7 +751,7 @@
   {"trait": "drowsy", "sit": "camera", "en": "she gives the lens a slow, sleepy half-smile, her head resting against her own shoulder", "ko": "졸린 반웃음 · 고개 어깨에", "expr": "sleepy", "hands": 0, "id": "drowsy.camera.4", "replaces": ["gaze", "expr"]},
   {"trait": "fiery", "sit": "camera", "en": "she glares into the lens with her chin thrust forward and her shoulders bunched, as if daring it", "ko": "턱 내밀고 렌즈를 노려봄", "expr": "determined", "hands": 0, "id": "fiery.camera.3", "replaces": ["gaze", "expr"]},
   {"trait": "fiery", "sit": "camera", "en": "she scowls at the lens with her brows slammed down, impatient for the shot to be over", "ko": "얼른 찍으라는 듯 찡그림", "expr": "mildly_annoyed", "hands": 0, "id": "fiery.camera.4", "replaces": ["gaze", "expr"]},
-  {"trait": "aloof", "sit": "camera", "en": "she gives the lens a cool sideways look over her shoulder, her face turned three-quarters away", "ko": "어깨 너머 무심한 옆눈", "expr": "unimpressed", "hands": 0, "id": "aloof.camera.3", "replaces": ["gaze", "expr"]},
+  {"trait": "aloof", "sit": "camera", "en": "she gives the lens a cool sideways look over her shoulder, her face turned three-quarters away", "ko": "어깨 너머 무심한 옆눈", "expr": "unimpressed", "hands": 0, "id": "aloof.camera.3", "forbid": ["face_hand"], "replaces": ["gaze", "expr"]},
   {"trait": "aloof", "sit": "camera", "en": "she barely glances at the lens, her chin level and her face carefully bored", "ko": "렌즈를 겨우 한 번", "expr": "bored", "hands": 0, "id": "aloof.camera.4", "replaces": ["gaze", "expr"]},
   {"trait": "earnest", "sit": "camera", "en": "she looks straight into the lens with her chin level and a small polite smile, her shoulders square", "ko": "렌즈를 바로 · 예의 바른 웃음", "expr": "serious", "hands": 0, "id": "earnest.camera.3", "forbid": ["back", "profile"], "replaces": ["gaze", "expr"]},
   {"trait": "earnest", "sit": "camera", "en": "she holds very still for the lens with her shoulders squared and her eyes serious and steady", "ko": "꼼짝 않고 렌즈를", "expr": "focused", "hands": 0, "id": "earnest.camera.4", "replaces": ["gaze", "expr"]},

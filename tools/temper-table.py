@@ -791,6 +791,8 @@ RX = {
  'victim': r"away from it|back from it|clear of it|shrunk back|turned half away from it|ducked half behind|frozen with",
  'v': r"V sign",
  'face_to_lens': r"faces the lens squarely|meets the lens head-on|straight into the lens|straight at the lens|looks straight into the lens",
+ # 어깨를 얼굴 앞으로(2026-12-03 사용자 「셀레늄 스팀펑크일상1번은 어깨랑 얼굴이랑 팔이 엉켜서 이상하게 나왔어」 — 「어깨로 얼굴 아래 반 가리기」 + 손 「볼에 손끝」) — 손이 얼굴에 가는 컷(face_hand)엔 안
+ 'shoulder_face': r"behind her (?:own )?(?:raised )?shoulder|over her (?:own )?(?:raised )?shoulder|turned her shoulder toward them like a shield|shoulder hunched up as if hiding",
 }
 OVR = {  # id: (더할 needs, 더할 forbid) — 정규식이 못 잡는 것
  'drowsy.familiar.1': (['surface'], []),
@@ -809,7 +811,7 @@ OVR = {  # id: (더할 needs, 더할 forbid) — 정규식이 못 잡는 것
  'calm.familiar.1': (['work'], []), 'mischievous.familiar.2': (['work'], []), 'fiery.familiar.1': (['work'], []), 'aloof.familiar.1': (['work'], []),
  'earnest.familiar.1': (['work'], []), 'nimble.familiar.1': (['work'], []), 'tenacious.familiar.1': (['work'], []), 'tenacious.familiar.2': (['work'], []),
 }
-TAGKEYS = ['big', 'mouth', 'loud', 'person', 'person_weak', 'crowd', 'rest', 'surface', 'lean', 'upright', 'stand', 'below', 'victim', 'v', 'face_to_lens']
+TAGKEYS = ['big', 'mouth', 'loud', 'person', 'person_weak', 'crowd', 'rest', 'surface', 'lean', 'upright', 'stand', 'below', 'victim', 'v', 'face_to_lens', 'shoulder_face']
 for r in R:
     s = r['sit']
     if s.startswith('world.') or s == 'accent': continue
@@ -832,6 +834,7 @@ for r in R:
     if m['victim']: forbid += ['perp']
     if m['v'] and s == 'camera': needs += ['v']
     if m['face_to_lens']: forbid += ['back', 'profile']
+    if m['shoulder_face'] and 'hand' not in (r.get('replaces') or []): forbid += ['face_hand']
     a, b = OVR.get(r['id'], ([], []))
     needs = [x for i, x in enumerate(needs + a) if x not in (needs + a)[:i]]
     forbid = [x for i, x in enumerate(forbid + b) if x not in (forbid + b)[:i]]
@@ -915,7 +918,8 @@ TABLE = {
   'nouns': {'weapon': 'her weapon', 'tool': 'her tool', 'vessel': 'her {word}', 'item': 'her {word}', 'empty': 'her open hand'},
   'placed': r"\b(?:held (?:up|high|aloft|overhead)|raised (?:palm|hand|torch|high|overhead)|lifted high|(?:resting|propped|slung|balanced) (?:on|over|across) her shoulders?|over her shoulder|hung (?:at|from) her (?:belt|hip|waist|side)|at her belt)\b"
  },
- 'hands': {'v': ['v_sign', 'v_side', 'gyaru_peace', 'v_eye'], 'idle': ['natural', 'down', 'hip', 'pocket', 'lap', 'chest_hand']},
+ 'hands': {'v': ['v_sign', 'v_side', 'gyaru_peace', 'v_eye'], 'idle': ['natural', 'down', 'hip', 'pocket', 'lap', 'chest_hand'],
+           'face': ['cheek', 'shush', 'hair_tuck', 'chin_table', 'chin_rail', 'chin_knee', 'chin_both', 'v_sign', 'v_side', 'gyaru_peace', 'v_eye', 'wave', 'hair_lift_both', 'backrest_both']},
  'places': {'familiar': ['k_private', 'k_nature'], 'stranger': ['k_public', 'k_street', 'k_stage', 'k_vehicle', 'k_water', 'k_work', 'k_kids']},
  'lines': {
   'reaction': 'REACTION: {en}.',

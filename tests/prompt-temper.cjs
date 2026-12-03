@@ -27,7 +27,7 @@ assert.deepEqual(FAM.filter(f => TB.families[f].kinds).flatMap(f => TB.families[
 assert(TB.hands.v.concat(TB.hands.idle).every(h => tree2.hands.some(x => x.key === h)), '손 열쇠(원소 표)');
 assert(TB.places.familiar.concat(TB.places.stranger).every(k => Object.values(tree2.places).some(l => Array.isArray(l) && l.includes(k))), '장소 종류 열쇠(원소 표)');
 TB.strip.forEach(x => new RegExp(x, 'gi'));
-const ids = new Set(), TAGS = ['stand', 'sit', 'lie', 'float', 'upright', 'rest', 'surface', 'lean', 'close', 'profile', 'back', 'both', 'v', 'event', 'busy', 'mouth', 'quiet', 'perp', 'person', 'crowd', 'work', 'hold'];
+const ids = new Set(), TAGS = ['stand', 'sit', 'lie', 'float', 'upright', 'rest', 'surface', 'lean', 'close', 'profile', 'back', 'both', 'v', 'event', 'busy', 'mouth', 'quiet', 'perp', 'person', 'crowd', 'work', 'hold', 'face_hand'];
 assert(TB.rate && TB.rate.casual === 0.7 && !Object.keys(TB.rate.by_situation || {}).length, '반응 몫 0.7 · 자리마다 따로 없음(사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」)');
 for (const r of TB.rows) {
   const w = '기질 행 ' + r.id;
@@ -52,6 +52,12 @@ for (const k of SE) assert(TB.rows.some(r => r.trait === k && r.sit === 'accent'
 const cards = P.cards(D);
 assert.equal(JSON.stringify(Object.keys(CAST).sort()), JSON.stringify([...cards].sort()), '기질 카드 = 조립부 카드');
 TM.use({ table: TB, cast: CAST });
+{ /* 어깨로 얼굴 가리기 + 볼에 손(2026-12-03 사용자 「셀레늄 스팀펑크일상1번은 어깨랑 얼굴이랑 팔이 엉켜서 이상하게 나왔어」) — 손이 얼굴에 가는 컷엔 어깨 반응이 안 온다 */
+  const fh = TM.cutTags({ posture: 'stand', frame: 'face_close', body: 'front_3q', head: 'tilt', right: 'cheek', left: 'out' }, { tree2 }), byId = id => TB.rows.find(r => r.id === id);
+  assert(fh.includes('face_hand'), '볼에 손 → face_hand ' + fh);
+  ['shy.camera.3', 'shy.camera.4', 'aloof.camera.3'].forEach(id => assert(!TM.fits(byId(id), fh), id + ' — 손이 얼굴에 있는 컷엔 어깨 반응 없음'));
+  assert(!TM.cutTags({ posture: 'stand', frame: 'face_close', right: 'natural', left: 'out' }, { tree2 }).includes('face_hand'), '손이 얼굴에 없으면 face_hand 없음');
+}
 for (const k of cards) assert(TM.castOf(k) && TM.castOf(k).base === CAST[k].base, '기질 ' + k);
 
 /* ── 고르기 ── */
