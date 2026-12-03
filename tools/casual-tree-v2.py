@@ -363,6 +363,9 @@ def check(doc, v1):
             ref(f"다리 {r['key']}", po, postures, "자세")
             if po in postures and postures[po]["family"] not in r["families"]:
                 err.append(f"다리 {r['key']} 의 자세 {po} 가 다리 계열 밖")
+        for po in r.get("by_posture", {}):   # 그 자세에서의 다리 글(2026-12-03) — 이 다리가 받는 자세만
+            if po not in r.get("postures", []):
+                err.append(f"다리 {r['key']} 의 by_posture {po} 가 다리 자세(postures) 밖")
         if r.get("outfit"):   # 옷 특징이 있어야 하는 다리(2026-11-27 — 발끝에 걸린 하이힐 heels)
             ref(f"다리 {r['key']}", r["outfit"], FEATURES, "의상 특징")
     for r in doc.get("moments", []):   # 옷 특징이 있어야 하는 순간(2026-11-27)
@@ -561,6 +564,11 @@ def check(doc, v1):
         # 등이 카메라 쪽인데 고개를 돌리지 않으면 카메라를 볼 수 없다
         if body[p["body"]].get("far") and not head[p["head"]].get("look_back") and p.get("gaze") == "camera":
             err.append(f"{w} — 등이 카메라 쪽({p['body']})인데 고개를 안 돌리고 카메라를 본다")
+        # 누운 자세와 몸 방향(2026-12-03 — 자세 not_bodies · lookback_not_bodies, lib/casual-tree-v2.js why body · head)
+        if p["body"] in po.get("not_bodies", []):
+            err.append(f"{w} — 자세 {p['posture']} 는 몸 방향 {p['body']} 와 같이 못 고른다(등을 대고 누운 몸)")
+        if head[p["head"]].get("look_back") and p["body"] in po.get("lookback_not_bodies", []):
+            err.append(f"{w} — 자세 {p['posture']} 에서 몸 {p['body']} 로는 어깨 너머로 못 돌아본다")
         # 다리
         if p.get("legs"):
             lg = legs[p["legs"]]

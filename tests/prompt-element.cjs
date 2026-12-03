@@ -691,10 +691,10 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
   for (const k of cards.filter(k => img[k])) for (const ww of P.worldsOf(D, k)) { const s5 = P.lookOf(P.card(D, k), ww).silhouette; assert(!s5.parting && !s5.hair_length, k + ' ' + ww + ' 그린 카드에 가르마 · 길이'); nd++; }
   console.log('PASS 가르마 · 머리 길이: 머리 줄 · 구조판 한글 · 고른 값이 이김 · 2안 · 아래 층 안 내려감 · GPT 틀 · 그린 카드 ' + nd + ' 자리 그대로');
 }
-/* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 드러내는 노출 글 · 상황 노출이 없고, 배경 아이들 · 덮인 옷 줄이 실린다 */
+/* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 드러내는 노출 글 · 상황 노출이 없고, 빈 놀이터(2026-12-03 — 전엔 배경 아이들) · 덮인 옷 줄이 실린다 */
 for (const key of P.cards(D).slice(0, 3)) {
   const txt = P.buildCasual(D, S, key, { treeV: 2, era: 'now', place: 'playground', ofam: 'everyday', situ: 'wet', axes: { skin_exposure: 'bold' }, posture: 'swing_sit', frame: 'full_body' }, optsFor(key));
-  assert(/children may appear only as small, soft-focus background figures/.test(txt) && /fully non-revealing/.test(txt), key + ' 놀이터 아이들 · 덮인 옷 줄');
+  assert(/the playground is empty around her; no children or other people anywhere/.test(txt) && /fully non-revealing/.test(txt), key + ' 놀이터 아이들 · 덮인 옷 줄');
   assert(!/most revealing|natural cleavage|more scene-appropriate shoulder|skin clearly showing|Situation: right now/i.test(txt), key + ' 놀이터 노출 글\n' + txt);
 }
 

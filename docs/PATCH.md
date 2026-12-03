@@ -15,6 +15,16 @@
 - prompt.html · index.html — temper.js · prompt-element.js ?v=temper4
 - AGENTS.md — 기질 4판
 
+## 2026-12-03 · claude · 누운 자세 다리 · 누운 몸 방향 · 아이 자리 배경 사람
+- lib/casual-tree-v2.js(공용 — style-atelier shared 에서 sync) — 다리 줄 글 `legText`(누운 자세는 다리 칸 by_posture, 다리 칸이 비면 자세 legs_en, 몸 방향마다 legs_turn), 자세 not_bodies(why body) · lookback_not_bodies(why head), 아이가 나오는 사건(events kids)은 드러내는 옷 계열 · 특징 · 상황 노출 컷엔 안 고름(`kidsOutfitOk` — 표 kids_place.event_not_ofams · event_not_features · event_not_words). 사용자 「몸은 뒤를 보고 누웠는데 … 다리도 이상하네」 → 「아 정확히는 다리가 이상한거네」(삼국 유선 일상7 — 옆으로 누운 뒷태에 「one knee drawn up, the other leg resting flat」 만 있어 다리가 엉켰다)
+- data/casual-tree-v2.json — 다리 by_posture: 옆으로 눕기(왼쪽으로 누움 — 아래 왼다리 곧게 · 위 오른무릎 살짝 앞 · 두 발 끝에 모음), 엎드리기 · 기대 눕기 다리 뻗기, feet_up 은 무릎을 바닥에. 자세 legs_en(옆으로 눕기 · 엎드리기 · 기대 눕기 · 무릎 꿇기 · 바닥에 앉기), 옆으로 눕기 legs_turn(앞쪽 몸 무릎은 카메라 쪽 · 뒤쪽 몸은 엉덩이 따라 저쪽). 등을 대고 눕는 자세(기대 눕기 · 공기매트 · 물 위)는 뒤 3/4 · 뒤 몸 안 됨, 옆으로 · 엎드려 누운 몸은 등을 다 보이면(back) 어깨 너머 돌아보기 안 됨(누운 돌아보기 자체는 뒤 3/4 에서 그대로 — LOOK-BACK 사분의 일 규칙)
+- data/casual-tree-v2.json — kids_place.people: 놀이터엔 배경 사람 없음(예전 「아이들은 배경에 작게만」 → 빈 놀이터), people_own: 아이들 자리인 캐릭터만의 컷 장소 글도 빈 곳. 아이가 나오는 사건 kids 표시 · 그 사건이 안 받는 옷(event_not_ofams — 란제리 · 수영복 · 목욕 · 역할극 · 코스튬 · 코스프레 · 동탄 · 파티, event_not_features — 목선 · 핀업 · 수영복 · 속옷, event_not_words — 옷 글의 크롭 · 비침 · 미니 · 홀터 · 코르셋 …)(풍선 · 비눗방울 · 무릎 소독 · 까꿍 … 19행)
+- lib/prompt-element.js — 놀이터 · 아이 자리 캐릭터만의 컷 장소 글(KIDS_TEXT — 유치원 · 어린이집 · 보육실 · 장난감 가게 · children's …)엔 People 빈 곳 줄, 아이 사건 컷은 노출 적게 · 덮인 옷 줄만, 아이 자리엔 비치는 데니어 줄을 뺀다, LEGS 줄은 legText
+- lib/prompt-spec.js — ONE MAIN FIGURE 배경 사람은 어른(a few adult background people) · 짧은 판 끝 줄도 「any background people adults」
+- tools/casual-tree-v2.py — 자세 not_bodies · lookback_not_bodies 를 추천에서 보고, 다리 by_posture 는 그 다리가 받는 자세만
+- tests/casual-events.cjs · tests/prompt-element.cjs — 사건 전 조립기 대조에서 2026-12-03 줄(LEGS · 다리: · People · 어른 배경 사람)을 빼고 놀이터는 건너뜀, 놀이터 줄 대조를 빈 놀이터 글로
+- prompt.html · index.html — ?v=posefix1
+
 ## 2026-12-03 · claude · 기질 3판 — 끊긴 사건 글 · 반응 없는 사건 컷 표정 · 세계컷 손 높이
 - data/temper.json · lib/temper.js · tools/temper-table.py — 기질 3판(v2 다시 짓기에서 남은 것, 사용자 「응 고쳐주고」, 네 공방 같은 사본): 사건 글 기분 · 응시 말 빼기가 자리표(\u0001)를 남기고 그 자리에서만 문장을 다듬는다 — 꼬리 and · then · is · she is · while · 쉼표, 「and ,」 · 겹친 띄어쓰기, 기능어 끝이면 절째로 뺌. 다른 사람 · 둘레 것들(all · everyone)의 말은 안 뺌(주어 찾기), 응시를 빼면 반이 안 남으면 응시는 남김. 반응 없는 사건 컷 표정은 그 사건 줄 exprs 안에서(묶음이 안 쓴 것, 없으면 비움 — pkm 핑복 11번). 세계컷 그릇 · 작은 물건 줄과 도구 · 무기 손 몇 줄을 높이 · 자리 말로(「held at chest height …」), 든 것 글이 스스로 손 자리를 정하면(held.placed — held up · over her shoulder · at her belt …) 손 말을 안 붙임. 먹보 사건 행 둘(볼 가득 · 먹을 것 쪽으로 고개 — 몸 · 얼굴 닻), 무언가 하는 중인 가까운 사이 행 열둘은 needs work(컷 꼴 work · hold — 드는 것만인 컷엔 안 나옴). 표 428행
 - prompt.html — ?v=temper3(lib/temper.js)
