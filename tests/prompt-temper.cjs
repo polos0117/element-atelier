@@ -5,7 +5,7 @@
    - 일상 지시문(lib/prompt-element.js casualDetailsV2 — 짧은 판 · 긴 판): 반응이 손 · 시선 · 표정 줄을 대신(덧붙이지 않는다) · 자유 설계 칸은 Temperament 한 줄 ·
      기질이 없거나 다른 카드 기질이면 글자 하나 안 바뀐다 · 낱말 상한 1450
    - 세계컷(칸 꼴 · 짧은 판 · 긴 꼴): base 의 world.empty 행이 기본 자세를 대신하고 턱 말 · 설계표 기본 표정 줄(행 replaces 의 expr)을 뺀다 · 나머지 글자 그대로 · 고른 자세 · 고른 표정 ·
-     GPT 칸 채우기 틀은 그대로 · 기질이 없으면 그대로 · 기질 전에 낱말 상한(칸 꼴 · 긴 꼴 1000, 짧은 판 880) 안이던 세계컷은 기질 뒤에도 안(짧은 자세 → 기질 전 글) */
+     GPT 칸 채우기 틀에도 기질 자세 · 기질이 없으면 그대로 · 기질 전에 낱말 상한(칸 꼴 · 긴 꼴 1000, 짧은 판 880) 안이던 세계컷은 기질 뒤에도 안(짧은 자세 → 기질 전 글) */
 'use strict';
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
 const ctx = { window: {}, console }; vm.createContext(ctx);
@@ -143,7 +143,8 @@ const EXK = Object.keys(T.EXPRESSION_DETAIL)[0];
         if (wc(x) < cap || wc(bx) >= cap) assert.equal(y, x, id + ' 상한 안 — 통째 자세'); else { assert(wc(y) < cap, id + ' 상한 ' + cap + ' — ' + wc(y)); wFit++; } }
       assert(words(a) <= words(b0) + 15, id + ' 낱말 ' + words(a) + ' / ' + words(b0));
       wMax = Math.max(wMax, words(a) - words(b0));
-      assert.equal(P.worldFillTemplate(D, S, n, w, { style: S.default }), b3, id + ' — GPT 칸 채우기 틀은 그대로(서는 법은 GPT 칸)');
+      const g = P.worldFillTemplate(D, S, n, w, { style: S.default });   /* GPT 설계도 기질 자세(2026-12-03 사용자 「원소공방도? 이상한데 포즈가 다르던데」 — 다른 세 공방과 같이) */
+      assert(g !== b3 && !g.includes('Pose: ' + WS.pose + '.') && /\nPose: standing/.test(g), id + ' — GPT 칸 채우기 틀에도 기질 자세');
       assert.equal(P.build(D, S, n, w, { shot: { pose: 'stride' } }), b4, id + ' — 고른 자세는 그대로');
       assert(/^Expression: /m.test(P.build(D, S, n, w, { shot: { expr: EXK } })), id + ' — 고른 표정은 그대로');
       TM.use({ cast: { '없는카드': { base, second: 'tidy' } } });

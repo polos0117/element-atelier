@@ -10,6 +10,9 @@
 
 
 
+## 2026-12-03 · claude · GPT 세계컷 설계에도 기질 자세
+- lib/prompt-element.js(`?v=gpttemper1`) · tests/prompt-temper.cjs — 사용자 「원소공방도? 이상한데 포즈가 다르던데」: GPT 설계 주문(worldFillTemplate)만 기질을 꺼서(temper: false) GPT 세계 그림은 기본 자세(「standing confidently, her body turned slightly …」)로 나왔다. 삼국 · 도시 · 포켓몬처럼 우리 세계컷과 같은 기질 자세 줄을 베끼게. 검사는 「틀에 기질 자세가 든다」로
+
 ## 2026-12-03 · claude · 기질 세계컷 — 턱 들기도 빼기
 - tools/temper-table.py · data/temper.json(네 공방 같은 파일) — 사용자 「고개를 들어올리는 것도 있고 황충처럼」: 황충(대담) 최신판 세 세계컷이 「chin raised toward the viewer」로 턱을 들어 일상컷이 다 따라 들었다. 대담 세계컷은 「고개는 수평, 당찬 눈길은 보는 이에게 곧게」, 도도는 「턱 살짝 들기」를 「고개 수평」으로. 표를 지을 때 세계컷 행에 턱 들기 · 숙이기 · 갸웃 · 내려다보기 · 돌아보기 · 들여다보기 말이 있으면 멈추게 했다
 
