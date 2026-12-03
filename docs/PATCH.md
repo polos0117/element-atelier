@@ -10,6 +10,9 @@
 
 
 
+## 2026-12-03 · claude · GPT 세계컷 설계 — 고개는 수평
+- lib/prompt-spec.js(`?v=headrule1`) — GPT 설계 주문의 「바꿔도 되는 칸」(표정 · 자세와 손 · 장면 줄) 뒤에 「무엇을 쓰든 고개는 수평, 얼굴은 보는 이 쪽 — 턱 들기 · 숙이기 · 갸웃 · 눈 돌리기 없이(세계 그림이 일상컷의 참고라 고개를 따라간다)」 한 줄. 사용자 「응」(GPT 가 그 칸에 턱 들기 · 갸웃을 다시 쓰는 구멍을 막을까 → 응)
+
 ## 2026-12-03 · claude · GPT 세계컷 설계에도 기질 자세
 - lib/prompt-element.js(`?v=gpttemper1`) · tests/prompt-temper.cjs — 사용자 「원소공방도? 이상한데 포즈가 다르던데」: GPT 설계 주문(worldFillTemplate)만 기질을 꺼서(temper: false) GPT 세계 그림은 기본 자세(「standing confidently, her body turned slightly …」)로 나왔다. 삼국 · 도시 · 포켓몬처럼 우리 세계컷과 같은 기질 자세 줄을 베끼게. 검사는 「틀에 기질 자세가 든다」로
 
