@@ -9,6 +9,8 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-03 · claude · 기질 공유 사본 맞춤 — 사건 글 끊김 고침(도시 판)
+- tools/temper-table.py · data/temper.json — 도시 공방이 고친 공유 사본을 그대로 받음: 기질 말 빼기(STRIP)가 「biting back a smile」 · 「into a … smile」 꼴에서 사건 글을 끊던 것 바로잡음. lib/temper.js 는 같음
 ## 2026-12-03 · claude · 기질 엔진 — 일상컷 반응 · 세계컷 자세(포켓몬 공방에서)
 - data/temper.json · lib/temper.js · tools/temper-table.py — 포켓몬 공방 a949c80 사본 그대로(네 공방 같은 사본, 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」)
 - tools/casual-plan.cjs — temperCuts: 묶음 끝(캐릭터만의 컷도)에 temper · reaction · 표정, 보여 주는 줄에 기질
