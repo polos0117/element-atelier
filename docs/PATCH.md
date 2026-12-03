@@ -10,6 +10,9 @@
 
 
 
+## 2026-12-03 · claude · 셀레늄 스팀펑크 일상 1 교체
+- 그림 저장소(element-atelier-img-4 · element-atelier-img records) — 사용자 「셀레늄 스팀펑크일상1번은 어깨랑 얼굴이랑 팔이 엉켜서 이상하게 나왔어」 → 「응 바꿔줘」: 같은 계획 · 같은 지시문에 기질 반응만 다시 골라(shy.camera.4 어깨로 얼굴 가리기 → drowsy.camera.3 반쯤 감긴 눈) 다시 그려 교체. 앞 그림 sha256 은 records/replacement.json, 기록 · 계획의 1번 반응도 새 것으로, 옛 썸네일은 지워 워크플로가 새로
+
 ## 2026-12-03 · claude · 기질 반응 — 고개를 어깨에 기대기도 손이 얼굴에 없을 때만
 - tools/temper-table.py · data/temper.json(네 공방 같은 파일) — 셀레늄 스팀펑크 일상 1번을 다시 뽑자 「고개를 제 어깨에 기대고 졸린 반웃음」(drowsy.camera.4)이 볼에 손 컷에 왔다 — 어깨 · 손 · 얼굴이 또 한데 몰린다. 그 행도 forbid face_hand(어깨 꼴 정규식에 「head resting against her own shoulder」)
 
