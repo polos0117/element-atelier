@@ -9,6 +9,6 @@
 - 기획: [docs/ELEMENT_CONCEPT.md](docs/ELEMENT_CONCEPT.md)
 - 설계표: [data/element-design.json](data/element-design.json) — `python3 tools/element-design.py check`
 - 그림 규칙: [IMAGE_RULES.md](IMAGE_RULES.md) · 작업 지침: [AGENTS.md](AGENTS.md) · 가져온 것: [docs/PORT_NOTES.md](docs/PORT_NOTES.md)
-- 그림은 이 저장소에 두지 않는다 — [element-atelier-img](https://github.com/polos0117/element-atelier-img)
+- 그림은 이 저장소에 두지 않는다 — [element-atelier-img](https://github.com/polos0117/element-atelier-img)(기록 · 옛 그림), 새 그림은 [element-atelier-img-4](https://github.com/polos0117/element-atelier-img-4)(2026-12-03 부터 — 앞 `-img-2` · `-img-3` 은 차서 교체만)
 
 자료 · 생성기 몫은 game-atelier 에서 가져왔고, 화면 뼈대는 이 공방 것이다. 읽히는 글자·숫자는 그리지 않는다. 비상업 팬작업이다.

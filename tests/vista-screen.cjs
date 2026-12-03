@@ -22,7 +22,7 @@ const WIDE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1
 const vistaBody = w => { const f = path.join(SHARD, V(w)); return fs.existsSync(f) ? { body: fs.readFileSync(f), contentType: 'image/webp' } : { body: WIDE_SVG, contentType: 'image/svg+xml' }; };
 /* 사진을 찍을 때만 — 철 근본 · 가문주 그림은 옆 그림 저장소의 썸네일 · 원본(있으면)으로(없으면 하네스의 은빛 그림) */
 const LOCAL = process.env.SHOT_DIR ? ['fe', ...FE.families.map(f => 'fe-' + f.key)].flatMap(k => Object.values((REG.img[k] || {}).byStyle || {}).flatMap(b => Object.values(b.byForm || {}).map(x => x.f)))
-  .filter(Boolean).flatMap(f => ['thumb/', ''].map(d => [d, f, ['element-atelier-img', 'element-atelier-img-2', 'element-atelier-img-3'].map(r => path.join(H.ROOT, '..', r, 'img', d, f)).find(x => fs.existsSync(x))]))
+  .filter(Boolean).flatMap(f => ['thumb/', ''].map(d => [d, f, ['element-atelier-img', 'element-atelier-img-2', 'element-atelier-img-3', 'element-atelier-img-4'].map(r => path.join(H.ROOT, '..', r, 'img', d, f)).find(x => fs.existsSync(x))]))
   .filter(x => x[2]).map(([d, f, file]) => ({ url: new RegExp('/img/' + d + f.replace(/\./g, '\\.') + '$'), body: fs.readFileSync(file), contentType: 'image/webp' })) : [];
 const FULFILL = [{ url: /\/data\/img\.json/, body: JSON.stringify(REG), contentType: 'application/json' }, ...WORLDS.map(w => Object.assign({ url: new RegExp(V(w).replace(/\./g, '\\.')) }, vistaBody(w))), ...LOCAL];
 const PHONE = { width: 390, height: 844 }, FOLD = { width: 884, height: 1104 }, DESK = { width: 1280, height: 800 };

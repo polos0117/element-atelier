@@ -9,6 +9,17 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-03 · claude · 그림 저장소 넷째 element-atelier-img-4 연결
+- 사용자 「응 둘 다 옮겨줘」 — 셋째 element-atelier-img-3 이 거의 차서 새 그림은 넷째 element-atelier-img-4(3 번)에, 셋째는 이제 닫힘(이미 있는 이름의 교체만). 기록 · 잠금은 그대로 첫 저장소. sam 의 넷째 연결(2026-11-30)과 같은 꼴
+- lib/img.js — BASES 끝에 element-atelier-img-4(3 번)
+- tools/register-images.py — SHARDS · EXTRA_DIRS 에 element-atelier-img-4 · img-4(열린 저장소는 번호가 가장 큰 것 — 이제 넷째)
+- .github/workflows/register-images.yml — 넷째 저장소를 img-repo-4 로 받아 img-4 로 잇는다(못 받아도 등록은 돈다)
+- .gitignore — /img-4
+- tests/vista-screen.cjs — 사진 찍을 때 그림을 찾는 저장소에 넷째
+- alchemy.html · index.html · list.html · prompt.html — lib/img.js ?v=13
+- IMAGE_RULES.md(3절 표 · 4절 올리는 곳 · 자리에서 돌리기) · AGENTS.md 5절 · docs/IMAGE_AUTOMATION.md 1절 · README.md — 새 그림은 element-atelier-img-4
+- element-atelier-img-4 — README · .nojekyll · 썸네일 워크플로(img-3 와 같은 꼴, 이름만) · img/thumb/.gitkeep
+
 ## 2026-12-02 · claude · 눈 색 — 그린 카드 1안 눈 색 칸만 풀어 다시 고름
 - 사용자 「응 그 칸만 풀어서 바꿔줘」 — 그린 카드 1안의 노란 계열 눈 색(제 눈 색 31 중 정체 아닌 21)만 다시, 1안 다른 칸은 그대로. 1안 노란 계열 116/549(21.1%) → 35/549(6.4%), 2안 5.8% 그대로
 - tools/element-design.py — eyes --unlock-drawn(그린 카드 1안의 눈 색 칸만 잠금을 푼다 · 가문주 1안 눈 색은 그 가문 주민 1안이 물려받아 주민 2안 눈 색과도 다르게) · EYE_YELLOW_NATIONS 에 cl(염소 연둣빛 기체) · f(플루오린 옅은 노란 기체) · y(이트륨 LED 형광체 눈) · zr(지르콘 보석 불꽃 눈) 더함 — 노랑이 그 원소 정체라 그대로
