@@ -627,6 +627,7 @@ function check(cuts, card, base = [], others = []) {
   /* 사건(2026-11-29) — 표에 있는 사건 · 그 컷에 되는 사건(장소 · 넓은 프레이밍 · 시대 · 날씨 · 시간대 · 옷 갈래 · 나라 갈래) · 줄 수 없는 컷(상황 노출 · 코스프레 · 놀이터 · 동물 돌봄 · 그 원소의 물건 · 자유 설계) ·
      표정은 사건의 exprs(EXPR_EVENT) · 순간과 안 겹침 · 사건 종류는 자유 설계 칸에만. 한 묶음 안 종류 · 사건 무리가 안 겹치고, 장면 컷 사건 EVENT_N 장 · 필수 갈래 컷 REQ_EVENT_MAX 장 · 인물 사건 TYPE_EVENT_MAX 장까지 */
   over('사건 종류', eventKindOf, 1, all, base);
+  over('사건 있는 자유 설계 칸', c => c.sfree && c.evkind && 'free', 1, all, base);   /* 2026-12-03 — 자유 설계 칸 둘 가운데 한 칸만(다른 칸은 일상의 한 순간). 옛 계획(둘 다 있는 묶음)은 base 로 통과 */
   over('사건', c => c.event && evFamily(c.event), 1, all, base);
   over('사건 컷', c => c.event && !isCharEvent(c) && 'event', EVENT_N, all, base);   /* 공통 사건만 — 인물 사건(한 장까지, 여덟 장 묶음엔 딱 한 장)은 따로 센다(2026-11-30). 옛 일곱 장 이하 계획은 계획기가 전처럼 인물 사건까지 EVENT_N 안에 짠다 */
   over('필수 갈래 사건', c => c.event && reqLike(c) && 'required', REQ_EVENT_MAX, all, base);   /* 게임 코스프레 컷도 필수 갈래로 센다(2026-11-30) */
@@ -870,11 +871,14 @@ function eventize(cuts, card, old = [], others = [], usage = null, ra = Math.ran
   return picked;
 }
 /* 자유 설계 칸(sfree)마다 사건 종류 하나 — 묶음(이미 있는 컷 · 장면 컷)이 안 쓴 종류 가운데 다른 카드가 덜 쓴 것 */
+/* 2026-12-03 사용자 「응 1장은 일상순간으로 해주고, 1장은 사건인데…」 — 자유 설계 칸 둘 가운데 한 칸만 사건 종류(씨앗으로 옷 자유 · 갈래 자유 반반), 다른 칸은 사건 없이 「뜻밖이지만 자연스러운 일상의 한 순간」 그대로.
+   이미 그린 자유 설계 칸(all)에 사건 종류가 있으면 새 칸엔 안 준다 */
 function kindize(free, all, usage = null, ra = Math.random) {
   const U = usage ? usageMemo(usage) : EMPTY_USAGE(), kindUse = U.evkind || {}, here = all.map(eventKindOf).filter(Boolean);
+  const sf = free.filter(c => c.sfree), one = all.some(c => c.sfree && c.evkind && !free.includes(c)) || !sf.length ? null : sf[Math.floor(ra() * sf.length)];
   for (const c of free) {
     delete c.evkind;
-    if (!c.sfree || !EVENT_KINDS.length) continue;
+    if (c !== one || !EVENT_KINDS.length) continue;
     const ks = EVENT_KINDS.filter(k => !here.includes(k)); if (!ks.length) continue;
     const lo = Math.min(...ks.map(k => kindUse[k] || 0)), pool = ks.filter(k => (kindUse[k] || 0) === lo);
     c.evkind = pool[Math.floor(ra() * pool.length)]; here.push(c.evkind);
@@ -983,6 +987,31 @@ function recentScenes(dir, n = RECENT_N) {
   for (const r of rows) { if (!out.includes(r.text)) out.push(r.text); if (out.length >= n) break; }
   return out;
 }
+/* 공방 안 자주 쓴 소품 · 놀이(2026-12-03 — 사용자 「겹치는 소품 피하기는 그 공방내에서만 피하게 하면 되지 않나?」) — 이 공방 그림 저장소 기록 가운데 채운 자유 설계 컷의
+   Place · Activity 를 늦은 차례로 OFTEN_N 개 모아 표(T.FREE_DESIGN.oftenMotifs)의 소품 · 놀이를 컷마다 한 번씩 센다. OFTEN_MIN 번 넘게 나온 것을 많은 차례(같으면 표 차례)로 OFTEN_MAX 까지 — 열쇠 목록.
+   자유 설계 칸의 often 에 적고 조립부가 「Used often lately in this atelier …」 한 줄로 싣는다. 다른 공방 기록은 안 읽는다 */
+const OFTEN_N = 30, OFTEN_MIN = 3, OFTEN_MAX = 5;
+function freeScenes(dir, n = OFTEN_N) {
+  if (!dir || !fs.existsSync(dir)) return [];
+  const rows = [];
+  for (const k of fs.readdirSync(dir)) {
+    if (!fs.statSync(path.join(dir, k)).isDirectory()) continue;
+    for (const f of fs.readdirSync(path.join(dir, k)).filter(x => /-casual\d+\.[a-z0-9_]+-ui\.json$/.test(x))) {
+      let r; try { r = JSON.parse(fs.readFileSync(path.join(dir, k, f), 'utf8')); } catch (e) { continue; }
+      if (!r || !r.scene || !r.scene.sfree) continue;
+      const gen = r.generation || {}, text = freeText(gen.free_design || gen.free_prompt);
+      if (text) rows.push({ when: String(r.imported || r.date || ''), at: k + '/' + f, text });
+    }
+  }
+  rows.sort((a, b) => b.when.localeCompare(a.when) || b.at.localeCompare(a.at));
+  return rows.slice(0, n).map(r => r.text);
+}
+function oftenMotifs(texts, motifs = T.FREE_DESIGN.oftenMotifs || []) {
+  const got = new Map();
+  for (const t of texts) for (const m of motifs) if (new RegExp(m.rx, 'i').test(t)) got.set(m.key, (got.get(m.key) || 0) + 1);
+  return motifs.map((m, i) => ({ key: m.key, n: got.get(m.key) || 0, i })).filter(x => x.n >= OFTEN_MIN).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, OFTEN_MAX).map(x => x.key);
+}
+const freeOften = dir => oftenMotifs(freeScenes(dir));
 /* ══ 캐릭터만의 컷(2026-11-13) — 표 data/casual-own.json. 세계마다 한 장을 일상 묶음에 더해(번호 OWN_N — 묶음 장수 · 묶음 규칙에는 안 센다) 필수로.
    장면 글은 하나, 의상 줄만 노출 단계(bold → moderate → low)로 바뀐다. 손 · 구도는 표의 자세 추천을 트리로 풀어 쓴다(팔 규칙 그대로). 내용이 없는 카드 · 세계는 건너뛴다 */
 const OWN = fs.existsSync(path.join(ROOT, 'data', 'casual-own.json')) ? JSON.parse(read('data/casual-own.json')) : { cards: {} };
@@ -1009,7 +1038,7 @@ const MUST = /^(필수 갈래가 없다|먼 컷|가까운 컷|그 원소의 물�
 /* 장면 컷을 다 짠 뒤에야 채우는 것 — 갈래 자유 칸(makeFree) · 인물 사건(eventize). 그 전 검사에선 안 본다 */
 const LATER = /^(갈래 자유 컷이 없다|인물 사건이 없다)/;
 /* cosplayUsed — 세 공방의 쓴 코스프레(cosplayUsage)에 이번에 짠 다른 세계의 것을 더한 목록. 비우면 아무도 안 쓴 것으로 본다(검사는 그렇게 돈다) */
-function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, others = [], recent = [], cosplayUsed = [], shadeUsed = {}, events = true, cosSource = '' } = {}) {   /* cosSource — 코스프레 출처를 정해 줄 때(game · anime), 비면 cosSourceFor */   /* events: false — 사건 없이(2026-11-29 전 꼴) */
+function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, others = [], recent = [], cosplayUsed = [], shadeUsed = {}, events = true, cosSource = '', often = [] } = {}) {   /* cosSource — 코스프레 출처를 정해 줄 때(game · anime), 비면 cosSourceFor */   /* events: false — 사건 없이(2026-11-29 전 꼴) */
   /* 씨앗에 카드 · 세계를 섞는다 — 같은 씨앗이면 카드마다 같은 묶음이 나왔다 */
   card.g.world = card.world || '';   /* 그 세계에만 있는 자리(worlds_only) */
   const mix = [...(card.key + '|' + (card.world || ''))].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261);
@@ -1103,7 +1132,7 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
       if (needChar && attempt <= CHAR_FRESH_TRIES && !prune && evPicked.some(x => x.reuse)) { charMiss++; continue; }
       /* 상황 노출 늘 한 장(2026-11-16 「늘 1장은 나오게」) — 장면 컷이 있는데 맞는 옷이 없어 못 얹었으면 다른 묶음으로(그 세계에 이미 상황 컷이 있으면 그대로) */
       if (SITU_RATE >= 1 && !old.some(c => c.situ) && cuts.some((c, i) => i >= wants.length && !requiredType(c) && !isCosplay(c)) && !cuts.some(c => c.situ)) continue;
-      const freeOf = () => { const fr = makeFree(card.key, freeNums, freeKinds, cuts, old, others, recent, rng((seed ^ mix ^ 0x1b873593) >>> 0)); if (fr && events) kindize(fr, [...old, ...cuts], usage, rng((seed ^ mix ^ 0x5f356495) >>> 0)); return fr; };   /* 자유 설계 칸의 사건 종류(2026-11-29) */
+      const freeOf = () => { const fr = makeFree(card.key, freeNums, freeKinds, cuts, old, others, recent, rng((seed ^ mix ^ 0x1b873593) >>> 0)); if (fr && events) kindize(fr, [...old, ...cuts], usage, rng((seed ^ mix ^ 0x5f356495) >>> 0)); if (fr && often.length) for (const c of fr) c.often = [...often]; return fr; };   /* often — 공방 안 자주 쓴 것(2026-12-03) */   /* 자유 설계 칸의 사건 종류(2026-11-29) */
       let free = freeOf();
       if (evPicked.length && free && check([...cuts, ...free], card, old, others).filter(e => events || !/^인물 사건이 없다/.test(e)).length) { if (needChar) continue; cuts.splice(0, cuts.length, ...pre.map(c => JSON.parse(JSON.stringify(c)))); evPicked = tail(false); free = freeOf(); }
       if (!free || check([...cuts, ...free], card, old, others).filter(e => events || !/^인물 사건이 없다/.test(e)).length) continue;   /* 갈래 자유 칸에 남은 갈래가 없으면(노출 갈래가 장면 컷에 다 들었으면) 다시 · events: false 면 인물 사건 필수는 안 본다 */
@@ -1355,7 +1384,7 @@ function main(argv) {
     const old = fresh ? [] : mine.filter(c => !slots.includes(c.n));
     const others = [...card.worlds.filter(w => w !== world).flatMap(allOld), ...(fresh ? mine : []), ...extra, ...planned];
     const seed = seed0 + worlds.indexOf(world);
-    const res = plan(card, slots, old, { seed, required: opt.required || '', usage: sceneUsage(usageDir, key), others, recent: recentScenes(usageDir),
+    const res = plan(card, slots, old, { seed, required: opt.required || '', usage: sceneUsage(usageDir, key), others, recent: recentScenes(usageDir), often: freeOften(usageDir),
       cosplayUsed: [...cosUsed, ...extra.filter(c => isCosplay(c) && c.cosplay).map(c => ({ game: c.cosplay.game, character: c.cosplay.character || '', cut: c.cosplay.cut, source: cosSourceOf(c.cosplay) })),
         ...planned.filter(c => isCosplay(c) && c.cosplay).map(c => ({ game: c.cosplay.game, character: c.cosplay.character || '', cut: c.cosplay.cut, source: cosSourceOf(c.cosplay), card: key }))],   /* 이번에 짠 앞 세계 것은 이 카드 몫 — 출처 번갈기가 센다 */
       shadeUsed: [...extra, ...planned].reduce((m, c) => { if (c.shade) m[c.shade] = (m[c.shade] || 0) + 1; return m; }, { ...shUsed }) });   /* 이번에 짠 앞 세계 것도 센다 */   /* 이번에 짠 앞 세계 것도 센다(캐릭터까지 — 옛 pick 이면 게임 · 재단만) */
@@ -1378,5 +1407,5 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { OWN_FIRST, OUTFIT_EVENT_RATE, OUTFIT_FAM_RATE, isWearEvent, isFamWearEvent, wearFits, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, reqLike, evOwn, momentize, momentSituOk, MOMENT_RATE, MOMENT_MAX, SITU_MOMENT_RATE, eventize, kindize, eventAmbience, reframe, eventRow, eventKindOf, evFamily, subjectOf, hookOf, isCharEvent, charRows, CHAR_FROM, GFREE_FROM, eventSkip, EVENT_MIN, EVENT_N, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT, RECENT_EVENTS, aspectOf, shadeUsage, shadeize, shadeRow, cosplayReposOk, ANIME, COS_SOURCES, cosSourceFor, cosSourceOf, cosGame, cosChar, cutsFor, cosModest, pickCut, COS_COVER, COS_ADULT, COS_WATER_ONLY, cosItemOf, cosCutOk, cosSituOk, cosplayKo, cosplayOpen, recosplayList, pendingCosplay, recosplayCut, planFilesOf, COSPLAY, COS_FAM, cosPlace, cosplayPaths, COS_SWIM, COSPLAY_ROOTS, isCosplay, cosItem, cutOfItem, cosplayRow, cosplayUsage, cosplayTally, cosplayFull, pickCosplay, cosplayAgain, withAgain, againScene, againPrompt, SITU_RATE, refFree, refDesign, refVariant, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
+module.exports = { OWN_FIRST, OUTFIT_EVENT_RATE, OUTFIT_FAM_RATE, isWearEvent, isFamWearEvent, wearFits, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, reqLike, evOwn, momentize, momentSituOk, MOMENT_RATE, MOMENT_MAX, SITU_MOMENT_RATE, eventize, kindize, eventAmbience, reframe, eventRow, eventKindOf, evFamily, subjectOf, hookOf, isCharEvent, charRows, CHAR_FROM, GFREE_FROM, eventSkip, EVENT_MIN, EVENT_N, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT, RECENT_EVENTS, aspectOf, shadeUsage, shadeize, shadeRow, cosplayReposOk, ANIME, COS_SOURCES, cosSourceFor, cosSourceOf, cosGame, cosChar, cutsFor, cosModest, pickCut, COS_COVER, COS_ADULT, COS_WATER_ONLY, cosItemOf, cosCutOk, cosSituOk, cosplayKo, cosplayOpen, recosplayList, pendingCosplay, recosplayCut, planFilesOf, COSPLAY, COS_FAM, cosPlace, cosplayPaths, COS_SWIM, COSPLAY_ROOTS, isCosplay, cosItem, cutOfItem, cosplayRow, cosplayUsage, cosplayTally, cosplayFull, pickCosplay, cosplayAgain, withAgain, againScene, againPrompt, SITU_RATE, refFree, refDesign, refVariant, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

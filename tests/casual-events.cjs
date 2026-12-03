@@ -98,7 +98,7 @@ const CARDS = ['na', 'ca', 'fe', 'al', 'si', 'c', 'cl', 'he', 'ce', 'u', 'fe-mag
 const SEVEN = [1, 2, 3, 4, 5, 6, 7], EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];   /* 새 계획은 여덟 장(2026-11-30) · 일곱은 옛 묶음 */
 let worlds = 0, planned = 0, total = 0, typeN = 0, tplN = 0, ofN = 0, reqN = 0, sameCard = 0, commonN = 0;
 const WEAR = { fit: 0, picked: 0, any: 0 };   /* 옷 활동 사건 — 옷마다 사건이 되는 공통 사건 컷 · 그 가운데 옷 사건 · 옷 사건(계열 포함) 전부 */
-const fams = new Set(), samples = {}, D7 = { multi: 0, mixed: 0, closeSets: 0, closeN: 0, cos: 0, cosEv: 0, cosClose: 0, situ: 0, situMo: 0, sets: [] };   /* 7절(거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간) 셈 */
+const fams = new Set(), samples = {}, D7 = { multi: 0, mixed: 0, closeSets: 0, closeN: 0, cos: 0, cosEv: 0, cosClose: 0, situ: 0, situMo: 0, sets: [] }, FREE_EV = { ofree: 0, gfree: 0 };   /* FREE_EV — 사건 종류를 받은 자유 설계 칸(옷 자유 · 갈래 자유, 2026-12-03 반반) · 7절(거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간) 셈 */
 for (const key of CARDS) {
   const card = C.cardOf(key), sub = C.subjectOf(card), cat = card.c.element.category, others = [];
   const el = card.c.element;
@@ -111,7 +111,13 @@ for (const key of CARDS) {
     assert.deepEqual(C.check(cuts, card, [], others), [], tag + '묶음 규칙');
     const ev = cuts.filter(x => x.event), fk = cuts.filter(x => x.evkind);
     assert(ev.filter(x => !C.isCharEvent(x)).length <= C.EVENT_N, tag + '공통 사건은 ' + C.EVENT_N + '장까지(인물 사건은 따로)');
-    assert(cuts.filter(x => x.sfree).every(x => x.evkind && kinds.includes(x.evkind) && !x.event), tag + '자유 설계 칸마다 사건 종류');
+    { const sf = cuts.filter(x => x.sfree), on = sf.filter(x => x.evkind);   /* 2026-12-03 — 자유 설계 칸 둘 가운데 한 칸만 사건 종류(다른 칸은 일상의 한 순간) */
+      assert(on.length === 1 && kinds.includes(on[0].evkind) && !on[0].event && sf.filter(x => !x.evkind).every(x => !x.event), tag + '자유 설계 칸 한 칸만 사건 종류 — ' + sf.map(x => x.n + ':' + (x.evkind || '-')));
+      FREE_EV[on[0].ofree ? 'ofree' : 'gfree']++;
+      if (!FREE_EV.checked) { const two = cuts.map(x => x.sfree && !x.evkind ? { ...x, evkind: kinds.find(k => !cuts.some(y => C.eventKindOf(y) === k)) } : x);
+        assert(C.check(two, card, [], others).some(e => /^사건 있는 자유 설계 칸/.test(e)), tag + 'check — 새 계획 자유 설계 칸 사건 둘을 잡는다');
+        const oldTwo = two.filter(x => x.sfree).map(x => ({ ...x, n: x.n + 20 }));
+        assert(!C.check([], card, oldTwo, others).some(e => /^사건 있는 자유 설계 칸/.test(e)), tag + 'check — 옛 묶음(둘 다 사건)은 통과'); FREE_EV.checked = true; } }
     assert(fk.every(x => x.sfree), tag + '사건 종류는 자유 설계 칸에만');
     const ks = [...ev, ...fk].map(C.eventKindOf);
     assert.equal(new Set(ks).size, ks.length, tag + '한 묶음 안 사건 종류가 안 겹친다 — ' + ks);
@@ -445,6 +451,15 @@ const d7 = {};
   /* 지시문 — 코스프레 컷의 사건: 코스프레 줄(Outfit · 코스튬 줄 · 긴 판 OUTPUT · WARDROBE · CHARACTER 끝)은 사건 없는 같은 컷과 글자 그대로, 사건 줄이 더해진다 */
   const words = t => (String(t).match(/\S+/g) || []).length, CP = TS.CASUAL.cosplay, ol = t => (t.match(/^Outfit: .*$/m) || [''])[0];
   let cosSeen = 0, max = { cos: 0, cosLong: 0, situ: 0, free: 0 };
+  /* 공방 안 자주 쓴 것(2026-12-03) — 세 번 넘는 것만 · 많은 차례 · 다섯까지, 줄은 Recent 바로 뒤 · 스물다섯 낱말까지(가장 긴 이름 다섯으로 잰다), 사건 줄엔 「삼분의 일」 이 없다(거리는 거리 줄이 정한다) */
+  const FDo = TS.FREE_DESIGN, OFTEN_ALL = FDo.oftenMotifs.slice().sort((a, b) => words(b.en) - words(a.en)).slice(0, C.OFTEN_MAX).map(m => m.key);
+  assert.deepEqual([...C.oftenMotifs(['a paper boat race', 'a relay with confetti', 'ring toss, a tiny boat', 'the boat race final', 'confetti again', 'tea'])], ['race', 'paper_boat'], '세 번 넘는 것만 · 많은 차례');
+  assert.equal(C.oftenMotifs(Array(5).fill('race kite balloon lantern bubbles umbrella fireworks')).length, C.OFTEN_MAX, '다섯까지');
+  assert(!/third of the frame|wide enough/.test(FDo.event) && /^Event distance: .*close.*wide/.test(FDo.eventDistance), '사건 줄엔 거리 말이 없고 거리 줄이 정한다');
+  { const x = D7.sets.flatMap(s => s.cuts.map(c => ({ s, c }))).find(o => o.c.sfree), p = build(W, x.s.key, x.s.w, { ...x.c, often: OFTEN_ALL }, SHORT, false), l = (p.match(/^Used often lately in this atelier — .*$/m) || [''])[0];
+    assert(l && words(l) <= 25 && /^Recent scenes to avoid: .*\nUsed often lately/m.test(p), '자주 쓴 것 줄 — ' + l + ' (' + words(l) + ' 낱말)');
+    assert(!/^Used often lately/m.test(build(W, x.s.key, x.s.w, x.c, SHORT, false)), '자주 쓴 것이 없으면 줄도 없다');
+    d7.often = '자주 쓴 것 줄 ' + words(l) + ' / 25 낱말'; }
   for (const { key, w, cuts } of D7.sets) for (const x of cuts) {
     if (C.isCosplay(x) && x.event) {
       const bare = { ...x }; delete bare.event;
@@ -460,7 +475,7 @@ const d7 = {};
     }
     if (x.situ && x.moment) { const p = build(W, key, w, x, SHORT, false), mo = tree2.moments.find(m => m.key === x.moment);
       assert(p.includes('Small moment: ' + mo.en + '.') && words(p) <= 1450, key + ' ' + w + ' ' + x.n + '번 상황 컷 순간 줄 · 길이 ' + words(p)); max.situ = Math.max(max.situ, words(p)); }
-    if (x.sfree) { const p = build(W, key, w, x, SHORT, false); assert(words(p) <= 1450, key + ' ' + w + ' 자유 설계 칸 길이 ' + words(p)); max.free = Math.max(max.free, words(p)); }
+    if (x.sfree) { const p = build(W, key, w, { ...x, often: OFTEN_ALL }, SHORT, false); assert(words(p) <= 1450, key + ' ' + w + ' 자유 설계 칸 길이 ' + words(p)); max.free = Math.max(max.free, words(p)); }
   }
   assert(cosSeen >= 3, '코스프레 + 사건 지시문 표본 ' + cosSeen);
   assert(words(TS.FREE_DESIGN.eventDistance) <= 20 && words(EVT.actionClose) < words(EVT.action) && !/legs|weight/.test(EVT.actionClose), '거리 줄 스무 낱말 · 가까운 ACTION 줄은 다리 · 몸무게 말 없이');
@@ -489,6 +504,8 @@ const d7 = {};
 }
 console.log('  인물 사건 ' + charOut.total + '(' + Object.entries(charOut.byHook).map(([k, v]) => k + ' ' + v).join(' · ') + ') · ' + charOut.own + ' · ' + charOut.plan);
 console.log('  인물 사건 필수 — ' + must.sample + ' · ' + must.check);
-console.log('  거리 섞기 — 가까운 줄 ' + d7.rows + ' · ' + d7.plan + ' · 가까운 컷 제 프레이밍 ' + d7.keep + ' · ' + d7.words);
+assert(FREE_EV.ofree && FREE_EV.gfree, '사건 종류 칸은 옷 자유 · 갈래 자유 둘 다 나온다 — ' + JSON.stringify(FREE_EV));
+console.log('  자유 설계 칸 사건 — 옷 자유 ' + FREE_EV.ofree + ' · 갈래 자유 ' + FREE_EV.gfree + '(묶음마다 한 칸)');
+console.log('  거리 섞기 — 가까운 줄 ' + d7.rows + ' · ' + d7.plan + ' · 가까운 컷 제 프레이밍 ' + d7.keep + ' · ' + d7.words + ' · ' + d7.often);
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(인물 ' + EV.filter(r => r.types).length + ' · 옷 갈래 ' + EV.filter(r => r.ofams).length + ') · 틀 ' + TP.length + ' · 종류 ' + kinds.length +
   ' · 계획 ' + worlds + ' 묶음(여덟 장 · 장면 컷 사건 평균 ' + (planned / worlds).toFixed(2) + ' · 여덟에 ' + (share * 100).toFixed(0) + '% · 인물 ' + typeN + ' · 틀 ' + tplN + ' · 옷 갈래 ' + ofN + ' · 사건 ' + fams.size + '가지) · check · 쓴 수 · 최근 · --check · 지시문(짧은 판 · 긴 판 · 구조판 · 자유 설계 · 사건 없는 컷 그대로) · 도감 풀이');

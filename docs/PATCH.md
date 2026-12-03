@@ -9,6 +9,11 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-03 · claude · 자유 칸 사건 — 거리 · 공방 안 겹침 피하기
+- lib/prompt-spec.js — 자유 설계 사건 줄에서 「Compose it wide enough that the event and the place read first — she takes up no more than about a third of the frame.」를 뺐다(나머지 글자 그대로) — 거리는 거리 줄 `eventDistance` 가 정한다(사용자 「응 진행해줘」). 자주 쓴 것 줄 틀 `often` · 표 `oftenMotifs`(열아홉 낱말 무리)
+- lib/prompt-element.js · lib/studio.js — 최근 장면 줄 바로 뒤에 「Used often lately in this atelier — pick something else: …」(스물다섯 낱말까지, 모르는 열쇠는 버림) · 장면 칸 `often` · 다시 고르면 지움(사용자 「겹치는 소품 피하기는 그 공방내에서만 피하게 하면 되지 않나?」)
+- tools/casual-plan.cjs — 이 공방 GPT 자유 설계 최근 30장에서 세 번 넘게 나온 소품 다섯까지(`freeScenes` · `oftenMotifs` · `freeOften`)를 자유 칸에 · 자유 설계 칸 둘 가운데 한 칸(씨앗으로 반반)에만 사건 종류, 다른 칸은 일상의 한 순간(사용자 「응 1장은 일상순간으로 해주고, 1장은 사건인데…」) · 묶음 검사 「사건 있는 자유 설계 칸」 한 칸까지(옛 묶음 그대로)
+- tests/casual-events.cjs — 자주 쓴 것 셈 · 줄 자리 · 길이, 사건 줄에 거리 말 없음, 자유 사건 한 칸 · 검사 · index.html · prompt.html `?v=often1` · IMAGE_RULES.md · AGENTS.md
 ## 2026-12-03 · claude · 원소 사건 늘리기 · 자석 사건 바로잡기
 - data/casual-tree-v2.json — 사용자 「자석 사건 고쳐」: 나라 갈래 사건 21줄을 갈래 모두에게 참인 것만 남기고 좁히거나 고쳐 씀(자석 무리 `el_tr_magnet` 은 철 · 코발트 · 니켈만 · 갈면 튀는 불꽃 `el_tr_sparks` 는 철 · 타이타늄 · 지르코늄만 · 알칼리 물방울 불꽃 → 은빛 구슬 · 김 · 란타넘족 나침반은 네오디뮴 · 사마륨 · 가돌리늄 · 디스프로슘 …). 사용자 「그리는 순서 먼저 하고, 사건 늘려주는 걸로 진행해줘.」: 그리는 차례대로 1차 — 스칸듐 ~ 갈륨(전이 금속 · 최근 그린 것) · 저마늄 ~ 바륨 · 하프늄 ~ 코페르니슘 53 원소에 제 사건 셋씩(161 · 아이오딘은 둘), 철 가문 · 주민 물건 5, 나라 갈래 사건 갈래마다 여섯(48 더함). 사건 741 → 955
 - tools/casual-plan.cjs — 인물 사건 고르기: 제 사건 먼저(`OWN_FIRST` — 기록에 안 쓴 제 것 → 제 것 → 아무 인물 사건 → 다시 쓰기), 같은 카드 다른 세계 묶음이 쓴 사건 계열은 뒤로(전엔 걸쇠 — 그래서 나라 갈래 사건이 자꾸 돌았다). 표본 전이 금속 8 × 세계 3 × 씨앗 3 = 72 묶음: 제 사건 39 · 나라 갈래 33 · 자석 21 → 70 · 2 · 2
