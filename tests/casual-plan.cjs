@@ -279,6 +279,29 @@ try {
   const img = path.join(R, '../element-atelier-img/records');
   if (fs.existsSync(img)) { const u = C.sceneUsage(img, 'fe'); assert(Object.keys(u.place).length > 10 && Object.keys(u.preset).length > 10, '그림 저장소 기록에서 센다');
     const rc = C.recentScenes(img); assert(rc.length === 8 && rc.every(x => typeof x === 'string' && x.length < 300), '최근 장면 여덟 — ' + rc.join(' | ')); } }
+/* 기질(2026-12-03 — data/temper-cast.json 에 있는 카드면 계획 끝에 반응을 적는다 · 보여 주는 줄에 「기질」 · 같은 씨앗 같은 답 · --check 그대로) */
+{ const cp = require('node:child_process'), tmpT = fs.mkdtempSync(path.join(os.tmpdir(), 'temper-plan-'));
+  try {
+    fs.mkdirSync(path.join(tmpT, 'rec'));
+    const cli = o => cp.spawnSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), 'mg', '--world', 'fantasy', '--fresh', '--records', path.join(tmpT, 'rec'), '--usage', 'none', '--cosplay-usage', 'none', '--shade-usage', 'none', '--seed', '3', '--out', path.join(tmpT, o)], { encoding: 'utf8' });
+    const a = cli('a'), b = cli('b');
+    assert(a.status === 0 && b.status === 0, '기질 계획 ' + a.stderr);
+    assert(/\n\s+기질 \S+ · (기본|둘째)/.test(a.stdout) && / · 기질 shy\+cheerful/.test(a.stdout), '보여 주는 줄에 기질\n' + a.stdout);
+    const pa = JSON.parse(fs.readFileSync(path.join(tmpT, 'a/plan.json'), 'utf8')), pb = JSON.parse(fs.readFileSync(path.join(tmpT, 'b/plan.json'), 'utf8'));
+    assert.deepEqual(pa.cuts, pb.cuts, '기질 — 같은 씨앗 같은 답');
+    assert(pa.cuts.every(c => c.temper && c.temper.base === 'shy' && c.temper.second === 'cheerful') && pa.cuts.filter(c => !c.sfree).every(c => c.reaction && c.reaction.id && c.reaction.en), '계획 파일의 칸마다 temper · 장면 컷마다 reaction');
+    const cd = C.cardOf('mg'); cd.world = 'fantasy';
+    assert.deepEqual(C.check(pa.cuts, cd, []), [], '기질을 적은 묶음도 묶음 규칙 그대로');
+    for (const c of pa.cuts) { const f = path.join(tmpT, 'a', `fantasy-casual${c.n}.${C.STYLE}-ui.json`), rec = JSON.parse(fs.readFileSync(f, 'utf8'));
+      assert(c.sfree || /^REACTION: /m.test(rec.prompt), c.n + '번 기록 지시문에 REACTION');
+      rec.generation = c.sfree ? { free_prompt: 'FREE DESIGN: x\nPlace: a pier.\nActivity: fishing\nPose: sitting\nFraming: wide\nOutfit: a dress' } : C.isCosplay(c) ? { cosplay: { game: c.cosplay.game, character: c.cosplay.character, cut: c.cosplay.cut } } : {};
+      fs.writeFileSync(f, JSON.stringify(rec)); }
+    const ck = cp.spawnSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), 'mg', '--world', 'fantasy', '--check', path.join(tmpT, 'a')], { encoding: 'utf8' });
+    assert.equal(ck.status, 0, '기질 묶음 --check ' + ck.stdout);
+    const cn = C.cardOf('fe-steel-sword'); cn.world = 'fantasy'; const raw = C.plan(cn, [1, 2], [], { seed: 4 }).cuts;
+    if (!C.TM.castOf('fe-steel-sword')) assert(C.temperCuts(cn, raw, 'x').every(c => !c.temper && !c.reaction), '기질 없는 카드는 그대로');
+  } finally { fs.rmSync(tmpT, { recursive: true, force: true }); }
+  console.log('PASS 기질 계획: 보여 주는 줄 · 계획 파일 temper · reaction · 기록 지시문 REACTION · --check · 같은 씨앗 같은 답'); }
 /* 고른 세계 그림의 설계(2026-11-29 세계컷 여섯 장) — 기록 generation.design 이 gpt1 · gpt2 · gpt_free 면 그림의 몸만, ours2 면 일상컷도 우리 2안(체형 줄) */
 { const os = require('node:os'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ref-design-')), key = 'c-steel-charcoal', w = 'fantasy';
   const put = g => fs.writeFileSync(path.join(tmp, `${w}.${C.STYLE}-ui.json`), JSON.stringify({ generation: g ? { design: g } : {}, design: { face: {} } }));

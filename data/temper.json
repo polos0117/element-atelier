@@ -1,0 +1,528 @@
+{
+ "version": 1,
+ "note": "기질(2026-12-03 — 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」). pkm · sam · element · city 네 공방이 글자 하나 다르지 않은 사본을 쓴다(엔진 lib/temper.js 도 같다) — 한 곳에서 고치면 넷 다 고친다. 캐릭터마다 기질 둘(base 기본 + second 둘째 — data/temper-cast.json { <계획기 캐릭터 id>: { base, second, src } }), 컷마다 그 둘에 맞는 반응 하나가 손 · 시선 · 표정 줄(세계컷은 자세 · 쥐는 법)을 대신한다(REACTION 줄 — 덧붙이면 고정 줄에 졌다). 꼴: base · second = { 열쇠: { ko, word(지시문 낱말), photo(사진 속 뜻) } } — second 에는 base 열쇠(자기 base 말고)도 온다. families = { 자리: { ko, kinds?(사건 종류 — 표 event_kinds 열쇠) } } — camera(브이 손이 있는 컷) · stranger(남들 앞) · familiar(자기 소품 · 취미 · 집) · ev.<갈래>(사건 열다섯 종류를 다섯 갈래로) · world.<든 것>(세계컷 weapon · tool · empty). lead = 이끄는 쪽 무게(base 기본 0.7 · camera 0.5 · 남들 앞과 base_events 갈래는 base 쪽 +to_base · familiar 와 그 캐릭터 사건은 second 쪽 +to_second · gap 기분 반전 · accent 둘째 덧손). hands.v · hands.idle = 반응이 대신할 수 있는 손 줄(브이 · 빈손). places = 장소 종류(표 has 의 k_*)로 자리 가르기. lines = 지시문 줄 틀({en} · {side} · {base} · {second}). strip = 반응이 있을 때 사건 글에서 빼는 기질 말(정규식, 대소문자 무시 — 앞 구분 기호까지). rows = [{ id, trait, sit(자리 · accent · gap · ev = 사건 다섯 갈래 다 · any = stranger · familiar · 사건 어디나 — 그 자리 행을 다 쓴 뒤), en(한 줄 — {hand} 반응이 쓰는 손 · {other} 다른 손), ko, expr(표정 장부 열쇠 — 공방 표 expressions), hands(쓰는 손 수 — 0 이면 몸만: 상체 · 어깨 · 고개, 발은 안 쓴다. 사건 컷은 0 만), replaces(hand · gaze · expr · pose), keepV?(브이 그대로), grip?(세계컷 — 든 것을 쥐는 법), fits?(gap 이 쓰이는 자리) }]. 규칙: 기질은 몸으로(자세 · 팔다리 · 큰 동작), 둘째는 소품 또는 따로 된 손 하나로. 시선 · 미세 표정만으로 된 반응은 광택 화풍의 기본 얼굴에 묻힌다 — 큰 동작으로. 한 줄에 but · yet 을 쓰지 않는다(뒤가 사라진다). 브이는 두 손가락이 분명히 선다(two fingers clearly up).",
+ "base": {
+  "shy": {
+   "ko": "수줍음",
+   "word": "shy",
+   "photo": "turns half away and makes herself small; hides behind a hand, a sleeve or her own things"
+  },
+  "bold": {
+   "ko": "대담",
+   "word": "bold",
+   "photo": "steps forward and takes up space; chin up, elbows wide, reaches first"
+  },
+  "calm": {
+   "ko": "침착",
+   "word": "calm",
+   "photo": "does not flinch; level shoulders, small exact moves, stays where she is"
+  },
+  "cheerful": {
+   "ko": "명랑",
+   "word": "cheerful",
+   "photo": "big open moves; waves, bounces, throws her arms up"
+  },
+  "haughty": {
+   "ko": "도도",
+   "word": "haughty",
+   "photo": "chin raised, body turned a little aside; treats the moment as beneath her"
+  },
+  "gentle": {
+   "ko": "다정",
+   "word": "gentle",
+   "photo": "leans toward others; open palms, soft rounded shoulders, cradles things"
+  },
+  "mischievous": {
+   "ko": "장난",
+   "word": "mischievous",
+   "photo": "plots and pranks; fangs, claws, hidden hands, a finger-gun"
+  },
+  "curious": {
+   "ko": "호기심",
+   "word": "curious",
+   "photo": "leans her face right up to things; pokes, peers, takes them apart"
+  },
+  "drowsy": {
+   "ko": "나른",
+   "word": "languid",
+   "photo": "slumps and lolls; cheek on her arm, yawning, things dangling from her fingers"
+  },
+  "fiery": {
+   "ko": "다혈질",
+   "word": "hot-tempered",
+   "photo": "jabs, stamps and lunges; fists, bared teeth, shoulders thrust forward"
+  },
+  "aloof": {
+   "ko": "시크",
+   "word": "cool and aloof",
+   "photo": "body turned away, minimum effort; one-handed, arms folded, never facing it fully"
+  },
+  "earnest": {
+   "ko": "성실",
+   "word": "earnest",
+   "photo": "does it properly; back straight, both hands, exactly centred"
+  }
+ },
+ "second": {
+  "glutton": {
+   "ko": "먹보",
+   "word": "food-loving",
+   "photo": "food is always within reach; a pastry by her mouth, a fork loaded too full"
+  },
+  "elegant": {
+   "ko": "우아",
+   "word": "elegant",
+   "photo": "little finger lifted, a teacup by its handle, every finger placed"
+  },
+  "defiant": {
+   "ko": "맞받아침",
+   "word": "defiant",
+   "photo": "squares up and stares back; jabs a finger, juts her chin"
+  },
+  "sulky": {
+   "ko": "삐침",
+   "word": "sulky",
+   "photo": "arms crossed, turned half away, cheeks puffed, lower lip out"
+  },
+  "nimble": {
+   "ko": "날렵",
+   "word": "nimble",
+   "photo": "quick hops, catches things mid-air, spins things across her knuckles"
+  },
+  "wary": {
+   "ko": "경계",
+   "word": "wary",
+   "photo": "pulls back from the new thing; clamps her bag to her side"
+  },
+  "bravado": {
+   "ko": "허세",
+   "word": "show-off",
+   "photo": "puffs up and flexes while her other hand gives her away"
+  },
+  "frugal": {
+   "ko": "절제",
+   "word": "restrained",
+   "photo": "takes only what she needs; a plain glass of water, one berry"
+  },
+  "charming": {
+   "ko": "애교",
+   "word": "cute and coaxing",
+   "photo": "head tilted right over, hands under her chin, a pinched dimple"
+  },
+  "tenacious": {
+   "ko": "집념",
+   "word": "tenacious",
+   "photo": "will not let go; heels dug in, white-knuckled grip"
+  },
+  "clumsy": {
+   "ko": "덜렁",
+   "word": "clumsy",
+   "photo": "something is always slipping, tipping or being knocked over"
+  },
+  "tidy": {
+   "ko": "깔끔",
+   "word": "neat",
+   "photo": "straightens, squares and smooths everything around her"
+  },
+  "collector": {
+   "ko": "수집욕",
+   "word": "collecting",
+   "photo": "pockets small finds, lays her treasures out in rows"
+  },
+  "timid": {
+   "ko": "겁",
+   "word": "timid",
+   "photo": "shrinks behind cover, clutches the nearest edge"
+  },
+  "caring": {
+   "ko": "보살핌",
+   "word": "caring",
+   "photo": "turns to steady or tend someone else first"
+  }
+ },
+ "families": {
+  "camera": {
+   "ko": "카메라 앞 — 브이 · 포즈"
+  },
+  "stranger": {
+   "ko": "남들 앞 — 사람이 있는 곳"
+  },
+  "familiar": {
+   "ko": "익숙한 것 — 자기 소품 · 취미 · 집"
+  },
+  "ev.mishap": {
+   "ko": "사건 — 실수 · 고장",
+   "kinds": [
+    "mishap",
+    "craft_fail",
+    "breakdown"
+   ]
+  },
+  "ev.encounter": {
+   "ko": "사건 — 만남 · 설렘 · 장난",
+   "kinds": [
+    "encounter",
+    "romance",
+    "prank"
+   ]
+  },
+  "ev.festive": {
+   "ko": "사건 — 축제 · 축하 · 계절",
+   "kinds": [
+    "festival",
+    "celebration",
+    "seasonal"
+   ]
+  },
+  "ev.challenge": {
+   "ko": "사건 — 승부 · 서두름 · 일",
+   "kinds": [
+    "challenge",
+    "rush",
+    "work_moment"
+   ]
+  },
+  "ev.wonder": {
+   "ko": "사건 — 날씨 · 발견 · 고요",
+   "kinds": [
+    "weather",
+    "discovery",
+    "stillness"
+   ]
+  },
+  "world.weapon": {
+   "ko": "세계컷 — 무기를 든 손"
+  },
+  "world.tool": {
+   "ko": "세계컷 — 도구를 든 손"
+  },
+  "world.empty": {
+   "ko": "세계컷 — 빈손 · 손에서 나는 힘"
+  }
+ },
+ "lead": {
+  "base": 0.7,
+  "camera": 0.5,
+  "to_base": 0.2,
+  "to_second": 0.3,
+  "base_events": [
+   "ev.mishap",
+   "ev.encounter"
+  ],
+  "gap": 0.0833,
+  "accent": 0.5
+ },
+ "hands": {
+  "v": [
+   "v_sign",
+   "v_side",
+   "gyaru_peace",
+   "v_eye"
+  ],
+  "idle": [
+   "natural",
+   "down",
+   "hip",
+   "pocket",
+   "lap",
+   "chest_hand"
+  ]
+ },
+ "places": {
+  "familiar": [
+   "k_private",
+   "k_nature"
+  ],
+  "stranger": [
+   "k_public",
+   "k_street",
+   "k_stage",
+   "k_vehicle",
+   "k_water",
+   "k_work",
+   "k_kids"
+  ]
+ },
+ "lines": {
+  "reaction": "REACTION: {en}.",
+  "arm": "Her {side} arm is one unbroken arm from shoulder to hand, its forearm never hidden by a sleeve, bow or ornament.",
+  "arm_both": "Each arm is one unbroken arm from shoulder to hand, its forearm never hidden by a sleeve, bow or ornament.",
+  "guard": "Her face shape and features stay exactly as in the attached image.",
+  "pair": "Temperament: {base}, with a streak of {second} — show it through one clear body action (posture, a big move or what her hands do), not only her face.",
+  "world": "{en}; motion, effects and setting may be dramatic while her design stays readable."
+ },
+ "strip": [
+  "\\s*—\\s*she is blinking hard behind one raised hand",
+  ",?\\s*with a (?:squeak|yelp|gasp|start)\\b",
+  ",?\\s*clutching her skirts?",
+  ",?\\s+in (?:surprise|delight)\\b",
+  "\\s+with pink cheeks\\b",
+  ",?\\s*(?:her\\s+)?cheeks (?:pink|flushed)\\b",
+  "(?:,|\\s—)?\\s*(?:then\\s+)?holding back a smile\\b",
+  "\\s*(?:and\\s+)?pressing a hand over her mouth to hold back a smile",
+  "\\s+to hold back a smile",
+  ",?\\s*(?:biting|holding) back a (?:smile|grin|laugh)\\b",
+  "(?<=\\bwith )an?\\s+(?:[a-z-]+,?\\s+){0,3}(?:smile|grin) and\\s+",
+  ",?\\s*(?:and\\s+)?(?:with\\s+)?an?\\s+(?:[a-z-]+,?\\s+){0,3}(?:smile|grin)\\b(?:\\s+(?:at the corner of her mouth|aimed at [^,.;—]+|as she [^,.;—]+))?",
+  ",?\\s*(?:her\\s+)?eyes widening(?: a little)? at [^,.;—]+",
+  ",?\\s*(?:her\\s+)?eyes (?:half )?lowered(?: at the relief| against the light)?(?=\\s*(?:[,.;]|$|—))",
+  ",?\\s*(?:her\\s+)?eyes sliding sideways",
+  ",?\\s*with a grin\\b",
+  ",?\\s*(?:and\\s+)?(?:she is\\s+)?(?:smiling|grinning|beaming)(?:\\s+(?:sheepishly|shyly|softly|proudly|quietly|warmly|mildly|stiffly))?(?:\\s+(?:at herself|at it|at them|back))?(?=\\s*(?:[,.;]|$|—))",
+  ",?\\s*(?:her\\s+)?eyes (?:wide|widening(?: a little)?|shining)(?=\\s*(?:[,.;]|$|—))",
+  ",?\\s*(?:she is\\s+)?(?:delighted|flustered|startled|wide-eyed|triumphant)(?=\\s*(?:[,.;]|$|—))",
+  "^embarrassed,\\s*",
+  "\\bshy\\s+(?=little\\b)",
+  ",?\\s*(?:not quite|without quite|too shy to be) meeting (?:their|his|her|anyone's) eyes"
+ ],
+ "rows": [
+  {"trait": "shy", "sit": "camera", "en": "{hand} holds a small V sign up in front of her mouth like a little screen, two fingers clearly up, elbow tucked to her side; she turns one shoulder to the lens, chin dipped, eyes sliding off sideways", "ko": "브이로 입가 가림 · 어깨 돌림", "expr": "flustered", "hands": 1, "id": "shy.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "shy", "sit": "camera", "en": "she half-hides her face behind her raised shoulder; {hand} keeps a small V sign low beside her chin, two fingers clearly up, and {other} tugs her sleeve down over her knuckles", "ko": "어깨 뒤로 반쯤 숨고 낮은 브이 · 소매 당김", "expr": "soft_smile", "hands": 2, "id": "shy.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "shy", "sit": "stranger", "en": "she has shrunk back from the people around her, shoulders drawn up, her chin tucked low and her body turned half away", "ko": "움츠려 몸 반쯤 돌림", "expr": "flustered", "hands": 0, "id": "shy.stranger.1", "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "stranger", "en": "she has turned her body half away from the onlookers, {hand} pressing the backs of its fingers to her cheek, her head ducked toward her shoulder", "ko": "몸 반쯤 돌리고 손등을 뺨에", "expr": "pensive", "hands": 1, "id": "shy.stranger.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "shy", "sit": "familiar", "en": "she curls small over her own things, shoulders hunched and her head bent low over them", "ko": "몸 작게 말고 고개 숙임", "expr": "soft_smile", "hands": 0, "id": "shy.familiar.1", "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "familiar", "en": "she hunches close over what she is doing, {hand} cupped around it as if to hide it from view, the tip of her tongue just showing", "ko": "하던 것을 손으로 가리고 웅크림", "expr": "focused", "hands": 1, "id": "shy.familiar.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "shy", "sit": "ev.mishap", "en": "she has shrunk down into herself, shoulders jerked up to her ears and her chin tucked hard, her whole upper body turned away from it", "ko": "어깨 움츠리고 몸 돌려 숨음", "expr": "flustered", "hands": 0, "id": "shy.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "ev.encounter", "en": "she has ducked her head and turned her shoulder toward them like a shield, her upper body angled half away", "ko": "고개 숙이고 어깨로 가림", "expr": "flustered", "hands": 0, "id": "shy.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "ev.festive", "en": "she hangs back at the very edge of it, her shoulders drawn in and her head bobbing small and quick to the rhythm", "ko": "가장자리에서 고개만 까딱", "expr": "soft_smile", "hands": 0, "id": "shy.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "ev.challenge", "en": "she braces with her shoulders hunched and her head lowered, her whole upper body drawn in tight as if bracing to be seen", "ko": "고개 숙이고 몸 웅크려 버팀", "expr": "determined", "hands": 0, "id": "shy.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "ev.wonder", "en": "she has gone stock-still and leans toward it from the waist, her shoulders drawn up and her head tipped shyly to one side", "ko": "멈춰서 허리만 기울임", "expr": "surprised", "hands": 0, "id": "shy.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "any", "en": "she has made herself as small as she can, shoulders curled forward and her head ducked low", "ko": "몸 작게 말고 고개 푹", "expr": "pensive", "hands": 0, "id": "shy.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "any", "en": "she hunches her shoulders up toward her ears and tips her head down, her upper body turned a little aside", "ko": "어깨 움츠리고 고개 숙여 비낌", "expr": "flustered", "hands": 0, "id": "shy.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "shy", "sit": "world.weapon", "en": "standing half-turned with her shoulders drawn in, {held}, chin dipped, her eyes sliding sideways away from the viewer", "ko": "반쯤 돌아 어깨 움츠림 · 무기를 가슴에", "expr": "flustered", "hands": 1, "grip": "held close against her chest", "id": "shy.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "shy", "sit": "world.tool", "en": "standing half-turned with her shoulders drawn in, {held}, chin dipped, her eyes sliding sideways away from the viewer", "ko": "반쯤 돌아 도구를 내미는 듯", "expr": "soft_smile", "hands": 1, "grip": "held a little low and tilted forward toward the viewer as if half-offering it", "id": "shy.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "shy", "sit": "world.empty", "en": "standing half-turned with her shoulders drawn in, {held}, her other forearm folded across her waist, chin dipped, her eyes sliding sideways away from the viewer", "ko": "반쯤 돌아 팔로 허리 감쌈", "expr": "flustered", "hands": 1, "grip": "held low and close to her hip", "id": "shy.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "shy", "sit": "gap", "en": "for once she throws herself into it with a big open grin, then the blush catches up and {hand} flies up to her cheek", "ko": "기분 반전 — 활짝 웃다 손이 뺨으로", "expr": "laughing_open", "hands": 1, "id": "shy.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "bold", "sit": "camera", "en": "she leans into the lens with her elbows wide, {hand} thrusting a V sign right at the camera, two fingers clearly up and spread, chin up and shoulders squared", "ko": "팔꿈치 벌리고 브이를 렌즈에 들이밂", "expr": "confident", "hands": 1, "id": "bold.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "bold", "sit": "camera", "en": "{other} is fisted on her hip and {hand} holds a V sign high above her head, two fingers clearly up; her chest is out and her shoulders thrown back", "ko": "한 손 허리 · 브이 머리 위로", "expr": "proud", "hands": 2, "id": "bold.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "bold", "sit": "stranger", "en": "she squares up to the crowd with her shoulders thrown back and her chin up, taking up all the space around her", "ko": "어깨 젖히고 턱 듦 · 자리 차지", "expr": "confident", "hands": 0, "id": "bold.stranger.1", "replaces": ["gaze", "expr"]},
+  {"trait": "bold", "sit": "stranger", "en": "she turns to the onlookers with {hand} raised high to wave them closer, her shoulders back", "ko": "구경꾼에게 손 높이 손짓", "expr": "proud", "hands": 1, "id": "bold.stranger.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "bold", "sit": "familiar", "en": "she leans back with her elbows thrown wide, {hand} slung over whatever is nearest, her own things spread all around her", "ko": "팔꿈치 벌리고 젖혀 앉음 · 물건 펼침", "expr": "confident", "hands": 1, "id": "bold.familiar.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "bold", "sit": "familiar", "en": "she leans into her task with her shoulders squared and her head bent low over it, all in", "ko": "어깨 펴고 온몸으로 덤빔", "expr": "determined", "hands": 0, "id": "bold.familiar.2", "replaces": ["gaze", "expr"]},
+  {"trait": "bold", "sit": "ev.mishap", "en": "she has squared her shoulders and thrown her head back, laughing it off with her chest pushed out", "ko": "어깨 펴고 고개 젖혀 웃어넘김", "expr": "laughing_open", "hands": 0, "id": "bold.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "bold", "sit": "ev.encounter", "en": "she has leaned right in toward them with her chest out and her chin up, taking up all the space between them", "ko": "가슴 펴고 바짝 기울임", "expr": "confident", "hands": 0, "id": "bold.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "bold", "sit": "ev.festive", "en": "she is right in the middle of it with her head thrown back and her shoulders swinging wide", "ko": "한가운데서 어깨 크게", "expr": "laughing_open", "hands": 0, "id": "bold.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "bold", "sit": "ev.challenge", "en": "she leans into it with her whole weight, shoulders squared and jaw set", "ko": "온몸 실어 어깨 폄", "expr": "determined", "hands": 0, "id": "bold.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "bold", "sit": "ev.wonder", "en": "she has thrust her head and shoulders forward toward it, her chest leading, not hanging back for a moment", "ko": "머리 · 어깨부터 들이밂", "expr": "curious", "hands": 0, "id": "bold.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "bold", "sit": "any", "en": "she has squared her shoulders to it with her chin up and her chest out, owning the moment", "ko": "어깨 펴고 턱 듦", "expr": "proud", "hands": 0, "id": "bold.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "bold", "sit": "any", "en": "she throws her shoulders back and lifts her chin high, her chest out and her whole upper body open", "ko": "어깨 젖히고 턱 높이", "expr": "confident", "hands": 0, "id": "bold.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "bold", "sit": "world.weapon", "en": "standing with her feet planted wide and her chest out, {held}, chin raised toward the viewer", "ko": "다리 벌리고 가슴 폄 · 무기를 어깨에", "expr": "confident", "hands": 1, "grip": "swung up across her shoulders", "id": "bold.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "bold", "sit": "world.tool", "en": "standing with her feet planted wide and her chest out, {held}, chin raised toward the viewer", "ko": "다리 벌리고 도구를 내지름", "expr": "proud", "hands": 1, "grip": "thrust out toward the viewer at arm's length", "id": "bold.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "bold", "sit": "world.empty", "en": "standing with her feet planted wide and her chest out, {held}, her other fist on her hip, chin raised toward the viewer", "ko": "다리 벌리고 손을 앞으로 내지름", "expr": "confident", "hands": 1, "grip": "thrust forward toward the viewer at full arm's length", "id": "bold.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "bold", "sit": "gap", "en": "for once she hangs back, shoulders drawn in, {hand} rubbing the back of her neck, her head ducked", "ko": "기분 반전 — 뒷목 긁으며 움츠림", "expr": "flustered", "hands": 1, "id": "bold.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "calm", "sit": "camera", "en": "she holds perfectly still with her shoulders level, {hand} holding a plain V sign upright beside her cheek, two fingers clearly up, her head straight and square to the lens", "ko": "미동 없이 브이 · 어깨 수평", "expr": "calm", "hands": 1, "id": "calm.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "calm", "sit": "camera", "en": "{hand} holds a V sign steady at chest height, two fingers clearly up, while {other} rests flat in front of her; her back is straight and her head level", "ko": "가슴 높이 브이 · 다른 손 반듯이", "expr": "serious", "hands": 2, "id": "calm.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "calm", "sit": "stranger", "en": "she keeps her back straight and her shoulders level, her head unhurried while everything moves around her", "ko": "등 곧게 · 흔들림 없음", "expr": "calm", "hands": 0, "id": "calm.stranger.1", "replaces": ["gaze", "expr"]},
+  {"trait": "calm", "sit": "stranger", "en": "she has turned her head to watch the bustle with her chin level, {hand} resting still on her bag, nothing about her hurried", "ko": "고개만 돌려 소란을 봄", "expr": "pensive", "hands": 1, "id": "calm.stranger.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "calm", "sit": "familiar", "en": "she works through her task in one slow, even motion, {hand} steady on it, her shoulders loose and level", "ko": "느리고 고른 손놀림", "expr": "focused", "hands": 1, "id": "calm.familiar.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "calm", "sit": "familiar", "en": "she pauses with her back straight and her head bent a little over her own things, simply taking stock of them", "ko": "곧게 앉아 살핌", "expr": "pensive", "hands": 0, "id": "calm.familiar.2", "replaces": ["gaze", "expr"]},
+  {"trait": "calm", "sit": "ev.mishap", "en": "she has not flinched at all: her shoulders stay level and her back straight, only her head turned a little toward it", "ko": "움찔도 안 함 · 고개만", "expr": "calm", "hands": 0, "id": "calm.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "calm", "sit": "ev.encounter", "en": "she inclines her head in one small unhurried nod, her shoulders level and her back straight", "ko": "작게 끄덕 · 어깨 수평", "expr": "gentle", "hands": 0, "id": "calm.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "calm", "sit": "ev.festive", "en": "she stays still in the middle of the rush with her back straight, only her head turning slowly to take it all in", "ko": "소란 속 꼿꼿이 고개만", "expr": "soft_smile", "hands": 0, "id": "calm.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "calm", "sit": "ev.challenge", "en": "she holds herself level and steady, her back straight and her shoulders loose, not a wasted movement", "ko": "꼿꼿 · 군더더기 없음", "expr": "focused", "hands": 0, "id": "calm.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "calm", "sit": "ev.wonder", "en": "she has gone completely still with her head tilted a little toward it, her shoulders relaxed and her back straight", "ko": "멈춰서 고개만 살짝", "expr": "pensive", "hands": 0, "id": "calm.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "calm", "sit": "any", "en": "she keeps her back straight and her shoulders loose and level, her head held level and unhurried", "ko": "등 곧게 · 어깨 수평", "expr": "calm", "hands": 0, "id": "calm.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "calm", "sit": "any", "en": "she draws one slow breath, her shoulders settling and her back straight, perfectly composed", "ko": "숨 고르고 어깨 내려앉음", "expr": "calm", "hands": 0, "id": "calm.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "calm", "sit": "world.weapon", "en": "standing straight and perfectly still, {held}, her shoulders level and her head straight toward the viewer", "ko": "곧게 서서 무기를 옆에 세움", "expr": "calm", "hands": 1, "grip": "held upright and steady at her side", "id": "calm.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "calm", "sit": "world.tool", "en": "standing straight and perfectly still, {held}, her shoulders level and her head straight toward the viewer", "ko": "곧게 서서 도구를 허리 앞에", "expr": "serious", "hands": 1, "grip": "held level in front of her waist", "id": "calm.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "calm", "sit": "world.empty", "en": "standing straight and perfectly still, {held}, her shoulders level and her head straight toward the viewer", "ko": "곧게 서서 손을 허리 높이에 고정", "expr": "calm", "hands": 1, "grip": "held level at waist height, perfectly still", "id": "calm.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "calm", "sit": "gap", "en": "for once she has lost her composure completely, both hands thrown up beside her head, shoulders jerked up", "ko": "기분 반전 — 두 손 번쩍 · 어깨 튐", "expr": "surprised", "hands": 2, "id": "calm.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "cheerful", "sit": "camera", "en": "she leans toward the lens with her head tilted, {hand} popping a big V sign up beside her eye, two fingers clearly up, her shoulders lifted high", "ko": "고개 기울이고 눈가에 큰 브이", "expr": "laughing_open", "hands": 1, "id": "cheerful.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "cheerful", "sit": "camera", "en": "{hand} holds a V sign out toward the lens, two fingers clearly up, and {other} is flung out wide to the side; her whole upper body leans into the shot", "ko": "브이 내밀고 다른 팔 활짝", "expr": "playful", "hands": 2, "id": "cheerful.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "cheerful", "sit": "stranger", "en": "she is waving at someone across the way with {hand} high over her head, her whole upper body swinging with it", "ko": "머리 위로 크게 손 흔듦", "expr": "laughing_open", "hands": 1, "id": "cheerful.stranger.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "cheerful", "sit": "stranger", "en": "she has turned to chat with someone just out of frame, her whole upper body leaning toward them and her shoulders bouncing", "ko": "상체 기울여 말 걸기 · 어깨 들썩", "expr": "amused", "hands": 0, "id": "cheerful.stranger.2", "replaces": ["gaze", "expr"]},
+  {"trait": "cheerful", "sit": "familiar", "en": "she sways her shoulders side to side as she works, humming, her head bobbing to the beat", "ko": "어깨 흔들며 고개 까딱", "expr": "amused", "hands": 0, "id": "cheerful.familiar.1", "replaces": ["gaze", "expr"]},
+  {"trait": "cheerful", "sit": "familiar", "en": "she holds up what she has been making at arm's length in {hand}, leaning back to admire it with her shoulders lifted", "ko": "만든 것을 팔 뻗어 들어 봄", "expr": "proud", "hands": 1, "id": "cheerful.familiar.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "cheerful", "sit": "ev.mishap", "en": "she has thrown her head back laughing, her shoulders shaking and her whole upper body rocking with it", "ko": "고개 젖혀 깔깔 · 어깨 들썩", "expr": "laughing_open", "hands": 0, "id": "cheerful.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "cheerful", "sit": "ev.encounter", "en": "she has leaned her whole upper body toward them, her shoulders lifted high and her head tilted in welcome", "ko": "상체 통째로 기울여 반김", "expr": "amused", "hands": 0, "id": "cheerful.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "cheerful", "sit": "ev.festive", "en": "she has joined right in, her shoulders bouncing and her whole upper body swaying with the crowd", "ko": "어깨 들썩 · 같이 흔듦", "expr": "laughing_open", "hands": 0, "id": "cheerful.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "cheerful", "sit": "ev.challenge", "en": "her shoulders are bouncing and her whole upper body is turned eagerly toward the others, cheering them on", "ko": "몸 돌려 들썩 응원", "expr": "playful", "hands": 0, "id": "cheerful.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "cheerful", "sit": "ev.wonder", "en": "she has swung her upper body toward it with her shoulders lifted high and her head tipped back", "ko": "상체 휙 · 어깨 번쩍", "expr": "surprised", "hands": 0, "id": "cheerful.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "cheerful", "sit": "any", "en": "her shoulders are lifted high and her whole upper body bounces along with the moment", "ko": "어깨 들고 몸 통통", "expr": "amused", "hands": 0, "id": "cheerful.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "cheerful", "sit": "any", "en": "she has thrown her head back with a laugh, her shoulders shaking and her whole upper body swaying", "ko": "고개 젖혀 웃음 · 몸 흔들", "expr": "laughing_open", "hands": 0, "id": "cheerful.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "cheerful", "sit": "world.weapon", "en": "standing with one knee bent and her weight bouncing forward, {held}, her other hand flung out in a wave at the viewer", "ko": "한 무릎 굽혀 들썩 · 다른 손 흔듦", "expr": "laughing_open", "hands": 1, "grip": "swung up over one shoulder", "id": "cheerful.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "cheerful", "sit": "world.tool", "en": "standing with one knee bent and her weight bouncing forward, {held}, her other hand flung out in a wave at the viewer", "ko": "앞으로 쏠려 도구 번쩍 · 손 흔듦", "expr": "playful", "hands": 1, "grip": "held up high beside her head", "id": "cheerful.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "cheerful", "sit": "world.empty", "en": "standing with one knee bent and her weight bouncing forward, {held}, her other hand waving at the viewer", "ko": "한 무릎 굽혀 들썩 · 손 번쩍", "expr": "laughing_open", "hands": 1, "grip": "flung up high beside her head", "id": "cheerful.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "cheerful", "sit": "gap", "en": "for once she has gone quiet, shoulders dropped, {hand} hugging her own elbow, her head bowed a little", "ko": "기분 반전 — 조용히 팔꿈치 감쌈", "expr": "wistful", "hands": 1, "id": "cheerful.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "haughty", "sit": "camera", "en": "she lifts her chin and turns her face a little aside; {hand} shows a small V sign at shoulder height with the back of the hand to the camera, two fingers clearly up, little finger lifted", "ko": "턱 들고 손등 브이 · 새끼손가락", "expr": "cold_smile", "hands": 1, "id": "haughty.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "haughty", "sit": "camera", "en": "she leans back with her chin high; {hand} flicks a lazy V sign beside her shoulder, two fingers clearly up, and {other} rests on her hip", "ko": "턱 높이 젖히고 느긋한 브이", "expr": "confident", "hands": 2, "id": "haughty.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "haughty", "sit": "stranger", "en": "she has turned her shoulder to the people around her, chin lifted high, {hand} flicking her hair back over her shoulder", "ko": "어깨 돌리고 머리 넘김", "expr": "cold_smile", "hands": 1, "id": "haughty.stranger.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "haughty", "sit": "stranger", "en": "she keeps her chin raised and her body angled away from the crowd, her shoulders turned aside", "ko": "턱 들고 몸 비낌", "expr": "unimpressed", "hands": 0, "id": "haughty.stranger.2", "replaces": ["gaze", "expr"]},
+  {"trait": "haughty", "sit": "familiar", "en": "she leans back with her chin raised, {hand} draped over her own things as if they were a throne", "ko": "물건에 팔 걸치고 옥좌처럼", "expr": "proud", "hands": 1, "id": "haughty.familiar.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "haughty", "sit": "familiar", "en": "she leans back from her own things with her chin raised and her head tilted back, judging them", "ko": "몸 젖히고 턱 들어 품평", "expr": "unimpressed", "hands": 0, "id": "haughty.familiar.2", "replaces": ["gaze", "expr"]},
+  {"trait": "haughty", "sit": "ev.mishap", "en": "she has drawn herself up perfectly straight with her chin high and her body turned aside, as if nothing happened", "ko": "꼿꼿이 턱 들고 모른 척", "expr": "cold_smile", "hands": 0, "id": "haughty.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "haughty", "sit": "ev.encounter", "en": "she has stopped with her chin raised and her shoulders turned a little aside, looking down her nose at them", "ko": "턱 들고 내려다봄", "expr": "confident", "hands": 0, "id": "haughty.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "haughty", "sit": "ev.festive", "en": "she watches from the side with her chin raised and her shoulders turned away from it", "ko": "옆에서 턱 들고 어깨 돌림", "expr": "unimpressed", "hands": 0, "id": "haughty.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "haughty", "sit": "ev.challenge", "en": "she tosses her head back, chin high and shoulders back, as if the result were obvious", "ko": "고개 휙 · 턱 높이", "expr": "proud", "hands": 0, "id": "haughty.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "haughty", "sit": "ev.wonder", "en": "she leans in with her chin still raised and her eyebrows arched high, her back very straight", "ko": "턱 든 채 기울임 · 눈썹 아치", "expr": "curious", "hands": 0, "id": "haughty.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "haughty", "sit": "any", "en": "she lifts her chin even higher and turns one shoulder aside, her back held very straight", "ko": "턱 더 들고 어깨 돌림", "expr": "cold_smile", "hands": 0, "id": "haughty.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "haughty", "sit": "any", "en": "she tilts her head back and looks down her nose, one shoulder raised and turned aside", "ko": "고개 젖혀 내려다봄 · 어깨 비낌", "expr": "unimpressed", "hands": 0, "id": "haughty.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "haughty", "sit": "world.weapon", "en": "standing tall with her chin raised and her body turned a little aside, {held}, looking down at the viewer from the corners of her eyes", "ko": "턱 들고 비스듬히 · 무기를 가볍게 늘어뜨림", "expr": "cold_smile", "hands": 1, "grip": "held lightly and low at her side", "id": "haughty.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "haughty", "sit": "world.tool", "en": "standing tall with her chin raised and her body turned a little aside, {held}, as if bored of it", "ko": "턱 들고 도구를 옆으로 심드렁하게", "expr": "unimpressed", "hands": 1, "grip": "held out loosely to one side", "id": "haughty.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "haughty", "sit": "world.empty", "en": "standing tall with her chin raised and her body turned a little aside, {held}, as if presenting a jewel to the viewer", "ko": "턱 들고 손바닥 위로 보석 바치듯", "expr": "confident", "hands": 1, "grip": "lifted palm up at shoulder height", "id": "haughty.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "haughty", "sit": "gap", "en": "for once her poise has collapsed: she bends right down to it, shoulders hunched, {hand} held out low with the fingertips wiggling, cooing at it", "ko": "기분 반전 — 몸 낮춰 손가락 꼼지락", "expr": "soft_smile", "hands": 1, "id": "haughty.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "gentle", "sit": "camera", "en": "she leans her head toward {hand}, which holds a soft V sign right beside her cheek, two fingers clearly up, while {other} rests open over her heart", "ko": "브이 쪽으로 고개 · 다른 손 가슴에", "expr": "gentle", "hands": 2, "id": "gentle.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "gentle", "sit": "camera", "en": "she tips her head to one side and holds a small V sign low near her chin with {hand}, two fingers clearly up, her shoulders soft and rounded toward the lens", "ko": "고개 기울이고 턱 옆 작은 브이", "expr": "soft_smile", "hands": 1, "id": "gentle.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "gentle", "sit": "stranger", "en": "she has bent a little toward someone just out of frame, {hand} resting lightly on their arm at the frame edge", "ko": "옆 사람에게 몸 기울여 팔에 손", "expr": "gentle", "hands": 1, "id": "gentle.stranger.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "gentle", "sit": "stranger", "en": "she has turned her shoulders aside to make room for others, her head tilted in welcome", "ko": "어깨 비켜 길 내줌 · 고개 기울임", "expr": "soft_smile", "hands": 0, "id": "gentle.stranger.2", "replaces": ["gaze", "expr"]},
+  {"trait": "gentle", "sit": "familiar", "en": "she bends tenderly over her own things, her shoulders rounded and her head tilted close to them", "ko": "어깨 둥글게 숙여 감쌈", "expr": "gentle", "hands": 0, "id": "gentle.familiar.1", "replaces": ["gaze", "expr"]},
+  {"trait": "gentle", "sit": "familiar", "en": "she smooths her own things with slow strokes of {hand}, her head bent tenderly over them", "ko": "천천히 쓰다듬으며 고개 숙임", "expr": "soft_smile", "hands": 1, "id": "gentle.familiar.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "gentle", "sit": "ev.mishap", "en": "she has bent toward it with her shoulders rounded in and her head tilted, her whole body softening toward it", "ko": "어깨 둥글게 숙여 다가감", "expr": "relieved", "hands": 0, "id": "gentle.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "gentle", "sit": "ev.encounter", "en": "she leans toward them with her head tilted and her shoulders soft and open", "ko": "고개 기울여 다가감", "expr": "gentle", "hands": 0, "id": "gentle.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "gentle", "sit": "ev.festive", "en": "she sways gently with her shoulder leaning toward the person beside her, her head tilted", "ko": "옆 사람 쪽으로 기울여 흔들", "expr": "amused", "hands": 0, "id": "gentle.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "gentle", "sit": "ev.challenge", "en": "she gives the other side a small encouraging nod, her shoulders easy and her head tilted", "ko": "상대에게 작게 끄덕", "expr": "calm", "hands": 0, "id": "gentle.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "gentle", "sit": "ev.wonder", "en": "she has softened all over, her head tilted toward it and her shoulders dropped and rounded", "ko": "고개 기울이고 어깨 풀림", "expr": "nostalgic", "hands": 0, "id": "gentle.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "gentle", "sit": "any", "en": "she tilts her head with her shoulders rounded and soft, her whole body gentle and unhurried", "ko": "고개 기울이고 어깨 둥글게", "expr": "soft_smile", "hands": 0, "id": "gentle.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "gentle", "sit": "any", "en": "her shoulders are soft and dropped, her head leaning a little to one side, her whole posture open and warm", "ko": "어깨 풀고 고개 기울임", "expr": "gentle", "hands": 0, "id": "gentle.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "gentle", "sit": "world.weapon", "en": "standing with her shoulders relaxed and her head tilted a little, {held}, her other hand open toward the viewer", "ko": "어깨 풀고 무기 끝 내림 · 손 내밂", "expr": "gentle", "hands": 1, "grip": "lowered point-down at her side", "id": "gentle.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "gentle", "sit": "world.tool", "en": "standing with her shoulders relaxed and her head tilted a little, {held}", "ko": "고개 기울이고 도구를 품에", "expr": "soft_smile", "hands": 1, "grip": "cradled in both hands at her waist", "id": "gentle.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "gentle", "sit": "world.empty", "en": "standing with her shoulders relaxed and her head tilted a little, {held}, as if offering its glow to the viewer", "ko": "고개 기울이고 손을 낮게 내밂", "expr": "gentle", "hands": 1, "grip": "held out low toward the viewer, palm up", "id": "gentle.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "gentle", "sit": "gap", "en": "for once she puffs up to scold: {hand} on her hip and {other} wagging one finger, her chest pushed out", "ko": "기분 반전 — 허리 손 · 손가락 까딱 꾸중", "expr": "mildly_annoyed", "hands": 2, "id": "gentle.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "mischievous", "sit": "camera", "en": "{hand} holds a V sign beside her eye, two fingers clearly up, while {other} hooks into a claw beside her face; she leans in with the tip of her tongue poking out", "ko": "브이 + 다른 손 발톱 · 혀 내밂", "expr": "mischievous", "hands": 2, "id": "mischievous.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "mischievous", "sit": "camera", "en": "she ducks low into the corner of the frame and pops {hand} up over the edge in a V sign, two fingers clearly up, one eye squeezed shut in a wink", "ko": "프레임 구석에서 브이 쏙 · 윙크", "expr": "wink", "hands": 1, "id": "mischievous.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "mischievous", "sit": "stranger", "en": "she has turned half away from the people around her, one shoulder hunched up as if hiding a secret, her head cocked", "ko": "등 반쯤 돌려 어깨로 숨김", "expr": "mischievous", "hands": 0, "id": "mischievous.stranger.1", "replaces": ["gaze", "expr"]},
+  {"trait": "mischievous", "sit": "stranger", "en": "she is sneaking a look back at someone just out of frame, {hand} raised with the fingers curled like a claw, her shoulders hunched", "ko": "몰래 돌아보며 손 발톱처럼", "expr": "playful", "hands": 1, "id": "mischievous.stranger.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "mischievous", "sit": "familiar", "en": "she balances her own thing upside down on top of her head, her neck held stiff and her shoulders hunched up gleefully", "ko": "물건을 머리에 얹고 목 꼿꼿", "expr": "playful", "hands": 0, "id": "mischievous.familiar.1", "replaces": ["gaze", "expr"]},
+  {"trait": "mischievous", "sit": "familiar", "en": "she pokes at her task with one finger of {hand}, shoulders hunched and head cocked, about to set it off on purpose", "ko": "손가락으로 쿡 · 일부러 일 낼 참", "expr": "mischievous", "hands": 1, "id": "mischievous.familiar.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "mischievous", "sit": "ev.mishap", "en": "she has hunched her shoulders up innocently and turned her upper body half away, as if it had nothing to do with her", "ko": "어깨 으쓱 · 시치미", "expr": "half_smile", "hands": 0, "id": "mischievous.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "mischievous", "sit": "ev.encounter", "en": "she has swung her upper body toward them with her shoulders cocked and the tip of her tongue poking out", "ko": "몸 휙 · 어깨 삐딱 · 혀", "expr": "wink", "hands": 0, "id": "mischievous.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "mischievous", "sit": "ev.festive", "en": "she leans way out over the edge with her shoulders hunched up gleefully, her head cocked as if plotting something", "ko": "몸 쑥 내밀고 꾸미는 중", "expr": "playful", "hands": 0, "id": "mischievous.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "mischievous", "sit": "ev.challenge", "en": "she sticks out her tongue at the other side, her shoulders cocked and her head tipped saucily", "ko": "메롱 · 어깨 삐딱", "expr": "playful", "hands": 0, "id": "mischievous.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "mischievous", "sit": "ev.wonder", "en": "she has leaned in close with her shoulders hunched up gleefully and her head cocked, already plotting", "ko": "바짝 기울여 어깨 으쓱", "expr": "mischievous", "hands": 0, "id": "mischievous.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "mischievous", "sit": "any", "en": "her shoulders are hunched up gleefully and her upper body leans sideways, her head cocked", "ko": "어깨 으쓱 · 몸 삐딱", "expr": "mischievous", "hands": 0, "id": "mischievous.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "mischievous", "sit": "any", "en": "she leans her upper body sideways with one shoulder hitched up, her head tipped and the tip of her tongue poking out", "ko": "몸 삐딱 · 어깨 으쓱 · 혀", "expr": "playful", "hands": 0, "id": "mischievous.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "mischievous", "sit": "world.weapon", "en": "standing with her weight on one hip and her body leaning sideways, {held}, her other hand making a finger-gun at the viewer", "ko": "한쪽 골반 · 무기 빙글 · 손가락 총", "expr": "mischievous", "hands": 1, "grip": "twirled loosely in one hand", "id": "mischievous.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "mischievous", "sit": "world.tool", "en": "standing with her weight on one hip and her body leaning sideways toward the viewer, {held}", "ko": "한쪽 골반 · 도구를 던져 올림", "expr": "playful", "hands": 1, "grip": "tossed up mid-air above her palm", "id": "mischievous.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "mischievous", "sit": "world.empty", "en": "standing with her weight on one hip and her body leaning sideways toward the viewer, {held}, as if about to throw it like a pebble", "ko": "한쪽 골반 · 힘을 튕겨 던질 참", "expr": "mischievous", "hands": 1, "grip": "flicked up toward the viewer", "id": "mischievous.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "mischievous", "sit": "gap", "en": "for once the prank is on her: she has stopped dead with both hands still raised, her shoulders sagging and her lower lip pushed out", "ko": "기분 반전 — 장난이 빗나가 손 든 채 멈춤", "expr": "mildly_annoyed", "hands": 2, "id": "mischievous.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "curious", "sit": "camera", "en": "she leans her nose almost onto the lens with her head cocked; {hand} holds a V sign at her collarbone, two fingers clearly up, and {other} reaches a fingertip toward the glass", "ko": "코가 렌즈에 닿을 듯 · 쇄골 브이 · 손끝 뻗음", "expr": "curious", "hands": 2, "id": "curious.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "curious", "sit": "camera", "en": "she tilts her whole upper body sideways to peer round the camera, {hand} keeping a V sign up beside her face, two fingers clearly up", "ko": "상체 기울여 카메라 옆을 들여다봄", "expr": "candid", "hands": 1, "id": "curious.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "curious", "sit": "stranger", "en": "she cranes forward from the waist to see past the people in front of her, her neck stretched out", "ko": "허리 숙여 목 빼고 봄", "expr": "curious", "hands": 0, "id": "curious.stranger.1", "replaces": ["gaze", "expr"]},
+  {"trait": "curious", "sit": "stranger", "en": "she has frozen to stare at something new, her head pushed forward and {hand} pointing straight at it", "ko": "멈칫 · 고개 내밀고 손가락질", "expr": "surprised", "hands": 1, "id": "curious.stranger.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "curious", "sit": "familiar", "en": "she holds one small piece of her own things right up to one eye in {hand}, her head tilted under it", "ko": "조각 하나를 눈앞에 바짝", "expr": "focused", "hands": 1, "id": "curious.familiar.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "curious", "sit": "familiar", "en": "she leans so far over her own things that her nose nearly touches them, her head tilted", "ko": "코가 닿을 듯 숙임", "expr": "curious", "hands": 0, "id": "curious.familiar.2", "replaces": ["gaze", "expr"]},
+  {"trait": "curious", "sit": "ev.mishap", "en": "she has dropped her head right down to see what went wrong, her shoulders hunched in and her neck craned", "ko": "고개 바짝 · 목 쭉", "expr": "candid", "hands": 0, "id": "curious.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "curious", "sit": "ev.encounter", "en": "she leans way in toward them from the waist, her head cocked to one side", "ko": "허리 숙여 다가가 갸웃", "expr": "curious", "hands": 0, "id": "curious.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "curious", "sit": "ev.festive", "en": "she leans her upper body far out over the edge for a better look, her neck craned", "ko": "상체 쭉 내밀어 구경", "expr": "surprised", "hands": 0, "id": "curious.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "curious", "sit": "ev.challenge", "en": "she leans in close to watch the deciding move, her neck craned and her shoulders drawn forward", "ko": "목 빼고 바짝", "expr": "focused", "hands": 0, "id": "curious.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "curious", "sit": "ev.wonder", "en": "she has leaned her face right up to it, her head tilted to one side and her neck craned", "ko": "얼굴 바짝 · 고개 갸웃", "expr": "curious", "hands": 0, "id": "curious.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "curious", "sit": "any", "en": "she cranes her neck to see better, her whole upper body tipped forward and her head cocked", "ko": "목 빼고 상체 기울임", "expr": "curious", "hands": 0, "id": "curious.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "curious", "sit": "any", "en": "she tilts her head sharply to one side and pushes her upper body forward, her neck stretched", "ko": "고개 확 갸웃 · 상체 내밂", "expr": "candid", "hands": 0, "id": "curious.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "curious", "sit": "world.weapon", "en": "standing with her head cocked and her upper body leaning forward, {held}", "ko": "고개 갸웃 · 무기 날을 들여다봄", "expr": "curious", "hands": 1, "grip": "lifted close to her face to inspect", "id": "curious.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "curious", "sit": "world.tool", "en": "standing with her head cocked and her upper body leaning forward, {held}, peering at it", "ko": "몸 기울여 도구를 들여다봄", "expr": "focused", "hands": 1, "grip": "held up beside her face", "id": "curious.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "curious", "sit": "world.empty", "en": "standing with her head cocked and her upper body leaning forward, {held}, peering closely at it", "ko": "몸 기울여 손 위 빛을 들여다봄", "expr": "curious", "hands": 1, "grip": "held up near her face", "id": "curious.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "curious", "sit": "gap", "en": "for once she wants nothing to do with it: she leans back hard with {hand} held up flat between herself and it", "ko": "기분 반전 — 몸 젖히고 손바닥으로 막음", "expr": "unimpressed", "hands": 1, "id": "curious.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "drowsy", "sit": "camera", "en": "her cheek rests on her own forearm and her head lolls sideways; {hand} lifts a loose V sign a little, two fingers clearly up and drooping apart, her eyelids halfway down", "ko": "팔에 뺨 기대고 늘어진 브이", "expr": "sleepy", "hands": 1, "id": "drowsy.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "drowsy", "sit": "camera", "en": "she slumps sideways against the nearest support, {hand} holding a lazy V sign beside her yawning mouth, two fingers clearly up", "ko": "옆으로 기대 하품 옆 브이", "expr": "bored", "hands": 1, "id": "drowsy.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "drowsy", "sit": "stranger", "en": "she slouches with her head tipped back and her mouth open in a wide yawn while the bustle goes on around her", "ko": "고개 젖히고 크게 하품", "expr": "exhausted", "hands": 0, "id": "drowsy.stranger.1", "replaces": ["gaze", "expr"]},
+  {"trait": "drowsy", "sit": "stranger", "en": "she leans her whole weight on {hand} propped under her cheek, shoulders sagging, ignoring the people around her", "ko": "손에 볼 괴고 축 늘어짐", "expr": "bored", "hands": 1, "id": "drowsy.stranger.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "drowsy", "sit": "familiar", "en": "she slumps half across her own things, her cheek resting on them and her shoulders loose", "ko": "물건 위에 축 엎어짐", "expr": "sleepy", "hands": 0, "id": "drowsy.familiar.1", "replaces": ["gaze", "expr"]},
+  {"trait": "drowsy", "sit": "familiar", "en": "she stretches {hand} lazily overhead, her back arched and her head lolling to one side", "ko": "한 팔 쭉 기지개", "expr": "candid", "hands": 1, "id": "drowsy.familiar.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "drowsy", "sit": "ev.mishap", "en": "she simply slumps where she is, her shoulders dropping and her head lolling to one side as if it is all too much", "ko": "그 자리에 축 · 고개 늘어짐", "expr": "exhausted", "hands": 0, "id": "drowsy.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "drowsy", "sit": "ev.encounter", "en": "she barely lifts her head toward them, her shoulders still slumped and her head lolling", "ko": "고개만 겨우 듦", "expr": "sleepy", "hands": 0, "id": "drowsy.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "drowsy", "sit": "ev.festive", "en": "she sways a little at the edge of it all, slumped, her head tipped to one side and her eyelids drooping", "ko": "가장자리에서 축 늘어져 흔들", "expr": "sleepy", "hands": 0, "id": "drowsy.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "drowsy", "sit": "ev.challenge", "en": "she is slumped forward, barely moving, her head drooping and her shoulders loose", "ko": "앞으로 축 · 겨우 움직임", "expr": "bored", "hands": 0, "id": "drowsy.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "drowsy", "sit": "ev.wonder", "en": "she has slowly lifted her drooping head toward it, still slumped, her shoulders loose", "ko": "늘어진 채 고개만 천천히", "expr": "candid", "hands": 0, "id": "drowsy.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "drowsy", "sit": "any", "en": "she slouches with her head tipped back and her shoulders sagging, mid-yawn", "ko": "고개 젖히고 하품", "expr": "sleepy", "hands": 0, "id": "drowsy.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "drowsy", "sit": "any", "en": "her head has drooped onto her own shoulder, her whole body sagging and her eyelids half closed", "ko": "고개 어깨로 툭 · 축", "expr": "sleepy", "hands": 0, "id": "drowsy.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "drowsy", "sit": "world.weapon", "en": "standing with her weight slumped onto one hip and her head tilted lazily, {held}, mid-yawn behind her other hand", "ko": "한쪽 골반에 축 · 무기 어깨에 · 하품", "expr": "sleepy", "hands": 1, "grip": "propped against her shoulder", "id": "drowsy.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "drowsy", "sit": "world.tool", "en": "standing with her weight slumped onto one hip and her head lolling to one side, {held}", "ko": "축 늘어져 도구를 손끝에 대롱", "expr": "bored", "hands": 1, "grip": "dangling loosely from her fingers", "id": "drowsy.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "drowsy", "sit": "world.empty", "en": "standing with her weight slumped onto one hip and her head tilted lazily, {held}, mid-yawn behind her other hand", "ko": "축 늘어진 손 · 하품", "expr": "sleepy", "hands": 1, "grip": "drooping loosely at her side", "id": "drowsy.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "drowsy", "sit": "gap", "en": "for once she is wide awake: she has jolted upright with both hands braced on the edge in front of her, shoulders thrown back", "ko": "기분 반전 — 벌떡 · 두 손 짚음", "expr": "surprised", "hands": 2, "id": "drowsy.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "fiery", "sit": "camera", "en": "{hand} jabs a V sign at the lens, two fingers clearly up and rigid, while {other} grips the edge beside her; her shoulders hunch forward as if the shot is taking too long", "ko": "브이로 렌즈 찌름 · 다른 손 움켜쥠", "expr": "mildly_annoyed", "hands": 2, "id": "fiery.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "fiery", "sit": "camera", "en": "she throws {hand} up in a V sign over her head, two fingers clearly up, her whole upper body thrust forward at the lens", "ko": "브이 번쩍 · 상체 내지름", "expr": "determined", "hands": 1, "id": "fiery.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "fiery", "sit": "stranger", "en": "she has rounded on someone just out of frame, {hand} jabbing a finger at them, her shoulders pushed forward", "ko": "돌아서서 손가락으로 따짐", "expr": "mildly_annoyed", "hands": 1, "id": "fiery.stranger.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "fiery", "sit": "stranger", "en": "she has rounded on the crowd with her shoulders bunched and her chin thrust out, ready to push through", "ko": "어깨 웅크리고 턱 내밀어 들이댐", "expr": "determined", "hands": 0, "id": "fiery.stranger.2", "replaces": ["gaze", "expr"]},
+  {"trait": "fiery", "sit": "familiar", "en": "she hunches over her task with her shoulders bunched, going at it faster than it needs", "ko": "어깨 웅크려 몰아치듯", "expr": "determined", "hands": 0, "id": "fiery.familiar.1", "replaces": ["gaze", "expr"]},
+  {"trait": "fiery", "sit": "familiar", "en": "she has slammed {hand} flat on her own things, leaning over them with her shoulders hunched forward", "ko": "손바닥 쾅 · 몸 숙임", "expr": "mildly_annoyed", "hands": 1, "id": "fiery.familiar.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "fiery", "sit": "ev.mishap", "en": "she has jerked her whole upper body toward it with her shoulders bunched and her teeth bared", "ko": "상체 확 · 이 드러냄", "expr": "mildly_annoyed", "hands": 0, "id": "fiery.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "fiery", "sit": "ev.encounter", "en": "she has thrust her chest and chin right into their space, her shoulders pushed forward", "ko": "가슴 · 턱 들이밂", "expr": "determined", "hands": 0, "id": "fiery.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "fiery", "sit": "ev.festive", "en": "she has thrown her head back with a shout, her shoulders bunched and her whole upper body thrust forward", "ko": "고개 젖혀 함성 · 상체 내지름", "expr": "proud", "hands": 0, "id": "fiery.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "fiery", "sit": "ev.challenge", "en": "she throws her whole weight into it, shoulders bunched and teeth bared", "ko": "온몸 실어 이 악묾", "expr": "determined", "hands": 0, "id": "fiery.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "fiery", "sit": "ev.wonder", "en": "she has jolted forward toward it, her shoulders thrust ahead and her neck craned", "ko": "확 쏠림 · 어깨 내지름", "expr": "surprised", "hands": 0, "id": "fiery.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "fiery", "sit": "any", "en": "her shoulders are hunched forward and her chin thrust out, her whole upper body tense as if about to go off", "ko": "어깨 내밀고 턱 내지름", "expr": "mildly_annoyed", "hands": 0, "id": "fiery.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "fiery", "sit": "any", "en": "she has jerked her chin up and squared her shoulders hard, her whole upper body rigid and her teeth bared", "ko": "턱 쳐들고 어깨 딱 · 이", "expr": "determined", "hands": 0, "id": "fiery.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "fiery", "sit": "world.weapon", "en": "standing in a forward lunge with her shoulders thrust ahead, {held}, her other hand clenched into a fist", "ko": "앞으로 런지 · 무기 치켜듦 · 주먹", "expr": "determined", "hands": 1, "grip": "raised high, ready to swing", "id": "fiery.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "fiery", "sit": "world.tool", "en": "standing in a forward lunge with her shoulders thrust ahead, {held}", "ko": "런지 · 도구를 주먹째 휘두름", "expr": "mildly_annoyed", "hands": 1, "grip": "brandished overhead in one fist", "id": "fiery.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "fiery", "sit": "world.empty", "en": "standing in a forward lunge with her shoulders thrust ahead, {held}, her other hand clenched into a fist", "ko": "런지 · 손을 정면으로 내지름", "expr": "determined", "hands": 1, "grip": "punched forward at the viewer", "id": "fiery.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "fiery", "sit": "gap", "en": "for once she has gone soft: {hand} pressed to her mouth, her shoulders dropped, her whole body still", "ko": "기분 반전 — 입에 손 · 조용히", "expr": "wistful", "hands": 1, "id": "fiery.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "aloof", "sit": "camera", "en": "she leans back with her arms loose, {hand} lifting a bare minimum V sign at hip height, two fingers clearly up, her face turned three-quarters away from the lens", "ko": "대충 허리 높이 브이 · 얼굴 비낌", "expr": "unimpressed", "hands": 1, "id": "aloof.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "aloof", "sit": "camera", "en": "she props her chin on {other}, {hand} holding a flat V sign out to the side without looking at it, two fingers clearly up", "ko": "턱 괴고 옆으로 무심한 브이", "expr": "bored", "hands": 2, "id": "aloof.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "aloof", "sit": "stranger", "en": "she has turned her back halfway on the bustle, her shoulders loose and her head turned away", "ko": "소란에 등 반쯤 · 고개 돌림", "expr": "unimpressed", "hands": 0, "id": "aloof.stranger.1", "replaces": ["gaze", "expr"]},
+  {"trait": "aloof", "sit": "stranger", "en": "her head is turned away from the crowd, {hand} holding her phone low at her hip, her shoulders loose", "ko": "고개 돌리고 폰은 골반 옆", "expr": "bored", "hands": 1, "id": "aloof.stranger.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "aloof", "sit": "familiar", "en": "she does her task one-handed with {hand}, her body turned half away from it, her other arm hanging loose", "ko": "몸 비낀 채 한 손으로 대충", "expr": "calm", "hands": 1, "id": "aloof.familiar.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "aloof", "sit": "familiar", "en": "she leans back away from her own things, her body angled aside, giving them one sideways look", "ko": "몸 빼고 비스듬히 옆눈질", "expr": "unimpressed", "hands": 0, "id": "aloof.familiar.2", "replaces": ["gaze", "expr"]},
+  {"trait": "aloof", "sit": "ev.mishap", "en": "she has not moved at all except to turn her head away, her body still angled aside", "ko": "안 움직임 · 고개만 돌림", "expr": "unimpressed", "hands": 0, "id": "aloof.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "aloof", "sit": "ev.encounter", "en": "she gives them a single slight nod without turning her body toward them, her shoulders loose", "ko": "몸은 그대로 살짝 끄덕", "expr": "half_smile", "hands": 0, "id": "aloof.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "aloof", "sit": "ev.festive", "en": "she leans back away from it while the crowd swirls past, her body angled aside", "ko": "물러나 비낌", "expr": "bored", "hands": 0, "id": "aloof.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "aloof", "sit": "ev.challenge", "en": "she is already turning her shoulder away from it as it finishes, her body loose and unbothered", "ko": "끝나자 어깨 돌림", "expr": "confident", "hands": 0, "id": "aloof.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "aloof", "sit": "ev.wonder", "en": "she turns only her head toward it, her body still angled away and her shoulders loose", "ko": "고개만 돌림 · 몸은 비낀 채", "expr": "pensive", "hands": 0, "id": "aloof.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "aloof", "sit": "any", "en": "her body stays turned three-quarters away, shoulders loose, only her head half turned", "ko": "몸 비낀 채 고개만 반쯤", "expr": "unimpressed", "hands": 0, "id": "aloof.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "aloof", "sit": "any", "en": "she leans back with her shoulders loose and her head tilted away, her body angled off to one side", "ko": "몸 젖혀 비낌 · 고개 돌림", "expr": "bored", "hands": 0, "id": "aloof.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "aloof", "sit": "world.weapon", "en": "standing with her body turned three-quarters away and her weight on her back leg, {held}, looking back at the viewer over it", "ko": "몸 돌리고 무기를 어깨에 · 어깨 너머 봄", "expr": "unimpressed", "hands": 1, "grip": "resting on her shoulder", "id": "aloof.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "aloof", "sit": "world.tool", "en": "standing with her body turned three-quarters away and her weight on her back leg, {held}, not looking at it", "ko": "몸 돌리고 도구를 늘어뜨림", "expr": "bored", "hands": 1, "grip": "hanging loosely at her side", "id": "aloof.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "aloof", "sit": "world.empty", "en": "standing with her body turned three-quarters away and her weight on her back leg, {held}, her other hand tucked behind her", "ko": "몸 돌리고 손 낮게 · 다른 손 뒤로", "expr": "cold_smile", "hands": 1, "grip": "held low and loose", "id": "aloof.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "aloof", "sit": "gap", "en": "for once she has cracked: {hand} clapped over her mouth to hide a laugh, her shoulders shaking", "ko": "기분 반전 — 입 막고 어깨 들썩", "expr": "laughing_open", "hands": 1, "id": "aloof.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "earnest", "sit": "camera", "en": "{hand} holds a V sign upright exactly at the centre of her chest, two fingers clearly up and straight; her back is straight and her chin level, as if doing it properly", "ko": "가슴 한가운데 반듯한 브이", "expr": "serious", "hands": 1, "id": "earnest.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "earnest", "sit": "camera", "en": "she gives a small bow toward the lens, {hand} held out in a neat V sign at shoulder height, two fingers clearly up, {other} flat against her side", "ko": "살짝 인사 · 어깨 높이 브이", "expr": "focused", "hands": 2, "id": "earnest.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "earnest", "sit": "stranger", "en": "she keeps her back straight and gives a small polite bow to someone just out of frame", "ko": "반듯이 작게 인사", "expr": "calm", "hands": 0, "id": "earnest.stranger.1", "replaces": ["gaze", "expr"]},
+  {"trait": "earnest", "sit": "stranger", "en": "she checks a written list held in {hand}, her shoulders squared and her head bent to it line by line", "ko": "목록 들고 한 줄씩", "expr": "focused", "hands": 1, "id": "earnest.stranger.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "earnest", "sit": "familiar", "en": "she keeps her back perfectly straight over her task, her shoulders squared and her head bent exactly over it", "ko": "등 곧게 · 어깨 반듯", "expr": "focused", "hands": 0, "id": "earnest.familiar.1", "replaces": ["gaze", "expr"]},
+  {"trait": "earnest", "sit": "familiar", "en": "she lines her own things up in a perfectly straight row with {hand}, her back straight and her head bent over them", "ko": "물건을 한 줄로 맞춰 놓음", "expr": "serious", "hands": 1, "id": "earnest.familiar.2", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "earnest", "sit": "ev.mishap", "en": "she has planted herself squarely with her back straight and her shoulders set, following it all the way down with her whole head", "ko": "반듯이 버티고 끝까지 따라봄", "expr": "focused", "hands": 0, "id": "earnest.ev.mishap", "replaces": ["gaze", "expr"]},
+  {"trait": "earnest", "sit": "ev.encounter", "en": "she has bowed deeply from the waist, her back perfectly straight", "ko": "허리 숙여 깍듯이", "expr": "serious", "hands": 0, "id": "earnest.ev.encounter", "replaces": ["gaze", "expr"]},
+  {"trait": "earnest", "sit": "ev.festive", "en": "she follows the steps exactly with her back straight and her shoulders square, copying the people beside her", "ko": "등 곧게 · 옆 사람 따라 정확히", "expr": "focused", "hands": 0, "id": "earnest.ev.festive", "replaces": ["gaze", "expr"]},
+  {"trait": "earnest", "sit": "ev.challenge", "en": "her shoulders are square and her back straight, her whole body set for the deciding instant", "ko": "어깨 반듯 · 온몸 집중", "expr": "determined", "hands": 0, "id": "earnest.ev.challenge", "replaces": ["gaze", "expr"]},
+  {"trait": "earnest", "sit": "ev.wonder", "en": "she has stopped with her back straight and her head bent attentively toward it, her shoulders square", "ko": "곧게 멈춰 고개 숙여 살핌", "expr": "pensive", "hands": 0, "id": "earnest.ev.wonder", "replaces": ["gaze", "expr"]},
+  {"trait": "earnest", "sit": "any", "en": "she squares her shoulders and straightens her back, facing everything head-on", "ko": "어깨 반듯 · 정면으로", "expr": "serious", "hands": 0, "id": "earnest.any.1", "replaces": ["gaze", "expr"]},
+  {"trait": "earnest", "sit": "any", "en": "she draws her shoulders back and lifts her head, her back perfectly straight and her chin level", "ko": "어깨 펴고 고개 듦 · 등 곧게", "expr": "focused", "hands": 0, "id": "earnest.any.2", "replaces": ["gaze", "expr"]},
+  {"trait": "earnest", "sit": "world.weapon", "en": "standing at attention with her back straight and her heels together, {held}, eyes level with the viewer", "ko": "차렷 · 무기를 두 손으로 곧게", "expr": "serious", "hands": 1, "grip": "held upright in front of her in both hands", "id": "earnest.world.weapon", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "earnest", "sit": "world.tool", "en": "standing at attention with her back straight and her heels together, {held}", "ko": "차렷 · 도구를 가슴 앞에 반듯이", "expr": "focused", "hands": 1, "grip": "held squarely in front of her chest", "id": "earnest.world.tool", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "earnest", "sit": "world.empty", "en": "standing at attention with her back straight and her heels together, {held}, her other arm flat at her side", "ko": "차렷 · 손을 가슴 높이에 반듯이", "expr": "serious", "hands": 1, "grip": "held out level at chest height", "id": "earnest.world.empty", "replaces": ["pose", "hand", "expr"]},
+  {"trait": "earnest", "sit": "gap", "en": "for once she has let go of the rules: she flops back with both arms flung wide, her shoulders loose", "ko": "기분 반전 — 두 팔 벌리고 털썩", "expr": "relieved", "hands": 2, "id": "earnest.gap", "replaces": ["hand", "gaze", "expr"], "fits": ["stranger", "familiar", "ev"]},
+  {"trait": "glutton", "sit": "accent", "en": "{other} holds a half-eaten pastry right by her mouth, a crumb on her lower lip", "ko": "먹다 만 빵을 입가에", "expr": "", "hands": 1, "id": "glutton.accent", "replaces": ["hand"]},
+  {"trait": "elegant", "sit": "accent", "en": "{other} rests at her collarbone with the little finger lifted", "ko": "쇄골에 손 · 새끼손가락", "expr": "", "hands": 1, "id": "elegant.accent", "replaces": ["hand"]},
+  {"trait": "defiant", "sit": "accent", "en": "{other} is cocked on her hip, the elbow jutting out", "ko": "허리에 손 · 팔꿈치 툭", "expr": "", "hands": 1, "id": "defiant.accent", "replaces": ["hand"]},
+  {"trait": "sulky", "sit": "accent", "en": "{other} tugs her sleeve down hard over her knuckles, her cheeks puffed out", "ko": "소매 꾹 당김 · 볼 부풂", "expr": "", "hands": 1, "id": "sulky.accent", "replaces": ["hand"]},
+  {"trait": "nimble", "sit": "accent", "en": "{other} spins a small coin across her knuckles", "ko": "손등 위로 동전 굴림", "expr": "", "hands": 1, "id": "nimble.accent", "replaces": ["hand"]},
+  {"trait": "wary", "sit": "accent", "en": "{other} clamps her bag strap tight to her side", "ko": "가방끈 옆구리에 꽉", "expr": "", "hands": 1, "id": "wary.accent", "replaces": ["hand"]},
+  {"trait": "bravado", "sit": "accent", "en": "{other} flexes into a fist held up by her shoulder", "ko": "어깨 옆 주먹 불끈", "expr": "", "hands": 1, "id": "bravado.accent", "replaces": ["hand"]},
+  {"trait": "frugal", "sit": "accent", "en": "{other} holds only a plain glass of water", "ko": "맹물 한 잔만", "expr": "", "hands": 1, "id": "frugal.accent", "replaces": ["hand"]},
+  {"trait": "charming", "sit": "accent", "en": "{other} pokes one fingertip into her own cheek like a dimple", "ko": "손끝으로 볼 콕", "expr": "", "hands": 1, "id": "charming.accent", "replaces": ["hand"]},
+  {"trait": "tenacious", "sit": "accent", "en": "{other} keeps a white-knuckled grip on what she was holding", "ko": "쥔 것을 하얗게 움켜쥠", "expr": "", "hands": 1, "id": "tenacious.accent", "replaces": ["hand"]},
+  {"trait": "clumsy", "sit": "accent", "en": "{other} is caught mid-fumble, something small slipping from her fingers", "ko": "손에서 뭔가 미끄러지는 중", "expr": "", "hands": 1, "id": "clumsy.accent", "replaces": ["hand"]},
+  {"trait": "tidy", "sit": "accent", "en": "{other} smooths a crease out of her clothes", "ko": "옷 주름 펴기", "expr": "", "hands": 1, "id": "tidy.accent", "replaces": ["hand"]},
+  {"trait": "collector", "sit": "accent", "en": "{other} clutches a small pouch of collected trinkets", "ko": "모은 잡동사니 주머니", "expr": "", "hands": 1, "id": "collector.accent", "replaces": ["hand"]},
+  {"trait": "timid", "sit": "accent", "en": "{other} clutches the hem of her top", "ko": "옷자락 꼭 쥠", "expr": "", "hands": 1, "id": "timid.accent", "replaces": ["hand"]},
+  {"trait": "caring", "sit": "accent", "en": "{other} holds out a spare handkerchief, offering it", "ko": "손수건 내밂", "expr": "", "hands": 1, "id": "caring.accent", "replaces": ["hand"]},
+  {"trait": "shy", "sit": "accent", "en": "{other} tugs her sleeve over her fingers and half-covers her mouth", "ko": "소매로 입 반쯤 가림", "expr": "", "hands": 1, "id": "shy.accent", "replaces": ["hand"]},
+  {"trait": "bold", "sit": "accent", "en": "{other} is planted on her hip, the elbow wide", "ko": "허리에 손 · 팔꿈치 벌림", "expr": "", "hands": 1, "id": "bold.accent", "replaces": ["hand"]},
+  {"trait": "calm", "sit": "accent", "en": "{other} rests open and perfectly still at her side", "ko": "다른 손은 고요히", "expr": "", "hands": 1, "id": "calm.accent", "replaces": ["hand"]},
+  {"trait": "cheerful", "sit": "accent", "en": "{other} is flung out wide in a little wave", "ko": "다른 손 활짝 손인사", "expr": "", "hands": 1, "id": "cheerful.accent", "replaces": ["hand"]},
+  {"trait": "haughty", "sit": "accent", "en": "{other} flicks her hair back over her shoulder", "ko": "머리 넘김", "expr": "", "hands": 1, "id": "haughty.accent", "replaces": ["hand"]},
+  {"trait": "gentle", "sit": "accent", "en": "{other} rests open over her heart", "ko": "가슴에 손", "expr": "", "hands": 1, "id": "gentle.accent", "replaces": ["hand"]},
+  {"trait": "mischievous", "sit": "accent", "en": "{other} hides something small behind her back", "ko": "등 뒤로 뭔가 숨김", "expr": "", "hands": 1, "id": "mischievous.accent", "replaces": ["hand"]},
+  {"trait": "curious", "sit": "accent", "en": "{other} reaches one fingertip out toward the nearest thing", "ko": "손끝을 옆 물건으로", "expr": "", "hands": 1, "id": "curious.accent", "replaces": ["hand"]},
+  {"trait": "drowsy", "sit": "accent", "en": "{other} covers a yawn", "ko": "하품 가림", "expr": "", "hands": 1, "id": "drowsy.accent", "replaces": ["hand"]},
+  {"trait": "fiery", "sit": "accent", "en": "{other} is clenched into a tight fist", "ko": "주먹 꽉", "expr": "", "hands": 1, "id": "fiery.accent", "replaces": ["hand"]},
+  {"trait": "aloof", "sit": "accent", "en": "{other} hangs loose, the fingers barely curled", "ko": "다른 손은 축", "expr": "", "hands": 1, "id": "aloof.accent", "replaces": ["hand"]},
+  {"trait": "earnest", "sit": "accent", "en": "{other} holds a small notebook flat against her chest", "ko": "수첩을 가슴에 반듯이", "expr": "", "hands": 1, "id": "earnest.accent", "replaces": ["hand"]},
+  {"trait": "glutton", "sit": "camera", "en": "{hand} holds a V sign beside her cheek, two fingers clearly up, while {other} pushes a whole pastry into her mouth, her cheeks bulging", "ko": "브이 + 빵 통째로 · 볼 빵빵", "expr": "amused", "hands": 2, "id": "glutton.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "glutton", "sit": "familiar", "en": "she leans over a plate piled high, {hand} lifting a fork loaded far too full toward her open mouth", "ko": "수북한 접시 · 넘치는 포크", "expr": "relieved", "hands": 1, "id": "glutton.familiar.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "elegant", "sit": "camera", "en": "{hand} shows a V sign at shoulder height with the back of the hand to the camera, two fingers clearly up and long, while {other} holds a teacup by its handle, little finger out", "ko": "손등 브이 · 찻잔 새끼손가락", "expr": "confident", "hands": 2, "id": "elegant.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "defiant", "sit": "ev", "en": "she has squared her shoulders to it, chin jutted out and her chest pushed forward, holding her ground", "ko": "어깨 펴고 턱 내밀어 맞섬", "expr": "mildly_annoyed", "hands": 0, "id": "defiant.ev", "replaces": ["gaze", "expr"]},
+  {"trait": "sulky", "sit": "ev", "en": "she has turned half away from it, shoulders hunched, cheeks puffed and lower lip pushed out", "ko": "몸 돌리고 입 삐죽", "expr": "mildly_annoyed", "hands": 0, "id": "sulky.ev", "replaces": ["gaze", "expr"]},
+  {"trait": "nimble", "sit": "ev", "en": "she has already twisted clear of it in one quick sideways lean, her shoulders light and her body coiled", "ko": "몸 휙 비틀어 피함", "expr": "focused", "hands": 0, "id": "nimble.ev", "replaces": ["gaze", "expr"]},
+  {"trait": "wary", "sit": "ev", "en": "she has pulled her head and shoulders back away from it, her body drawn in and turned slightly aside", "ko": "고개 · 어깨 뺌", "expr": "serious", "hands": 0, "id": "wary.ev", "replaces": ["gaze", "expr"]},
+  {"trait": "bravado", "sit": "camera", "en": "{hand} holds a V sign close to her chest, two fingers clearly up, her jaw set; {other} clutches the cuff of her sleeve and her shoulders are pulled up toward her ears", "ko": "가슴 앞 브이 · 소매 끝 꽉 · 어깨 솟음", "expr": "determined", "hands": 2, "id": "bravado.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "frugal", "sit": "camera", "en": "{hand} holds a V sign upright at the centre of her chest, two fingers clearly up; in front of her there is only a glass of water and a single berry on a small plate", "ko": "가슴 한가운데 브이 · 앞엔 물 한 잔과 열매 하나", "expr": "calm", "hands": 1, "id": "frugal.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "charming", "sit": "camera", "en": "{hand} holds a V sign beside her cheek, two fingers clearly up, while {other} props her chin and she tilts her head right over to one side", "ko": "볼 옆 브이 · 턱 받치고 고개 갸웃", "expr": "wink", "hands": 2, "id": "charming.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "tenacious", "sit": "ev", "en": "she has dug in with her whole weight leaning back against it, shoulders set and jaw clenched", "ko": "온몸으로 버팀", "expr": "determined", "hands": 0, "id": "tenacious.ev", "replaces": ["gaze", "expr"]},
+  {"trait": "clumsy", "sit": "ev", "en": "she has lurched off balance, her shoulders tipped sharply to one side", "ko": "휘청 · 어깨 기울어짐", "expr": "flustered", "hands": 0, "id": "clumsy.ev", "replaces": ["gaze", "expr"]},
+  {"trait": "clumsy", "sit": "camera", "en": "{hand} makes a V sign, two fingers clearly up, while her other elbow knocks over the cup beside her", "ko": "브이 하다 팔꿈치로 컵 툭", "expr": "surprised", "hands": 1, "id": "clumsy.camera.1", "replaces": ["hand", "gaze", "expr"], "keepV": true},
+  {"trait": "tidy", "sit": "familiar", "en": "she squares a stack of her own things into a perfect pile with both hands, her elbows tucked", "ko": "두 손으로 반듯이 쌓아 맞춤", "expr": "calm", "hands": 2, "id": "tidy.familiar.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "collector", "sit": "familiar", "en": "she holds one small treasure up to the light in {hand}, the rest of her collection laid out in neat rows before her", "ko": "보물 하나를 빛에 비춰 봄 · 나머지는 줄지어", "expr": "curious", "hands": 1, "id": "collector.familiar.1", "replaces": ["hand", "gaze", "expr"]},
+  {"trait": "timid", "sit": "ev", "en": "she has shrunk back as far as she can, shoulders pulled in and only her head peeking toward it", "ko": "움츠려 고개만 빼꼼", "expr": "flustered", "hands": 0, "id": "timid.ev", "replaces": ["gaze", "expr"]},
+  {"trait": "caring", "sit": "ev", "en": "she has turned her whole upper body toward the person beside her, leaning in to check on them first", "ko": "옆 사람 쪽으로 몸 돌림", "expr": "gentle", "hands": 0, "id": "caring.ev", "replaces": ["gaze", "expr"]}
+ ]
+}

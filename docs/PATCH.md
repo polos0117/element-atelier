@@ -9,6 +9,14 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-03 · claude · 기질 엔진 — 일상컷 반응 · 세계컷 자세(포켓몬 공방에서)
+- data/temper.json · lib/temper.js · tools/temper-table.py — 포켓몬 공방 a949c80 사본 그대로(네 공방 같은 사본, 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」)
+- tools/casual-plan.cjs — temperCuts: 묶음 끝(캐릭터만의 컷도)에 temper · reaction · 표정, 보여 주는 줄에 기질
+- lib/prompt-element.js — 일상컷 REACTION 한 줄이 손 · 시선 · 표정 줄을 대신(사건 컷은 몸만 · 사건 글 기질 말 빼기) · 자유 설계 칸 Temperament · 세계컷 Pose 를 world.empty 로 · 턱 말 빼기 · SCENE_V2 temper · reaction
+- lib/studio.js · prompt.html · index.html · tools/prompt-pack.cjs — 기질 표 · 캐릭터 기질 읽기(AtelierTemper.use) · ?v=temper1
+- tests/prompt-temper.cjs · tests/casual-events.cjs · tests/casual-plan.cjs — 기질 검사(기질 없으면 글자 그대로)
+- AGENTS.md — 1-1-2 기질
+
 ## 2026-12-03 · claude · 기질 쌍 배정(새 기질 체계)
 - data/temper-cast.json — 사용자가 승인한 새 기질 체계(엔진은 pkm-atelier 에서 짓고 나중에 옮겨 온다)의 원소 몫: 계획기 카드 198(근본 118 + 가문주 24 · 주민 56, 열쇠는 `P.cards` 그대로 mg · fe-steel-sword)마다 base(열둘) + second(열다섯 또는 제 것 아닌 base) + 출처 한 토막 src. 원소 성질(비활성 기체 → 시크 · 침착, 알칼리 → 다혈질 · 장난)과 persona 를 같이 읽고, 몸짓 · 소품으로 보이는 기질 먼저(마그네슘 수줍음 + 명랑, 칼륨 다혈질 + 허세, 안티모니 장난 + 먹보). base 최대 침착 12.6 % · 쌍 최대 다정 + 보살핌 2.5 %
 - tools/temper-cast.py — 초안(분류 규칙 + persona · 인상 낱말) → 198 카드 하나씩 읽고 고친 검토 표 → 표를 쓰고 분포(base · second · 많은 쌍)를 찍는다. `--dry` 는 쓰지 않음

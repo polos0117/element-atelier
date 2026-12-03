@@ -29,7 +29,9 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 const ROOT = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const ctx = { window: {}, console }; vm.createContext(ctx);
-for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-element.js']) vm.runInContext(read(f), ctx);
+for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/temper.js', 'lib/prompt-element.js']) vm.runInContext(read(f), ctx);
+/* 기질(2026-12-03, lib/temper.js — 생성기 화면과 같이 표 · 기질을 넣는다. 없으면 지시문 그대로) */
+{ const rj = f => { try { return JSON.parse(read(f)); } catch (e) { return null; } }; ctx.window.AtelierTemper.use({ table: rj('data/temper.json'), cast: rj('data/temper-cast.json') }); }
 const T = ctx.window.AtelierSpec, C2 = ctx.window.AtelierCasualTreeV2, P = ctx.window.AtelierPrompt;
 const D = JSON.parse(process.env.ELEMENT_DESIGN_FILE ? fs.readFileSync(process.env.ELEMENT_DESIGN_FILE, 'utf8') : read('data/element-design.json')), S = JSON.parse(read('data/style.json'));   /* ELEMENT_DESIGN_FILE — 검사용 설계표 사본(2026-11-30, tools/prompt-snapshot.cjs · tests/prompt-snapshot.cjs — 삼국지 SAM_DESIGN_FILE 과 같이) */
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
