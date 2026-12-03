@@ -748,14 +748,20 @@ WORLD_HEAD_GRIP = [
  ('lifted to eye level and tipped toward her face so she can peer inside', 'lifted to chest height and tipped toward the viewer to show what is inside'),
  ("held up at eye level a hand's width from her face, turned sideways", 'held up at shoulder height beside her face, turned sideways'),
  ('held at chin height in front of her mouth, half hiding her face', 'held at chest height in both hands, close against her'),
+ # 던져 올린 물건은 눈이 따라가 고개가 든다(2026-12-03 사용자 「세계컷에 아직도 고개 치켜드는게 있는데. 애든버러 스팀펑크 백발로 된 케릭터에」 — 장난기 도구 행)
+ ('tossed up mid-air above her palm', 'spun on one fingertip at chest height, her eyes on the viewer'),
+ ('flicked up toward the viewer', 'flicked toward the viewer from chest height'),
+ ('held up at chin height, hiding half of her grin', 'held up beside her cheek, her sly grin in full view'),
 ]
 for r in R:
     if str(r['sit']).startswith('world'):
         for a, b in WORLD_HEAD: r['en'] = r['en'].replace(a, b)
         for a, b in WORLD_HEAD_GRIP:
             if r.get('grip'): r['grip'] = r['grip'].replace(a, b)
+        # 머리 위로 든 것은 눈이 따라가 턱이 든다 — 얼굴은 보는 이 쪽에 남긴다
+        if re.search(r'overhead|above her head|up high|raised high', r.get('grip') or '') and 'face toward the viewer' not in r['en']: r['en'] += ', her face still toward the viewer'
         # 사용자 「고개를 들어올리는 것도 있고 황충처럼」 — 턱 들기도 숙이기 · 갸웃과 함께 막는다
-        assert not re.search(r'chin (raised|dipped|lifted|tucked)|head (tilted|cocked|lolling|thrown)|eyes sliding|looking (down|back|away)|three-quarters away|peering', r['en'] + ' ' + (r.get('grip') or '')), r['id']
+        assert not re.search(r'chin (raised|dipped|lifted|tucked)|head (tilted|cocked|lolling|thrown)|eyes sliding|looking (down|back|away)|three-quarters away|peering|tossed up|flicked up', r['en'] + ' ' + (r.get('grip') or '')), r['id']
 
 # 표정 고르게(2026-12-03 — 명랑 행이 다 laughing_open 이라 장부 표정이 계획 표정으로 돌아갔다. 장부 열쇠 안에서 흩는다)
 EXPR = {
