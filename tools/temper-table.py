@@ -1,5 +1,5 @@
 # 기질 표 data/temper.json 을 짓는다 — 네 공방 같은 사본(pkm 에서 먼저). python3 tools/temper-table.py data/temper.json
-import json, sys
+import json, re, sys
 OUT = sys.argv[1]
 
 BASE = [  # 열쇠, 한글, 지시문 낱말, 사진 속 뜻
@@ -730,7 +730,8 @@ for k, (gv, gi) in WORLD2.items():
 WORLD_HEAD = [
  ('standing half-turned with her shoulders drawn in', 'standing with her shoulders drawn in and her knees together'),
  (', chin dipped, her eyes sliding sideways away from the viewer', ', her face toward the viewer with a small bashful smile and a faint blush'),
- ('her chin raised and her body turned a little aside', 'her chin raised slightly and one shoulder turned a little aside'),
+ ('her chin raised and her body turned a little aside', 'her head level and one shoulder turned a little aside'),
+ (', chin raised toward the viewer', ', her head level and her bold gaze straight at the viewer'),
  (', looking down at the viewer from the corners of her eyes', ', one brow raised at the viewer'),
  ('and her head tilted a little', 'and a soft smile'),
  ('standing with her head cocked and her upper body leaning forward', 'standing with her upper body leaning forward, eyes wide with interest'),
@@ -753,6 +754,8 @@ for r in R:
         for a, b in WORLD_HEAD: r['en'] = r['en'].replace(a, b)
         for a, b in WORLD_HEAD_GRIP:
             if r.get('grip'): r['grip'] = r['grip'].replace(a, b)
+        # 사용자 「고개를 들어올리는 것도 있고 황충처럼」 — 턱 들기도 숙이기 · 갸웃과 함께 막는다
+        assert not re.search(r'chin (raised|dipped|lifted|tucked)|head (tilted|cocked|lolling|thrown)|eyes sliding|looking (down|back|away)|three-quarters away|peering', r['en'] + ' ' + (r.get('grip') or '')), r['id']
 
 # 표정 고르게(2026-12-03 — 명랑 행이 다 laughing_open 이라 장부 표정이 계획 표정으로 돌아갔다. 장부 열쇠 안에서 흩는다)
 EXPR = {
