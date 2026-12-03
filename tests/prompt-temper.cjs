@@ -4,7 +4,8 @@
    - 고르기: 씨앗 · 이끄는 쪽 무게 · 기분 반전 열두에 하나쯤 · 한 묶음 안 되풀이 없음
    - 일상 지시문(lib/prompt-element.js casualDetailsV2 — 짧은 판 · 긴 판): 반응이 손 · 시선 · 표정 줄을 대신(덧붙이지 않는다) · 자유 설계 칸은 Temperament 한 줄 ·
      기질이 없거나 다른 카드 기질이면 글자 하나 안 바뀐다 · 낱말 상한 1450
-   - 세계컷(칸 꼴 · 짧은 판 · 긴 꼴): base 의 world.empty 행이 기본 자세를 대신하고 턱 말을 뺀다 · 나머지 글자 그대로 · 고른 자세 · GPT 칸 채우기 틀은 그대로 · 기질이 없으면 그대로 */
+   - 세계컷(칸 꼴 · 짧은 판 · 긴 꼴): base 의 world.empty 행이 기본 자세를 대신하고 턱 말 · 설계표 기본 표정 줄(행 replaces 의 expr)을 뺀다 · 나머지 글자 그대로 · 고른 자세 · 고른 표정 ·
+     GPT 칸 채우기 틀은 그대로 · 기질이 없으면 그대로 · 기질 전에 낱말 상한(칸 꼴 · 긴 꼴 1000, 짧은 판 880) 안이던 세계컷은 기질 뒤에도 안(짧은 자세 → 기질 전 글) */
 'use strict';
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
 const ctx = { window: {}, console }; vm.createContext(ctx);
@@ -110,8 +111,9 @@ for (let i = 0; i < 200; i++) {
 }
 assert(tmN >= 80 && camN >= 10 && free >= 10 && both >= 3, '기질 견본 — 반응 ' + tmN + ' · camera ' + camN + ' · 두 손 ' + both + ' · 자유 ' + free);
 
-/* ── 세계컷(2026-12-03) — 새 인물(원소 세계컷은 늘 빈손): base 의 world.empty 행이 기본 자세를 대신하고 턱 말을 뺀다. 나머지 글자 그대로 ── */
-let tmW = 0, wMax = 0;
+/* ── 세계컷(2026-12-03) — 새 인물(원소 세계컷은 늘 빈손): base 의 world.empty 행이 기본 자세를 대신하고 턱 말 · 기본 표정 줄을 뺀다. 나머지 글자 그대로 ── */
+let tmW = 0, wMax = 0, wFit = 0, wOver = 0;
+const EXK = Object.keys(T.EXPRESSION_DETAIL)[0];
 { const WS = T.WORLD_SHORT, CHIN = 'her head level, chin neither raised nor tucked — ';
   assert(WS.composition.includes(CHIN) && T.OUTPUT.includes('{pose}') && T.POSE_DEFAULT && WS.pose, '세계컷 고정 줄(턱 · 기본 자세)');
   const tail = TB.lines.world.split('{en}')[1], SNs = Object.assign({}, S, { worldSections: false });
@@ -126,22 +128,35 @@ let tmW = 0, wMax = 0;
     assert.equal(r.row.trait, base, n + ' 세계컷은 base');
     assert(pose.endsWith(tail) && bare.includes(r.row.grip) && !/\{held\}/.test(bare) && bare.includes('her open hand'), n + ' 빈손 · 쥐는 법');
     for (const w of P.worldsOf(D, n)) {
-      const [b0, b1, b2, b3, b4] = before[n + w], a = P.build(D, S, n, w, {}), sh = P.build(D, SNs, n, w, {}), lg = P.build(D, S, n, w, { _long: true }), id = n + ' ' + w + ' 세계컷 기질';
-      assert(!a.includes(CHIN) && !a.includes('Pose: ' + WS.pose + '.') && a.includes('\nPose: ' + bare + '.\n'), id + ' 칸 꼴 — 턱 · 기본 자세 줄 대신\n' + a);
-      assert.equal(a, b0.replace('Pose: ' + WS.pose + '.', 'Pose: ' + bare + '.').replace(CHIN, ''), id + ' 칸 꼴 나머지 글자 그대로');
-      assert.equal(sh, b1.replace('Pose: ' + WS.pose + '.', 'Pose: ' + bare + '.').replace(CHIN, ''), id + ' 짧은 판 나머지 글자 그대로');
-      assert.equal(lg, b2.replace(T.POSE_DEFAULT, Long), id + ' 긴 꼴 OUTPUT 자세 자리만');
+      const [b0, b1, b2, b3, b4] = before[n + w], F = { _tform: 0 }, a = P.build(D, S, n, w, F), sh = P.build(D, SNs, n, w, F), lg = P.build(D, S, n, w, { _long: true }), id = n + ' ' + w + ' 세계컷 기질';
+      assert(/^Expression: /m.test(b0) && / Expression: /.test(b1) && /^EXPRESSION: /m.test(b2), id + ' 기질 전에는 기본 표정 줄');
+      assert(!a.includes(CHIN) && !a.includes('Pose: ' + WS.pose + '.') && a.includes('\nPose: ' + bare + '.\n') && !/^Expression: /m.test(a), id + ' 칸 꼴 — 턱 · 기본 자세 · 표정 줄 대신\n' + a);
+      assert.equal(a, b0.replace('Pose: ' + WS.pose + '.', 'Pose: ' + bare + '.').replace(CHIN, '').replace(/^Expression: .*\n/m, ''), id + ' 칸 꼴 나머지 글자 그대로');
+      assert.equal(sh, b1.replace('Pose: ' + WS.pose + '.', 'Pose: ' + bare + '.').replace(CHIN, '').replace(/ Expression: [^\n]*/, ''), id + ' 짧은 판 나머지 글자 그대로');
+      assert.equal(lg, b2.replace(T.POSE_DEFAULT, Long).replace(/^EXPRESSION: .*\n/m, ''), id + ' 긴 꼴 OUTPUT 자세 자리만 · 표정 줄 빠짐');
+      for (const [SS, x, bx, cap] of [[S, a, b0, 1000], [SNs, sh, b1, 880]]) {   /* 상한 맞추기 — 기질 전에 안이면 기질 뒤에도 안 */
+        const y = P.build(D, SS, n, w, {}), wc = t => t.split(/\s+/).length;
+        if (wc(x) < cap || wc(bx) >= cap) assert.equal(y, x, id + ' 상한 안 — 통째 자세'); else { assert(wc(y) < cap, id + ' 상한 ' + cap + ' — ' + wc(y)); wFit++; } }
       assert(words(a) <= words(b0) + 15, id + ' 낱말 ' + words(a) + ' / ' + words(b0));
       wMax = Math.max(wMax, words(a) - words(b0));
       assert.equal(P.worldFillTemplate(D, S, n, w, { style: S.default }), b3, id + ' — GPT 칸 채우기 틀은 그대로(서는 법은 GPT 칸)');
       assert.equal(P.build(D, S, n, w, { shot: { pose: 'stride' } }), b4, id + ' — 고른 자세는 그대로');
+      assert(/^Expression: /m.test(P.build(D, S, n, w, { shot: { expr: EXK } })), id + ' — 고른 표정은 그대로');
       TM.use({ cast: { '없는카드': { base, second: 'tidy' } } });
       assert.equal(P.build(D, S, n, w, {}), b0, n + ' 기질 없는 카드는 그대로');
       TM.use({ cast: { [n]: { base, second: 'tidy' } } });
       tmW++;
     }
   }
+  /* 모든 카드 × 세계 — 실제 캐릭터 기질로 기질 전 상한 안이던 세계컷이 넘지 않는다(2026-12-03 — 처음 옮길 때 칸 꼴 열 장이 1000 을 넘었다) */
+  /* 칸 꼴은 쓰는 화풍(은퇴 안 한 것) 모두 · 짧은 판은 기본 화풍. 긴 꼴은 칸 꼴 · 짧은 판의 재료(_long)라 홀로 나가지 않는다 */
+  const wc = t => t.split(/\s+/).length, live = Object.keys(S.styles).filter(k => !S.styles[k].retired && P.worldSectionsOn(S, k));
+  assert(live.length >= 5 && live.includes(S.default), '쓰는 화풍 — 칸 꼴 ' + live.join(' · '));
+  for (const key of cards) for (const w of P.worldsOf(D, key)) for (const [SS, o, cap] of live.map(st => [S, { style: st }, 1000]).concat([[SNs, {}, 880]])) {
+    TM.use({ cast: {} }); const was = wc(P.build(D, SS, key, w, o)); TM.use({ cast: CAST }); const now = wc(P.build(D, SS, key, w, o));
+    assert(!(was < cap && now >= cap), key + ' ' + w + ' 기질이 상한 ' + cap + ' 을 넘긴다 ' + was + ' → ' + now); if (was >= cap) wOver++; }
   TM.use({ table: null, cast: null });
   assert.equal(P.build(D, S, 'mg', 'fantasy', {}), before.mgfantasy[0], '표가 없으면 그대로');
+  TM.use({ table: TB, cast: CAST });
 }
-console.log(`PASS 기질: 표 ${TB.rows.length}행 · base ${B.length} · second ${SE.length} · 원소 카드 ${cards.length} · 일상 반응 ${tmN}(camera ${camN} · 두 손 ${both} · 자유 ${free}) · 가장 긴 것 ${most[0]}낱말(${most[1]}) / ${LIMIT} · 세계컷 ${tmW}(낱말 +${wMax}까지)`);
+console.log(`PASS 기질: 표 ${TB.rows.length}행 · base ${B.length} · second ${SE.length} · 원소 카드 ${cards.length} · 일상 반응 ${tmN}(camera ${camN} · 두 손 ${both} · 자유 ${free}) · 가장 긴 것 ${most[0]}낱말(${most[1]}) / ${LIMIT} · 세계컷 ${tmW}(낱말 +${wMax}까지 · 짧은 자세 ${wFit}) · 새로 상한 넘는 세계컷 0(기질 전부터 넘던 것 ${wOver})`);

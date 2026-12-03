@@ -16,6 +16,7 @@
 - lib/studio.js · prompt.html · index.html · tools/prompt-pack.cjs — 기질 표 · 캐릭터 기질 읽기(AtelierTemper.use) · ?v=temper1
 - tests/prompt-temper.cjs · tests/casual-events.cjs · tests/casual-plan.cjs — 기질 검사(기질 없으면 글자 그대로)
 - AGENTS.md — 1-1-2 기질
+- lib/prompt-element.js · prompt.html · index.html(?v=temper2) · tests/prompt-temper.cjs — 세계컷 기질이 기질 전 상한(칸 꼴 1000 · 짧은 판 880) 안이던 것을 넘기던 것(칸 꼴 열 장 — ge 스팀펑크 994→1002) 고침: 기본 표정 줄 빼기(표 replaces expr) · 넘으면 짧은 자세 → 기질 전 글. 새로 넘는 것 0
 
 ## 2026-12-03 · claude · 기질 쌍 배정(새 기질 체계)
 - data/temper-cast.json — 사용자가 승인한 새 기질 체계(엔진은 pkm-atelier 에서 짓고 나중에 옮겨 온다)의 원소 몫: 계획기 카드 198(근본 118 + 가문주 24 · 주민 56, 열쇠는 `P.cards` 그대로 mg · fe-steel-sword)마다 base(열둘) + second(열다섯 또는 제 것 아닌 base) + 출처 한 토막 src. 원소 성질(비활성 기체 → 시크 · 침착, 알칼리 → 다혈질 · 장난)과 persona 를 같이 읽고, 몸짓 · 소품으로 보이는 기질 먼저(마그네슘 수줍음 + 명랑, 칼륨 다혈질 + 허세, 안티모니 장난 + 먹보). base 최대 침착 12.6 % · 쌍 최대 다정 + 보살핌 2.5 %

@@ -75,7 +75,8 @@
   반응의 표정을 `expr` 로 쓴다(장부 「표정은 서로 다르게」 그대로 — `temperExprOk`). 묶음 규칙 · OWN_FIRST · evOwn 은 그대로. 기질이 없는 카드는 아무것도 안 적는다.
 - 조립부 `lib/prompt-element.js` `casualDetailsV2` 는 계획의 행 id 를 표에서 다시 지어, 지금 카드 기질과 맞을 때만 그 행이 대신하는 손 · 시선 · 표정 줄(과 표정 꼬리)을 빼고
   `REACTION:` 한 줄을 넣는다. 사건 컷은 몸만 된 행(손은 사건 줄 몫)이 사건 시선 줄 자리에 들어가고, 사건 글의 기질 말(표 `strip`)을 뺀다. 자유 설계 칸은 `freeDesignLines` 의 `Temperament:` 한 줄.
-- 세계컷(칸 꼴 · 짧은 판 · 긴 꼴)은 base 의 `world.empty` 행(원소는 든 것 없음)이 기본 자세를 대신하고 턱 말(「chin neither raised nor tucked」)을 뺀다 — 기질이 있는 카드면 계획 없이도 바뀐다.
+- 세계컷(칸 꼴 · 짧은 판 · 긴 꼴)은 base 의 `world.empty` 행(원소는 든 것 없음)이 기본 자세를 대신하고 턱 말(「chin neither raised nor tucked」)과 설계표 기본 표정 줄(행 `replaces` 의 expr)을 뺀다 — 기질이 있는 카드면 계획 없이도 바뀐다. 직접 고른 표정은 그대로.
+  **기질 전에 낱말 상한(칸 꼴 1000 · 짧은 판 880) 안이던 세계컷은 기질 뒤에도 안**: `build` 가 넘으면 짧은 자세(`worldPoseForms` — 가운데 마디 빼기 → 몸 + 손 → 몸만)로, 그래도 넘으면 기질 전 글 그대로. 기질 전에도 넘던 것은 통째 자세.
   원소는 낱말을 아끼려 표 `lines.world` 꼬리(얼굴 · 비율 말)를 붙이지 않는다. 고른 자세(`pose`)가 있으면 그대로, GPT 칸 채우기 틀(`worldFillTemplate`)은 기질을 안 쓴다.
 - vm 에서 읽는 도구(`tools/casual-plan.cjs` · `tools/prompt-pack.cjs` · 검사)와 화면(`lib/studio.js`)은 `AtelierTemper.use({ table, cast })` 로 표를 넘긴다.
 - 기질이 없거나 계획에 반응이 없으면 지시문은 글자 하나 안 바뀐다.
