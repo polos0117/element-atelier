@@ -10,6 +10,9 @@
 
 
 
+## 2026-12-03 · claude · 기질 반응 — 고개를 어깨에 기대기도 손이 얼굴에 없을 때만
+- tools/temper-table.py · data/temper.json(네 공방 같은 파일) — 셀레늄 스팀펑크 일상 1번을 다시 뽑자 「고개를 제 어깨에 기대고 졸린 반웃음」(drowsy.camera.4)이 볼에 손 컷에 왔다 — 어깨 · 손 · 얼굴이 또 한데 몰린다. 그 행도 forbid face_hand(어깨 꼴 정규식에 「head resting against her own shoulder」)
+
 ## 2026-12-03 · claude · 기질 반응 — 어깨로 얼굴 가리기는 손이 얼굴에 없을 때만
 - lib/temper.js(`?v=facehand1`) · tools/temper-table.py · data/temper.json(네 공방 같은 파일) — 사용자 「셀레늄 스팀펑크일상1번은 어깨랑 얼굴이랑 팔이 엉켜서 이상하게 나왔어」: 클로즈업에 반응 「들어 올린 어깨 뒤로 얼굴 아래 반 가리기」(손 줄은 두는 행)와 손 「볼에 손끝」이 겹쳐 어깨 · 팔 · 얼굴이 엉켰다. 컷의 꼴에 face_hand(손이 볼 · 턱 · 입 · 머리 · 얼굴 옆 브이 · 손 흔들기 등 얼굴에 — 표 hands.face)를 두고, 어깨를 얼굴 앞 · 너머로 가져가는 행(shy.camera.3 · 4 · aloof.camera.3)은 그 꼴을 피한다(forbid face_hand). 검사 꼴 목록에 face_hand
 

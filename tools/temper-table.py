@@ -792,7 +792,7 @@ RX = {
  'v': r"V sign",
  'face_to_lens': r"faces the lens squarely|meets the lens head-on|straight into the lens|straight at the lens|looks straight into the lens",
  # 어깨를 얼굴 앞으로(2026-12-03 사용자 「셀레늄 스팀펑크일상1번은 어깨랑 얼굴이랑 팔이 엉켜서 이상하게 나왔어」 — 「어깨로 얼굴 아래 반 가리기」 + 손 「볼에 손끝」) — 손이 얼굴에 가는 컷(face_hand)엔 안
- 'shoulder_face': r"behind her (?:own )?(?:raised )?shoulder|over her (?:own )?(?:raised )?shoulder|turned her shoulder toward them like a shield|shoulder hunched up as if hiding",
+ 'shoulder_face': r"behind her (?:own )?(?:raised )?shoulder|over her (?:own )?(?:raised )?shoulder|turned her shoulder toward them like a shield|shoulder hunched up as if hiding|head resting against her (?:own )?shoulder",
 }
 OVR = {  # id: (더할 needs, 더할 forbid) — 정규식이 못 잡는 것
  'drowsy.familiar.1': (['surface'], []),
