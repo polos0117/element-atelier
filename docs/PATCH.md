@@ -10,6 +10,8 @@
 
 
 
+## 2026-12-04 · claude · 기질 세계컷 가볍게 — 몸 자세는 기질 전 그대로, 쥐는 법 · 엷은 표정만
+- tools/temper-table.py · data/temper.json · lib/temper.js(네 공방 같은 파일) — 사용자 「기질은 세계컷에서 자세랑 표정을 너무 과하게 안넣는게 나을것 같아. 아님 기질 넣기전으로 바꾸거나」 · 「기본서기도 이전 자세로 해줘. 정면보는 포즈말고」: 세계컷 행 60개를 `{pose}, {held}, 표정 한마디` 로 바꿨다 — 몸 자세는 그 공방이 기질 전에 쓰던 기본 자세 글(worldPose basePose), 기질은 허리~가슴 높이 쥐는 법과 엷은 표정만. 구도 줄 턱 말(chin neither raised nor tucked)도 다시 둔다. lib/prompt-element.js — 짧은 꼴 · 칸 꼴 WORLD_SHORT.pose, 긴 꼴 POSE_DEFAULT. tests/prompt-temper.cjs 고침. ?v=worldlight1.
 ## 2026-12-03 · gpt · 니오븀 선택 세계컷과 일상·고유컷 등록
 - data/img.json — 판타지 1 · 스팀펑크 5 · 메카 1 선택 세계컷 3장과 일상·고유컷 27장을 등록기로 추가했다.
 - data/casual-index.json — 새 니오븀 27줄을 기록에서 생성하고 다른 캐릭터의 기존 줄은 보존했다. 일부 세계 간 계획 중복과 이미지의 계획 차이는 그림 저장소 검수 기록에 남겼으며 재생성하지 않았다.

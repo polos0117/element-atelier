@@ -4,7 +4,7 @@
    - 고르기: 씨앗 · 이끄는 쪽 무게 · 기분 반전 열두에 하나쯤 · 한 묶음 안 되풀이 없음
    - 일상 지시문(lib/prompt-element.js casualDetailsV2 — 짧은 판 · 긴 판): 반응이 손 · 시선 · 표정 줄을 대신(덧붙이지 않는다) · 자유 설계 칸은 Temperament 한 줄 ·
      기질이 없거나 다른 카드 기질이면 글자 하나 안 바뀐다 · 낱말 상한 1450
-   - 세계컷(칸 꼴 · 짧은 판 · 긴 꼴): base 의 world.empty 행이 기본 자세를 대신하고 턱 말 · 설계표 기본 표정 줄(행 replaces 의 expr)을 뺀다 · 나머지 글자 그대로 · 고른 자세 · 고른 표정 ·
+   - 세계컷(칸 꼴 · 짧은 판 · 긴 꼴): base 의 world.empty 행이 기본 자세에 쥐는 법 · 엷은 표정을 붙이고(턱 말은 그대로 — 2026-12-04) 설계표 기본 표정 줄(행 replaces 의 expr)을 뺀다 · 나머지 글자 그대로 · 고른 자세 · 고른 표정 ·
      GPT 칸 채우기 틀에도 기질 자세 · 기질이 없으면 그대로 · 기질 전에 낱말 상한(칸 꼴 · 긴 꼴 1000, 짧은 판 880) 안이던 세계컷은 기질 뒤에도 안(짧은 자세 → 기질 전 글) */
 'use strict';
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
@@ -121,7 +121,7 @@ for (let i = 0; i < 200; i++) {
 }
 assert(tmN >= 80 && camN >= 10 && free >= 10 && both >= 3, '기질 견본 — 반응 ' + tmN + ' · camera ' + camN + ' · 두 손 ' + both + ' · 자유 ' + free);
 
-/* ── 세계컷(2026-12-03) — 새 인물(원소 세계컷은 늘 빈손): base 의 world.empty 행이 기본 자세를 대신하고 턱 말 · 기본 표정 줄을 뺀다. 나머지 글자 그대로 ── */
+/* ── 세계컷(2026-12-03) — 새 인물(원소 세계컷은 늘 빈손): base 의 world.empty 행이 기본 자세에 쥐는 법 · 엷은 표정을 붙이고 기본 표정 줄을 뺀다(2026-12-04부터 턱 말 · 몸 자세는 그대로). 나머지 글자 그대로 ── */
 let tmW = 0, wMax = 0, wFit = 0, wOver = 0;
 const EXK = Object.keys(T.EXPRESSION_DETAIL)[0];
 { const WS = T.WORLD_SHORT, CHIN = 'her head level, chin neither raised nor tucked — ';
@@ -133,16 +133,17 @@ const EXK = Object.keys(T.EXPRESSION_DETAIL)[0];
   for (const [i, n] of names.entries()) {
     const base = TB.rows.filter(r => r.sit === 'world.empty')[i * 5 % 12].trait;
     TM.use({ cast: { [n]: { base, second: 'tidy' } } });
-    const r = TM.worldFor(n, 'empty'), pose = TM.worldPose(r, 'empty', false), bare = pose.slice(0, pose.length - tail.length), Long = bare.charAt(0).toUpperCase() + bare.slice(1) + ';';
+    const r = TM.worldFor(n, 'empty'), pose = TM.worldPose(r, 'empty', false, null, false, WS.pose), bare = pose.slice(0, pose.length - tail.length), pl = TM.worldPose(r, 'empty', false, null, false, T.POSE_DEFAULT).slice(0, -tail.length), Long = pl.charAt(0).toUpperCase() + pl.slice(1) + ';';
+    assert(bare.startsWith(WS.pose + ', her open hand') && Long.startsWith('Standing, card-ready pose, her open hand'), n + ' 몸 자세는 기질 전 기본 자세 그대로(2026-12-04)');
     assert.equal(JSON.stringify(TM.worldFor(n, 'empty')), JSON.stringify(r), n + ' 세계컷 반응은 카드마다 늘 같다');
     assert.equal(r.row.trait, base, n + ' 세계컷은 base');
     assert(pose.endsWith(tail) && bare.includes(r.row.grip) && !/\{held\}/.test(bare) && bare.includes('her open hand'), n + ' 빈손 · 쥐는 법');
     for (const w of P.worldsOf(D, n)) {
       const [b0, b1, b2, b3, b4] = before[n + w], F = { _tform: 0 }, a = P.build(D, S, n, w, F), sh = P.build(D, SNs, n, w, F), lg = P.build(D, S, n, w, { _long: true }), id = n + ' ' + w + ' 세계컷 기질';
       assert(/^Expression: /m.test(b0) && / Expression: /.test(b1) && /^EXPRESSION: /m.test(b2), id + ' 기질 전에는 기본 표정 줄');
-      assert(!a.includes(CHIN) && !a.includes('Pose: ' + WS.pose + '.') && a.includes('\nPose: ' + bare + '.\n') && !/^Expression: /m.test(a), id + ' 칸 꼴 — 턱 · 기본 자세 · 표정 줄 대신\n' + a);
-      assert.equal(a, b0.replace('Pose: ' + WS.pose + '.', 'Pose: ' + bare + '.').replace(CHIN, '').replace(/^Expression: .*\n/m, ''), id + ' 칸 꼴 나머지 글자 그대로');
-      assert.equal(sh, b1.replace('Pose: ' + WS.pose + '.', 'Pose: ' + bare + '.').replace(CHIN, '').replace(/ Expression: [^\n]*/, ''), id + ' 짧은 판 나머지 글자 그대로');
+      assert(a.includes(CHIN) && !a.includes('Pose: ' + WS.pose + '.') && a.includes('\nPose: ' + bare + '.\n') && !/^Expression: /m.test(a), id + ' 칸 꼴 — 턱 줄 그대로 · 기본 자세에 쥐는 법 · 표정 · 표정 줄 대신\n' + a);
+      assert.equal(a, b0.replace('Pose: ' + WS.pose + '.', 'Pose: ' + bare + '.').replace(/^Expression: .*\n/m, ''), id + ' 칸 꼴 나머지 글자 그대로');
+      assert.equal(sh, b1.replace('Pose: ' + WS.pose + '.', 'Pose: ' + bare + '.').replace(/ Expression: [^\n]*/, ''), id + ' 짧은 판 나머지 글자 그대로');
       assert.equal(lg, b2.replace(T.POSE_DEFAULT, Long).replace(/^EXPRESSION: .*\n/m, ''), id + ' 긴 꼴 OUTPUT 자세 자리만 · 표정 줄 빠짐');
       for (const [SS, x, bx, cap] of [[S, a, b0, 1000], [SNs, sh, b1, 880]]) {   /* 상한 맞추기 — 기질 전에 안이면 기질 뒤에도 안 */
         const y = P.build(D, SS, n, w, {}), wc = t => t.split(/\s+/).length;

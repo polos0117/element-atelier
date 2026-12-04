@@ -763,6 +763,32 @@ for r in R:
         # 사용자 「고개를 들어올리는 것도 있고 황충처럼」 — 턱 들기도 숙이기 · 갸웃과 함께 막는다
         assert not re.search(r'chin (raised|dipped|lifted|tucked)|head (tilted|cocked|lolling|thrown)|eyes sliding|looking (down|back|away)|three-quarters away|peering|tossed up|flicked up', r['en'] + ' ' + (r.get('grip') or '')), r['id']
 
+# 세계컷 기질 가볍게(2026-12-04 사용자 「기질은 세계컷에서 자세랑 표정을 너무 과하게 안넣는게 나을것 같아. 아님 기질 넣기전으로 바꾸거나」 —
+# 몸은 그 공방이 기질 전에 쓰던 기본 자세 그대로, 기질은 쥐는 법(허리~가슴 높이 — 던지기 · 머리 위 · 내지르기 · 떨어뜨리기 없이)과 엷은 표정 한마디로만. 처음 뜻(「유장같은 케릭터들은 좀 소심하게 들고」)은 쥐는 법에 남는다)
+WORLD_LIGHT_POSE = '{pose}'   # 2026-12-04 「기본서기도 이전 자세로 해줘. 정면보는 포즈말고」 — 몸 자세는 그 공방이 기질 전에 쓰던 기본 자세(lib/temper.js worldPose basePose)
+WORLD_LIGHT = {  # 기질: (표정 한마디, 한글, {weapon, tool, empty, vessel, item: (쥐는 법, 한글)})
+ 'shy': ('a small shy smile', '엷은 수줍은 웃음', {'weapon': ('held close against her chest', '가슴에 끌어안듯'), 'tool': ('held at waist height in both hands', '두 손으로 허리 높이'), 'empty': ('held low and close to her hip', '엉덩이 옆에 낮게'), 'vessel': ('held in both hands at chest height', '두 손으로 가슴 높이'), 'item': ('held at chest height in both hands, close against her', '두 손으로 가슴에 붙여')}),
+ 'bold': ('a confident smile', '당찬 웃음', {'weapon': ('resting on her shoulder', '어깨에 걸쳐'), 'tool': ('held firmly at her side', '옆구리에 단단히'), 'empty': ('held out at waist height', '허리 높이로 내밀어'), 'vessel': ('raised a little at chest height in a toast', '가슴 높이로 건배하듯'), 'item': ('held firmly at her side', '옆구리에 단단히')}),
+ 'calm': ('a calm, composed look', '차분한 얼굴', {'weapon': ('held upright at her side', '옆에 곧게'), 'tool': ('held level in front of her waist', '허리 앞에 수평으로'), 'empty': ('held level at waist height', '허리 높이에 수평으로'), 'vessel': ('held level at chest height', '가슴 높이에 수평으로'), 'item': ('held upright at waist height in front of her', '허리 앞에 곧게')}),
+ 'cheerful': ('a bright smile', '밝은 웃음', {'weapon': ('resting over one shoulder', '한쪽 어깨에 걸쳐'), 'tool': ('held up at shoulder height', '어깨 높이로 들어'), 'empty': ('held up at shoulder height', '어깨 높이로 들어'), 'vessel': ('raised a little at chest height', '가슴 높이로 살짝 들어'), 'item': ('held up at shoulder height', '어깨 높이로 들어')}),
+ 'haughty': ('a cool, faint smile', '서늘한 엷은 웃음', {'weapon': ('hanging point-down at her side', '끝을 아래로 옆에'), 'tool': ('held loosely at hip height', '엉덩이 높이에 느슨히'), 'empty': ('lifted palm up at chest height', '손바닥에 얹어 가슴 높이'), 'vessel': ('held by its rim at chest height', '가장자리를 잡고 가슴 높이'), 'item': ('held loosely at her side', '옆에 느슨히')}),
+ 'gentle': ('a soft smile', '부드러운 웃음', {'weapon': ('lowered point-down at her side', '끝을 내려 옆에'), 'tool': ('cradled in both hands at her waist', '두 손으로 허리에 감싸'), 'empty': ('held low toward the viewer, palm up', '손바닥에 얹어 낮게 내밀어'), 'vessel': ('cradled at waist height in both hands', '두 손으로 허리 높이에 감싸'), 'item': ('held against her heart at chest height', '가슴에 대고')}),
+ 'mischievous': ('a small sly smile', '살짝 장난스러운 웃음', {'weapon': ('held loosely in one hand at waist height', '한 손에 느슨히 허리 높이'), 'tool': ('twirled lightly in her fingers at chest height', '가슴 높이에서 손가락으로 빙글'), 'empty': ('held at chest height between her fingertips', '손끝에 집어 가슴 높이'), 'vessel': ('held at chest height', '가슴 높이로'), 'item': ('held up beside her cheek', '볼 옆에 들어')}),
+ 'curious': ('eyes bright with interest', '호기심 어린 눈', {'weapon': ('held in front of her chest', '가슴 앞에'), 'tool': ('held up at chest height', '가슴 높이로 들어'), 'empty': ('held up at chest height', '가슴 높이로 들어'), 'vessel': ('held at chest height', '가슴 높이로'), 'item': ('held at chest height, turned a little to show it', '가슴 높이로 살짝 돌려 보여')}),
+ 'drowsy': ('softly drowsy eyes', '살짝 졸린 눈', {'weapon': ('propped against her shoulder', '어깨에 기대 세워'), 'tool': ('held loosely at her side', '옆에 느슨히'), 'empty': ('held loosely against her thigh', '허벅지 옆에 느슨히'), 'vessel': ('held loosely at her hip', '엉덩이 옆에 느슨히'), 'item': ('held loosely at her side', '옆에 느슨히')}),
+ 'fiery': ('a determined look', '다부진 얼굴', {'weapon': ('gripped firmly at her side, ready', '옆에 꽉 쥐고 채비'), 'tool': ('gripped firmly in one fist at waist height', '한 주먹에 꽉 허리 높이'), 'empty': ('held in a firm fist at waist height', '꽉 쥔 주먹에 허리 높이'), 'vessel': ('gripped firmly at chest height', '가슴 높이로 꽉'), 'item': ('gripped firmly in one fist at her side', '한 주먹에 꽉 옆에')}),
+ 'aloof': ('a cool, distant look', '무심한 얼굴', {'weapon': ('resting on her shoulder', '어깨에 걸쳐'), 'tool': ('hanging loosely from one hand at her hip', '한 손에 늘어뜨려 엉덩이 옆'), 'empty': ('held loosely against her thigh', '허벅지 옆에 느슨히'), 'vessel': ('held loosely by its rim at her hip', '가장자리를 느슨히 잡고 엉덩이 옆'), 'item': ('hanging loosely at her side', '옆에 늘어뜨려')}),
+ 'earnest': ('a serious, attentive look', '진지한 얼굴', {'weapon': ('held upright in front of her in both hands', '두 손으로 앞에 곧게'), 'tool': ('held squarely in front of her chest', '가슴 앞에 반듯이'), 'empty': ('held out level at chest height', '가슴 높이로 반듯이 내밀어'), 'vessel': ('held upright in both hands at chest height', '두 손으로 가슴 높이에 곧게'), 'item': ('held upright in both hands at chest height', '두 손으로 가슴 높이에 곧게')}),
+}
+for r in R:
+    if str(r['sit']).startswith('world.') and r['trait'] in WORLD_LIGHT:
+        ex, exko, forms = WORLD_LIGHT[r['trait']]
+        grip, gko = forms[r['sit'].split('.')[1]]
+        r['en'] = WORLD_LIGHT_POSE + ', {held}, ' + ex
+        r['grip'] = grip
+        r['ko'] = gko + ' · ' + exko
+assert all(r['trait'] in WORLD_LIGHT for r in R if str(r['sit']).startswith('world.')), '세계컷 행은 기본 기질만'
+
 # 표정 고르게(2026-12-03 — 명랑 행이 다 laughing_open 이라 장부 표정이 계획 표정으로 돌아갔다. 장부 열쇠 안에서 흩는다)
 EXPR = {
  'cheerful.camera.1': 'laughing', 'cheerful.stranger.1': 'laughing', 'cheerful.ev.festive': 'playful', 'cheerful.any.1': 'soft_smile',
