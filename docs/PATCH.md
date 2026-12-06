@@ -10,6 +10,10 @@
 
 
 
+## 2026-12-06 · claude · core v14 — 나이 nineteen(열아홉 성인)
+- 사용자 「성인 나이 지시에 nineteen years old adult 도 만들어줘」
+- lib/prompt-spec.js — 나이 표에 nineteen(영어 · 한글 「열아홉 살 성인의 싱그럽고 앳된 얼굴」 · 고르는 이름 「열아홉(성인)」, 있던 설계 그대로) · core v14 블록, lib/look-spec.js core v14 블록, index.html · prompt.html ?v=core14
+
 ## 2026-12-04 · claude · 기질 세계컷 가볍게 — 몸 자세는 기질 전 그대로, 쥐는 법 · 엷은 표정만
 - tools/temper-table.py · data/temper.json · lib/temper.js(네 공방 같은 파일) — 사용자 「기질은 세계컷에서 자세랑 표정을 너무 과하게 안넣는게 나을것 같아. 아님 기질 넣기전으로 바꾸거나」 · 「기본서기도 이전 자세로 해줘. 정면보는 포즈말고」: 세계컷 행 60개를 `{pose}, {held}, 표정 한마디` 로 바꿨다 — 몸 자세는 그 공방이 기질 전에 쓰던 기본 자세 글(worldPose basePose), 기질은 허리~가슴 높이 쥐는 법과 엷은 표정만. 구도 줄 턱 말(chin neither raised nor tucked)도 다시 둔다. lib/prompt-element.js — 짧은 꼴 · 칸 꼴 WORLD_SHORT.pose, 긴 꼴 POSE_DEFAULT. tests/prompt-temper.cjs 고침. ?v=worldlight1.
 
