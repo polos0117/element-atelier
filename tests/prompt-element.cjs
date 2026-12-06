@@ -70,7 +70,7 @@ assert(byTier.root >= 5 && byTier.lord >= 8 && byTier.citizen >= 20, JSON.string
 /* 외형 칸 — 직접 고른 항목이 설계 묶음을 이기고 IDENTITY 에 실린다 · 끄기 · 노출 · 나이 · 직접 입력 · 모르는 열쇠 버림 */
 {
   const dz = P.lookOf(P.card(D, 'fe-rust'));
-  assert.equal(dz.silhouette.hair_color, 'rust_orange'); assert.equal(dz.face.eye_color, 'rust_amber');
+  assert.equal(dz.silhouette.hair_color, 'rust_orange'); assert.equal(dz.face.eye_color, 'grey_brown');   /* rust_amber → grey_brown(2026-12-02 눈 색 노란 계열 줄이기 — 그린 카드 1안 눈 색 칸만 풀어 다시 고름) */
   /* 가문주 · 주민은 근본을 따라가지 않고 제 물질 · 물건에서 떠오르는 외형(사용자 2026-11-01 「각자 그 물질이나 물건을 생각했을 때 떠오르는 이미지로」) —
      설계표에 적은 칸이 그대로 지시문 값이 된다. 체형은 글래머러스한 쪽이 많고(「hourglass, voluptuous 등 글래머러스한 몸매가 더 많았으면」) 한쪽으로 몰리지 않는다 */
   {
@@ -112,8 +112,9 @@ assert(byTier.root >= 5 && byTier.lord >= 8 && byTier.citizen >= 20, JSON.string
   for (const n of D.nations) {
     const sig = w => { const l = P.lookOf(P.card(D, n.key), w); return [l.silhouette.hair, l.face.face_shape, l.face.eyes].join('/'); };
     assert.equal(new Set(worlds.map(sig)).size, 3, n.key + ' 세 세계가 다른 사람 ' + worlds.map(sig));
-    const col = w => { const l = P.lookOf(P.card(D, n.key), w); return [l.silhouette.hair_color, l.face.eye_color, l.silhouette.body].join('/'); };
-    assert.equal(new Set(worlds.map(col)).size, 1, n.key + ' 색·체형은 공통');
+    /* 색 · 체형 공통은 1안끼리 — 고른 안(look.pick)이 2안인 세계는 2안 색 · 체형을 쓴다(2026-11-29 우리 2안 · 세계마다 고름) */
+    const col = w => { const l = P.lookFor(D, n.key, w, 1); return [l.silhouette.hair_color, l.face.eye_color, l.silhouette.body].join('/'); };
+    assert.equal(new Set(worlds.map(col)).size, 1, n.key + ' 1안 색·체형은 공통 ' + worlds.map(col));
   }
   const steelW = P.card(D, 'fe-steel').family.look.worlds;
   assert.equal(P.lookOf(P.card(D, 'fe-steel'), 'fantasy').silhouette.hair, steelW.fantasy.silhouette.hair); assert.equal(P.lookOf(P.card(D, 'fe-steel'), 'mecha').silhouette.hair, steelW.mecha.silhouette.hair);
@@ -296,7 +297,10 @@ if (ownTables) {
    옷 색 · 데니어 · 상황은 얹지 않으며, 「원소가 옷에」 줄 대신 코스튬 줄, 체형 줄은 그대로. 원래 실패하던 랜덤 검사(fe-steel-sword) 앞에 둔다 */
 if (ownTables) {
   const COSD = JSON.parse(fs.readFileSync('data/game-cosplay.json', 'utf8')), CP = CL.cosplay, fam = tree.outfits.find(o => o.cosplay);
-  assert(fam && fam.key === 'game_cosplay' && fam.items.length === COSD.cuts.length && fam.items.every((it, i) => it.cut === COSD.cuts[i].key && it.key === 'gc_' + it.cut), '트리의 게임 코스프레 옷 = 목록의 재단 열하나');
+  /* 재단 열하나 → 스물넷 + 성인 판 gc_<재단>_adult(2026-12-01 코스프레 — 애니 · 만화 번갈아 · 재단 스물넷 · 성인 판, 자세한 것은 tests/casual-cosplay.cjs) */
+  const famBase = fam ? fam.items.filter(it => !/_adult$/.test(it.key)) : [], famAdult = fam ? fam.items.filter(it => /_adult$/.test(it.key)) : [];
+  assert(fam && fam.key === 'game_cosplay' && famBase.length === COSD.cuts.length && famBase.every((it, i) => it.cut === COSD.cuts[i].key && it.key === 'gc_' + it.cut)
+    && famAdult.length && famAdult.every(it => it.key === 'gc_' + it.cut + '_adult' && COSD.cuts.some(c => c.key === it.cut)), '트리의 게임 코스프레 옷 = 목록의 재단 스물넷 + 성인 판');
   assert(same(tree.eras.filter(e => e.outfits.includes('game_cosplay')).map(e => e.key), ['now', 'fantasy']), '코스프레 시대는 지금 현실 · 무대·환상만(나라 안 · 현장 없음)');
   assert(tree.places.find(p => p.key === 'arcade_hall').outfits.includes('game_cosplay') && tree.costume_required.outfit === 'game_cosplay' && tree.costume_required.not_frames.includes('face_close'), '오락실 · 얼굴 클로즈업 안 씀');
   const cs = { treeV: 2, era: 'now', place: 'stage_convention', ofam: 'game_cosplay', item: 'gc_bikini', posture: 'stand', support: 'none', frame: 'full_body', body: 'front_3q', head: 'with_body', camera: 'eye', right: 'hip', left: 'natural', gaze: 'camera', expr: 'soft_smile',
@@ -502,16 +506,20 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
    기본 mmorpg_cg · worldShort — 세계 그림은 머리말(1024×1536 · CONCEPT) · 화풍 단락 · 얼굴 · 얼굴 비율 · 원소 · 세계와 차림 · 노출 · 구도 · 빛 · 끝 줄, 400~800낱말. 구조판은 그대로 */
 {
   assert.equal(SN.default, 'anime_25d_paint'); assert.equal(SN.styles.anime_25d_paint.edition.of, 'jp_paint_anime_r2');   /* 2026-12-01 셋째 판 — 화풍 글이 바뀐 새 화풍(판 줄은 전경 때문에 잇는다) */   /* 2026-11-29 새 판 — 옛 판 jp_paint_anime 을 글자 하나 다르지 않게 옮긴 열쇠(edition.of) */
-  { const o = JSON.parse(JSON.stringify(SN.styles.jp_paint_anime)), n = JSON.parse(JSON.stringify(SN.styles[SN.default])); assert.equal(n.edition.of, 'jp_paint_anime'); delete n.edition; n.name = o.name; assert.equal(JSON.stringify(n), JSON.stringify(o), '새 판은 옛 판 그대로(이름 · edition 빼고)');
-    for (const k of ['fe', 'fe-steel', 'c-steel-charcoal']) for (const w of P.worldsOf(D, k)) for (const v of [1, 2]) assert.equal(P.build(D, SN, k, w, { style: SN.default, variant: v }), P.build(D, SN, k, w, { style: 'jp_paint_anime', variant: v }), k + ' ' + w + ' ' + v + '안 — 새 판 지시문 = 옛 판'); } assert(P.worldShortOn(SN, SN.default) && P.casualShortOn(SN, SN.default) && !P.worldShortOn(SN, 'mmorpg2d'), '짧은 판 켜짐 · 구조판은 끔');
+  /* 2판 jp_paint_anime_r2 는 옛 판 jp_paint_anime 그대로 — 기본이 셋째 판(새 글)으로 넘어가 SN.default 대신 2판 열쇠를 직접 본다(2026-12-01) */
+  { const o = JSON.parse(JSON.stringify(SN.styles.jp_paint_anime)), n = JSON.parse(JSON.stringify(SN.styles.jp_paint_anime_r2)); assert.equal(n.edition.of, 'jp_paint_anime'); delete n.edition; n.name = o.name; assert.equal(JSON.stringify(n), JSON.stringify(o), '2판은 옛 판 그대로(이름 · edition 빼고)');
+    for (const k of ['fe', 'fe-steel', 'c-steel-charcoal']) for (const w of P.worldsOf(D, k)) for (const v of [1, 2]) assert.equal(P.build(D, SN, k, w, { style: 'jp_paint_anime_r2', variant: v }), P.build(D, SN, k, w, { style: 'jp_paint_anime', variant: v }), k + ' ' + w + ' ' + v + '안 — 2판 지시문 = 옛 판'); } assert(P.worldShortOn(SN, SN.default) && P.casualShortOn(SN, SN.default) && !P.worldShortOn(SN, 'mmorpg2d'), '짧은 판 켜짐 · 구조판은 끔');
   /* 기본은 칸 꼴(2026-11-11 3단계 — tests/prompt-sections.cjs). 짧은 판은 worldSections 를 끈 판에서 그대로 본다 */
   assert(P.worldSectionsOn(SN, SN.default), '기본은 칸 꼴'); const SNs = Object.assign({}, SN, { worldSections: false }); assert(!P.worldSectionsOn(SNs, SNs.default) && P.worldShortOn(SNs, SNs.default), '칸 꼴을 끄면 짧은 판');
+  /* 880 은 화풍 단락 95 낱말(jp_paint_anime) 때 잡은 상한 — 2026-12-01 셋째 판 anime_25d_paint 는 shortMax 200 으로 화풍 단락이 늘었다(뜻한 것).
+     몸 글 몫은 그대로 두고 늘어난 화풍 낱말만 더한다 */
+  const shortStyleExtra = Math.max(0, P.shortStyle(SN, SN.default).split(/\s+/).length - 95);
   let nw = 0;
   for (const key of ['fe', 'fe-steel', 'fe-steel-sword', 'og']) for (const w of P.worldsOf(D, key)) {
     const t = P.build(D, SNs, key, w, {}), wc = t.split(/\s+/).length;
     assert(t.startsWith('A full-body vertical 2:3 (1024×1536) character card image of an adult woman — ') && t.includes('\n\nStyle: ' + P.shortStyle(SN, SN.default)) && t.includes(T.WORLD_SHORT.face) && t.includes(T.WORLD_SHORT.composition) && /\n\nHer element: /.test(t) && /\n\nWorld and costume: /.test(t), key + ' ' + w + ' 짧은 세계 그림');
     assert(!/^(?:CONCEPT|FACE —|WORLD —|OUTPUT|ANATOMY|BODY):/m.test(t) && !/\.\./.test(t), key + ' ' + w + ' 긴 꼴 머리말 없음');
-    assert(wc > 350 && wc < 880, key + ' ' + w + ' 낱말 ' + wc);   /* 880 — 2026-11-29 얼굴 낱말 v8 · 얼굴 틀 줄(「e넣고」)로 몇 낱말 늘어 og 스팀펑크가 850 */
+    assert(wc > 350 && wc < 880 + shortStyleExtra, key + ' ' + w + ' 낱말 ' + wc + ' (상한 ' + (880 + shortStyleExtra) + ')');   /* 880 — 2026-11-29 얼굴 낱말 v8 · 얼굴 틀 줄(「e넣고」)로 몇 낱말 늘어 og 스팀펑크가 850 */
     nw++;
   }
   console.log('PASS 짧은 세계 그림: ' + nw + '장');
@@ -630,11 +638,12 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
       const one = ax => P.worldsOf(D, key).map(x => ax === 'eye_color' ? P.lookFor(D, key, x, 1).face.eye_color : P.lookFor(D, key, x, 1).silhouette.hair_color);
       const inPal = (ax, list, v) => list.includes(v) || (!list.some(x => !one(ax).includes(x)) && P.paletteColors(D, c, ax, true).includes(v));
       assert(inPal('hair_color', hp, b.silhouette.hair_color) && inPal('eye_color', ep, b.face.eye_color), key + ' ' + w + ' 2안 머리 · 눈 색은 팔레트 안(A2)');
-      const p1 = P.build(D, SN, key, w, { style: SN.default }), p2 = P.build(D, SN, key, w, { style: SN.default, variant: 2 });
-      assert.equal(p1, P.build(D, SN, key, w, { style: SN.default, variant: 1 }), key + ' 안 고르면 1안');
+      /* 안을 안 주면 고른 안(look.pick — 그림 등록 워크플로가 pick --records 로 적는다, 2026-12-04 ~), 고른 안이 없으면 1안 */
+      const pk = P.pickOf(c, w), p1 = P.build(D, SN, key, w, { style: SN.default, variant: 1 }), p2 = P.build(D, SN, key, w, { style: SN.default, variant: 2 });
+      assert.equal(P.build(D, SN, key, w, { style: SN.default }), pk === 2 ? p2 : p1, key + ' ' + w + ' 안 안 주면 고른 안(' + pk + ')');
       assert(p1 !== p2 && p2.includes(T.VOCAB_EN.hair_color[b.silhouette.hair_color]) && p2.includes(s2.en.split(' — ')[0]), key + ' ' + w + ' 2안 지시문');
       const r2 = P.record(D, SN, key, w, { style: SN.default, variant: 2 });
-      assert(r2.variant === 2 && r2.prompt === p2 && r2.design.silhouette.hair === b.silhouette.hair && !('variant' in P.record(D, SN, key, w, { style: SN.default })), key + ' 2안 기록');
+      assert(r2.variant === 2 && r2.prompt === p2 && r2.design.silhouette.hair === b.silhouette.hair && (pk === 2) === ('variant' in P.record(D, SN, key, w, { style: SN.default })), key + ' 2안 기록');
     }
   }
   /* 고른 안(look.pick) — 그 세계만 2안, 지시문 · 일상컷 체형 줄 · 설계 요약 · 머리 열쇠가 다 2안. 2안은 아래 층으로 안 내려간다 */
@@ -685,10 +694,10 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
   const tpl = P.worldFillTemplate(D, S, key, w, {});
   assert(tpl.includes('[HAIRSTYLE: …]') && !tpl.includes(T.FACE_DESIGN.parting.off_center) && !tpl.includes(T.FACE_DESIGN.hair_length.waist), 'GPT 틀에 우리 길이 · 가르마가 남았다');
   assert(/state its length, and its parting when the bangs leave it visible/.test(P.buildWorldFree(D, S, key, w, {})), 'GPT 헤어스타일 줄에 길이 · 가르마');
-  /* 그린 카드(설계 값 없음)는 머리 줄에 길이 · 가르마가 없다 */
+  /* 그린 카드 1안(설계 값 없음)은 머리 줄에 길이 · 가르마가 없다 — 고른 안이 2안인 세계(look.pick, 2026-12-04 ~)도 1안을 본다(2안은 hairdetail --only2 몫) */
   const img = JSON.parse(fs.readFileSync('data/img.json', 'utf8')).img || {};
   let nd = 0;
-  for (const k of cards.filter(k => img[k])) for (const ww of P.worldsOf(D, k)) { const s5 = P.lookOf(P.card(D, k), ww).silhouette; assert(!s5.parting && !s5.hair_length, k + ' ' + ww + ' 그린 카드에 가르마 · 길이'); nd++; }
+  for (const k of cards.filter(k => img[k])) for (const ww of P.worldsOf(D, k)) { const s5 = P.lookFor(D, k, ww, 1).silhouette; assert(!s5.parting && !s5.hair_length, k + ' ' + ww + ' 그린 카드에 가르마 · 길이'); nd++; }
   console.log('PASS 가르마 · 머리 길이: 머리 줄 · 구조판 한글 · 고른 값이 이김 · 2안 · 아래 층 안 내려감 · GPT 틀 · 그린 카드 ' + nd + ' 자리 그대로');
 }
 /* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 드러내는 노출 글 · 상황 노출이 없고, 빈 놀이터(2026-12-03 — 전엔 배경 아이들) · 덮인 옷 줄이 실린다 */
