@@ -266,3 +266,27 @@ assert e1 and " au " not in e1[0], e1
 e1 = [x for x in ed.check((lambda d: (many_amber1(d), d)[1])(copy.deepcopy(doc)))[0] if "눈 색 1안" in x]
 assert not e1, "그린 카드 1안은 경고만 — %s" % e1
 print("PASS 눈 색: 노란 계열 1안 %.1f%% · 2안 %.1f%% · 정체 나라 %d · 넘치면 경고 · 그림 없는 설계는 오류" % (sh[1][2], sh[2][2], len(ed.EYE_YELLOW_NATIONS)))
+
+# 나이 재분배(2026-12-06) — 모르는 나이는 오류 · 다시 돌리면 0 · 몫 · 차례 보존 · 30대 후반 그대로 · AGE_KO = STRUCT.age
+_js = subprocess.run(["node", "-e", "const fs=require('fs'),vm=require('vm');const c={window:{},console};vm.createContext(c);"
+                      "for(const f of ['lib/prompt-spec.js','lib/look-spec.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);const S=c.window.AtelierSpec;"
+                      "process.stdout.write(JSON.stringify({fd:Object.keys(S.FACE_DESIGN.age),ko:S.STRUCT.age}))"], capture_output=True, text=True, check=True,
+                     cwd=os.path.dirname(HERE)).stdout
+_a = json.loads(_js)
+assert set(_a["fd"]) == set(ed.AGE_ORDER), "AGE_ORDER 가 FACE_DESIGN.age 와 다르다: %s" % _a["fd"]
+assert _a["ko"] == ed.AGE_KO, "AGE_KO 가 STRUCT.age 와 다르다"
+assert any("모르는 나이" in x for x in broken(lambda d: fe(d)["look"]["face"].__setitem__("age", "teen"))), "모르는 나이가 안 걸린다"
+assert not any("나이" in x for x in warns), [x for x in warns if "나이" in x]
+_plan = ed.age_plan(doc)
+assert all(c["look"]["face"]["age"] == _plan.get(k, c["look"]["face"]["age"]) for k, c, t in ed.age_rows(doc)), "ages 를 다시 돌리면 바뀌는 자리가 있다"
+assert ed.age_quota(114) == {"nineteen": 23, "baby_faced": 23, "early_20s": 28, "mid_20s": 23, "late_20s": 17} and sum(ed.age_quota(56).values()) == 56
+_d = copy.deepcopy(doc)
+for k, c, t in ed.age_rows(_d):
+    if t == "lord":
+        c["look"]["face"]["age"] = "early_30s" if k < "m" else "early_20s"   # 앞 반은 늙게 — 재분배 뒤에도 그쪽이 늙어야
+_p = ed.age_plan(_d)
+_o = [ed.AGE_ORDER.index(_p[k]) for k, c, t in ed.age_rows(_d) if t == "lord" and k < "m"]
+_y = [ed.AGE_ORDER.index(_p[k]) for k, c, t in ed.age_rows(_d) if t == "lord" and k >= "m"]
+assert min(_o) >= max(_y), "차례 보존이 아니다"
+assert all(k not in _plan for k, c, t in ed.age_rows(doc) if c["look"]["face"]["age"] in ed.AGE_KEEP), "30대 후반이 몫 안에 들어갔다"
+print("PASS 나이: %s" % ed.age_summary(ed.age_counts(doc)))

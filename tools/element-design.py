@@ -16,6 +16,7 @@
     python3 tools/element-design.py hairdetail <카드> … [--only2]   # 그린 카드라도 이름을 준 카드에(사용자가 시킬 때만) — --only2 면 2안에만(1안 지시문은 기록 그대로)
     python3 tools/element-design.py eyes [--dry]   # 눈 색 노란 계열 줄이기(2026-12-02) — 그림 없는 1안 · 새 판에 그림 없는 2안의 노란 계열 눈 색(EYE_YELLOW)을 다시 고른다(색이 정체인 나라 EYE_YELLOW_NATIONS 는 그대로)
     python3 tools/element-design.py eyes --unlock-drawn [--dry]   # 그린 카드 1안의 눈 색 칸만 잠금을 풀어 같이 고른다(사용자 2026-12-02 「응 그 칸만 풀어서 바꿔줘」 — 1안 다른 칸은 그대로)
+    python3 tools/element-design.py ages [--dry]   # 나이 재분배(2026-12-06 — 열아홉 · 동안 · 20대 초 · 중 · 후반 20/20/25/20/15 %, 층마다, 그린 카드도, 30대 후반은 그대로 · 차례 보존 · 다시 돌리면 0)
 
 규칙(docs/ELEMENT_CONCEPT.md):
 - 나라 열쇠는 elements 의 key(기호 소문자)와 같다. 가문·주민 열쇠는 소문자·숫자만(하이픈·밑줄 없음 — 카드 열쇠를 하이픈으로 잇는다).
@@ -349,7 +350,122 @@ def check(doc):
             errs.append("가문 %s 의 주민 %r 가 %s 나라에 다 있다 — 같은 물질도 나라마다 다른 주민" % (fk, ck, "·".join(ns)))
     errs += hair_vocab_errors()
     check_eye_yellow(doc, errs, warns)
+    check_ages(doc, errs, warns)
     return errs, warns
+
+
+# ── 나이 재분배(2026-12-06 사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」 — core v14 nineteen · v15 baby_faced) ──
+# 층마다(근본 · 가문주 · 주민 따로) 몫: 열아홉 20 · 동안 20 · 20대 초반 25 · 중반 20 · 후반 15 %. 30대 초반도 몫 안으로 들어간다(재분배 뒤엔 없다).
+# 30대 후반(late_30s — 2026-11-16 삼국지 공방에서 옮긴 「미시」 값)은 몫 밖에서 그대로(AGE_KEEP). 그린 카드도 다시 그리므로 같이 나눈다(잠금 없음).
+# 차례 보존 — 지금 나이(AGE_ORDER) → 카드 열쇠 sha1 로 줄 세워 어린 쪽부터 몫대로(늙은 쪽은 늘 상대적으로 늙은 쪽). 다시 돌려도 바뀌는 것 없음.
+# 새 카드는 손으로 몫이 모자란 값을 적거나 `ages` 를 다시 돌린다 — check 가 층마다 몫에서 둘 넘게 벗어나면 경고.
+AGE_ORDER = ("nineteen", "baby_faced", "early_20s", "mid_20s", "late_20s", "early_30s", "late_30s")   # lib/prompt-spec.js FACE_DESIGN.age 열쇠 — 어린 차례
+AGE_SHARES = (("nineteen", 20), ("baby_faced", 20), ("early_20s", 25), ("mid_20s", 20), ("late_20s", 15))   # %, 어린 쪽부터 — 몫 안 값
+AGE_KEEP = ("late_30s",)   # 몫 밖 — 그대로 둔다
+AGE_KO = {"nineteen": "열아홉(성인)", "baby_faced": "동안", "early_20s": "20대 초반", "mid_20s": "20대 중반", "late_20s": "20대 후반", "early_30s": "30대 초반", "late_30s": "30대 후반"}   # lib/prompt-spec.js STRUCT.age 와 같다
+AGE_ADULT = "성인 여성, "   # 손글 칸 struct.<세계>."2"·"c2"."성별·나이대" 꼴(헬륨 · 규소) — 「성인 여성, <AGE_KO>」 이면 같이 바꾼다
+AGE_TIERS = (("root", "근본"), ("lord", "가문주"), ("citizen", "주민"))
+AGE_WHY = "2026-12-06 나이 재분배 %s → %s(tools/element-design.py ages — 사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」)"
+
+
+def age_rows(d):
+    """(카드 열쇠, 카드 dict, 층) — 설계표 차례"""
+    out = []
+    for n in d["nations"]:
+        out.append((n["key"], n, "root"))
+        for f in n.get("families") or []:
+            fk = n["key"] + roster.SEP + f["key"]
+            out.append((fk, f, "lord"))
+            for c in f.get("citizens") or []:
+                out.append((fk + roster.SEP + c["key"], c, "citizen"))
+    return out
+
+
+def age_quota(n):
+    """몫 안 n 자리를 AGE_SHARES 로 — 큰 나머지 차례(같으면 어린 쪽 먼저)"""
+    raw = [(k, n * p / 100.0) for k, p in AGE_SHARES]
+    q = {k: int(x) for k, x in raw}
+    left = n - sum(q.values())
+    for i in sorted(range(len(raw)), key=lambda i: (-(raw[i][1] - int(raw[i][1])), i))[:left]:
+        q[raw[i][0]] += 1
+    return q
+
+
+def age_plan(d):
+    """{카드 열쇠: 새 나이} — 층마다 몫 안 카드를 (지금 나이 차례, sha1) 로 세워 어린 쪽부터 몫대로"""
+    import hashlib
+    plan = {}
+    for tier, _ in AGE_TIERS:
+        pool = [(k, c) for k, c, t in age_rows(d) if t == tier and ((c.get("look") or {}).get("face") or {}).get("age") not in AGE_KEEP]
+        rank = lambda kc: (AGE_ORDER.index(kc[1]["look"]["face"]["age"]) if kc[1]["look"]["face"].get("age") in AGE_ORDER else AGE_ORDER.index("mid_20s"),
+                           hashlib.sha1(kc[0].encode("utf-8")).hexdigest())
+        pool.sort(key=rank)
+        q, i = age_quota(len(pool)), 0
+        for k, _ in AGE_SHARES:
+            for key, _ in pool[i:i + q[k]]:
+                plan[key] = k
+            i += q[k]
+    return plan
+
+
+def age_counts(d):
+    out = {}
+    for _, c, t in age_rows(d):
+        a = ((c.get("look") or {}).get("face") or {}).get("age")
+        out.setdefault(t, {}).setdefault(a, 0)
+        out[t][a] += 1
+    return out
+
+
+def age_summary(cnt):
+    return " · ".join("%s %s" % (ko, ", ".join("%s %d" % (AGE_KO.get(a, a), cnt.get(t, {})[a]) for a in AGE_ORDER if cnt.get(t, {}).get(a))) for t, ko in AGE_TIERS)
+
+
+def check_ages(doc, errs, warns):
+    for key, c, t in age_rows(doc):
+        a = ((c.get("look") or {}).get("face") or {}).get("age")
+        if a and a not in AGE_ORDER:
+            errs.append("%s look.face.age %r 는 모르는 나이(%s)" % (key, a, " · ".join(AGE_ORDER)))
+    cnt = age_counts(doc)
+    for t, ko in AGE_TIERS:
+        n = sum(v for a, v in cnt.get(t, {}).items() if a not in AGE_KEEP)
+        q = age_quota(n)
+        off = ["%s %d/%d" % (AGE_KO[k], cnt.get(t, {}).get(k, 0), q[k]) for k, _ in AGE_SHARES if abs(cnt.get(t, {}).get(k, 0) - q[k]) > 2]
+        if off:
+            warns.append("나이 %s — 몫에서 벗어났다: %s(python3 tools/element-design.py ages)" % (ko, " · ".join(off)))
+
+
+def ages_cmd(dry=False):
+    """나이 재분배 — 그린 카드도(다시 그린다). 늘 같은 결과(다시 돌리면 0 자리)"""
+    import json
+    d = roster.design()
+    before = age_counts(d)
+    plan = age_plan(d)
+    made = []
+    for key, c, t in age_rows(d):
+        new = plan.get(key)
+        face = c["look"]["face"]
+        old = face.get("age")
+        if not new or new == old:
+            continue
+        face["age"] = new
+        c["look"]["why"] = ((c["look"].get("why") or "") + " · " + AGE_WHY % (AGE_KO.get(old, old), AGE_KO[new])).lstrip(" ·")
+        for w, secs in (c.get("struct") or {}).items():
+            for s in ("2", "c2"):
+                row = secs.get(s) or {}
+                if row.get("성별·나이대") == AGE_ADULT + AGE_KO.get(old, ""):
+                    row["성별·나이대"] = AGE_ADULT + AGE_KO[new]
+        made.append("%s %s→%s" % (key, old, new))
+    errs, _ = check(d)
+    if errs:
+        print("규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs[:40])); return 1
+    if made and not dry:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    print("나이%s — %d 자리 바꿈" % (" (보기만)" if dry else "", len(made)))
+    print("  전: " + age_summary(before))
+    print("  뒤: " + age_summary(age_counts(d)))
+    return 0
 
 
 # ── 머리 다시 나누기(2026-11-16 사용자 「원소공방은 외형정보나 실루엣이 삼국지나 pkm에 비해 적은거 같은데」 → 「응 다 옮겨주고」) ──
@@ -1380,6 +1496,8 @@ def main(argv):
         return hairdetail_cmd([a for a in argv[2:] if not a.startswith("--")] or None, only2="--only2" in argv, dry="--dry" in argv)
     if len(argv) >= 2 and argv[1] == "eyes":
         return eyes_cmd(dry="--dry" in argv, unlock_drawn="--unlock-drawn" in argv)
+    if len(argv) >= 2 and argv[1] == "ages":
+        return ages_cmd(dry="--dry" in argv)
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__); return 2
     doc = roster.design()
