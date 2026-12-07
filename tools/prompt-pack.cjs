@@ -40,7 +40,7 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const DEFS = (T.PARAM_DEFS || []).filter(d => T.IDENTITY_GROUPS.includes(d.group) && !T.IDENTITY_EXCLUDED.includes(d.key));
 const keys = rows => rows.map(r => Array.isArray(r) ? r[0] : r.key).filter(v => v && v !== '__custom__');
 const TEXT = T.NOTES.map(n => n.id);
-const SHOT = { scene: null, time: T.WORLD_TIMES, pose: T.WORLD_POSES, expr: Object.keys(T.EXPRESSION_DETAIL || {}).map(k => [k]), frame: null };   /* frame — 실루엣(2026-11-09, 세계마다 제 갈래 · free · 비우면 카드 설계값) */
+const SHOT = { wardrobe: null, scene: null, time: T.WORLD_TIMES, pose: T.WORLD_POSES, expr: Object.keys(T.EXPRESSION_DETAIL || {}).map(k => [k]), frame: null };   /* frame — 실루엣(2026-11-09, 세계마다 제 갈래 · free · 비우면 카드 설계값) */
 const FIXED = { overall_intensity: 'strong', skin_exposure: 'bold' };
 
 function cardOf(key) { return PLAN.cardOf(key); }
@@ -66,7 +66,7 @@ function initSettings(card, planPaths) {
   return {
     _: 'tools/prompt-pack.cjs 의 설정 — 고칠 수 있는 칸만 있다. 직접 입력(글 칸 · 표에 없는 외형)엔 why 에 까닭을 적는다. 고친 뒤 build',
     card: card.key, style: STYLE, plans: plans.map(p => p.path),
-    worlds: Object.fromEntries(card.worlds.map(w => [w, { notes: {}, look: { params: {}, faceDesignOn: true, silhouetteOn: true, exposure: T.EXPOSURE_DEFAULT }, shot: {}, why: '' }])),
+    worlds: Object.fromEntries(card.worlds.map(w => [w, { notes: {}, look: { params: {}, faceDesignOn: true, silhouetteOn: true, exposure: T.EXPOSURE_DEFAULT }, shot: { wardrobe: 'auto' }, why: '' }])),
     casual: Object.fromEntries(slots(card, plans).filter(s => s.kind === 'casual').map(s => [s.slot, { scene: '', outfit: '', custom: '', color: '', denier: '', situ: '', why: '' }]))
   };
 }
@@ -121,6 +121,10 @@ function validate(set, card, plans) {
       for (const k of C2.ORDER) if ((fixed[k] || '') !== (sc[k] || '')) errs.push(`계획 ${p.world} 컷 ${n} 의 ${k}=${sc[k]} 가 트리에 안 맞는다`);
     }
   }
+  if (!errs.length) for (const slot of list.filter(s => s.kind === 'world')) {
+    try { recordOf(card, set, slot); if (hasAlt(card)) recordOf(card, set, slot, 2); }
+    catch (e) { errs.push(slot.slot + '.shot.wardrobe: ' + e.message); }
+  }
   return errs;
 }
 
@@ -135,7 +139,8 @@ function storageOf(card, s, x, scene, variant) {
 function recordOf(card, set, s, variant) {
   if (s.kind === 'world') {
     const v = variant || 1, x = set.worlds[s.world], opts = { style: STYLE, notes: x.notes || {}, look: x.look, shot: P.normShot(D, card.key, s.world, x.shot), variant: v };   /* 세계 그림은 늘 안을 박는다 — <세계>-prompt.txt 는 1안(고른 안이 2안이어도) */
-    return { ...P.record(D, S, card.key, s.world, opts), record: `records/${card.key}/${s.world}.${STYLE}-ui.json`, storage: storageOf(card, s, x, null, v) };
+    const rec = P.record(D, S, card.key, s.world, opts);
+    return { ...rec, record: `records/${card.key}/${s.world}.${STYLE}-ui.json`, storage: storageOf(card, s, { ...x, shot: rec.shot }, null, v) };
   }
   const { n, ...cut } = s.cut, x = set.casual[s.slot];
   const scene = { ...cut, axes: { ...FIXED, ...(cut.axes || {}) }, aspect: cut.aspect || '2:3', unlocked: cut.unlocked || [] };   /* 화면비는 계획대로(2026-11-23 — 옛 계획은 2:3) */
