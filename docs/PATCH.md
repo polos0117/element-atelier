@@ -10,6 +10,14 @@
 
 
 
+## 2026-12-07 · claude · 사건 행동 ↔ 기질 반응 · 계획 자세 충돌 고침
+- 사용자 타이베이 판타지 2판 검수 — 일상컷 5번(바닥에서 미끄러지며 문틀을 잡는 사건인데 반응은 「꼼짝 않고 고개만」, 계획 자세 sit_lean) · 4번(고양이에게 쪼그려 손 내밀기인데 계획 자세 sit_floor). 사건 행동과 기질 반응 · 계획 자세가 부딪히지 않게.
+- lib/temper.js · data/temper.json — 기질 5판(네 공방 같은 사본): 「가만히 · 굳음 · 고개만」 반응(tags.still)은 움직이는 사건 컷(busy — 쪼그림 · 무릎 · 미끄러짐 · 뛰기 … 낱말 넓힘)에 못 붙는다. 사건 컷 REACTION 줄은 「사건이 시키는 행동은 그대로, 기질은 그 행동을 물들일 뿐 멈추거나 대신하지 않는다」(lines.reaction_event).
+- lib/casual-tree-v2.js — eventPose(사건 글에서 그녀 몸의 자세 갈래 — 서기 · 움직임 · 쪼그림 · 무릎 · 앉기 · 눕기 · 헤엄 · 떠 있음, 사물 · 남의 동작은 빼고) · eventRepose(계획 자세가 그 갈래가 아니면 같은 장소 · 옷 · 프레이밍에서 되는 자세로 바꾸고, 사건이 정하는 칸 — 손 · 다리 · 시선 · 몸 돌림 — 을 비우고 poseBy: 'event' · eventPose 를 적는다).
+- tools/casual-plan.cjs — reposeEvents(기질 앞, export). lib/prompt-element.js — 계획 칸에 poseBy · eventPose. index.html · prompt.html ?v=eventpose1.
+- tests/casual-events.cjs — 「기질은 표정만 바꾼다」 비교를 사건 자세 다시 잡기 뒤 기준으로.
+- docs/IMAGE_AUTOMATION.md — 사건 컷 검수 기준.
+
 ## 2026-12-06 · claude · 검사 — 전부터 걸려 있던 prompt-element · prompt-sections 낡은 기대 고침
 - 사용자 「실패하던 검사들도 다 고쳐줘」. 자료는 다 뜻한 대로였고 검사 기대가 낡았다 — 자료 · 조립기 · 화풍 글은 안 바꿨다(지시문 글자 그대로)
 - tests/prompt-element.cjs 73줄 — fe-rust 1안 눈 색 rust_amber → grey_brown(2026-12-02 눈 색 노란 계열 줄이기 · 그린 카드 1안 눈 색 칸만 풀어 다시 고름에 적힌 값)

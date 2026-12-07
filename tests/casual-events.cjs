@@ -518,7 +518,7 @@ let tmEv = 0, tmPlain = 0, tmFree = 0;
     assert(cast && C.TM.castOf(key), key + ' 기질(data/temper-cast.json)');
     for (const w of card.worlds) {
       card.world = w;
-      const cuts = C.plan(card, EIGHT, [], { seed: 21 }).cuts, errs0 = C.check(cuts, card, [], []), was = cuts.map(c => ({ ...c }));
+      const cuts = C.reposeEvents(C.plan(card, EIGHT, [], { seed: 21 }).cuts, card.g), errs0 = C.check(cuts, card, [], []), was = cuts.map(c => ({ ...c }));   /* 사건 자세 다시 잡기(2026-12-07)는 기질 앞 — 그 뒤로 기질은 temper · reaction · 표정만 */
       C.temperCuts(card, cuts, 'ev-temper|' + key + '|' + w);
       assert.equal(JSON.stringify(C.check(cuts, card, [], [])), JSON.stringify(errs0), key + ' ' + w + ' 반응을 적은 묶음도 묶음 규칙(표정 규칙 포함) 그대로');
       cuts.forEach((x, i) => assert.equal(JSON.stringify(bare(x)), JSON.stringify(x.expr === was[i].expr ? was[i] : { ...was[i], expr: x.expr }), key + ' ' + w + ' ' + x.n + '번 — 기질은 temper · reaction · 표정만 바꾼다'));
