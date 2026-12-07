@@ -100,3 +100,7 @@ node tools/prompt-snapshot.cjs diff before.json after.json --undrawn            
 - 전경(vista)은 옛 판 그대로 — 새 판으로 다시 그리지 않는다(`node tools/vista-prompt.cjs --todo`).
 - 1안 실루엣 `sil` 은 다시 고르지 않는다. 의상 디테일이 실루엣과 부딪치면(`not` · `partNot`) 빠지니 새 실루엣엔 부딪침 열쇠도 적는다.
 - 새 판 지시문 = 옛 판 지시문이어야 한다(`tests/prompt-element.cjs` 가 jp_paint_anime 와 견준다) — 화풍 판 글은 건드리지 않는다.
+
+## 어두운 피부 입술
+
+어두운 피부엔 도톰한 입술 · 붉은 립 없음(2026-12-07 사용자 「어두운톤 계열 피부일때는 도톰한입술과 붉은 립스틱 느낌은 안하는게 좋을거 같아 … 다른 곳도 마찬가지」): 피부 `bronze` · `deep_brown` 이면 입술은 `full_wide` · `heart_full` · `plush_pout` · `m_lip` 말고, 표시(mark)는 `red_lip` · `dark_lip` 말고. 1안 · 2안 모두 — 새 값 · 2안을 지을 때도 지킨다. 규칙은 `tools/element-design.py` 의 `DARK_SKIN` · `DARK_NO_LIPS` · `DARK_NO_MARK`, 검사기가 막는다.

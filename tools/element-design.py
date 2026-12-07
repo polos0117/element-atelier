@@ -156,6 +156,15 @@ def check_look(where, look, full, errs):
 
 NO_LAUGH_EXPR = ("laughing", "laughing_open")
 NO_LAUGH_LIPS = ("wide_smile",)
+# 어두운 피부엔 도톰한 입술 · 붉은 립 없음(2026-12-07 사용자 「어두운톤 계열 피부일때는 도톰한입술과 붉은 립스틱 느낌은 안하는게 좋을거 같아 … 다른 곳도 마찬가지」) — 네 공방 같은 규칙
+DARK_SKIN = ("bronze", "deep_brown")
+DARK_NO_LIPS = ("full_wide", "heart_full", "plush_pout", "m_lip")
+DARK_NO_MARK = ("red_lip", "dark_lip")
+
+
+def dark_lip_errs(face):
+    if (face or {}).get("skin_tone") not in DARK_SKIN: return []
+    return (["도톰한 입술(%s)" % face["lips"]] if face.get("lips") in DARK_NO_LIPS else []) + (["붉은 립(%s)" % face["mark"]] if face.get("mark") in DARK_NO_MARK else [])
 
 
 def check_face_design(where, look, lived, errs):
@@ -170,6 +179,8 @@ def check_face_design(where, look, lived, errs):
         errs.append("%s look.face.expr 이 크게 웃는 표정(%s)이다 — 세계컷 설계엔 두지 않는다" % (where, face.get("expr")))
     if face.get("lips") in NO_LAUGH_LIPS:
         errs.append("%s look.face.lips 가 웃는 입(%s)이다 — 세계컷 설계엔 두지 않는다" % (where, face.get("lips")))
+    for e in dark_lip_errs(face):
+        errs.append("%s 1안 어두운 피부(%s)에 %s — 보통 · 얇은 입술, 누드 · 연한 입술로" % (where, face.get("skin_tone"), e))
     for w in lived:
         if not (((look.get("worlds") or {}).get(w) or {}).get("silhouette") or {}).get("bangs"):
             errs.append("%s look.worlds.%s.silhouette.bangs 가 비었다(앞머리)" % (where, w))
@@ -770,6 +781,9 @@ def check_alt(where, look, lived, chain, sil1, errs):
         return
     if not isinstance(a, dict):
         errs.append(where + " look.alt 는 dict"); return
+    fa = dict(look.get("face") or {}, **(a.get("face") or {}))
+    for e in dark_lip_errs(fa):
+        errs.append("%s 2안 어두운 피부(%s)에 %s — 보통 · 얇은 입술, 누드 · 연한 입술로" % (where, fa.get("skin_tone"), e))
     for k in a:
         if k not in ("face", "silhouette", "worlds", "why"):
             errs.append("%s look.alt 의 %r 는 모르는 칸" % (where, k))
@@ -839,8 +853,9 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
     for ax in ("brows", "nose"):
         face[ax] = pick(ax, V[ax], all1("face", ax))
     expr = f1c.get("expr")
-    face["lips"] = pick("lips", V["lips"], all1("face", "lips") | set(NO_LAUGH_LIPS) | ({"downturned"} if expr in SMILE_EXPR else set()))
-    face["mark"] = pick("mark", FD["mark"], all1("face", "mark") | set(ALT_MARK_NO))
+    dark = set(DARK_NO_LIPS + DARK_NO_MARK) if face["skin_tone"] in DARK_SKIN else set()   # 어두운 피부 — 도톰한 입술 · 붉은 립 없이
+    face["lips"] = pick("lips", V["lips"], all1("face", "lips") | set(NO_LAUGH_LIPS) | ({"downturned"} if expr in SMILE_EXPR else set()) | dark)
+    face["mark"] = pick("mark", FD["mark"], all1("face", "mark") | set(ALT_MARK_NO) | dark)
     # 팔레트 안 색이 1안 것뿐이면 팔레트 색 낱말이 하나라도 겹치는 색(loose — 2026-11-29 에르븀 눈), 그것도 없을 때만 어휘 전체
     face["eye_color"] = alt_eye(key, info, V, all1("face", "eye_color"))
     face["eye_size"] = pick("size", [x for x in FD["eye_size"]], {f1c.get("eye_size")})

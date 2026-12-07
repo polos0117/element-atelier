@@ -10,6 +10,12 @@
 
 
 
+## 2026-12-07 · claude · 어두운 피부 — 도톰한 입술 · 붉은 립 빼기
+- 사용자 「어두운톤 계열 피부일때는 도톰한입술과 붉은 립스틱 느낌은 안하는게 좋을거 같아. 이거는 다른 곳도 마찬가지야」 — 공방 공통 규칙: 어두운 피부(bronze · deep_brown / pkm deep · bronze / 신수는 피부 글)엔 도톰한 입술 · 붉은 립 없음
+- tools/element-design.py — DARK_SKIN · DARK_NO_LIPS · DARK_NO_MARK: check 가 1안 · 2안을 막고, 2안 짓기도 그 값을 안 고른다
+- data/element-design.json — 걸린 55칸(그린 사람 포함, 그림은 그대로) 입술 · 표시 바꿈
+- .claude/skills/design-expand/SKILL.md — 규칙 한 절. 검사: element-design check 오류 0, tests/element-design.py · design-near 통과
+
 ## 2026-12-07 · claude · 사건 행동 ↔ 기질 반응 · 계획 자세 충돌 고침
 - 사용자 타이베이 판타지 2판 검수 — 일상컷 5번(바닥에서 미끄러지며 문틀을 잡는 사건인데 반응은 「꼼짝 않고 고개만」, 계획 자세 sit_lean) · 4번(고양이에게 쪼그려 손 내밀기인데 계획 자세 sit_floor). 사건 행동과 기질 반응 · 계획 자세가 부딪히지 않게.
 - lib/temper.js · data/temper.json — 기질 5판(네 공방 같은 사본): 「가만히 · 굳음 · 고개만」 반응(tags.still)은 움직이는 사건 컷(busy — 쪼그림 · 무릎 · 미끄러짐 · 뛰기 … 낱말 넓힘)에 못 붙는다. 사건 컷 REACTION 줄은 「사건이 시키는 행동은 그대로, 기질은 그 행동을 물들일 뿐 멈추거나 대신하지 않는다」(lines.reaction_event).
