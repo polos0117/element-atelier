@@ -10,6 +10,12 @@
 
 
 
+## 2026-12-07 · gpt · 게임·애니 전체 코스튬의 캐릭터별 제한 해제
+- data/game-cosplay.json · data/anime-cosplay.json — 남아 있던 게임 1명·애니 20명의 modest 지정을 제거하고 게임공방 원본과 동기화. 현재 규칙과 과거 이력을 구분.
+- AGENTS.md — 모든 코스튬에 일반 규칙을 적용하는 현재 정책과 재단 분류 필드의 차이를 명시.
+- tests/cosplay-catalog.cjs — 전체 목록에 제한 지정이 없고 원본과 사본이 일치하는지 검사.
+- tests/ — 실제 목록의 제한을 전제하던 검사를 일반 의상·프롬프트 동작에 맞게 변경하고 옛 기록 호환 검사는 유지.
+
 ## 2026-12-07 · claude · 어두운 피부 — 도톰한 입술 · 붉은 립 빼기
 - 사용자 「어두운톤 계열 피부일때는 도톰한입술과 붉은 립스틱 느낌은 안하는게 좋을거 같아. 이거는 다른 곳도 마찬가지야」 — 공방 공통 규칙: 어두운 피부(bronze · deep_brown / pkm deep · bronze / 신수는 피부 글)엔 도톰한 입술 · 붉은 립 없음
 - tools/element-design.py — DARK_SKIN · DARK_NO_LIPS · DARK_NO_MARK: check 가 1안 · 2안을 막고, 2안 짓기도 그 값을 안 고른다

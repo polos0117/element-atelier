@@ -1,3 +1,4 @@
+require('./cosplay-catalog.cjs');
 /* 일상컷 코스프레 — 게임 / 애니 · 만화 번갈아 · 재단 스물넷 · 수위 낮춤 · 상징 소품(2026-12-01 사용자 「A안으로 해줘」 · 「성인케릭터는 더 풀어줘」 · 「그래 그렇게 해줘」 ·
    「성인케릭터는 덮는재단 의상쪽의 수위를 기존 성인케릭 재단정도로 높여서도 나오게 해줘」). tools/casual-plan.cjs(쓴 기록 없이 — 그림 저장소를 안 읽는다).
    번갈기(카드 × 세계 · 쓴 기록으로) · 재단 무게(성인 노출 대부분 · 덮는 것 가끔 · 원작 그대로가 가장 잦은 덮는 재단) · 수위 낮춤(덮는 재단만 · 상황 · 도발 표정 · 핀업 없음 · modest 글) ·
@@ -53,39 +54,39 @@ assert.deepEqual([...C.COS_ADULT].sort(), ['festival', 'formal', 'sporty', 'stre
 /* 3. 수위 낮춤 — 남은 캐릭터가 그 하나뿐이면 덮는 재단만 · 계획 컷은 상황 · 도발 표정 · 핀업(allure) · 성인 판 옷 없음 · 지시문 modest 글 */
 const full = g => (g.many ? g.characters.map(x => x.name) : [g.character]).flatMap(name => CUTS.map(cut => ({ game: g.key, character: name, cut })));
 const only = (list, gameKey, keep) => list.games.flatMap(g => g.key !== gameKey ? full(g) : g.characters.filter(c => c.name !== keep).map(c => ({ game: g.key, character: c.name, cut: 'knit' })));
-const MOD = [['game', G, 'fate_grand_order', 'Tohsaka Rin'], ['anime', A, ...(w => [w.key, w.characters.find(c => c.modest).name])(A.games.find(w => w.characters.some(c => c.modest)))]];
+const MOD = [['game', G, 'fate_grand_order', 'Tohsaka Rin'], ['anime', A, 'evangelion', 'Rei Ayanami']];
 for (const [src, list, gk, name] of MOD) {
   const used = only(list, gk, name);
-  for (let i = 0; i < 12; i++) { const p = C.pickCosplay(used, () => (i + 0.5) / 12, () => true, src); assert(p.game === gk && p.character === name && C.cosModest(p) && C.COS_COVER.has(p.cut), src + ' 수위 낮춤 재단 ' + JSON.stringify(p)); }
+  for (let i = 0; i < 12; i++) { const p = C.pickCosplay(used, () => (i + 0.5) / 12, () => true, src); assert(p.game === gk && p.character === name && !C.cosModest(p) && CUTS.includes(p.cut), src + ' 일반 재단 ' + JSON.stringify(p)); }
   for (const key of ['fe', 'h-oil', 'c-graphite']) { const cd = C.cardOf(key);
     for (const w of cd.worlds) for (const seed of [1]) { cd.world = w;
       const res = C.plan(cd, EIGHT, [], { seed, cosplayUsed: used, cosSource: src }), c = res.cuts.find(C.isCosplay);
-      assert(c && c.cosplay.character === name && C.cosModest(c.cosplay), key + ' ' + w + ' 수위 낮춤 캐릭터');
-      assert(C.COS_COVER.has(c.cosplay.cut) && c.item === 'gc_' + c.cosplay.cut && !c.situ && !['lip_bite', 'heavy_lidded', 'knowing_smirk'].includes(c.expr), key + ' ' + w + ' 수위 낮춤 컷 ' + JSON.stringify(c));
+      assert(c && c.cosplay.character === name && !C.cosModest(c.cosplay), key + ' ' + w + ' 해제된 캐릭터');
+      assert.equal(c.item, C.cosItemOf(c.cosplay), key + ' 일반 재단 옷');
       assert.deepEqual(C.check(res.cuts, cd, []), [], key + ' ' + w + ' 묶음 규칙');
       if (c.cosplay.cut === 'swim') assert(/^water_|^waterpark_|^pool_/.test(c.place), '수영복 버전은 물가 ' + c.place);
       const p = C.record(cd, w, c).prompt, ol = p.match(/^Outfit: .*$/m)[0];
-      assert(ol.includes(list.modest_text) && ol.includes(list.text.modest.split(' {character}')[0]) && !/; right now — /.test(ol) && !ol.includes('most revealing version'), key + ' 수위 낮춤 Outfit 줄 ' + ol.slice(0, 160));
-      assert(p.includes(ol + '\n' + SIG.replace('{character}', name) + '\n'), '수위 낮춤도 상징 소품 줄');
-      assert(!p.includes('glamorous adult outfit'), '수위 낮춤 — 「glamorous adult outfit」 없음'); } }
+      assert(!ol.includes(list.modest_text) && ol.includes('a daring adult cosplay of ' + name), key + ' 제한 없는 Outfit');
+      assert(p.includes(ol + '\n' + SIG.replace('{character}', name) + '\n'), '상징 소품 줄'); } }
+
   /* 규칙이 잡는다 — 상황 · 도발 표정 · 노출 재단 · 성인 판 옷 */
   const cd = C.cardOf('fe'); cd.world = cd.worlds[0];
   const res = C.plan(cd, EIGHT, [], { seed: 1, cosplayUsed: used, cosSource: src }), c = res.cuts.find(C.isCosplay), rest = res.cuts.filter(x => x !== c);
   const errs = x => C.check([{ ...c, ...x }], cd, rest).filter(e => /수위 낮춤|못 입는다/.test(e));
-  assert(errs({ situ: 'wind' }).length && errs({ expr: 'lip_bite' }).length && errs({ item: 'gc_latex', cosplay: { ...c.cosplay, cut: 'latex' } }).length, src + ' 수위 낮춤 규칙');
-  if (C.COS_ADULT.has(c.cosplay.cut)) assert(errs({ item: 'gc_' + c.cosplay.cut + '_adult' }).length, '수위 낮춤에 성인 판 옷');
+  assert.equal(errs({ item: 'gc_latex', cosplay: { ...c.cosplay, cut: 'latex' } }).length, 0, '캐릭터별 재단 제한 없음');
+
 }
 
 /* 4. 덮는 재단 성인 판 — 성인 + 일상 버전은 en_adult 글, 수위 낮춤 + 일상 버전은 en 글(2026-12-01) */
 { const cd = C.cardOf('fe'); cd.world = cd.worlds[0];
   const base = C.plan(cd, EIGHT, [], { seed: 4 }).cuts.find(C.isCosplay), street = G.cuts.find(c => c.key === 'street');
   const adult = { ...base, situ: undefined, item: 'gc_street_adult', cosplay: { game: 'fate_grand_order', character: 'Jeanne d\'Arc', cut: 'street', round: 1, source: 'game' } };
-  const modest = { ...base, situ: undefined, item: 'gc_street', cosplay: { game: 'fate_grand_order', character: 'Tohsaka Rin', cut: 'street', round: 1, source: 'game' } };
-  assert.equal(C.cosItemOf(adult.cosplay), 'gc_street_adult'); assert.equal(C.cosItemOf(modest.cosplay), 'gc_street'); assert.equal(C.cosItemOf({ game: 'overwatch', character: 'Tracer', cut: 'faithful' }), 'gc_faithful', '원작 그대로는 성인 판이 없다');
+  const modest = { ...base, situ: undefined, item: 'gc_street_adult', cosplay: { game: 'fate_grand_order', character: 'Tohsaka Rin', cut: 'street', round: 1, source: 'game' } };
+  assert.equal(C.cosItemOf(adult.cosplay), 'gc_street_adult'); assert.equal(C.cosItemOf(modest.cosplay), 'gc_street_adult'); assert.equal(C.cosItemOf({ game: 'overwatch', character: 'Tracer', cut: 'faithful' }), 'gc_faithful', '원작 그대로는 성인 판이 없다');
   {
     const pa = C.record(cd, cd.world, adult).prompt, pm = C.record(cd, cd.world, modest).prompt;
     assert(pa.includes(street.en_adult) && !pa.includes(street.en), '성인 + 일상 버전 → en_adult');
-    assert(pm.includes(street.en) && !pm.includes(street.en_adult), '수위 낮춤 + 일상 버전 → en'); }
+    assert(pm.includes(street.en_adult) && !pm.includes(street.en), '린도 일반 일상 버전 → en_adult'); }
   /* 성인 캐릭터 덮는 재단 옷은 성인 판이어야 — 규칙 */
   assert(C.check([{ ...adult, item: 'gc_street' }], cd, []).some(e => /성인 판/.test(e)), '성인 캐릭터의 덮는 재단은 성인 판 옷'); }
 
@@ -124,4 +125,4 @@ assert(C.cosplayPaths('swim').length && C.cosplayPaths('swim').every(x => /^wate
   const old = { ...c, situ: undefined, item: 'gc_knit', cosplay: { game: 'overwatch', character: 'Tracer', cut: 'knit', round: 1 } };
   assert.deepEqual(C.check([old], cd, rest).filter(e => /코스프레|재단|수위|출처/.test(e)), [], '옛 칸(source 없음 · 옛 재단)'); }
 
-console.log('PASS 일상컷 코스프레 — 재단 스물넷 · 트리 옷(성인 판) · 출처 번갈기(세계끼리 · 쓴 기록 · 반반) · 재단 무게(덮는 것 넷에 하나 · 원작 그대로 먼저) · 수위 낮춤(덮는 재단 · 상황 · 도발 · 성인 판 없음 · modest 글) · en_adult · 성인 상황 노출 · 상징 소품 줄 · 작품 지시문 · 수영복 버전 물가 · 옛 칸');
+console.log('PASS 일상컷 코스프레 — 재단 스물넷 · 트리 옷(성인 판) · 출처 번갈기(세계끼리 · 쓴 기록 · 반반) · 재단 무게(덮는 것 넷에 하나 · 원작 그대로 먼저) · 전체 목록 제한 없음 · en_adult · 성인 상황 노출 · 상징 소품 줄 · 작품 지시문 · 수영복 버전 물가 · 옛 칸');
