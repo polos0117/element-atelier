@@ -298,9 +298,15 @@ if (ownTables) {
 if (ownTables) {
   const COSD = JSON.parse(fs.readFileSync('data/game-cosplay.json', 'utf8')), CP = CL.cosplay, fam = tree.outfits.find(o => o.cosplay);
   /* 재단 열하나 → 스물넷 + 성인 판 gc_<재단>_adult(2026-12-01 코스프레 — 애니 · 만화 번갈아 · 재단 스물넷 · 성인 판, 자세한 것은 tests/casual-cosplay.cjs) */
-  const famBase = fam ? fam.items.filter(it => !/_adult$/.test(it.key)) : [], famAdult = fam ? fam.items.filter(it => /_adult$/.test(it.key)) : [];
-  assert(fam && fam.key === 'game_cosplay' && famBase.length === COSD.cuts.length && famBase.every((it, i) => it.cut === COSD.cuts[i].key && it.key === 'gc_' + it.cut)
-    && famAdult.length && famAdult.every(it => it.key === 'gc_' + it.cut + '_adult' && COSD.cuts.some(c => c.key === it.cut)), '트리의 게임 코스프레 옷 = 목록의 재단 스물넷 + 성인 판');
+  /* 재단 → 실제 의상 후보(2026-12-07 — ../game-atelier/docs/COSPLAY_OUTFITS.md): 옛 재단 옷 gc_<재단> · 성인 판은 옛 기록용(legacy — 원작 그대로 gc_faithful 만 새 선택),
+     새 선택은 의상 후보 옷 gc_<재단>__<옷> — 목록 cuts[].outfits 와 하나하나 같고 옷의 outfit 스냅샷 열쇠 = 옷 열쇠 */
+  const isOut = it => /__/.test(it.key), famBase = fam ? fam.items.filter(it => !/_adult$/.test(it.key) && !isOut(it)) : [], famAdult = fam ? fam.items.filter(it => /_adult$/.test(it.key)) : [], famOut = fam ? fam.items.filter(isOut) : [];
+  const listOut = COSD.cuts.filter(c => !c.legacy).flatMap(c => (c.outfits || []).map(o => ({ cut: c.key, key: o.key })));
+  assert(fam && fam.key === 'game_cosplay' && famBase.length === COSD.cuts.length && famBase.every((it, i) => it.cut === COSD.cuts[i].key && it.key === 'gc_' + it.cut && !!it.legacy === (it.cut !== 'faithful'))
+    && famAdult.length && famAdult.every(it => it.key === 'gc_' + it.cut + '_adult' && it.legacy && COSD.cuts.some(c => c.key === it.cut && c.en_adult))
+    && fam.items.length === famBase.length + famAdult.length + famOut.length
+    && same(famOut.map(it => it.cut + ' ' + it.key), listOut.map(o => o.cut + ' ' + o.key)) && famOut.every(it => it.key.startsWith('gc_' + it.cut + '__') && !it.legacy && it.outfit && it.outfit.key === it.key),
+    '트리의 게임 코스프레 옷 = 목록의 재단 스물넷(옛 기록용) + 성인 판(옛 기록용) + 활성 재단의 의상 후보 gc_<재단>__<옷>');
   assert(same(tree.eras.filter(e => e.outfits.includes('game_cosplay')).map(e => e.key), ['now', 'fantasy']), '코스프레 시대는 지금 현실 · 무대·환상만(나라 안 · 현장 없음)');
   assert(tree.places.find(p => p.key === 'arcade_hall').outfits.includes('game_cosplay') && tree.costume_required.outfit === 'game_cosplay' && tree.costume_required.not_frames.includes('face_close'), '오락실 · 얼굴 클로즈업 안 씀');
   const cs = { treeV: 2, era: 'now', place: 'stage_convention', ofam: 'game_cosplay', item: 'gc_bikini', posture: 'stand', support: 'none', frame: 'full_body', body: 'front_3q', head: 'with_body', camera: 'eye', right: 'hip', left: 'natural', gaze: 'camera', expr: 'soft_smile',
@@ -318,7 +324,16 @@ if (ownTables) {
   assert(ol(pick0).includes('already used: ' + COSD.text.none + ';'), '1회차 — 쓴 캐릭터가 없으면 none');
   assert(ol(assigned).startsWith('Outfit: ' + COSD.text.assigned.replace('{character}', 'Jinx').replace('{game}', lol.en).replace('{cut}', bik.en) + ', ') && !assigned.includes('of your choice'), '1회차 — 계획기가 정한 캐릭터(assigned) ' + ol(assigned));
   assert(ol(again).startsWith('Outfit: a daring adult cosplay of Ahri from League of Legends — the costume\'s recognisable colours and parts, ' + bik.en + ', '), '2회차 — again');
-  for (const [lb, t] of [['fixed', fixed], ['pick', pick], ['assigned', assigned], ['again', again]]) {
+  /* 의상 후보(2026-12-07) — 옷 gc_<재단>__<옷> + cosplay.outfit 스냅샷이면 「… cosplay of X from Y, reinterpreted as <옷>; retain …」(variant), 캐릭터를 안 정한 옛 1회차는 pick 의 재단 자리에 「cut as <옷>」.
+     옛 재단 옷(gc_bikini — 위)은 옛 글 그대로 */
+  const swO = COSD.cuts.find(c => c.key === 'swim').outfits[0], vs = { ...cs, item: swO.key };
+  const vfix = P.buildCasual(D, SN, 'fe', { ...vs, cosplay: { game: 'legend_of_zelda', character: 'Link', cut: 'swim', round: 1, outfit: swO } }, oc);
+  const vasg = P.buildCasual(D, SN, 'fe', { ...vs, cosplay: { game: 'league_of_legends', character: 'Jinx', cut: 'swim', round: 1, outfit: swO } }, oc);
+  const vpick = P.buildCasual(D, SN, 'fe', { ...vs, cosplay: { game: 'league_of_legends', character: '', cut: 'swim', round: 1, used: ['Ahri'], outfit: swO } }, oc);
+  assert(swO.key.startsWith('gc_swim__') && ol(vfix).startsWith('Outfit: ' + COSD.text.variant.replace('{character}', 'Link').replace('{game}', zelda.en).replace('{outfit}', swO.en)) && !vfix.includes(zelda.outfit), '의상 후보 — fixed 도 variant(원작 옷 글 안 붙임) ' + ol(vfix));
+  assert(ol(vasg).startsWith('Outfit: a daring adult cosplay of Jinx from League of Legends, reinterpreted as ' + swO.en + '; retain '), '의상 후보 — assigned ' + ol(vasg));
+  assert(ol(vpick).startsWith('Outfit: … (a daring adult cosplay of one character of your choice from League of Legends — not any of these already used: Ahri;') && ol(vpick).includes('cut as ' + swO.en), '의상 후보 — 옛 1회차 pick ' + ol(vpick));
+  for (const [lb, t] of [['fixed', fixed], ['pick', pick], ['assigned', assigned], ['again', again], ['variant', vfix], ['variant assigned', vasg]]) {
     assert(!/reads clearly at first glance|-denier yarn|; right now — /.test(ol(t)), lb + ' 옷 색 · 데니어 · 상황 없음');
     assert(t.includes('\n\n' + CP.short + '\n\n') && !t.includes(CL.short.headwear) && !t.includes("may show in the outfit's details"), lb + ' 코스튬 줄 · 원소 옷 줄 없음');
     assert(/\n\nFigure: /.test(t) && ol(t).includes(CL.short.body), lb + ' 체형 · 몸 줄 그대로');

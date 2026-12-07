@@ -133,9 +133,12 @@ const lineOf = (txt, head) => (String(txt).split('\n').find(l => l.startsWith(he
     assert.equal(await openOf(p), 'scene', '다 고른 뒤 고쳐도 바로 다음 칸(건너뛰지 않는다)');
     await toDone(p); assert.equal(await openOf(p), 'done', '「다 골랐다로」');
     const tf = await promptOf(p);
-    /* 기질 세계컷(2026-12-03) — 그 카드 기질이 있으면 자세 줄은 기본 자세 대신 world.empty 행(첫 마디로 견준다 — 낱말 상한에 따라 짧은 꼴) */
-    const tmPose = await p.evaluate(() => { const TM = window.AtelierTemper, r = TM && (TM.worldFor('fe-steel-sword', 'empty') || TM.worldFor('fe', 'empty')); return r ? String(r.en).split(', ')[0] : ''; });
-    assert(!tf.includes('plating') && !tf.includes('MECHA DESIGN') && /\beyes\b/.test(lineOf(tf, 'Face — her own: ')) && /^World: a fantasy kingdom/.test(lineOf(tf, 'World: ')) && !tf.includes('hair color: silver') && !tf.includes('\nThis card: ') && !tf.includes('Scene note: ') && lineOf(tf, 'Pose: ').startsWith('Pose: ' + (tmPose || SH.pose + '.')) && tf.includes('\nExposure (bold)'), '세계가 바뀌면 외형·장면 칸도 그 세계 것(판타지는 아직 설계표대로) ' + lineOf(tf, 'Pose: '));
+    /* 기질 세계컷(2026-12-03) — 그 카드 기질이 있으면 자세 줄은 world.empty 행. 2026-12-04(「기본서기도 이전 자세로 해줘」)부터 행은 「{pose}, {held}, <표정>」 —
+       몸 자세 {pose} 는 기질 전 기본 자세(SH.pose) 그대로라 줄은 늘 기본 자세로 시작하고, 기질 행이면 그 뒤에 행의 손({held} — 빈손 + 쥐는 법)이 붙는다(낱말 상한에 따라 표정 마디는 빠질 수 있다) */
+    const tmHeld = await p.evaluate(() => { const TM = window.AtelierTemper, r = TM && (TM.worldFor('fe-steel-sword', 'empty') || TM.worldFor('fe', 'empty')); if (!r) return '';
+      const tail = String(TM.table().lines.world).split('{en}')[1] || '', w = TM.worldPose(Object.assign({}, r, { en: '{held}' }), 'empty', false, null, false, '');
+      return tail && w.endsWith(tail) ? w.slice(0, w.length - tail.length) : w; });
+    assert(!tf.includes('plating') && !tf.includes('MECHA DESIGN') && /\beyes\b/.test(lineOf(tf, 'Face — her own: ')) && /^World: a fantasy kingdom/.test(lineOf(tf, 'World: ')) && !tf.includes('hair color: silver') && !tf.includes('\nThis card: ') && !tf.includes('Scene note: ') && (tmHeld ? lineOf(tf, 'Pose: ').startsWith('Pose: ' + SH.pose + ', ' + tmHeld) && !lineOf(tf, 'Pose: ').includes('{') : lineOf(tf, 'Pose: ').startsWith('Pose: ' + SH.pose + '.')) && tf.includes('\nExposure (bold)'), '세계가 바뀌면 외형·장면 칸도 그 세계 것(판타지는 아직 설계표대로) ' + lineOf(tf, 'Pose: '));
     assert.match(p.url(), /card=fe-steel-sword&o=world&world=fantasy/, '주소에 적힌다');
     checks += 22;
 
@@ -212,8 +215,13 @@ const lineOf = (txt, head) => (String(txt).split('\n').find(l => l.startsWith(he
     if (!(await p.locator('#panel .opt[data-pick="home_living"]').count()) && mob) await p.click('#panel [data-gtab=""]');
     await p.click('#panel .opt[data-pick="home_living"]');
     await p.click('[data-open="ofam"]'); await p.click('#panel .opt[data-pick="game_cosplay"]'); assert.equal(await openOf(p), 'item', '코스프레 계열 다음 옷(재단)');
-    assert.equal(await p.locator('#panel .opt[data-pick^="gc_"]').count(), JSON.parse(fs.readFileSync(path.join(ROOT, 'data/casual-tree.json'), 'utf8')).outfits.find(o => o.key === 'game_cosplay').items.length, '재단 — 트리 옷 수(2026-12-01 스물넷 + 덮는 재단 성인 판 여섯)');
-    await p.click('#panel .opt[data-pick="gc_bikini"]'); assert.equal(await openOf(p), 'cosplay', '옷 다음 게임');
+    /* 재단 → 실제 의상 후보(2026-12-07) — 옛 재단 옷 gc_<재단> · 성인 판은 기록용이라 안 보이고(고른 장면이 그 옷이면만), 고르는 옷은 의상 후보 gc_<재단>__<옷> + 원작 그대로 gc_faithful */
+    const GCJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')), gcItems = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/casual-tree.json'), 'utf8')).outfits.find(o => o.key === 'game_cosplay').items;
+    const itO = GCJ.cuts.find(c => c.key === 'knit').outfits[0];
+    assert.equal(await p.locator('#panel .opt[data-pick^="gc_"]').count(), gcItems.filter(i => !i.legacy).length, '재단 — 트리 옷 중 새로 고르는 옷 수(의상 후보 + 원작 그대로)');
+    assert.equal(await p.locator('#panel .opt[data-pick="gc_bikini"], #panel .opt[data-pick="gc_street_adult"]').count(), 0, '옛 재단 옷은 안 보인다');
+    if (!(await p.locator('#panel .opt[data-pick="' + itO.key + '"]').count()) && mob) await p.click('#panel [data-gtab=""]');
+    await p.click('#panel .opt[data-pick="' + itO.key + '"]'); assert.equal(await openOf(p), 'cosplay', '옷 다음 게임');
     assert.equal(await p.locator('#panel .opt[data-pick]').count(), JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')).games.length + JSON.parse(fs.readFileSync(path.join(ROOT, 'data/anime-cosplay.json'), 'utf8')).games.length + 1, '목록의 게임 + 애니 · 만화 작품(2026-12-01) + 안 고름');   /* 게임 수는 목록에서(2026-11-17 — 열아홉 → 스물넷, 박아 둔 20 이 깨졌다) */
     await p.click('#panel .opt[data-pick="legend_of_zelda"]'); assert.equal(await openOf(p), 'hair', '게임 다음은 머리 — 옷 색 · 데니어 · 상황 칸이 없다');
     assert.equal(await p.locator('.hchip[data-open="color"], .hchip[data-open="denier"], .hchip[data-open="situ"]').count(), 0, '코스프레엔 옷 색 · 데니어 · 상황 칩이 없다');
@@ -221,11 +229,11 @@ const lineOf = (txt, head) => (String(txt).split('\n').find(l => l.startsWith(he
     assert.equal((await state(p)).scene.cosplay.game, 'legend_of_zelda', '랜덤이 고른 게임을 지킨다');
     assert((await state(p)).scene.frame !== 'face_close', '코스프레엔 얼굴 클로즈업이 없다');
     const tc = await promptOf(p);
-    assert(lineOf(tc, 'Outfit: ').startsWith('Outfit: a daring adult cosplay of Link from The Legend of Zelda — ') && tc.includes('\n\n' + T.CASUAL.cosplay.short + '\n\n') && !tc.includes(CS.headwear), '코스프레 지시문 ' + lineOf(tc, 'Outfit: ').slice(0, 100));
+    assert(lineOf(tc, 'Outfit: ').startsWith('Outfit: ' + GCJ.text.variant.replace('{character}', 'Link').replace('{game}', 'The Legend of Zelda').replace('{outfit}', itO.en)) && tc.includes('\n\n' + T.CASUAL.cosplay.short + '\n\n') && !tc.includes(CS.headwear), '코스프레 지시문(의상 후보 — reinterpreted as <옷>) ' + lineOf(tc, 'Outfit: ').slice(0, 160));
     await p.click('[data-open="cosplay"]'); await p.click('#panel .opt[data-pick="overwatch"]'); await toDone(p);
     { const ow = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')).games.find(g => g.key === 'overwatch'), ch = (await state(p)).scene.cosplay.character;   /* 등장인물 많은 게임도 캐릭터를 정한다(2026-11-16) */
-      assert(ow.characters.some(x => x.name === ch) && lineOf(await promptOf(p), 'Outfit: ').startsWith('Outfit: a daring adult cosplay of ' + ch + ' from Overwatch — '), '등장인물 많은 게임은 목록의 캐릭터 ' + ch); }
-    assert.equal((await state(p)).scene.cosplay.cut, 'bikini', '장면의 코스프레 재단 = 옷');
+      assert(ow.characters.some(x => x.name === ch) && lineOf(await promptOf(p), 'Outfit: ').startsWith('Outfit: a daring adult cosplay of ' + ch + ' from Overwatch, reinterpreted as ' + itO.en + '; retain '), '등장인물 많은 게임은 목록의 캐릭터 ' + ch); }
+    { const sc2 = (await state(p)).scene; assert(sc2.cosplay.cut === 'knit' && sc2.item === itO.key && sc2.cosplay.outfit && sc2.cosplay.outfit.key === itO.key && sc2.cosplay.outfit.en === itO.en, '장면의 코스프레 재단 = 옷의 재단 · 의상 후보 스냅샷 = 옷 ' + JSON.stringify(sc2.cosplay)); }
     checks += 11;
     /* 랜덤 처음부터 — 다 찬다. 여기부터 다시 — 장소를 열면 뒤가 빈다 */
     await randAll(p, 'world');

@@ -131,9 +131,15 @@ assert(dn.fit >= 5 && dn.set / dn.fit > 0.3 && dn.set / dn.fit < 0.9, '데니어
   { let x = 123; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280, cnt = {}; for (let i = 0; i < 4000; i++) { const k = C.pickCosplay([], rnd).game; cnt[k] = (cnt[k] || 0) + 1; }
     assert((cnt.league_of_legends || 0) > 5 * (cnt.legend_of_zelda || 0) && (cnt.legend_of_zelda || 0) > 0 && (cnt.league_of_legends || 0) > (cnt.street_fighter_2 || 0), '무게 고르기 ' + JSON.stringify(cnt)); }
   assert.equal(C.pickCosplay(fill('legend_of_zelda'), r0).game, 'legend_of_zelda', '다른 게임이 다 차면 남은 게임');
-  /* 2. 주인공 하나 — 안 입은 재단만(하나 빼고 다 입었으면 남은 하나) · 다 입으면 빠진다(재단 스물넷 — 2026-12-01) */
-  const ten = CUTS.slice(0, CUTS.length - 1).map(cut => ({ game: 'legend_of_zelda', character: 'link', cut }));
-  for (let i = 0; i < 5; i++) { const p = C.pickCosplay([...fill('legend_of_zelda'), ...ten], () => (i + 0.5) / 5); assert(p.game === 'legend_of_zelda' && p.character === zelda.character && p.cut === CUTS[CUTS.length - 1] && p.round === 1, '주인공 하나 재단 겹침 없음 ' + JSON.stringify(p)); }
+  /* 2. 주인공 하나 — 안 입은 재단만(하나 빼고 다 입었으면 남은 하나) · 다 입으면 빠진다(재단 스물넷 — 2026-12-01).
+     새 선택은 활성 재단만(2026-12-07 재단 → 실제 의상 후보 — 옛 수영복 재단 bikini · one_piece · micro_bikini 는 기록용, 셀 때는 swim 하나로) */
+  const ACT = C.COSPLAY.cuts.filter(c => !c.legacy).map(c => c.key), LEG = C.COSPLAY.cuts.filter(c => c.legacy).map(c => c.key);
+  assert(JSON.stringify(LEG) === JSON.stringify(['bikini', 'one_piece', 'micro_bikini']) && ACT.includes('swim'), '옛 수영복 재단 셋 · 새 swim');
+  const ten = ACT.slice(0, ACT.length - 1).map(cut => ({ game: 'legend_of_zelda', character: 'link', cut }));
+  for (let i = 0; i < 5; i++) { const p = C.pickCosplay([...fill('legend_of_zelda'), ...ten], () => (i + 0.5) / 5); assert(p.game === 'legend_of_zelda' && p.character === zelda.character && p.cut === ACT[ACT.length - 1] && p.round === 1, '주인공 하나 재단 겹침 없음 ' + JSON.stringify(p)); }
+  /* 옛 수영복 재단 기록(bikini)은 swim 을 입은 것 — 남은 재단은 swim 이 아니다 */
+  { const lastNotSwim = ACT.filter(k => k !== 'swim').pop(), oldSwim = [...ACT.filter(k => k !== 'swim' && k !== lastNotSwim), 'bikini'].map(cut => ({ game: 'legend_of_zelda', character: 'Link', cut }));
+    for (let i = 0; i < 5; i++) { const p = C.pickCosplay([...fill('legend_of_zelda'), ...oldSwim], () => (i + 0.5) / 5); assert(p.game === 'legend_of_zelda' && p.cut === lastNotSwim, '옛 bikini 기록 = swim 입음 ' + JSON.stringify(p)); } }
   const eleven = CUTS.map(cut => ({ game: 'legend_of_zelda', character: 'Link', cut }));
   assert(C.cosplayFull(zelda, C.cosplayTally(eleven).legend_of_zelda) && C.pickCosplay([...fill('street_fighter_2'), ...eleven], r0).game !== 'legend_of_zelda', '다 찬 게임은 빠진다');
   /* 3. 등장인물 많은 게임 1회차 — 계획기가 목록에서 안 쓴 캐릭터를 정한다(2026-11-16) · 재단은 그 게임에서 덜 쓴 것 · 이름은 글자 크기 · 빈칸 무시 */
@@ -158,9 +164,12 @@ assert(dn.fit >= 5 && dn.set / dn.fit > 0.3 && dn.set / dn.fit < 0.9, '데니어
   const cut = C.plan(cd, SEVEN, [], { seed: 3, cosplayUsed: [...fill('street_fighter_2'), ...sfUsed] }).cuts.find(C.isCosplay);
   assert(cut.cosplay.game === 'street_fighter_2' && SFN.includes(cut.cosplay.character) && !['Chun-Li', 'Cammy'].includes(cut.cosplay.character) && cut.cosplay.round === 1 && !cut.cosplay.again && !C.againPrompt(cd, 'fantasy', cut), '계획기가 쓴 기록대로 — 1회차 칸에 캐릭터');
   const pp = C.record(cd, 'fantasy', cut).prompt;
-  assert(pp.includes('\nOutfit: ' + C.COSPLAY.text.assigned.replace('{character}', cut.cosplay.character).replace('{game}', 'Street Fighter II').replace('{cut}', C.COSPLAY.cuts.find(c => c.key === cut.cosplay.cut).en)) && !pp.includes('of your choice'), '1회차 assigned 지시문');
-  /* 옛 계획의 pick 칸(캐릭터 빈 칸) — 지시문 · 2회차 몫은 그대로 */
-  const oldPick = { ...cut, cosplay: { game: 'street_fighter_2', character: '', cut: cut.cosplay.cut, round: 1, used: ['Cammy', 'Chun-Li'] } };
+  /* 의상 후보(2026-12-07) — 옷은 고른 후보 gc_<재단>__<옷>(cosplay.outfit 스냅샷), 지시문은 「… cosplay of X from Y, reinterpreted as <옷>; retain …」(variant). 원작 그대로(faithful)는 후보가 없어 assigned 꼴 */
+  const co = cut.cosplay.outfit, sfx = { '{character}': cut.cosplay.character, '{game}': 'Street Fighter II', '{outfit}': co && co.en, '{cut}': C.COSPLAY.cuts.find(c => c.key === cut.cosplay.cut).en }, fillT = t => t.replace(/\{\w+\}/g, k => sfx[k]);
+  assert(cut.cosplay.cut === 'faithful' ? !co && cut.item === 'gc_faithful' : co && cut.item === co.key && cut.item.startsWith('gc_' + cut.cosplay.cut + '__'), '1회차 칸의 옷 = 고른 의상 후보 ' + cut.item);
+  assert(pp.includes('\nOutfit: ' + fillT(co ? C.COSPLAY.text.variant : C.COSPLAY.text.assigned)) && !pp.includes('of your choice'), '1회차 assigned 지시문(의상 후보면 variant)');
+  /* 옛 계획의 pick 칸(캐릭터 빈 칸) — 지시문 · 2회차 몫은 그대로. 옛 계획이라 옷은 옛 재단 옷 gc_<재단>(의상 후보 없음) */
+  const oldPick = { ...cut, item: 'gc_' + cut.cosplay.cut, cosplay: { game: 'street_fighter_2', character: '', cut: cut.cosplay.cut, round: 1, used: ['Cammy', 'Chun-Li'] } };
   const a1 = { ...oldPick, cosplay: C.withAgain(oldPick.cosplay, sfUsed, cut.place, r0) };
   assert(a1.cosplay.again && ['chun-li', 'Cammy'].includes(a1.cosplay.again.character), '옛 pick 칸의 2회차 몫');
   assert(C.record(cd, 'fantasy', oldPick).prompt.includes('Outfit: … (a daring adult cosplay of one character of your choice from Street Fighter II — not any of these already used: Cammy, Chun-Li;') && C.againPrompt(cd, 'fantasy', a1).includes('a daring adult cosplay of ' + a1.cosplay.again.character + ' from Street Fighter II'), '옛 pick 칸 지시문 그대로 · 2회차 몫 지시문');
@@ -230,7 +239,7 @@ assert(dn.fit >= 5 && dn.set / dn.fit > 0.3 && dn.set / dn.fit < 0.9, '데니어
     assert.equal(o.status, 0, '--recosplay ' + o.stderr);
     const after = w => JSON.parse(fs.readFileSync(path.join(dir, `${w}-casual-plan.json`), 'utf8'));
     const fa = after('fantasy'), was = plans.fantasy.cuts.find(C.isCosplay), now = fa.cuts.find(C.isCosplay), gm = G.find(g => g.key === now.cosplay.game);
-    assert(now.n === was.n && now.cosplay.character && (gm.many ? gm.characters.some(x => x.name === now.cosplay.character) : now.cosplay.character === gm.character) && now.item === 'gc_' + now.cosplay.cut && now.place === was.place && now.preset === was.preset && !now.cosplay.used, '안 그린 칸 — 새 규칙의 캐릭터 ' + JSON.stringify(now.cosplay));
+    assert(now.n === was.n && now.cosplay.character && (gm.many ? gm.characters.some(x => x.name === now.cosplay.character) : now.cosplay.character === gm.character) && now.item === C.cosItemOf(now.cosplay) && (now.cosplay.outfit ? now.item === now.cosplay.outfit.key && now.item.startsWith('gc_' + now.cosplay.cut + '__') : now.item === 'gc_' + now.cosplay.cut) && now.place === was.place && now.preset === was.preset && !now.cosplay.used, '안 그린 칸 — 새 규칙의 캐릭터 ' + JSON.stringify(now.cosplay));
     assert(C.cosPlace(now.place) && (!/^water_/.test(now.place) || C.COS_SWIM.includes(now.cosplay.cut)), '장소가 받는 재단');
     assert.deepEqual(fa.cuts.filter(c => c.n !== was.n), JSON.parse(JSON.stringify(plans.fantasy.cuts.filter(c => c.n !== was.n))), '다른 칸은 그대로');
     assert(fa.recosplay && fa.recosplay[0].n === was.n && fa.recosplay[0].was.character === '', '다시 정한 기록');

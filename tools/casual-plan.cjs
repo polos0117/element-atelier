@@ -288,7 +288,7 @@ function cosplayWeight(g, tg = EMPTY_TALLY()) {
 const pickWeighted = (list, w, r) => { const ws = list.map(w), sum = ws.reduce((a, b) => a + b, 0); let x = r() * sum; for (let i = 0; i < list.length; i++) { x -= ws[i]; if (x < 0) return list[i]; } return list[list.length - 1]; };
 /* cutOk — 받는 재단만(--recosplay 가 장소를 지킬 때: 물가면 수영복 재단). 계획기 본 길은 재단을 먼저 정하고 장소를 그 재단에 맞춰 고른다.
    source — 'game'(data/game-cosplay.json, 기본 — 옛 부름) · 'anime'(data/anime-cosplay.json). 그 출처가 다 찼으면 다른 출처. 고른 것에 source 를 단다(2026-12-01) */
-function pickCosplay(used, r = Math.random, cutOk = () => true, source = 'game') { return CO.choose(COSPLAY, pickCosplayBase(CO.history(COSPLAY, used), r, cutOk, source), used, r); }
+function pickCosplay(used, r = Math.random, cutOk = () => true, source = 'game', outfitOk) { return CO.choose(COSPLAY, pickCosplayBase(CO.history(COSPLAY, used), r, cutOk, source), used, r, outfitOk); }   /* outfitOk — 받는 의상 후보만(--recosplay 가 그 칸 장면이 받는 옷으로) */
 function pickCosplayBase(used, r = Math.random, cutOk = () => true, source = 'game') {
   const TL = cosplayTally(used), open = src => (cosList(src).games || []).filter(g => !cosplayFull(g, TL[g.key], cutOk));
   let src = COS_SOURCES.includes(source) ? source : 'game', games = open(src);
@@ -1321,8 +1321,9 @@ function recosplayList(img = path.join(ROOT, '..', 'element-atelier-img')) {
 function recosplayCut(card, world, c, used, r = Math.random) {
   card.g.world = world;
   const { n, ...sc } = c, items = C2.choices(T2, { ...sc, item: '' }, 'item', card.g);
-  const allowed = COS_CUTS.filter(k => cosCutOk(k, c.place) && items.includes(cosItem(k)));
-  const cos = allowed.length ? pickCosplay(used, r, k => allowed.includes(k), cosSourceOf(c.cosplay)) : null;   /* 출처는 그 칸 그대로(옛 칸 = game) */
+  /* 재단 → 실제 의상 후보(2026-12-07) 뒤로 옛 재단 옷 gc_<재단> 은 기록용(choices 가 숨긴다) — 그 재단의 옷(의상 후보 gc_<재단>__<옷> · 원작 그대로 gc_faithful)이 하나라도 받히면 그 재단 */
+  const allowed = COS_CUTS.filter(k => cosCutOk(k, c.place) && items.some(it => cutOfItem(it) === k));
+  const cos = allowed.length ? pickCosplay(used, r, k => allowed.includes(k), cosSourceOf(c.cosplay), o => items.includes(o.key)) : null;   /* 출처는 그 칸 그대로(옛 칸 = game) */
   if (!cos) return null;
   const next = { ...c, item: cosItemOf(cos), cosplay: cos };
   const errs = check([next], card, []).filter(e => e.startsWith(`칸 ${n}:`) && /코스프레|재단|코스튬|item=/.test(e));   /* 이 칸의 코스프레 규칙만(옛 계획의 다른 칸 사정은 안 본다) */

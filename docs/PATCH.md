@@ -10,6 +10,16 @@
 
 
 
+## 2026-12-07 · claude · 원래 깨져 있던 검사 넷 고침 — 코스프레 의상 후보 · 기질 자세 · 팔레트 검사 글
+- 왜 — prompt-element(1) · casual-plan(8) · screen(138줄) · words 가 바꾸기 전부터 실패. 코스프레는 cf6dfb0(재단 → 실제 의상 후보 gc_<재단>__<옷>, variant 글), 기질 자세는 e86f49f(세계컷 행이 「{pose}, {held}, …」), words 는 869fa62(2안 팔레트 검사 글이 조립부에 한글)
+- tests/prompt-element.cjs — 트리 코스프레 옷 = 목록 재단 스물넷(옛 기록용 legacy, faithful 만 새 선택) + 성인 판(legacy) + 활성 재단의 의상 후보(목록 cuts[].outfits 와 하나하나 · outfit 스냅샷 열쇠 = 옷 열쇠). 의상 후보 지시문(fixed · assigned · 옛 pick 「cut as <옷>」) 단언 더함
+- tests/casual-plan.cjs — 주인공 하나 재단 겹침은 활성 재단으로(옛 bikini 기록 = swim 입음 단언 더함) · 1회차 지시문은 의상 후보면 variant · 옛 pick 칸 표본은 옛 옷 열쇠 gc_<재단> · --recosplay 옷 = cosItemOf(의상 후보 스냅샷)
+- tools/casual-plan.cjs — 코드 버그: recosplayCut 이 옛 옷 열쇠 gc_<재단>(choices 가 숨김)으로 재단을 걸러 원작 그대로밖에 못 골랐다(물가 칸은 null). 그 재단의 받히는 옷이 있으면 받고, 의상 후보도 그 칸이 받는 것만(pickCosplay outfitOk — 안 주면 전과 같음)
+- tests/screen.cjs — 기질 세계컷 자세는 기본 자세(SH.pose) + 행의 손({held}) — 「{pose}」 를 첫 마디로 견주던 것을 고침. 코스프레 옷 칸은 새로 고르는 옷 수(legacy 빼고) · 옛 옷 안 보임 · 의상 후보(knit 첫 옷)를 골라 variant 지시문 · 장면의 재단 · outfit 스냅샷
+- lib/prompt-element.js · lib/prompt-spec.js — paletteAltErrors 검사 글을 표 PALETTE_ALT.msg 로 옮김(글자 그대로 — 망가뜨린 2745 자리 대조 0 다름). index.html · prompt.html ?v=palmsg1
+- 대조 — 그림 저장소 기록 · 계획 15,910(계획 컷 4,204 · 일상컷 기록 5,015 × 2 · 세계 기록 1,676)을 바꾸기 전후 코드로 다시 지어 0 다름, prompt-snapshot(화풍 20 · 108,702 열쇠) 바뀜 0 · --recosplay-list 같음
+- 검사 — prompt-element · casual-plan · screen · words · casual-cosplay · element-design.py 통과
+
 ## 2026-12-07 · claude · 일상컷 여러 색 — 반반 셈에 옛 컷 넣기 · 생성기 머리색 표시
 
 - 왜 — 검토: colorize 가 반반을 이번 칸만 세어(nm = ns = 0) 그 세계에 이미 있는 컷을 안 봤다. 삼국 · 도시는 옛 컷도 센다(명세 2판 「이 묶음(옛 컷 포함)」)
