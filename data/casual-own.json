@@ -290,8 +290,8 @@
      "job_ko": "육상 금메달리스트",
      "base": "nation_training",
      "place": "the finish line of a stadium track of her element's kingdom — bright lane lines, a photo-finish gate and a winner's podium",
-     "activity": "she is a sprint gold medallist catching her breath at the finish line, a gold medal around her neck",
-     "preset": "thumbs_waist",
+     "activity": "she is a sprint gold medallist catching her breath just past the finish line, leaning forward with her right hand braced on her thigh just above the knee and her left arm relaxed, a gold medal around her neck",
+     "preset": "lean_in_low",
      "outfit": {
       "bold": "a sprinter look fitted to her body — a gold-trimmed racing crop top and brief racing shorts, running spikes and a gold medal on a ribbon",
       "moderate": "a sprinter look — a gold-trimmed fitted racing vest and mid-thigh racing shorts, running spikes and a gold medal on a ribbon",
