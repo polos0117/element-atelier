@@ -10,6 +10,15 @@
 
 
 
+## 2026-12-07 · claude · 2안 주색은 옷 색만 · 머리 덮는 새 실루엣 걷기
+
+- 왜 — 검토(479줄): 「mostly smoky sharp black spectral lines」 · 「mostly bright pinpoint white sparks」 · 「mostly dusky velvet」 · 「mostly pale signal red and deep blue pole tips」 처럼 주색이 옷 색이 아니고, 「pale liquid-nitrogen mist white」 · 「dusky Tyrian royal purple」 처럼 명도가 톤 말에 겹쳤다. 새 실루엣 넷(necromancer · fortune_teller · parka_plate · rogue_bandolier)은 머리를 덮어 머리 설계가 안 보였다(삼국 공방과 같은 고침)
+- lib/prompt-spec.js — `PALETTE_ALT.leadNot`(빛 · 효과 · 무늬 · 물건 말) · `toneIn` · `shadeNotDark` · `shadeNotLight`. 실루엣 글(en · kot) — 후드는 어깨로 젖힘 · 머릿수건은 뒷목에 낮게 · 판 고리는 머리 뒤 내린 후드처럼 · 반다나는 목에, 같은 까닭으로 poncho_wanderer(후드는 등에) · mourning_veil(베일은 등 뒤로)도. 갈래(읽히는 꼴)는 그대로
+- lib/prompt-element.js — `palLeadOk` · `palShades`(주색 후보 · 맞는 명도, 도구 · 검사 같이) · `palTrim`(주색이 하나도 없는 탄탈만 — 「deep plum shadow」 → 「plum」). `paletteAltErrors` 가 주색 · 명도 규칙도 본다
+- tools/element-design.py — `palette --fix`(규칙에 걸린 자리만 다시 — 78 카드 154 자리 + 2 카드 3 자리, 2안 그림을 고른 70 자리 그대로). 남은 어색한 주색 줄 0 / 479
+- tests/element-design.py — 망가뜨린 표 여섯 더(빛 · 효과 주색 · 무늬 주색 · 색 낱말 없는 주색 · 두 색 주색 · 톤 말 든 주색 · 어두운 낱말에 pale)
+- 대조 — 그린 카드 1안 0. 새 판 그림 카드 2안은 Colours 줄만(24 카드), GPT 주문은 실루엣 목록 글만 바뀜. index.html · prompt.html `?v=silpal2`, AGENTS.md · SKILL.md 규칙 줄
+
 ## 2026-12-07 · claude · 세계컷 실루엣 서른여섯 더 · 2안 색 구성
 
 - 왜 — 사용자 「실루엣을 많이 늘려줘」 · 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」. 마감 · 짜임 문구(같은 날 되돌림)는 그림에 거의 안 드러나서 옷 꼴 자체와 색 구성을 바꾼다

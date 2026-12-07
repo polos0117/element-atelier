@@ -17,7 +17,7 @@
     python3 tools/element-design.py eyes [--dry]   # 눈 색 노란 계열 줄이기(2026-12-02) — 그림 없는 1안 · 새 판에 그림 없는 2안의 노란 계열 눈 색(EYE_YELLOW)을 다시 고른다(색이 정체인 나라 EYE_YELLOW_NATIONS 는 그대로)
     python3 tools/element-design.py eyes --unlock-drawn [--dry]   # 그린 카드 1안의 눈 색 칸만 잠금을 풀어 같이 고른다(사용자 2026-12-02 「응 그 칸만 풀어서 바꿔줘」 — 1안 다른 칸은 그대로)
     python3 tools/element-design.py silalt [--dry]   # 2안 실루엣만 다시(2026-12-07 세계컷 확장 둘째 — 새 실루엣 서른여섯이 들어가게) — 새 판에 그림 없는 카드의 2안 sil 을 묶음 안에서 덜 쓴 것부터, 부딪치는 2안 의상 디테일만 다시. 1안 · 얼굴 · 머리는 그대로
-    python3 tools/element-design.py palette [--redo] [--dry] [<카드> …]   # 2안 색 구성(2026-12-07 「1,2 안의 색상 구성을 다르게 … 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」) — 2안 세계마다 주색 · 명도 · 금속 · 덧색(look.alt.worlds.<세계>.palette), 그 세계에서 2안 그림을 고른 자리(look.pick = 2)는 건너뛴다. alt 뒤에 다시
+    python3 tools/element-design.py palette [--redo | --fix] [--dry] [<카드> …]   # 2안 색 구성(2026-12-07 「1,2 안의 색상 구성을 다르게 … 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」) — 2안 세계마다 주색 · 명도 · 금속 · 덧색(look.alt.worlds.<세계>.palette), 그 세계에서 2안 그림을 고른 자리(look.pick = 2)는 건너뛴다. alt 뒤에 다시. --fix 는 규칙에 걸린 자리만 다시(2026-12-07 주색 · 명도 규칙)
     python3 tools/element-design.py ages [--dry]   # 나이 재분배(2026-12-06 — 열아홉 · 동안 · 20대 초 · 중 · 후반 20/20/25/20/15 %, 층마다, 그린 카드도, 30대 후반은 그대로 · 차례 보존 · 다시 돌리면 0)
 
 규칙(docs/ELEMENT_CONCEPT.md):
@@ -1569,7 +1569,7 @@ def check_palette(doc, errs):
                 errs.append("%s 2안 %s 색 구성 — %s" % (key, w, e))
 
 
-def palette_cmd(keys=None, redo=False, dry=False):
+def palette_cmd(keys=None, redo=False, dry=False, fix=False):
     import json
     d = roster.design()
     rows = todo_cards(d)
@@ -1587,7 +1587,7 @@ def palette_cmd(keys=None, redo=False, dry=False):
         for w in lived:
             if (lk.get("pick") or {}).get(w) == 2:
                 skip2.append((key, w)); continue
-            if alt_box(lk, w).get("palette") and not redo:
+            if alt_box(lk, w).get("palette") and not redo and not (fix and (((info["cards"].get(key) or {}).get("errs") or {}).get(w))):
                 continue
             seats.append((key, lk, w))
     for key, lk, w in seats:
@@ -1615,7 +1615,7 @@ def palette_cmd(keys=None, redo=False, dry=False):
         ok = P["ok"]
         lopts = [x for x in P["leadOpts"] if ok.get(x)]
         lead = min(lopts, key=lambda x: (x in P["accents1"], bool(set(I[x]["hues"]) & h1), x in used("lead"), hkey(key + "|" + w + "|lead|" + x)))
-        sopts = [s["key"] for s in shades if I[lead]["cls"] in s["fits"] and s["key"] != I[lead]["value"]]
+        sopts = [s["key"] for s in shades if s["key"] in I[lead]["shades"]]   # 조립기 palShades(톤 말 겹침 · 어둡고 밝음)
         shade = min(sopts, key=lambda s: (cnt["shade"].get(s, 0) + (3 if s in used("shade") else 0), hkey(key + "|" + w + "|shade|" + s)))
         aopts = list(ok[lead])
         lh = set(I[lead]["hues"])
@@ -1723,7 +1723,7 @@ def main(argv):
     if len(argv) >= 2 and argv[1] == "silalt":
         return silalt_cmd(dry="--dry" in argv)
     if len(argv) >= 2 and argv[1] == "palette":
-        return palette_cmd([a for a in argv[2:] if not a.startswith("--")] or None, redo="--redo" in argv, dry="--dry" in argv)
+        return palette_cmd([a for a in argv[2:] if not a.startswith("--")] or None, redo="--redo" in argv, dry="--dry" in argv, fix="--fix" in argv)
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__); return 2
     doc = roster.design()

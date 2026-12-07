@@ -322,6 +322,13 @@ pal_cases = {
     "끝 with … lights 마디도 1안 덧색": (lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, rust orange, ember red, black soot, with crimson forge lights"), "고를 수 있는 팔레트 색"),
     "고를 덧색이 있는데 덧색 없음": (lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": ""}), "덧색이 비었다"),
     "1안 금속": (lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "dark_iron", "accent": "ember red"}), "1안 팔레트에 이미"),
+    # 주색은 옷 대부분을 덮는 색(2026-12-07 검토) — 빛 · 효과 · 물건 말, 색 낱말 없음, 두 색, 안에 톤 말, 어두운 낱말에 pale
+    "빛 · 효과 말 주색": (lambda d: fe_pal(d, {"lead": "violet flame", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, violet flame, rust orange, ember red, black soot"), "주색 「violet flame」"),
+    "무늬 말 주색": (lambda d: fe_pal(d, {"lead": "sharp blue spectral lines", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, sharp blue spectral lines, rust orange, ember red, black soot"), "주색 「sharp blue spectral lines」"),
+    "색 낱말 없는 주색": (lambda d: fe_pal(d, {"lead": "dark velvet", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, dark velvet, rust orange, ember red, black soot"), "주색 「dark velvet」"),
+    "두 색 주색": (lambda d: fe_pal(d, {"lead": "teal and plum", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, teal and plum, rust orange, ember red, black soot"), "주색 「teal and plum」"),
+    "톤 말이 든 주색": (lambda d: fe_pal(d, {"lead": "liquid-nitrogen pale blue", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, liquid-nitrogen pale blue, rust orange, ember red, black soot"), "주색 「liquid-nitrogen pale blue」"),
+    "어두운 낱말에 pale": (lambda d: fe_pal(d, {"lead": "ink blue", "shade": "pale", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, ink blue, rust orange, ember red, black soot"), "명도 pale"),
 }
 for name, (mut, want) in pal_cases.items():
     got = pal_errs(mut)
@@ -341,4 +348,6 @@ for key, lk, _, lived, _ in ed.todo_cards(doc):
         if p["metal"] not in ((okp.get(p["lead"]) or {}).get(p["accent"]) or []):
             bad += 1
 assert seats and not bad, "덧색 갈래 규칙에 걸리는 자리 %d / %d" % (bad, seats)
-print("PASS 2안 색 구성: 망가뜨린 %d가지 다 걸림 · 진짜 표 %d 자리 덧색 갈래 규칙 걸림 0" % (len(pal_cases), seats))
+ok2 = pal_errs(lambda d: fe_pal(d, {"lead": "ink blue", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, ink blue, rust orange, ember red, black soot"))
+assert not ok2, "맞는 2안 주색이 걸린다: %r" % ok2
+print("PASS 2안 색 구성: 망가뜨린 %d가지 다 걸림 · 진짜 표 %d 자리 덧색 갈래 · 주색 규칙 걸림 0" % (len(pal_cases), seats))

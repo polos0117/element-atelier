@@ -2951,8 +2951,8 @@
             "waist.pouch_belt"
            ],
            "palette": {
-            "lead": "signal red and deep blue pole tips",
-            "shade": "pale",
+            "lead": "ember red",
+            "shade": "deep",
             "metal": "pewter",
             "accent": "rust orange"
            }
@@ -2975,10 +2975,10 @@
             "neckline.lace_cameo"
            ],
            "palette": {
-            "lead": "signal red and deep blue pole tips",
-            "shade": "muted",
-            "metal": "gunmetal",
-            "accent": "rust orange"
+            "lead": "rust orange",
+            "shade": "pale",
+            "metal": "platinum",
+            "accent": "signal red and deep blue pole tips"
            }
           },
           "mecha": {
@@ -2999,9 +2999,9 @@
             "legs.heel_thrusters"
            ],
            "palette": {
-            "lead": "signal red and deep blue pole tips",
-            "shade": "soft",
-            "metal": "chrome",
+            "lead": "ember red",
+            "shade": "dusky",
+            "metal": "gunmetal",
             "accent": "rust orange"
            }
           }
@@ -3096,9 +3096,9 @@
             "legs.hook_boots"
            ],
            "palette": {
-            "lead": "signal red and deep blue pole tips",
-            "shade": "dusky",
-            "metal": "gunmetal",
+            "lead": "ember red",
+            "shade": "pale",
+            "metal": "pewter",
             "accent": "rust orange"
            }
           },
@@ -3120,10 +3120,10 @@
             "waist.tassets"
            ],
            "palette": {
-            "lead": "signal red and deep blue pole tips",
+            "lead": "rust orange",
             "shade": "deep",
             "metal": "chrome",
-            "accent": "rust orange"
+            "accent": "signal red and deep blue pole tips"
            }
           }
          },
@@ -3220,7 +3220,7 @@
           "neckline.fur_ruff"
          ],
          "palette": {
-          "lead": "signal red and deep blue pole tips",
+          "lead": "ember red",
           "shade": "pale",
           "metal": "pewter",
           "accent": "rust orange"
@@ -3244,10 +3244,10 @@
           "legs.rivet_shins"
          ],
          "palette": {
-          "lead": "signal red and deep blue pole tips",
-          "shade": "deep",
+          "lead": "rust orange",
+          "shade": "muted",
           "metal": "platinum",
-          "accent": "rust orange"
+          "accent": "signal red and deep blue pole tips"
          }
         },
         "mecha": {
@@ -3266,10 +3266,10 @@
           "shoulders.binder_fins"
          ],
          "palette": {
-          "lead": "signal red and deep blue pole tips",
+          "lead": "rust orange",
           "shade": "soft",
           "metal": "chrome",
-          "accent": "rust orange"
+          "accent": "signal red and deep blue pole tips"
          }
         }
        },
@@ -5821,8 +5821,8 @@
             "neckline.cowl"
            ],
            "palette": {
-            "lead": "gas-flame blue",
-            "shade": "deep",
+            "lead": "warm white",
+            "shade": "soft",
             "metal": "copper",
             "accent": "a faint violet flame"
            }
@@ -5844,9 +5844,9 @@
             "neckline.lace_cameo"
            ],
            "palette": {
-            "lead": "gas-flame blue",
-            "shade": "pale",
-            "metal": "bronze",
+            "lead": "warm white",
+            "shade": "bright",
+            "metal": "brass",
             "accent": "a faint violet flame"
            }
           }
@@ -5942,8 +5942,8 @@
             "legs.piston_heels"
            ],
            "palette": {
-            "lead": "gas-flame blue",
-            "shade": "deep",
+            "lead": "warm white",
+            "shade": "soft",
             "metal": "pale_gold",
             "accent": "a faint violet flame"
            }
@@ -5964,9 +5964,9 @@
             "legs.heel_thrusters"
            ],
            "palette": {
-            "lead": "gas-flame blue",
+            "lead": "warm white",
             "shade": "bright",
-            "metal": "rose_gold",
+            "metal": "antique_gold",
             "accent": "a faint violet flame"
            }
           }
@@ -6063,9 +6063,9 @@
           "hem.fur_hem"
          ],
          "palette": {
-          "lead": "gas-flame blue",
-          "shade": "pale",
-          "metal": "brass",
+          "lead": "warm white",
+          "shade": "muted",
+          "metal": "rose_gold",
           "accent": "a faint violet flame"
          }
         },
@@ -6085,9 +6085,9 @@
           "headpiece.cog_circlet"
          ],
          "palette": {
-          "lead": "gas-flame blue",
-          "shade": "deep",
-          "metal": "rose_gold",
+          "lead": "warm white",
+          "shade": "bright",
+          "metal": "pale_gold",
           "accent": "a faint violet flame"
          }
         },
@@ -6106,8 +6106,8 @@
           "headpiece.comm_units"
          ],
          "palette": {
-          "lead": "gas-flame blue",
-          "shade": "bright",
+          "lead": "warm white",
+          "shade": "soft",
           "metal": "antique_gold",
           "accent": "a faint violet flame"
          }
@@ -6216,10 +6216,10 @@
         "shoulders.capelet"
        ],
        "palette": {
-        "lead": "a faint violet flame",
+        "lead": "white",
         "shade": "muted",
-        "metal": "blackened_steel",
-        "accent": "white"
+        "metal": "chrome",
+        "accent": "pale sky blue"
        }
       },
       "steampunk": {
@@ -8122,9 +8122,9 @@
             "legs.thigh_boots"
            ],
            "palette": {
-            "lead": "pulse pink",
+            "lead": "venous blue",
             "shade": "dusky",
-            "metal": "platinum",
+            "metal": "silver",
             "accent": "forest green"
            }
           },
@@ -8144,8 +8144,8 @@
             "legs.piston_heels"
            ],
            "palette": {
-            "lead": "pulse pink",
-            "shade": "deep",
+            "lead": "venous blue",
+            "shade": "muted",
             "metal": "dark_iron",
             "accent": "forest green"
            }
@@ -8240,9 +8240,9 @@
             "legs.piston_heels"
            ],
            "palette": {
-            "lead": "pulse pink",
-            "shade": "muted",
-            "metal": "platinum",
+            "lead": "venous blue",
+            "shade": "soft",
+            "metal": "dark_iron",
             "accent": "forest green"
            }
           },
@@ -8261,9 +8261,9 @@
             "waist.hex_buckle"
            ],
            "palette": {
-            "lead": "pulse pink",
-            "shade": "dusky",
-            "metal": "blackened_steel",
+            "lead": "venous blue",
+            "shade": "deep",
+            "metal": "platinum",
             "accent": "forest green"
            }
           }
@@ -8364,9 +8364,9 @@
           "shoulders.big_pauldrons"
          ],
          "palette": {
-          "lead": "pulse pink",
-          "shade": "pale",
-          "metal": "blackened_steel",
+          "lead": "venous blue",
+          "shade": "soft",
+          "metal": "pewter",
           "accent": "forest green"
          }
         },
@@ -8387,9 +8387,9 @@
           "headpiece.ribbon_band"
          ],
          "palette": {
-          "lead": "pulse pink",
+          "lead": "venous blue",
           "shade": "dusky",
-          "metal": "silver",
+          "metal": "dark_iron",
           "accent": "forest green"
          }
         },
@@ -8409,9 +8409,9 @@
           "shoulders.antenna_spines"
          ],
          "palette": {
-          "lead": "pulse pink",
-          "shade": "soft",
-          "metal": "platinum",
+          "lead": "venous blue",
+          "shade": "pale",
+          "metal": "silver",
           "accent": "forest green"
          }
         }
@@ -8531,9 +8531,9 @@
             "legs.chime_anklets"
            ],
            "palette": {
-            "lead": "white heat",
-            "shade": "soft",
-            "metal": "bronze",
+            "lead": "soot",
+            "shade": "smoky",
+            "metal": "antique_gold",
             "accent": "forest green"
            }
           },
@@ -8553,9 +8553,9 @@
             "neckline.sailor_collar"
            ],
            "palette": {
-            "lead": "white heat",
-            "shade": "muted",
-            "metal": "pale_gold",
+            "lead": "soot",
+            "shade": "smoky",
+            "metal": "brass",
             "accent": "forest green"
            }
           }
@@ -8649,9 +8649,9 @@
             "waist.cord_girdle"
            ],
            "palette": {
-            "lead": "white heat",
-            "shade": "soft",
-            "metal": "brass",
+            "lead": "soot",
+            "shade": "smoky",
+            "metal": "pale_gold",
             "accent": "forest green"
            }
           },
@@ -8674,9 +8674,9 @@
             "legs.calf_fins"
            ],
            "palette": {
-            "lead": "white heat",
-            "shade": "muted",
-            "metal": "rose_gold",
+            "lead": "soot",
+            "shade": "smoky",
+            "metal": "antique_gold",
             "accent": "forest green"
            }
           }
@@ -8775,9 +8775,9 @@
             "legs.striped_stockings"
            ],
            "palette": {
-            "lead": "white heat",
-            "shade": "soft",
-            "metal": "copper",
+            "lead": "soot",
+            "shade": "smoky",
+            "metal": "pale_gold",
             "accent": "forest green"
            }
           },
@@ -8797,9 +8797,9 @@
             "legs.leg_lines"
            ],
            "palette": {
-            "lead": "white heat",
-            "shade": "bright",
-            "metal": "rose_gold",
+            "lead": "soot",
+            "shade": "smoky",
+            "metal": "antique_gold",
             "accent": "forest green"
            }
           }
@@ -8894,9 +8894,9 @@
           "neckline.high_gorget"
          ],
          "palette": {
-          "lead": "white heat",
-          "shade": "muted",
-          "metal": "copper",
+          "lead": "soot",
+          "shade": "smoky",
+          "metal": "bronze",
           "accent": "forest green"
          }
         },
@@ -8916,9 +8916,9 @@
           "neckline.goggle_collar"
          ],
          "palette": {
-          "lead": "white heat",
-          "shade": "soft",
-          "metal": "brass",
+          "lead": "soot",
+          "shade": "smoky",
+          "metal": "copper",
           "accent": "forest green"
          }
         },
@@ -8939,9 +8939,9 @@
           "legs.mag_boots"
          ],
          "palette": {
-          "lead": "white heat",
-          "shade": "bright",
-          "metal": "bronze",
+          "lead": "soot",
+          "shade": "smoky",
+          "metal": "brass",
           "accent": "forest green"
          }
         }
@@ -9815,8 +9815,8 @@
             "neckline.fur_ruff"
            ],
            "palette": {
-            "lead": "black velvet",
-            "shade": "deep",
+            "lead": "graphite grey",
+            "shade": "dusky",
             "metal": "dark_iron",
             "accent": "diamond white"
            }
@@ -9837,9 +9837,9 @@
             "waist.vial_belt"
            ],
            "palette": {
-            "lead": "black velvet",
-            "shade": "soft",
-            "metal": "platinum",
+            "lead": "graphite grey",
+            "shade": "deep",
+            "metal": "blackened_steel",
             "accent": "diamond white"
            }
           },
@@ -9859,8 +9859,8 @@
             "legs.stilt_heels"
            ],
            "palette": {
-            "lead": "black velvet",
-            "shade": "pale",
+            "lead": "graphite grey",
+            "shade": "muted",
             "metal": "pewter",
             "accent": "diamond white"
            }
@@ -9955,9 +9955,9 @@
             "legs.gear_ankle"
            ],
            "palette": {
-            "lead": "black velvet",
-            "shade": "soft",
-            "metal": "blackened_steel",
+            "lead": "graphite grey",
+            "shade": "deep",
+            "metal": "dark_iron",
             "accent": "diamond white"
            }
           },
@@ -9980,9 +9980,9 @@
             "waist.hip_thrusters"
            ],
            "palette": {
-            "lead": "black velvet",
+            "lead": "graphite grey",
             "shade": "dusky",
-            "metal": "dark_iron",
+            "metal": "blackened_steel",
             "accent": "diamond white"
            }
           }
@@ -10077,9 +10077,9 @@
           "shoulders.epaulettes"
          ],
          "palette": {
-          "lead": "black velvet",
-          "shade": "bright",
-          "metal": "gunmetal",
+          "lead": "graphite grey",
+          "shade": "soft",
+          "metal": "platinum",
           "accent": "diamond white"
          }
         },
@@ -10100,9 +10100,9 @@
           "legs.hook_boots"
          ],
          "palette": {
-          "lead": "black velvet",
-          "shade": "pale",
-          "metal": "chrome",
+          "lead": "graphite grey",
+          "shade": "muted",
+          "metal": "gunmetal",
           "accent": "diamond white"
          }
         },
@@ -10123,7 +10123,7 @@
           "back.light_wings"
          ],
          "palette": {
-          "lead": "black velvet",
+          "lead": "graphite grey",
           "shade": "deep",
           "metal": "dark_iron",
           "accent": "diamond white"
@@ -10264,10 +10264,10 @@
             "legs.shin_wraps"
            ],
            "palette": {
-            "lead": "cedar wood",
-            "shade": "pale",
+            "lead": "paper cream",
+            "shade": "soft",
             "metal": "platinum",
-            "accent": "paper cream"
+            "accent": "cedar wood"
            }
           },
           "steampunk": {
@@ -10408,10 +10408,10 @@
           "shoulders.big_pauldrons"
          ],
          "palette": {
-          "lead": "cedar wood",
+          "lead": "paper cream",
           "shade": "bright",
-          "metal": "platinum",
-          "accent": "paper cream"
+          "metal": "blackened_steel",
+          "accent": "cedar wood"
          }
         },
         "steampunk": {
@@ -10759,7 +10759,7 @@
            ],
            "palette": {
             "lead": "soot grey",
-            "shade": "bright",
+            "shade": "soft",
             "metal": "chrome",
             "accent": "diamond white"
            }
@@ -10781,7 +10781,7 @@
            ],
            "palette": {
             "lead": "soot grey",
-            "shade": "pale",
+            "shade": "deep",
             "metal": "pewter",
             "accent": "diamond white"
            }
@@ -10926,7 +10926,7 @@
            ],
            "palette": {
             "lead": "soot grey",
-            "shade": "bright",
+            "shade": "dusky",
             "metal": "chrome",
             "accent": "diamond white"
            }
@@ -11045,7 +11045,7 @@
          ],
          "palette": {
           "lead": "soot grey",
-          "shade": "pale",
+          "shade": "soft",
           "metal": "pewter",
           "accent": "diamond white"
          }
@@ -11893,7 +11893,7 @@
          ],
          "palette": {
           "lead": "tar brown",
-          "shade": "pale",
+          "shade": "dusky",
           "metal": "gunmetal",
           "accent": "diamond white"
          }
@@ -11938,8 +11938,8 @@
          ],
          "palette": {
           "lead": "tar brown",
-          "shade": "bright",
-          "metal": "pewter",
+          "shade": "muted",
+          "metal": "platinum",
           "accent": "diamond white"
          }
         }
@@ -13571,10 +13571,10 @@
             "waist.pouch_belt"
            ],
            "palette": {
-            "lead": "dark velvet",
+            "lead": "amber",
             "shade": "deep",
-            "metal": "brass",
-            "accent": "amber shadow"
+            "metal": "bronze",
+            "accent": "yellow gold"
            }
           },
           "steampunk": {
@@ -13593,10 +13593,10 @@
             "neckline.jabot"
            ],
            "palette": {
-            "lead": "dark velvet",
-            "shade": "muted",
-            "metal": "antique_gold",
-            "accent": "amber shadow"
+            "lead": "amber",
+            "shade": "soft",
+            "metal": "rose_gold",
+            "accent": "yellow gold"
            }
           },
           "mecha": {
@@ -13615,10 +13615,10 @@
             "legs.stilt_heels"
            ],
            "palette": {
-            "lead": "dark velvet",
-            "shade": "bright",
-            "metal": "rose_gold",
-            "accent": "amber shadow"
+            "lead": "amber",
+            "shade": "pale",
+            "metal": "copper",
+            "accent": "electrum pale"
            }
           }
          },
@@ -13729,10 +13729,10 @@
             "neckline.sailor_collar"
            ],
            "palette": {
-            "lead": "dark velvet",
-            "shade": "bright",
-            "metal": "antique_gold",
-            "accent": "amber shadow"
+            "lead": "amber",
+            "shade": "dusky",
+            "metal": "bronze",
+            "accent": "electrum pale"
            }
           },
           "mecha": {
@@ -13753,10 +13753,10 @@
             "legs.calf_fins"
            ],
            "palette": {
-            "lead": "dark velvet",
-            "shade": "dusky",
-            "metal": "bronze",
-            "accent": "amber shadow"
+            "lead": "amber",
+            "shade": "pale",
+            "metal": "copper",
+            "accent": "yellow gold"
            }
           }
          },
@@ -13853,10 +13853,10 @@
           "headpiece.jewel_comb"
          ],
          "palette": {
-          "lead": "dark velvet",
-          "shade": "soft",
-          "metal": "brass",
-          "accent": "amber shadow"
+          "lead": "amber",
+          "shade": "bright",
+          "metal": "rose_gold",
+          "accent": "yellow gold"
          }
         },
         "steampunk": {
@@ -13876,10 +13876,10 @@
           "back.back_bow"
          ],
          "palette": {
-          "lead": "dark velvet",
-          "shade": "muted",
-          "metal": "antique_gold",
-          "accent": "amber shadow"
+          "lead": "amber",
+          "shade": "pale",
+          "metal": "copper",
+          "accent": "electrum pale"
          }
         },
         "mecha": {
@@ -13900,10 +13900,10 @@
           "headpiece.comm_units"
          ],
          "palette": {
-          "lead": "dark velvet",
-          "shade": "deep",
+          "lead": "amber",
+          "shade": "muted",
           "metal": "bronze",
-          "accent": "amber shadow"
+          "accent": "yellow gold"
          }
         }
        },
@@ -14866,10 +14866,10 @@
         "shoulders.running_lights"
        ],
        "palette": {
-        "lead": "pale violet-white decay glow",
-        "shade": "bright",
+        "lead": "deep indigo",
+        "shade": "smoky",
         "metal": "bronze",
-        "accent": "deep indigo"
+        "accent": "pale violet-white decay glow"
        }
       }
      },
@@ -15563,10 +15563,10 @@
         "hem.glow_hem"
        ],
        "palette": {
-        "lead": "molten-glass orange",
+        "lead": "clear quartz",
         "shade": "soft",
         "metal": "antique_gold",
-        "accent": "desert sand"
+        "accent": "molten-glass orange"
        }
       }
      },
@@ -16507,9 +16507,9 @@
         "legs.rivet_shins"
        ],
        "palette": {
-        "lead": "marble grey veining",
-        "shade": "bright",
-        "metal": "dark_iron",
+        "lead": "bone ivory",
+        "shade": "muted",
+        "metal": "chrome",
         "accent": "coral pink"
        }
       },
@@ -17388,10 +17388,10 @@
         "hem.tiers"
        ],
        "palette": {
-        "lead": "uranium-glass emerald-green glow",
-        "shade": "muted",
-        "metal": "pewter",
-        "accent": "deep black"
+        "lead": "a touch of Cherenkov blue",
+        "shade": "bright",
+        "metal": "blackened_steel",
+        "accent": "uranium-glass emerald-green glow"
        }
       },
       "steampunk": {
@@ -17411,9 +17411,9 @@
         "waist.chatelaine"
        ],
        "palette": {
-        "lead": "uranium-glass emerald-green glow",
-        "shade": "pale",
-        "metal": "gunmetal",
+        "lead": "a touch of Cherenkov blue",
+        "shade": "soft",
+        "metal": "pewter",
         "accent": "deep black"
        }
       },
@@ -17434,10 +17434,10 @@
         "waist.hex_buckle"
        ],
        "palette": {
-        "lead": "uranium-glass emerald-green glow",
-        "shade": "deep",
+        "lead": "a touch of Cherenkov blue",
+        "shade": "pale",
         "metal": "chrome",
-        "accent": "deep black"
+        "accent": "uranium-glass emerald-green glow"
        }
       }
      },
@@ -17707,8 +17707,8 @@
         "shoulders.shoulder_harness"
        ],
        "palette": {
-        "lead": "liquid-nitrogen mist white",
-        "shade": "pale",
+        "lead": "a touch of ripe-wheat gold",
+        "shade": "bright",
         "metal": "brass",
         "accent": "frost blue"
        }
@@ -18288,10 +18288,10 @@
         "legs.thigh_boots"
        ],
        "palette": {
-        "lead": "pale phosphor-green glow",
-        "shade": "muted",
-        "metal": "blackened_steel",
-        "accent": "safety-match red"
+        "lead": "safety-match red",
+        "shade": "deep",
+        "metal": "chrome",
+        "accent": "pale phosphor-green glow"
        }
       },
       "steampunk": {
@@ -18311,10 +18311,10 @@
         "headpiece.cog_circlet"
        ],
        "palette": {
-        "lead": "pale phosphor-green glow",
-        "shade": "soft",
+        "lead": "safety-match red",
+        "shade": "bright",
         "metal": "silver",
-        "accent": "safety-match red"
+        "accent": "pale phosphor-green glow"
        }
       },
       "mecha": {
@@ -18593,7 +18593,7 @@
        ],
        "palette": {
         "lead": "tarnished charcoal grey",
-        "shade": "bright",
+        "shade": "deep",
         "metal": "pewter",
         "accent": "vivid crimson flame red"
        }
@@ -21262,9 +21262,9 @@
         "back.deep_hood"
        ],
        "palette": {
-        "lead": "pale catalytic blue-white flame",
+        "lead": "polished mirror silver",
         "shade": "deep",
-        "metal": "gunmetal",
+        "metal": "chrome",
         "accent": "deep vault-black velvet"
        }
       },
@@ -21284,9 +21284,9 @@
         "neckline.lace_cameo"
        ],
        "palette": {
-        "lead": "pale catalytic blue-white flame",
-        "shade": "soft",
-        "metal": "chrome",
+        "lead": "polished mirror silver",
+        "shade": "pale",
+        "metal": "pewter",
         "accent": "deep vault-black velvet"
        }
       },
@@ -21307,9 +21307,9 @@
         "headpiece.crest_fin"
        ],
        "palette": {
-        "lead": "pale catalytic blue-white flame",
-        "shade": "bright",
-        "metal": "pewter",
+        "lead": "polished mirror silver",
+        "shade": "dusky",
+        "metal": "gunmetal",
         "accent": "deep vault-black velvet"
        }
       }
@@ -22742,9 +22742,9 @@
         "shoulders.shoulder_spikes"
        ],
        "palette": {
-        "lead": "amber-brown tincture",
-        "shade": "deep",
-        "metal": "gunmetal",
+        "lead": "kelp green",
+        "shade": "pale",
+        "metal": "pewter",
         "accent": "lustrous blue-black crystal"
        }
       },
@@ -22785,10 +22785,10 @@
         "shoulders.round_pauldrons"
        ],
        "palette": {
-        "lead": "violet vapor",
-        "shade": "dusky",
+        "lead": "kelp green",
+        "shade": "bright",
         "metal": "dark_iron",
-        "accent": "kelp green"
+        "accent": "amber-brown tincture"
        }
       }
      },
@@ -23042,10 +23042,10 @@
         "hem.train"
        ],
        "palette": {
-        "lead": "Tyrian royal purple",
-        "shade": "dusky",
-        "metal": "copper",
-        "accent": "sea-salt white"
+        "lead": "sea-salt white",
+        "shade": "pale",
+        "metal": "bronze",
+        "accent": "Tyrian royal purple"
        }
       },
       "steampunk": {
@@ -23375,9 +23375,9 @@
         "legs.calf_fins"
        ],
        "palette": {
-        "lead": "welding-arc blue-white",
-        "shade": "pale",
-        "metal": "platinum",
+        "lead": "pale air blue",
+        "shade": "bright",
+        "metal": "blackened_steel",
         "accent": "soft lavender-violet discharge glow"
        }
       }
@@ -23651,10 +23651,10 @@
         "legs.spats"
        ],
        "palette": {
-        "lead": "strobe-flash white",
-        "shade": "soft",
+        "lead": "deep space black",
+        "shade": "smoky",
         "metal": "pale_gold",
-        "accent": "pale ion-blue glow"
+        "accent": "strobe-flash white"
        }
       },
       "mecha": {
@@ -23927,10 +23927,10 @@
         "waist.pouch_belt"
        ],
        "palette": {
-        "lead": "vivid boron-flame green",
+        "lead": "sun-baked desert ochre",
         "shade": "deep",
         "metal": "blackened_steel",
-        "accent": "borax crystal white"
+        "accent": "vivid boron-flame green"
        }
       },
       "steampunk": {
@@ -23949,10 +23949,10 @@
         "legs.rivet_shins"
        ],
        "palette": {
-        "lead": "dark brown-black amorphous boron",
+        "lead": "sun-baked desert ochre",
         "shade": "pale",
-        "metal": "pewter",
-        "accent": "vivid boron-flame green"
+        "metal": "silver",
+        "accent": "borax crystal white"
        }
       },
       "mecha": {
@@ -25412,10 +25412,10 @@
         "back.crossed_straps"
        ],
        "palette": {
-        "lead": "peacock blue and green oxide sheen",
-        "shade": "muted",
-        "metal": "antique_gold",
-        "accent": "rose magenta"
+        "lead": "rose magenta",
+        "shade": "bright",
+        "metal": "copper",
+        "accent": "iridescent gold"
        }
       },
       "steampunk": {
@@ -25436,10 +25436,10 @@
         "neckline.cravat"
        ],
        "palette": {
-        "lead": "peacock blue and green oxide sheen",
+        "lead": "rose magenta",
         "shade": "pale",
         "metal": "bronze",
-        "accent": "rose magenta"
+        "accent": "iridescent gold"
        }
       },
       "mecha": {
@@ -25459,10 +25459,10 @@
         "back.spine_fins"
        ],
        "palette": {
-        "lead": "peacock blue and green oxide sheen",
-        "shade": "deep",
+        "lead": "rose magenta",
+        "shade": "dusky",
         "metal": "brass",
-        "accent": "rose magenta"
+        "accent": "pinkish silver"
        }
       }
      },
@@ -26046,10 +26046,10 @@
         "headpiece.mini_top_hat"
        ],
        "palette": {
-        "lead": "self-heated ember red-orange",
-        "shade": "dusky",
+        "lead": "tarnished olive",
+        "shade": "deep",
         "metal": "dark_iron",
-        "accent": "tarnished olive"
+        "accent": "self-heated ember red-orange"
        }
       },
       "mecha": {
@@ -26068,10 +26068,10 @@
         "back.vent_ribbons"
        ],
        "palette": {
-        "lead": "self-heated ember red-orange",
-        "shade": "deep",
-        "metal": "pewter",
-        "accent": "tarnished olive"
+        "lead": "tarnished olive",
+        "shade": "dusky",
+        "metal": "chrome",
+        "accent": "self-heated ember red-orange"
        }
       }
      },
@@ -26372,7 +26372,7 @@
        ],
        "palette": {
         "lead": "deep midnight blue",
-        "shade": "pale",
+        "shade": "dusky",
         "metal": "chrome",
         "accent": "bright platinum white"
        }
@@ -27232,10 +27232,10 @@
         "back.long_cape"
        ],
        "palette": {
-        "lead": "two-line spectral violet",
+        "lead": "vivid LED blue",
         "shade": "bright",
-        "metal": "pale_gold",
-        "accent": "vivid LED blue"
+        "metal": "copper",
+        "accent": "two-line spectral violet"
        }
       },
       "steampunk": {
@@ -27256,10 +27256,10 @@
         "headpiece.cog_circlet"
        ],
        "palette": {
-        "lead": "two-line spectral violet",
-        "shade": "dusky",
-        "metal": "copper",
-        "accent": "vivid LED blue"
+        "lead": "vivid LED blue",
+        "shade": "pale",
+        "metal": "pale_gold",
+        "accent": "two-line spectral violet"
        }
       },
       "mecha": {
@@ -27279,10 +27279,10 @@
         "waist.hip_thrusters"
        ],
        "palette": {
-        "lead": "two-line spectral violet",
-        "shade": "pale",
-        "metal": "antique_gold",
-        "accent": "vivid LED blue"
+        "lead": "vivid LED blue",
+        "shade": "muted",
+        "metal": "bronze",
+        "accent": "two-line spectral violet"
        }
       }
      },
@@ -27828,10 +27828,10 @@
         "hem.fur_hem"
        ],
        "palette": {
-        "lead": "sky blue and lemon yellow ion colours",
-        "shade": "deep",
+        "lead": "emerald green",
+        "shade": "muted",
         "metal": "rose_gold",
-        "accent": "emerald green"
+        "accent": "violet"
        }
       },
       "steampunk": {
@@ -28425,10 +28425,10 @@
         "shoulders.capelet"
        ],
        "palette": {
-        "lead": "ink-black stain",
-        "shade": "smoky",
-        "metal": "blackened_steel",
-        "accent": "hard blue-white crystal"
+        "lead": "dense gunmetal blue-grey",
+        "shade": "muted",
+        "metal": "platinum",
+        "accent": "ink-black stain"
        }
       },
       "steampunk": {
@@ -28448,10 +28448,10 @@
         "headpiece.monocle"
        ],
        "palette": {
-        "lead": "ink-black stain",
-        "shade": "smoky",
+        "lead": "dense gunmetal blue-grey",
+        "shade": "deep",
         "metal": "silver",
-        "accent": "hard blue-white crystal"
+        "accent": "ink-black stain"
        }
       },
       "mecha": {
@@ -28470,10 +28470,10 @@
         "shoulders.binder_fins"
        ],
        "palette": {
-        "lead": "ink-black stain",
-        "shade": "smoky",
+        "lead": "dense gunmetal blue-grey",
+        "shade": "pale",
         "metal": "chrome",
-        "accent": "hard blue-white crystal"
+        "accent": "ink-black stain"
        }
       }
      },
@@ -30218,10 +30218,10 @@
         "headpiece.jewel_comb"
        ],
        "palette": {
-        "lead": "soft aqua-green afterglow",
-        "shade": "deep",
-        "metal": "platinum",
-        "accent": "deep crimson flare red"
+        "lead": "heather purple",
+        "shade": "dusky",
+        "metal": "blackened_steel",
+        "accent": "soft aqua-green afterglow"
        }
       },
       "steampunk": {
@@ -30239,10 +30239,10 @@
         "headpiece.cog_circlet"
        ],
        "palette": {
-        "lead": "soft aqua-green afterglow",
-        "shade": "dusky",
-        "metal": "silver",
-        "accent": "heather purple"
+        "lead": "heather purple",
+        "shade": "deep",
+        "metal": "pewter",
+        "accent": "deep crimson flare red"
        }
       },
       "mecha": {
@@ -30535,8 +30535,8 @@
         "headpiece.cog_circlet"
        ],
        "palette": {
-        "lead": "apple green flame",
-        "shade": "dusky",
+        "lead": "warm terracotta brick",
+        "shade": "bright",
         "metal": "polished_gold",
         "accent": "heavy ivory white"
        }
@@ -31416,9 +31416,9 @@
         "back.back_bow"
        ],
        "palette": {
-        "lead": "silver-white metallic lustre",
-        "shade": "bright",
-        "metal": "rose_gold",
+        "lead": "telluride gold",
+        "shade": "muted",
+        "metal": "antique_gold",
         "accent": "rich earth brown"
        }
       },
@@ -31440,9 +31440,9 @@
         "shoulders.shoulder_harness"
        ],
        "palette": {
-        "lead": "silver-white metallic lustre",
-        "shade": "soft",
-        "metal": "brass",
+        "lead": "telluride gold",
+        "shade": "pale",
+        "metal": "copper",
         "accent": "rich earth brown"
        }
       },
@@ -31462,9 +31462,9 @@
         "back.light_wings"
        ],
        "palette": {
-        "lead": "silver-white metallic lustre",
-        "shade": "muted",
-        "metal": "copper",
+        "lead": "telluride gold",
+        "shade": "deep",
+        "metal": "brass",
         "accent": "rich earth brown"
        }
       }
@@ -32014,8 +32014,8 @@
         "legs.greaves"
        ],
        "palette": {
-        "lead": "hot spark yellow-white",
-        "shade": "soft",
+        "lead": "pale ceria cream",
+        "shade": "bright",
         "metal": "pale_gold",
         "accent": "flint grey"
        }
@@ -32039,8 +32039,8 @@
         "legs.gear_ankle"
        ],
        "palette": {
-        "lead": "hot spark yellow-white",
-        "shade": "dusky",
+        "lead": "pale ceria cream",
+        "shade": "soft",
         "metal": "antique_gold",
         "accent": "flint grey"
        }
@@ -32064,9 +32064,9 @@
         "hem.side_panel"
        ],
        "palette": {
-        "lead": "hot spark yellow-white",
-        "shade": "bright",
-        "metal": "bronze",
+        "lead": "pale ceria cream",
+        "shade": "muted",
+        "metal": "rose_gold",
         "accent": "flint grey"
        }
       }
@@ -32321,9 +32321,9 @@
         "legs.greaves"
        ],
        "palette": {
-        "lead": "fluorescent phosphor red",
-        "shade": "deep",
-        "metal": "gunmetal",
+        "lead": "banknote cream",
+        "shade": "bright",
+        "metal": "pewter",
         "accent": "ultraviolet blue-violet"
        }
       },
@@ -32344,10 +32344,10 @@
         "headpiece.mini_top_hat"
        ],
        "palette": {
-        "lead": "fluorescent phosphor red",
-        "shade": "pale",
-        "metal": "dark_iron",
-        "accent": "banknote cream"
+        "lead": "banknote cream",
+        "shade": "soft",
+        "metal": "blackened_steel",
+        "accent": "ultraviolet blue-violet"
        }
       },
       "mecha": {
@@ -32976,9 +32976,9 @@
         "legs.heel_thrusters"
        ],
        "palette": {
-        "lead": "lightning blue-white",
+        "lead": "brilliant mantle white",
         "shade": "bright",
-        "metal": "silver",
+        "metal": "pewter",
         "accent": ""
        }
       }
@@ -33550,9 +33550,9 @@
         "hem.bustle_bow"
        ],
        "palette": {
-        "lead": "ionized pale blue glow",
+        "lead": "deep banner crimson",
         "shade": "dusky",
-        "metal": "chrome",
+        "metal": "platinum",
         "accent": "snow white"
        }
       },
@@ -34769,10 +34769,10 @@
         "hem.flared_hips"
        ],
        "palette": {
-        "lead": "bright laser green",
-        "shade": "deep",
-        "metal": "pewter",
-        "accent": "clear garnet lilac-pink"
+        "lead": "clear garnet lilac-pink",
+        "shade": "pale",
+        "metal": "gunmetal",
+        "accent": "bright laser green"
        }
       }
      },
@@ -35069,10 +35069,10 @@
         "legs.stilt_heels"
        ],
        "palette": {
-        "lead": "diamond-white rainbow fire",
+        "lead": "hyacinth red-brown",
         "shade": "muted",
         "metal": "pale_gold",
-        "accent": "hyacinth red-brown"
+        "accent": "diamond-white rainbow fire"
        }
       }
      },
@@ -35354,7 +35354,7 @@
        ],
        "palette": {
         "lead": "cold blue-black",
-        "shade": "pale",
+        "shade": "dusky",
         "metal": "platinum",
         "accent": ""
        }
@@ -35374,8 +35374,8 @@
         "legs.calf_fins"
        ],
        "palette": {
-        "lead": "pale X-ray blue",
-        "shade": "dusky",
+        "lead": "cold blue-black",
+        "shade": "soft",
         "metal": "dark_iron",
         "accent": ""
        }
@@ -35632,7 +35632,7 @@
        ],
        "palette": {
         "lead": "fresh ink blue-black",
-        "shade": "pale",
+        "shade": "muted",
         "metal": "pewter",
         "accent": "wine-red dye"
        }
@@ -35949,7 +35949,7 @@
        ],
        "palette": {
         "lead": "rose-salt pink",
-        "shade": "dusky",
+        "shade": "pale",
         "metal": "dark_iron",
         "accent": "brilliant mirror white"
        }
@@ -36544,10 +36544,10 @@
         "shoulders.shoulder_harness"
        ],
        "palette": {
-        "lead": "heat-tempered turbine blue",
-        "shade": "dusky",
+        "lead": "Rhine river grey-green",
+        "shade": "bright",
         "metal": "copper",
-        "accent": "straw-gold heat tint"
+        "accent": "heat-tempered turbine blue"
        }
       },
       "mecha": {
@@ -36823,9 +36823,9 @@
         "headpiece.flower_wreath"
        ],
        "palette": {
-        "lead": "faint violet-green lens-coating glint",
-        "shade": "deep",
-        "metal": "bronze",
+        "lead": "pale nickel gold",
+        "shade": "soft",
+        "metal": "copper",
         "accent": "clear lens-glass grey"
        }
       },
@@ -36848,9 +36848,9 @@
         "legs.piston_heels"
        ],
        "palette": {
-        "lead": "clear lens-glass grey",
-        "shade": "pale",
-        "metal": "antique_gold",
+        "lead": "pale nickel gold",
+        "shade": "deep",
+        "metal": "brass",
         "accent": "faint violet-green lens-coating glint"
        }
       },
@@ -36869,9 +36869,9 @@
         "legs.leg_lines"
        ],
        "palette": {
-        "lead": "clear lens-glass grey",
+        "lead": "pale nickel gold",
         "shade": "bright",
-        "metal": "pale_gold",
+        "metal": "bronze",
         "accent": "faint violet-green lens-coating glint"
        }
       }
@@ -37171,10 +37171,10 @@
         "shoulders.binder_fins"
        ],
        "palette": {
-        "lead": "twin-sister lilac hint",
+        "lead": "clean praseodymium yellow",
         "shade": "pale",
-        "metal": "silver",
-        "accent": "clean praseodymium yellow"
+        "metal": "platinum",
+        "accent": "fresh leek green"
        }
       }
      },
@@ -38032,10 +38032,10 @@
         "waist.pouch_belt"
        ],
        "palette": {
-        "lead": "motor-heat orange",
-        "shade": "deep",
-        "metal": "copper",
-        "accent": "pale lime yellow"
+        "lead": "pale lime yellow",
+        "shade": "muted",
+        "metal": "antique_gold",
+        "accent": "bright silver"
        }
       },
       "steampunk": {
@@ -38056,10 +38056,10 @@
         "headpiece.forehead_goggles"
        ],
        "palette": {
-        "lead": "motor-heat orange",
-        "shade": "pale",
-        "metal": "rose_gold",
-        "accent": "pale lime yellow"
+        "lead": "pale lime yellow",
+        "shade": "deep",
+        "metal": "pale_gold",
+        "accent": "bright silver"
        }
       },
       "mecha": {
@@ -38078,10 +38078,10 @@
         "legs.leg_lines"
        ],
        "palette": {
-        "lead": "motor-heat orange",
-        "shade": "muted",
-        "metal": "bronze",
-        "accent": "pale lime yellow"
+        "lead": "pale lime yellow",
+        "shade": "dusky",
+        "metal": "brass",
+        "accent": "bright silver"
        }
       }
      },
@@ -38334,8 +38334,8 @@
         "waist.chain_belt"
        ],
        "palette": {
-        "lead": "sharp black spectral lines",
-        "shade": "smoky",
+        "lead": "steel blue",
+        "shade": "bright",
         "metal": "silver",
         "accent": "pale straw yellow turning lamplight pink"
        }
@@ -38357,10 +38357,10 @@
         "shoulders.brass_epaulettes"
        ],
        "palette": {
-        "lead": "sharp black spectral lines",
-        "shade": "smoky",
+        "lead": "steel blue",
+        "shade": "deep",
         "metal": "platinum",
-        "accent": "steel blue"
+        "accent": "pale straw yellow turning lamplight pink"
        }
       },
       "mecha": {
@@ -38379,10 +38379,10 @@
         "back.reactor_pack"
        ],
        "palette": {
-        "lead": "sharp black spectral lines",
-        "shade": "smoky",
-        "metal": "chrome",
-        "accent": "steel blue"
+        "lead": "steel blue",
+        "shade": "pale",
+        "metal": "gunmetal",
+        "accent": "pale straw yellow turning lamplight pink"
        }
       }
      },
@@ -38637,10 +38637,10 @@
         "headpiece.jewel_comb"
        ],
        "palette": {
-        "lead": "pale sea-glass white",
-        "shade": "deep",
-        "metal": "blackened_steel",
-        "accent": "deep ocean navy"
+        "lead": "deep ocean navy",
+        "shade": "muted",
+        "metal": "gunmetal",
+        "accent": "rose-glass pink"
        }
       },
       "steampunk": {
@@ -38658,9 +38658,9 @@
         "waist.instrument_belt"
        ],
        "palette": {
-        "lead": "pale sea-glass white",
-        "shade": "dusky",
-        "metal": "pewter",
+        "lead": "deep ocean navy",
+        "shade": "soft",
+        "metal": "dark_iron",
         "accent": "rose-glass pink"
        }
       },
@@ -38682,7 +38682,7 @@
        ],
        "palette": {
         "lead": "deep ocean navy",
-        "shade": "bright",
+        "shade": "dusky",
         "metal": "silver",
         "accent": "pale sea-glass white"
        }
@@ -39241,10 +39241,10 @@
         "shoulders.puffed_caps"
        ],
        "palette": {
-        "lead": "faint deep-red lattice glow",
+        "lead": "clear night blue",
         "shade": "soft",
-        "metal": "gunmetal",
-        "accent": "steady clock-laser yellow"
+        "metal": "chrome",
+        "accent": "faint deep-red lattice glow"
        }
       },
       "steampunk": {
@@ -39264,10 +39264,10 @@
         "shoulders.puffed_heads"
        ],
        "palette": {
-        "lead": "steady clock-laser yellow",
-        "shade": "muted",
+        "lead": "clear night blue",
+        "shade": "dusky",
         "metal": "blackened_steel",
-        "accent": "faint deep-red lattice glow"
+        "accent": "steady clock-laser yellow"
        }
       },
       "mecha": {
@@ -39287,10 +39287,10 @@
         "back.reactor_pack"
        ],
        "palette": {
-        "lead": "faint deep-red lattice glow",
-        "shade": "bright",
+        "lead": "clear night blue",
+        "shade": "deep",
         "metal": "dark_iron",
-        "accent": "steady clock-laser yellow"
+        "accent": "faint deep-red lattice glow"
        }
       }
      },
@@ -39847,9 +39847,9 @@
         "headpiece.feather_pins"
        ],
        "palette": {
-        "lead": "clear glass-screen cyan sheen",
+        "lead": "tin grey",
         "shade": "soft",
-        "metal": "dark_iron",
+        "metal": "gunmetal",
         "accent": ""
        }
       },
@@ -39870,9 +39870,9 @@
         "legs.piston_heels"
        ],
        "palette": {
-        "lead": "clear glass-screen cyan sheen",
+        "lead": "tin grey",
         "shade": "pale",
-        "metal": "gunmetal",
+        "metal": "chrome",
         "accent": ""
        }
       },
@@ -39892,9 +39892,9 @@
         "headpiece.visor_band"
        ],
        "palette": {
-        "lead": "clear glass-screen cyan sheen",
-        "shade": "dusky",
-        "metal": "chrome",
+        "lead": "tin grey",
+        "shade": "bright",
+        "metal": "blackened_steel",
         "accent": ""
        }
       }
@@ -40473,10 +40473,10 @@
         "back.box_pleat"
        ],
        "palette": {
-        "lead": "pinpoint white sparks",
-        "shade": "bright",
+        "lead": "faint vanishing violet",
+        "shade": "pale",
         "metal": "blackened_steel",
-        "accent": "faint vanishing violet"
+        "accent": "pinpoint white sparks"
        }
       },
       "mecha": {
@@ -40496,10 +40496,10 @@
         "hem.glow_hem"
        ],
        "palette": {
-        "lead": "pinpoint white sparks",
-        "shade": "soft",
+        "lead": "faint vanishing violet",
+        "shade": "deep",
         "metal": "silver",
-        "accent": "faint vanishing violet"
+        "accent": "pinpoint white sparks"
        }
       }
      },
@@ -40777,10 +40777,10 @@
         "back.back_bow"
        ],
        "palette": {
-        "lead": "flash white",
-        "shade": "soft",
+        "lead": "short-fuse red-orange",
+        "shade": "pale",
         "metal": "antique_gold",
-        "accent": "short-fuse red-orange"
+        "accent": "flash white"
        }
       },
       "mecha": {
@@ -40798,10 +40798,10 @@
         "hem.glow_hem"
        ],
        "palette": {
-        "lead": "flash white",
+        "lead": "short-fuse red-orange",
         "shade": "muted",
         "metal": "pale_gold",
-        "accent": "short-fuse red-orange"
+        "accent": "flash white"
        }
       }
      },
@@ -41101,10 +41101,10 @@
         "shoulders.running_lights"
        ],
        "palette": {
-        "lead": "glowing ray blue",
-        "shade": "muted",
+        "lead": "deep pitchblende black",
+        "shade": "smoky",
         "metal": "gunmetal",
-        "accent": "deep pitchblende black"
+        "accent": "glowing ray blue"
        }
       }
      },
@@ -41379,10 +41379,10 @@
         "back.back_bow"
        ],
        "palette": {
-        "lead": "deep-sea mud teal",
-        "shade": "deep",
+        "lead": "pitchblende black",
+        "shade": "smoky",
         "metal": "chrome",
-        "accent": "pitchblende black"
+        "accent": "deep-sea mud teal"
        }
       },
       "mecha": {
@@ -42261,7 +42261,7 @@
         "shoulders.big_pauldrons"
        ],
        "palette": {
-        "lead": "berkelium-salt pale yellow-green",
+        "lead": "tassel gold",
         "shade": "pale",
         "metal": "antique_gold",
         "accent": "scholar's deep navy"
@@ -42283,9 +42283,9 @@
         "headpiece.monocle"
        ],
        "palette": {
-        "lead": "berkelium-salt pale yellow-green",
-        "shade": "soft",
-        "metal": "bronze",
+        "lead": "tassel gold",
+        "shade": "deep",
+        "metal": "rose_gold",
         "accent": "scholar's deep navy"
        }
       },
@@ -42305,9 +42305,9 @@
         "back.spine_fins"
        ],
        "palette": {
-        "lead": "berkelium-salt pale yellow-green",
+        "lead": "tassel gold",
         "shade": "muted",
-        "metal": "pale_gold",
+        "metal": "brass",
         "accent": "scholar's deep navy"
        }
       }
@@ -42864,8 +42864,8 @@
         "back.banner"
        ],
        "palette": {
-        "lead": "self-glow soft blue",
-        "shade": "bright",
+        "lead": "lagoon turquoise",
+        "shade": "soft",
         "metal": "blackened_steel",
         "accent": "fallout-ash white"
        }
@@ -43189,10 +43189,10 @@
         "back.box_pleat"
        ],
        "palette": {
-        "lead": "hearth-glow honey",
-        "shade": "muted",
-        "metal": "pewter",
-        "accent": "banked-coal graphite black"
+        "lead": "warm ember red",
+        "shade": "bright",
+        "metal": "chrome",
+        "accent": "hearth-glow honey"
        }
       },
       "mecha": {
@@ -43214,10 +43214,10 @@
         "headpiece.comm_units"
        ],
        "palette": {
-        "lead": "hearth-glow honey",
-        "shade": "dusky",
-        "metal": "platinum",
-        "accent": "warm ember red"
+        "lead": "warm ember red",
+        "shade": "deep",
+        "metal": "gunmetal",
+        "accent": "banked-coal graphite black"
        }
       }
      },
@@ -44115,9 +44115,9 @@
         "back.vent_ribbons"
        ],
        "palette": {
-        "lead": "burnished copper coil",
+        "lead": "dark magnet iron",
         "shade": "deep",
-        "metal": "polished_gold",
+        "metal": "rose_gold",
         "accent": "cyclotron blue-violet glow"
        }
       }
@@ -44372,10 +44372,10 @@
         "waist.tasset_belt"
        ],
        "palette": {
-        "lead": "scintillation green flicker",
-        "shade": "dusky",
+        "lead": "smoky walnut brown",
+        "shade": "pale",
         "metal": "antique_gold",
-        "accent": "smoky walnut brown"
+        "accent": "scintillation green flicker"
        }
       },
       "steampunk": {
@@ -44395,10 +44395,10 @@
         "legs.spats"
        ],
        "palette": {
-        "lead": "scintillation green flicker",
-        "shade": "pale",
-        "metal": "pale_gold",
-        "accent": "smoky walnut brown"
+        "lead": "smoky walnut brown",
+        "shade": "dusky",
+        "metal": "copper",
+        "accent": "scintillation green flicker"
        }
       },
       "mecha": {
@@ -45302,10 +45302,10 @@
         "legs.spats"
        ],
        "palette": {
-        "lead": "spectral red",
-        "shade": "soft",
-        "metal": "polished_gold",
-        "accent": "deep navy"
+        "lead": "deep navy",
+        "shade": "smoky",
+        "metal": "rose_gold",
+        "accent": "white"
        }
       },
       "mecha": {
@@ -45581,10 +45581,10 @@
         "back.back_bow"
        ],
        "palette": {
-        "lead": "red sandstone",
-        "shade": "pale",
+        "lead": "autumn beech gold",
+        "shade": "bright",
         "metal": "brass",
-        "accent": "deep beech-forest green"
+        "accent": "red sandstone"
        }
       },
       "steampunk": {
@@ -45603,9 +45603,9 @@
         "legs.piston_heels"
        ],
        "palette": {
-        "lead": "red sandstone",
-        "shade": "soft",
-        "metal": "antique_gold",
+        "lead": "autumn beech gold",
+        "shade": "deep",
+        "metal": "pale_gold",
         "accent": "deep beech-forest green"
        }
       },
@@ -45625,8 +45625,8 @@
         "shoulders.sensor_pods"
        ],
        "palette": {
-        "lead": "red sandstone",
-        "shade": "muted",
+        "lead": "autumn beech gold",
+        "shade": "pale",
         "metal": "rose_gold",
         "accent": "deep beech-forest green"
        }
@@ -45885,10 +45885,10 @@
         "legs.sabatons"
        ],
        "palette": {
-        "lead": "blue-violet split-light",
-        "shade": "soft",
-        "metal": "platinum",
-        "accent": "winter snow white"
+        "lead": "iron grey",
+        "shade": "dusky",
+        "metal": "silver",
+        "accent": "blue-violet split-light"
        }
       },
       "steampunk": {
@@ -45908,9 +45908,9 @@
         "shoulders.brass_epaulettes"
        ],
        "palette": {
-        "lead": "blue-violet split-light",
-        "shade": "pale",
-        "metal": "silver",
+        "lead": "iron grey",
+        "shade": "bright",
+        "metal": "platinum",
         "accent": "winter snow white"
        }
       },
@@ -45931,10 +45931,10 @@
         "back.vent_ribbons"
        ],
        "palette": {
-        "lead": "blue-violet split-light",
-        "shade": "dusky",
+        "lead": "iron grey",
+        "shade": "pale",
         "metal": "pewter",
-        "accent": "winter snow white"
+        "accent": "blue-violet split-light"
        }
       }
      },
@@ -46210,10 +46210,10 @@
         "legs.spats"
        ],
        "palette": {
-        "lead": "ion-beam turquoise",
-        "shade": "deep",
-        "metal": "copper",
-        "accent": "deep plum"
+        "lead": "deep plum",
+        "shade": "soft",
+        "metal": "antique_gold",
+        "accent": "ion-beam turquoise"
        }
       },
       "mecha": {
@@ -46232,10 +46232,10 @@
         "legs.mag_boots"
        ],
        "palette": {
-        "lead": "ion-beam turquoise",
+        "lead": "deep plum",
         "shade": "muted",
         "metal": "pale_gold",
-        "accent": "deep plum"
+        "accent": "ion-beam turquoise"
        }
       }
      },
@@ -46490,7 +46490,7 @@
         "headpiece.hair_chains"
        ],
        "palette": {
-        "lead": "faint fluorescent yellow-green glow",
+        "lead": "bone white",
         "shade": "muted",
         "metal": "bronze",
         "accent": "translucent X-ray-film blue-grey"
@@ -46535,10 +46535,10 @@
         "hem.pleat_plates"
        ],
        "palette": {
-        "lead": "faint fluorescent yellow-green glow",
-        "shade": "pale",
-        "metal": "brass",
-        "accent": "bone white"
+        "lead": "bone white",
+        "shade": "soft",
+        "metal": "rose_gold",
+        "accent": "translucent X-ray-film blue-grey"
        }
       }
      },
@@ -46792,10 +46792,10 @@
         "headpiece.horn_tiara"
        ],
        "palette": {
-        "lead": "pale orbit-line white",
+        "lead": "deep celestial blue",
         "shade": "bright",
-        "metal": "copper",
-        "accent": "deep celestial blue"
+        "metal": "rose_gold",
+        "accent": "sun-centre gold"
        }
       },
       "steampunk": {
@@ -46815,10 +46815,10 @@
         "shoulders.pipe_pauldron"
        ],
        "palette": {
-        "lead": "pale orbit-line white",
-        "shade": "muted",
-        "metal": "brass",
-        "accent": "deep celestial blue"
+        "lead": "deep celestial blue",
+        "shade": "dusky",
+        "metal": "pale_gold",
+        "accent": "liquid mercury silver"
        }
       },
       "mecha": {
@@ -46838,10 +46838,10 @@
         "shoulders.sensor_pods"
        ],
        "palette": {
-        "lead": "pale orbit-line white",
-        "shade": "soft",
-        "metal": "chrome",
-        "accent": "deep celestial blue"
+        "lead": "deep celestial blue",
+        "shade": "pale",
+        "metal": "bronze",
+        "accent": "sun-centre gold"
        }
       }
      },
