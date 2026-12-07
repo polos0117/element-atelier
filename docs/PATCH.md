@@ -10,6 +10,12 @@
 
 
 
+## 2026-12-07 · claude · 기질 덧손 되풀이 없음(공용 lib/temper.js 맞춤)
+
+- 왜 — pkm e0acc75: 둘째 기질의 덧손(accent) 행이 한 줄뿐이라 한 묶음에 같은 덧손이 두 번 붙었다(300 묶음 중 35). 「한 묶음 안 같은 행 되풀이 없음」 규칙 위반
+- lib/temper.js — pkm 사본 그대로(이미 쓴 덧손이면 안 붙임, R() 차례 그대로). 네 공방(pkm · sam · element · city) 사본이 다시 같다. ?v=accentonce1
+- 기록 · 계획 지시문은 그대로(고르는 쪽만). tests/casual-events.cjs · tests/prompt-temper.cjs 통과
+
 ## 2026-12-07 · claude · 원래 깨져 있던 검사 넷 고침 — 코스프레 의상 후보 · 기질 자세 · 팔레트 검사 글
 - 왜 — prompt-element(1) · casual-plan(8) · screen(138줄) · words 가 바꾸기 전부터 실패. 코스프레는 cf6dfb0(재단 → 실제 의상 후보 gc_<재단>__<옷>, variant 글), 기질 자세는 e86f49f(세계컷 행이 「{pose}, {held}, …」), words 는 869fa62(2안 팔레트 검사 글이 조립부에 한글)
 - tests/prompt-element.cjs — 트리 코스프레 옷 = 목록 재단 스물넷(옛 기록용 legacy, faithful 만 새 선택) + 성인 판(legacy) + 활성 재단의 의상 후보(목록 cuts[].outfits 와 하나하나 · outfit 스냅샷 열쇠 = 옷 열쇠). 의상 후보 지시문(fixed · assigned · 옛 pick 「cut as <옷>」) 단언 더함
