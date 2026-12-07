@@ -10,6 +10,11 @@
 
 
 
+## 2026-12-07 · gpt · 레늄 선택 3·6·3 세계컷과 일상컷 완료
+- element-atelier-img-4/img/re_*_anime_25d_paint_f*.webp — 판타지 3 · 스팀펑크 6 · 메카 3 선택 세계컷 3장과 일상 1~8 · 고유 90번씩 27장, 합계 30장 추가. 기존 그림과 기록은 보존.
+- element-atelier-img/records/re/*anime_25d_paint* — 생성 지시문 · 원본 SHA256 · 참고 세계컷 SHA256 · GPT 설계 · 자유 설계 · 코스프레 · 고유 컷 · QA 기록. 계획과 다른 자세·사건 행동은 실패로 기록하고 재생성 없이 보존. 옛 계획은 남기고 새 계획은 화풍명을 붙여 별도 저장.
+- data/img.json · data/casual-index.json · data/element-design.json — 썸네일·그림 등록 자동화가 등록과 선택 2안 정보를 반영. 수동 편집 없음.
+
 ## 2026-12-07 · gpt · 코스튬 재단과 실제 의상 후보 연결
 - data/game-cosplay.json · data/anime-cosplay.json · data/casual-tree.json · data/casual-tree-v2.json — 활성 재단 21개·실제 의상 후보 65개와 특징 동기화. 일반 의상은 그대로, 이전 수영복 세 재단은 기존 기록에 유지.
 - lib/cosplay-outfits.js · lib/casual-tree-v2.js · tools/casual-plan.cjs — 실제 의상 먼저 선택해 자세·상황 검사, 씨앗과 사용 이력에 따른 후보 선택, 스냅샷 저장과 옛 기록 호환.
