@@ -669,7 +669,7 @@ const huesOf = s => (s && (s.hues || [s.hue])) || [];   /* shade 의 든 색 갈
 function outfitEn(c) { const it = C2.item(T2, c.ofam, c.item), fm = C2.family(T2, c.ofam); return (c.outfit || '').trim() || (it && it.en) || (fm && fm.en) || ''; }
 function colorize(cuts, old = [], others = [], rc = Math.random) {
   const used = new Set([...old, ...others].map(c => c.color).filter(Boolean)), mine = new Set();
-  let nm = 0, ns = 0;   /* 이 묶음의 여러 색 · 단색 컷 수 */
+  let nm = old.filter(c => c.color && MULTI_COLORS.has(c.color)).length, ns = old.filter(c => c.color && !MULTI_COLORS.has(c.color)).length;   /* 이 묶음(그 세계의 이미 있는 컷 + 이번 칸)의 여러 색 · 단색 컷 수 — 삼국 · 도시와 같게 옛 컷도 센다 */
   for (const c of cuts) {
     if (isCosplay(c) || P.colorFixed(outfitEn(c))) { delete c.color; delete c.shade; continue; }   /* 게임 코스프레는 그 캐릭터 색(2026-11-15) · shade 도 없다(2026-11-16) */
     const multi = nm < ns ? true : nm > ns ? false : rc() < 0.5;   /* 여러 색 반반(2026-12-07) */

@@ -162,10 +162,11 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(q
   for (const n of [4, 5, 6]) for (let i = 0; i < 300; i++) { const cs = Array.from({ length: n }, (_, j) => ({ ...base, n: j + 1 })); C.colorize(cs, [], [], rnd);
     const m = cs.filter(c => MULTI.has(c.color)).length; assert(Math.abs(2 * m - n) <= 1 && new Set(cs.map(c => c.color)).size === n, '반반 ' + n + ' 칸 — multi ' + m); }
   { let m = 0; const N = 2000; for (let i = 0; i < N; i++) { const c = { ...base }; C.colorize([c], [], [], rnd); if (MULTI.has(c.color)) m++; } assert(m / N > 0.45 && m / N < 0.55, '한 칸 반반 ' + (m / N).toFixed(3)); }
-  /* 이미 쓴 묶음은 뒤로 — 그 쪽 안에서 그대로(쓴 것 빼고 남은 하나면 그것) */
+  /* 이미 쓴 묶음은 뒤로 — 그 쪽 안에서 그대로(쓴 것 빼고 남은 하나면 그것). 다른 세계 묶음(others)으로 준다 — 이 묶음의 옛 컷(old)은 반반 셈에도 들어 한쪽만 나온다 */
   const used = CL.colors.map(g => g.key).filter(k => k !== 'tonal' && k !== 'vivid').map(k => ({ color: k })), got = new Set();
-  for (let i = 0; i < 60; i++) { const c = { ...base }; C.colorize([c], used, [], rnd); assert(['tonal', 'vivid'].includes(c.color), '쓴 묶음은 뒤로 ' + c.color); got.add(c.color); }
+  for (let i = 0; i < 60; i++) { const c = { ...base }; C.colorize([c], [], used, rnd); assert(['tonal', 'vivid'].includes(c.color), '쓴 묶음은 뒤로 ' + c.color); got.add(c.color); }
   assert.equal(got.size, 2, '두 쪽 다');
+  { const c = { ...base }; C.colorize([c], [{ color: 'pastel' }, { color: 'vivid' }], [], rnd); assert(MULTI.has(c.color), '옛 단색 둘 뒤엔 여러 색 ' + c.color); }
   /* (e) 새 넷 × shade 전부 — line 앞말(「in two clearly contrasting colours」 · 「colour-blocked in」 …)이 {color} 글에 또 나오지 않고, 묶음 글(en · such as)이 지시문에 안 들어간다 */
   for (const g of CL.colors.filter(g => g.line)) { const head = g.line.split('{color}')[0].replace(/^ — /, '').replace(/^in /, '').replace(/,\s*$/, '').trim();
     for (const sh of g.shades) { const o = ol(P.buildCasual(D, S, 'he', { ...base, color: g.key, shade: sh.key }, opts('fantasy', 3)));
