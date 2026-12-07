@@ -10,6 +10,18 @@
 
 
 
+## 2026-12-07 · claude · 세계컷 실루엣 서른여섯 더 · 2안 색 구성
+
+- 왜 — 사용자 「실루엣을 많이 늘려줘」 · 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」. 마감 · 짜임 문구(같은 날 되돌림)는 그림에 거의 안 드러나서 옷 꼴 자체와 색 구성을 바꾼다
+- lib/prompt-spec.js — 실루엣 세계마다 열둘 더(판타지 22→34 · 스팀펑크 22→34 · 메카 26→38, 장식 아닌 옷 꼴 · 노출 · 코르셋 말 없음) · `SIL_POOLS` 묶음 · `OUTFIT_DETAILS` 부딪침 `not` 88줄 · `partNot`. 새 칸 `PALETTE_ALT`(2안 색 틀 · 명도 일곱 · 금속 열넷 tone · fam · 색 갈래 `families`)
+- lib/prompt-element.js — `paletteParts`(고를 수 있는 주색 · 덧색 · 금속, 짝 `ok`) · `paletteAlt` · `paletteAltErrors` · `paletteText` 한 곳(줄 꼴 · 짧은 판 · 칸 꼴 · 구조판). 1안 글은 바이트 그대로(그린 카드 1안 대조 0)
+- 덧색 갈래 규칙(사용자 「응 그렇게 고쳐줘」) — 2안 덧색은 2안 주색 · 둘째 색 · 금속과 같은 갈래 금지(금 · 놋쇠=노랑, 로즈골드=분홍, 구리=주황, 청동=갈색, tan · beige · ochre=갈색), 1안 덧색(끝 「with … lights」 마디 포함 — 이 공방 팔레트엔 0)과도 다른 갈래, 못 읽는 덧색은 안 씀. 고를 덧색이 없는 팔레트(토륨 · 하프늄 · 인듐 — 9 자리)는 덧색 없이. 걸리는 자리 0
+- tools/element-design.py — `silalt`(새 판에 그림 없는 카드 2안 실루엣 — 137 카드 · 350 자리, 새 실루엣 276 자리, 부딪친 2안 디테일만 다시) · `palette [--redo]`(188 카드 · 479 자리, 2안 그림을 고른 자리 70 그대로 — 새 판에 그린 51 카드 113 자리는 2안 색 줄만 바뀜) · `check` 가 2안 색 구성을 본다
+- data/element-design.json — 위 두 명령으로만 적었다. 1안 실루엣 0 바뀜(근본 · 가문주는 다 그림 있음, 주민은 1안 실루엣 없음)
+- tests/element-design.py — 2안 색 구성 망가뜨린 표 여덟(금속 · 둘째 색 · 주색 갈래, 못 읽는 덧색, 1안 덧색 갈래, with … lights, 빈 덧색, 1안 금속) · 진짜 표 걸림 0, 2안 결정성 사례는 sil · palette 를 뺀다
+- index.html · prompt.html — `?v=silpal1`. AGENTS.md · .claude/skills/design-expand/SKILL.md — 실루엣 · 2안 색 구성 규칙과 `silalt` · `palette` 차례
+- 곁 효과 — GPT 주문의 실루엣 목록이 길어져 그린 카드 GPT 주문 글도 바뀐다(실루엣 묶음이 넓어진 것뿐)
+
 ## 2026-12-07 · claude · 세계 의상 변형 · 일상컷 의상 꾸밈 되돌림
 
 - lib/prompt-element.js · lib/studio.js · tools/prompt-pack.cjs · prompt.html · index.html · IMAGE_RULES.md — 세계 의상 변형 빼기, data/casual-tree-v2.json · lib/casual-tree-v2.js · tests/casual-expand.cjs — 옛 꾸밈으로

@@ -30,6 +30,7 @@ description: 원소 공방 세계컷 설계를 넓힐 때 쓴다 — 새 외형 
 |---|---|
 | 구조판 한글 | `lib/prompt-spec.js` `STRUCT.ko.<칸>`(외형 · 얼굴 · 머리 · 가르마 · 길이 — 이름 붙은 스타일만 괄호 영어) · `STRUCT.body`(체형 여덟 칸, 근육 과장 없이) · `STRUCT.words` · 칸 이름 `STRUCT.f` = `tools/element-design.py` `STRUCT_FIELDS` |
 | 실루엣 · 의상 디테일 | `lib/prompt-spec.js` `FANTASY_/STEAMPUNK_/MECHA_SILHOUETTES` · `SIL_POOLS`(원소 성격 묶음) · `OUTFIT_DETAILS`(부위 여덟 × 세계, `not` · `partNot`) |
+| 2안 색 구성 | `lib/prompt-spec.js` `PALETTE_ALT`(틀 · 명도 · 금속 `tone` · `fam` · 색 갈래 `families`) · 조립 `lib/prompt-element.js` `paletteParts`(고를 수 있는 짝 `ok`) · `paletteText` 한 곳 · 검사 `paletteAltErrors` |
 | GPT 주문 · 검사 말 | `lib/prompt-spec.js` `WORLD_FREE.fill`(hair · hcol · body · face · detail …) · `hairFamilies` · 스팀펑크 `tiedHair`, 검사 말은 낱말 표 |
 | 조립 | `lib/prompt-element.js` — 외형은 다 `lookOf` · `silOf` · `lookFor` 한 곳. 그 사람 것만인 칸은 `OWN_FACE` · `OWN_HAIR`(아래 층이 안 물려받음). 조립부에 한글을 두지 않는다(`node tests/words.cjs`) |
 | 고르는 목록 · 무게 | `tools/element-design.py` `HAIR_POOL` · `HAIR_WORLD` · `ALT_GLAM` · `LENGTH_FOR` · `PARTING_BANGS` · `PARTING_HAIR` · `UPDO` · `FAVOR` · `HAIR_BAL*` |
@@ -48,6 +49,7 @@ node tools/prompt-snapshot.cjs save /tmp/<작업>/before.json      # 약 18초 �
 `data/element-design.json` 은 손으로 쓰지 않는다 — `python3 tools/element-design.py <명령>` 만:
 - 1안(그림이 하나도 없는 카드만): `reface`(얼굴 새 값 · 새 칸 — `look.reface`) · `hairdetail`(가르마 · 길이 — `look.hairdetail`) · `outfitdetail`(의상 디테일 — `look.outfitdetail`). 한 번만 도는 표시가 있다 — 다시 돌려도 건너뛴다.
 - 2안(새 판에 그림 없는 카드 전부): `alt`(없는 카드에) · `alt --redo`(넓힌 목록으로 다시 — 고른 안 `look.pick` 은 그대로) · `hairdetail --only2` · `outfitdetail --only2`.
+- 실루엣을 늘렸으면 `silalt`(새 판에 그림 없는 카드 2안 실루엣 — 덜 쓰인 것부터, 부딪치는 2안 디테일만 다시). 2안 색 구성은 `palette [--redo]`(look.pick = 2 자리는 그대로 — 그 밖은 새 판에 그린 카드도 2안 색만 바뀐다). **`alt --redo` 뒤엔 `silalt` · `palette --redo` 다시.**
 - 그린 카드는 사용자가 시킬 때만: `alt <카드>` · `hairdetail <카드> [--only2]` · `outfitdetail <카드>`. 고른 안은 `pick <카드> <세계> <1|2>` 로만.
 - 먼저 `--dry` 로 몇 카드 · 몇 자리가 바뀌는지 보고 말한다. 1안 `sil` 은 그대로(`tools/sil-spread.py` 를 다시 돌리지 않는다). 새 나라 · 가문 · 주민이면 `look` · `scenes` · `hold` 와 `data/casual-own.json` 직업 줄도 같이(AGENTS 1-1-1).
 - 끝나면 `python3 tools/element-design.py check`.
@@ -99,6 +101,7 @@ node tools/prompt-snapshot.cjs diff before.json after.json --undrawn            
 - 체형 글은 근육을 과장하지 않는다(규소 「탄탄 · 근육 결」 이 보디빌더로 넘쳤다) — `STRUCT.body` 여덟 칸 다.
 - 전경(vista)은 옛 판 그대로 — 새 판으로 다시 그리지 않는다(`node tools/vista-prompt.cjs --todo`).
 - 1안 실루엣 `sil` 은 다시 고르지 않는다. 의상 디테일이 실루엣과 부딪치면(`not` · `partNot`) 빠지니 새 실루엣엔 부딪침 열쇠도 적는다.
+- 2안 덧색은 2안 주색 · 둘째 색 · 금속과 같은 색 갈래가 아니고 1안 덧색(끝 「with … lights」 마디 포함)과도 다른 갈래(2026-12-07 사용자 「응 그렇게 고쳐줘」 — 금 · 놋쇠=노랑, 로즈골드=분홍, 구리=주황, 청동=갈색, tan · beige · ochre=갈색, 못 읽는 덧색은 안 씀). 고를 덧색이 없으면 덧색 없이.
 - 새 판 지시문 = 옛 판 지시문이어야 한다(`tests/prompt-element.cjs` 가 jp_paint_anime 와 견준다) — 화풍 판 글은 건드리지 않는다.
 
 ## 어두운 피부 입술

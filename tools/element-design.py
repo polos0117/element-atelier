@@ -16,6 +16,8 @@
     python3 tools/element-design.py hairdetail <카드> … [--only2]   # 그린 카드라도 이름을 준 카드에(사용자가 시킬 때만) — --only2 면 2안에만(1안 지시문은 기록 그대로)
     python3 tools/element-design.py eyes [--dry]   # 눈 색 노란 계열 줄이기(2026-12-02) — 그림 없는 1안 · 새 판에 그림 없는 2안의 노란 계열 눈 색(EYE_YELLOW)을 다시 고른다(색이 정체인 나라 EYE_YELLOW_NATIONS 는 그대로)
     python3 tools/element-design.py eyes --unlock-drawn [--dry]   # 그린 카드 1안의 눈 색 칸만 잠금을 풀어 같이 고른다(사용자 2026-12-02 「응 그 칸만 풀어서 바꿔줘」 — 1안 다른 칸은 그대로)
+    python3 tools/element-design.py silalt [--dry]   # 2안 실루엣만 다시(2026-12-07 세계컷 확장 둘째 — 새 실루엣 서른여섯이 들어가게) — 새 판에 그림 없는 카드의 2안 sil 을 묶음 안에서 덜 쓴 것부터, 부딪치는 2안 의상 디테일만 다시. 1안 · 얼굴 · 머리는 그대로
+    python3 tools/element-design.py palette [--redo] [--dry] [<카드> …]   # 2안 색 구성(2026-12-07 「1,2 안의 색상 구성을 다르게 … 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」) — 2안 세계마다 주색 · 명도 · 금속 · 덧색(look.alt.worlds.<세계>.palette), 그 세계에서 2안 그림을 고른 자리(look.pick = 2)는 건너뛴다. alt 뒤에 다시
     python3 tools/element-design.py ages [--dry]   # 나이 재분배(2026-12-06 — 열아홉 · 동안 · 20대 초 · 중 · 후반 20/20/25/20/15 %, 층마다, 그린 카드도, 30대 후반은 그대로 · 차례 보존 · 다시 돌리면 0)
 
 규칙(docs/ELEMENT_CONCEPT.md):
@@ -35,6 +37,8 @@
   가르마는 앞머리가 가르마를 드러낼 때만(PARTING_BANGS · PARTING_HAIR). 둘 다 그 사람 것만(물려받지 않는다). 2안도 같은 규칙(1안과 달라야 하는 칸은 아니다).
 - 우리 2안(2026-11-29) — look.alt(1안과 다른 값만, 꼴은 look 과 같고 세계 실루엣은 alt.worlds.<세계>.sil — 빈 글은 「2안엔 없음」) · look.pick({세계: 2}).
   2안은 사는 세계마다 1안과 얼굴 칸 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 실루엣이 다 다르다(광대 · 눈 간격 · 눈매 디테일은 1안에 있을 때만). 나이 · 표정은 같아도 된다.
+- 2안 색 구성(2026-12-07) — look.alt.worlds.<세계>.palette = {lead, shade, metal, accent}(lib/prompt-spec.js PALETTE_ALT, 조립 lib/prompt-element.js paletteText). 주색 · 덧색은 그 카드 팔레트 글의 색(가문주 · 주민은 가문 팔레트, 덧색은 나라 팔레트 색 먼저),
+  주색은 1안 첫 색이 아니고 덧색은 1안 덧색이 아니며, 금속은 1안 팔레트에 없는 같은 계열(차가운 · 따뜻한) — 세 칸 모두 1안과 다르다. 명도는 주색의 밝기 갈래에 맞게. 맞는지는 paletteAltErrors(조립기와 같은 낱말 나누기).
 - 의상 디테일(2026-11-29) — look.worlds.<세계>.outfit_detail(1안) · look.alt.worlds.<세계>.outfit_detail(2안) = ['<부위>.<열쇠>' 둘], 표는 lib/prompt-spec.js OUTFIT_DETAILS.
   다른 부위 둘, 그 세계 실루엣과 부딪치지 않게(not · partNot), 주민은 마감 부위만(물건이 의상을 이끈다), 2안은 1안 디테일과 하나도 겹치지 않게. 그 사람 것만.
 - 가문이 여러 나라에 걸치면(elements 둘 이상) 그 나라들 모두에 같은 열쇠의 가문이 있어야 하는 것은 아니다 — 있으면 도감이 잇는다. 다만 elements 에 적힌 원소는 전부 있어야 한다.
@@ -362,6 +366,7 @@ def check(doc):
     errs += hair_vocab_errors()
     check_eye_yellow(doc, errs, warns)
     check_ages(doc, errs, warns)
+    check_palette(doc, errs)
     return errs, warns
 
 
@@ -799,7 +804,7 @@ def check_alt(where, look, lived, chain, sil1, errs):
             errs.append("%s look.alt.worlds 의 %r 는 사는 세계가 아니다" % (where, w)); continue
         vals(sub, ".worlds." + w)
         for k in sub:
-            if k not in ("face", "silhouette", "sil", "outfit_detail"):
+            if k not in ("face", "silhouette", "sil", "outfit_detail", "palette"):
                 errs.append("%s look.alt.worlds.%s 의 %r 는 모르는 칸" % (where, w, k))
     sig = []
     for w in lived:
@@ -1349,13 +1354,15 @@ def detail_rows(d):
     return out
 
 
-def detail_fill(d, which):
-    """which = {카드 열쇠: {1, 2}} — 그 안의 사는 세계마다 의상 디테일 둘을 새로 적는다(있던 값은 지우고). 바뀐 수 {부위: 수}"""
+def detail_fill(d, which, only=None):
+    """which = {카드 열쇠: {1, 2}} — 그 안의 사는 세계마다 의상 디테일 둘을 새로 적는다(있던 값은 지우고). 바뀐 수 {부위: 수}.
+    only = {카드 열쇠: {세계}} 를 주면 그 세계만(2026-12-07 silalt — 새 2안 실루엣과 부딪치는 자리만)"""
     od = detail_vocab()
     rows = {r[0]: r for r in detail_rows(d)}
+    inw = lambda k, w: only is None or w in (only.get(k) or ())
     for k, vs in which.items():
         lk = rows[k][1]
-        for w in rows[k][2]:
+        for w in [w for w in rows[k][2] if inw(k, w)]:
             if 1 in vs:
                 (((lk.get("worlds") or {}).get(w)) or {}).pop("outfit_detail", None)
             if 2 in vs:
@@ -1367,7 +1374,7 @@ def detail_fill(d, which):
                 for x in box.get("outfit_detail") or []:
                     cnt[(w, x)] = cnt.get((w, x), 0) + 1
     made = {}
-    slots = sorted(((k, w) for k in which for w in rows[k][2]), key=lambda t: hkey(t[0] + "|" + t[1] + "|detail"))
+    slots = sorted(((k, w) for k in which for w in rows[k][2] if inw(k, w)), key=lambda t: hkey(t[0] + "|" + t[1] + "|detail"))
     for k, w in slots:
         key, lk, lived, cit, sil1 = rows[k]
         one, two = detail_sils(lk, w, sil1)
@@ -1429,6 +1436,206 @@ def outfitdetail_cmd(keys=None, only2=False, dry=False):
             fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
     n1 = sum(1 for v in which.values() if 1 in v)
     print("%s%s — %d 카드(1안 %d · 2안 %d)" % (detail_summary(made), " (보기만)" if dry else "", len(which), n1, sum(1 for v in which.values() if 2 in v)))
+    return 0
+
+
+# ── 2안 실루엣 다시(2026-12-07 세계컷 확장 둘째 — 사용자 「실루엣을 많이 늘려줘」) ─────────────────────────────
+# 새 실루엣 서른여섯(lib/prompt-spec.js *_SILHOUETTES · SIL_POOLS)이 그려질 자리에 들어가게. 1안 sil 은 근본 · 가문주가 모두 그린 카드라 그대로다.
+# 새 판에 그림 없는 카드(drawn_new 아님)의 2안 세계 실루엣만 — 그 카드 묶음(silPool)에서 1안 실루엣 · 가문주 실루엣을 빼고, 세계마다 1안 + 2안 전체에서 덜 쓴 것부터(같으면 해시, 다시 돌려도 같다).
+# 바뀐 2안 실루엣과 부딪치는 2안 의상 디테일(not · partNot)만 그 세계에서 다시 고른다. 얼굴 · 머리 · 체형 · 고른 안은 그대로.
+def silalt_cmd(dry=False):
+    import json
+    d = roster.design()
+    img = roster.read("img").get("img", {})
+    allrows = todo_cards(d)
+    rows = [r for r in allrows if r[1].get("alt") and not drawn_new(img, r[0])]
+    if not rows:
+        print("2안 실루엣 — 바꿀 카드가 없다"); return 0
+    info = bridge([r[0] for r in rows])
+    mine = {r[0] for r in rows}
+    cnt = {w: {} for w in WORLDS}
+    def bump(w, s, n=1):
+        if s:
+            cnt[w][s] = cnt[w].get(s, 0) + n
+    for n in d["nations"]:   # 1안(근본 · 가문주)
+        for w in WORLDS:
+            bump(w, (n.get("sil") or {}).get(w))
+        for f in n.get("families") or []:
+            for w in WORLDS:
+                bump(w, (f.get("sil") or {}).get(w))
+    for key, lk, chain, lived, tier in allrows:   # 바꾸지 않는 2안
+        if key not in mine:
+            for w in lived:
+                bump(w, ((((lk.get("alt") or {}).get("worlds") or {}).get(w)) or {}).get("sil"))
+    before = {(r[0], w): (((r[1]["alt"].get("worlds") or {}).get(w)) or {}).get("sil") for r in rows for w in r[3]}
+    by = {r[0]: r for r in rows}
+    seats = sorted(before, key=lambda t: hkey(t[0] + "|" + t[1] + "|silalt"))
+    for key, w in seats:
+        ci = info["cards"][key]["worlds"][w]
+        avoid = {ci["sil"], ci["lordSil"]}
+        pool = [s for s in ci["pool"] if s and s not in avoid]
+        pick = min(pool, key=lambda s: (cnt[w].get(s, 0), hkey(key + "|" + w + "|" + s)))
+        by[key][1]["alt"].setdefault("worlds", {}).setdefault(w, {})["sil"] = pick
+        bump(w, pick)
+    changed = [(k, w) for (k, w) in seats if before[(k, w)] != by[k][1]["alt"]["worlds"][w]["sil"]]
+    # 부딪치는 2안 의상 디테일만 다시
+    rows_d = {r[0]: r for r in detail_rows(d)}
+    redo = {}
+    for k, w in changed:
+        _, lk, lived, cit, sil1 = rows_d[k]
+        one, two = detail_sils(lk, w, sil1)
+        d2 = ((((lk.get("alt") or {}).get("worlds") or {}).get(w)) or {}).get("outfit_detail")
+        if d2 is not None and detail_ok(w, d2, two, cit):
+            redo.setdefault(k, set()).add(w)
+    made = detail_fill(d, {k: {2} for k in redo}, only=redo) if redo else {}
+    for k in {k for k, _ in changed}:
+        a = by[k][1]["alt"]
+        if "silalt" not in (a.get("why") or ""):
+            a["why"] = (a.get("why") or "").rstrip() + " · 2026-12-07 2안 실루엣 다시(tools/element-design.py silalt — 세계컷 확장 둘째, 새 실루엣 서른여섯)"
+    errs, _ = check(d)
+    if errs:
+        print("규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs[:40])); return 1
+    if not dry:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    new_keys = {}
+    try:
+        import subprocess
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        js = ("const fs=require('fs'),vm=require('vm'),path=require('path'),R=process.argv[1];const ctx={window:{}};vm.createContext(ctx);"
+              "vm.runInContext(fs.readFileSync(path.join(R,'lib/prompt-spec.js'),'utf8'),ctx);const S=ctx.window.AtelierSpec.SILHOUETTES;"
+              "process.stdout.write(JSON.stringify(Object.fromEntries(Object.keys(S).map(w=>[w,S[w].map(x=>x.key)]))))")
+        new_keys = json.loads(subprocess.run(["node", "-e", js, root], capture_output=True, text=True, check=True).stdout)
+    except Exception:   # noqa: BLE001 — 요약 숫자만
+        pass
+    fresh = sum(1 for k, w in seats if by[k][1]["alt"]["worlds"][w]["sil"] in (new_keys.get(w) or [])[-12:])
+    print("2안 실루엣%s — %d 카드 · %d 자리 중 %d 자리 바뀜(새 실루엣 %d 자리) · 부딪친 2안 의상 디테일 %d 자리 다시(%s)" % (
+        " (보기만)" if dry else "", len(rows), len(seats), len(changed), fresh, sum(len(v) for v in redo.values()), detail_summary(made)))
+    return 0
+
+
+# ── 2안 색 구성(2026-12-07 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」) ──────────────
+# 삼국 공방 palette_personal(계열 · shade · 금속 · 덧색 — 세 칸 모두 1안과 다르게)을 원소 꼴로. 원소 팔레트는 설계표 palette.en 글이라 자리를 낱말로 고른다:
+# 2안 세계마다 look.alt.worlds.<세계>.palette = {lead: 팔레트 색 글 그대로, shade: PALETTE_ALT.shades 열쇠, metal: PALETTE_ALT.metals 열쇠, accent: 팔레트 색 글 그대로}.
+# 고를 수 있는 것(1안 첫 색 · 1안 덧색 · 1안 금속 빼기, 가문주 · 주민은 가문 팔레트가 바탕이고 덧색은 나라 팔레트 색 먼저)은 조립기 paletteParts 가 정한다 — 같은 낱말 나누기.
+# 고르기 — 주색은 1안 덧색 · 1안 첫 색과 같은 색 낱말을 피하고 그 카드 다른 세계 주색을 피해서, 명도 · 금속은 전체에서 덜 쓴 것부터(그 카드 다른 세계 것 피함), 덧색은 주색과 다른 색. 같으면 해시.
+# 그 세계에서 2안 그림을 고른 자리(look.pick.<세계> = 2 — 그림 등록이 기록에서 맞춘다)는 건너뛴다(사용자 지시 — 2안 그림이 있는 자리만 잠금). 1안은 글자 하나 안 바뀐다.
+PAL_JS = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path'), R = process.argv[1];
+const ctx = { window: {}, console }; vm.createContext(ctx);
+for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/prompt-element.js']) vm.runInContext(fs.readFileSync(path.join(R, f), 'utf8'), ctx);
+const T = ctx.window.AtelierSpec, P = ctx.window.AtelierPrompt, D = JSON.parse(fs.readFileSync(0, 'utf8'));
+const out = { shades: T.PALETTE_ALT.shades, metals: T.PALETTE_ALT.metals.map(m => ({ key: m.key, tone: m.tone })), cards: {} };
+for (const k of P.cards(D)) {
+  const c = P.card(D, k, { variant: 2 }), o = { parts: P.paletteParts(c), errs: {} };
+  for (const w of P.worldsOf(D, k)) { const e = P.paletteAltErrors(c, w); if (e.length) o.errs[w] = e; }
+  out.cards[k] = o;
+}
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+def pal_bridge(doc):
+    import json, subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    r = subprocess.run(["node", "-e", PAL_JS, root], input=json.dumps(doc), capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def alt_box(lk, w):
+    return ((((lk.get("alt") or {}).get("worlds") or {}).get(w)) or {})
+
+
+def check_palette(doc, errs):
+    """2안 색 구성 — 적힌 자리만(조립기 paletteAltErrors 로). 없으면 node 를 부르지 않는다"""
+    try:
+        rows = todo_cards(doc)
+    except (KeyError, TypeError, AttributeError):
+        return
+    if not any(isinstance(lk, dict) and alt_box(lk, w).get("palette") for _, lk, _, lived, _ in rows for w in lived):
+        return
+    try:
+        info = pal_bridge(doc)
+    except Exception as e:   # noqa: BLE001 — 꼴이 망가진 표는 다른 검사가 걸린다
+        errs.append("2안 색 구성 — 조립기를 못 돌렸다: %s" % str(e)[:200]); return
+    for key, lk, _, lived, _ in rows:
+        for w in lived:
+            p = alt_box(lk, w).get("palette")
+            if p is None:
+                continue
+            if not isinstance(p, dict):
+                errs.append("%s 2안 %s 색 구성은 {lead, shade, metal, accent}" % (key, w)); continue
+            for e in ((info["cards"].get(key) or {}).get("errs") or {}).get(w) or []:
+                errs.append("%s 2안 %s 색 구성 — %s" % (key, w, e))
+
+
+def palette_cmd(keys=None, redo=False, dry=False):
+    import json
+    d = roster.design()
+    rows = todo_cards(d)
+    if keys:
+        known = {r[0] for r in rows}
+        bad = [k for k in keys if k not in known]
+        if bad:
+            print("모르는 카드: " + " ".join(bad)); return 1
+        rows = [r for r in rows if r[0] in keys]
+    info = pal_bridge(d)
+    seats, skip2 = [], []
+    for key, lk, chain, lived, tier in rows:
+        if not lk.get("alt"):
+            continue
+        for w in lived:
+            if (lk.get("pick") or {}).get(w) == 2:
+                skip2.append((key, w)); continue
+            if alt_box(lk, w).get("palette") and not redo:
+                continue
+            seats.append((key, lk, w))
+    for key, lk, w in seats:
+        alt_box(lk, w).pop("palette", None)
+    if not seats:
+        print("2안 색 구성 — 채울 자리가 없다(2안 그림을 고른 자리 %d 는 그대로)" % len(skip2)); return 0
+    cnt = {"shade": {}, "metal": {}}
+    for _, lk, _, lived, _ in todo_cards(d):
+        for w in lived:
+            p = alt_box(lk, w).get("palette")
+            if p:
+                for ax in cnt:
+                    cnt[ax][p[ax]] = cnt[ax].get(p[ax], 0) + 1
+    shades = info["shades"]
+    for key, lk, w in sorted(seats, key=lambda t: hkey(t[0] + "|" + t[2] + "|palette")):
+        P = info["cards"][key]["parts"]
+        if not P:
+            continue
+        I = P["info"]
+        other = [alt_box(lk, x).get("palette") for x in (lk.get("alt") or {}).get("worlds") or {} if x != w]
+        other = [p for p in other if p]
+        used = lambda ax: {p[ax] for p in other}
+        h1 = {h for x in P["leads1"] for h in (I.get(x) or {}).get("hues", [])}
+        # 고를 수 있는 짝(조립기 paletteParts.ok — 덧색이 주색 · 둘째 색 · 금속 · 1안 덧색과 다른 갈래, 2026-12-07)만
+        ok = P["ok"]
+        lopts = [x for x in P["leadOpts"] if ok.get(x)]
+        lead = min(lopts, key=lambda x: (x in P["accents1"], bool(set(I[x]["hues"]) & h1), x in used("lead"), hkey(key + "|" + w + "|lead|" + x)))
+        sopts = [s["key"] for s in shades if I[lead]["cls"] in s["fits"] and s["key"] != I[lead]["value"]]
+        shade = min(sopts, key=lambda s: (cnt["shade"].get(s, 0) + (3 if s in used("shade") else 0), hkey(key + "|" + w + "|shade|" + s)))
+        aopts = list(ok[lead])
+        lh = set(I[lead]["hues"])
+        accent = min(aopts, key=lambda a: (a not in P["extra"], bool(set((I.get(a) or {}).get("hues", [])) & lh), a in used("accent"), -len(ok[lead][a]), hkey(key + "|" + w + "|accent|" + a)))
+        metal = min(ok[lead][accent], key=lambda m: (cnt["metal"].get(m, 0) + (3 if m in used("metal") else 0), hkey(key + "|" + w + "|metal|" + m)))
+        lk["alt"].setdefault("worlds", {}).setdefault(w, {})["palette"] = {"lead": lead, "shade": shade, "metal": metal, "accent": accent}
+        cnt["shade"][shade] = cnt["shade"].get(shade, 0) + 1
+        cnt["metal"][metal] = cnt["metal"].get(metal, 0) + 1
+    for key in {s[0] for s in seats}:
+        a = [r[1] for r in rows if r[0] == key][0]["alt"]
+        if "2안 색 구성" not in (a.get("why") or ""):
+            a["why"] = (a.get("why") or "").rstrip() + " · 2026-12-07 2안 색 구성(tools/element-design.py palette — 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」)"
+    errs, _ = check(d)
+    if errs:
+        print("규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs[:40])); return 1
+    if not dry:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    fmt = lambda c: " ".join("%s %d" % kv for kv in sorted(c.items(), key=lambda kv: -kv[1]))
+    print("2안 색 구성%s — %d 카드 · %d 자리(2안 그림을 고른 자리 %d 는 그대로) · 명도 %s · 금속 %s" % (" (보기만)" if dry else "", len({s[0] for s in seats}), len(seats), len(skip2), fmt(cnt["shade"]), fmt(cnt["metal"])))
     return 0
 
 
@@ -1513,6 +1720,10 @@ def main(argv):
         return eyes_cmd(dry="--dry" in argv, unlock_drawn="--unlock-drawn" in argv)
     if len(argv) >= 2 and argv[1] == "ages":
         return ages_cmd(dry="--dry" in argv)
+    if len(argv) >= 2 and argv[1] == "silalt":
+        return silalt_cmd(dry="--dry" in argv)
+    if len(argv) >= 2 and argv[1] == "palette":
+        return palette_cmd([a for a in argv[2:] if not a.startswith("--")] or None, redo="--redo" in argv, dry="--dry" in argv)
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__); return 2
     doc = roster.design()

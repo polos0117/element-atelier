@@ -137,6 +137,9 @@ for w in lived:   # 가르마 · 머리 길이는 hair_fill 이 따로 얹는다
     for ax in ed.HAIR_DETAIL:
         stored["worlds"][w]["silhouette"].pop(ax, None)
     stored["worlds"][w].pop("outfit_detail", None)   # 의상 디테일도 detail_fill 이 따로(2026-11-29)
+    for ax in ("sil", "palette"):   # 2안 실루엣 · 색 구성은 silalt · palette 가 따로(2026-12-07 세계컷 확장 둘째)
+        stored["worlds"][w].pop(ax, None)
+        again["worlds"][w].pop(ax, None)
 assert again == stored, "2안을 다시 지으면 다르다"
 print("PASS 고른 안 적기: 2 적기 · 같으면 그대로 · 1 지우기 · 2안 없는 카드 · 안 사는 세계 · 그림 기록에서 · 2안 다시 지어도 같다")
 
@@ -290,3 +293,52 @@ _y = [ed.AGE_ORDER.index(_p[k]) for k, c, t in ed.age_rows(_d) if t == "lord" an
 assert min(_o) >= max(_y), "차례 보존이 아니다"
 assert all(k not in _plan for k, c, t in ed.age_rows(doc) if c["look"]["face"]["age"] in ed.AGE_KEEP), "30대 후반이 몫 안에 들어갔다"
 print("PASS 나이: %s" % ed.age_summary(ed.age_counts(doc)))
+
+# 2안 색 구성(2026-12-07 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」) — 덧색 갈래 규칙(사용자 「응 그렇게 고쳐줘」):
+# 덧색은 2안 주색 · 둘째 색 · 금속과 같은 갈래면 안 되고(금 · 놋쇠=노랑, 로즈골드=분홍, 구리=주황, 청동=갈색), 1안 덧색(끝 「with … lights」 마디 포함)과도 같은 갈래면 안 된다. 못 읽는 덧색은 안 쓴다
+FE_PAL = "iron grey, steel silver, rust orange, ember red, black soot"
+
+
+def pal_errs(mut):
+    d = copy.deepcopy(doc)
+    mut(d)
+    return [e for e in ed.check(d)[0] if "색 구성" in e]
+
+
+def fe_pal(d, pal, text=None):
+    assert fe(d)["palette"]["en"] == FE_PAL, "fe 팔레트가 바뀌었다 — 사례를 고친다"
+    if text:
+        fe(d)["palette"]["en"] = text
+    fe(d)["look"].pop("pick", None)
+    fe(d)["look"]["alt"]["worlds"]["fantasy"]["palette"] = pal
+
+
+pal_cases = {
+    "덧색이 금속과 같은 갈래(구리=주황)": (lambda d: fe_pal(d, {"lead": "ember red", "shade": "deep", "metal": "copper", "accent": "rust orange"}), "같은 갈래(orange)"),
+    "덧색이 둘째 색과 같은 갈래": (lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, rust orange, ember red, crimson glow, black soot"), "같은 갈래(red)"),
+    "덧색이 주색과 같은 갈래": (lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": "amber flare"}, "iron grey, steel silver, rust orange, amber flare, ember red, black soot"), "같은 갈래(orange)"),
+    "갈래를 못 읽는 덧색": (lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": "clear glass"}, "iron grey, steel silver, rust orange, clear glass, ember red, black soot"), "고를 수 있는 팔레트 색"),
+    "1안 덧색과 같은 갈래": (lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": "jet lacquer"}, "iron grey, steel silver, rust orange, jet lacquer, ember red, black soot"), "고를 수 있는 팔레트 색"),
+    "끝 with … lights 마디도 1안 덧색": (lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, rust orange, ember red, black soot, with crimson forge lights"), "고를 수 있는 팔레트 색"),
+    "고를 덧색이 있는데 덧색 없음": (lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": ""}), "덧색이 비었다"),
+    "1안 금속": (lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "dark_iron", "accent": "ember red"}), "1안 팔레트에 이미"),
+}
+for name, (mut, want) in pal_cases.items():
+    got = pal_errs(mut)
+    assert any(want in e for e in got), "2안 색 구성 검사기가 못 걸었다: %s — %r" % (name, got)
+ok = pal_errs(lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": "ember red"}))
+assert not ok, "맞는 2안 색 구성이 걸린다: %r" % ok
+# 진짜 표 — 적힌 자리마다 덧색 갈래가 주색 · 둘째 색 · 금속 · 1안 덧색과 안 겹친다(조립기 ok 짝 안)
+info = ed.pal_bridge(doc)
+seats = bad = 0
+for key, lk, _, lived, _ in ed.todo_cards(doc):
+    for w in lived:
+        p = ed.alt_box(lk, w).get("palette")
+        if not p:
+            continue
+        seats += 1
+        okp = info["cards"][key]["parts"]["ok"]
+        if p["metal"] not in ((okp.get(p["lead"]) or {}).get(p["accent"]) or []):
+            bad += 1
+assert seats and not bad, "덧색 갈래 규칙에 걸리는 자리 %d / %d" % (bad, seats)
+print("PASS 2안 색 구성: 망가뜨린 %d가지 다 걸림 · 진짜 표 %d 자리 덧색 갈래 규칙 걸림 0" % (len(pal_cases), seats))
