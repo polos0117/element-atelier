@@ -67,8 +67,6 @@ const out = {};
 
 /* 3. 옷 결 · 무늬 */
 {
-  // Legacy styling policy remains reproducible for stored records. New finishes have separate cross-atelier tests.
-  const t = C2.make({ ...tree2, outfit_variations: undefined }, tree);
   const S = tree2.outfit_style, A = S.axes;
   for (const k of ['washed_denim', 'crushed_velvet', 'sequin', 'vinyl', 'faux_fur']) assert(by(A.material.options, k), '소재 ' + k);
   for (const k of ['oversized_cropped', 'bodycon', 'relaxed_wide']) assert(by(A.fit.options, k), '핏 ' + k);
