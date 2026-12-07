@@ -10,6 +10,16 @@
 
 
 
+## 2026-12-07 · claude · 일상컷 여러 색 조합(투톤 · 톤온톤 · 포인트 · 컬러 블록)
+
+- 왜 — 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」 → 「응 진행해줘」. 새 계획에서 옷 색 컷의 반쯤이 여러 색이 되게. 이미 그린 기록 · 있는 계획은 그대로(새 계획부터), 그림 API 안 부름
+- lib/prompt-spec.js — `CASUAL.colors` 끝에 여러 색 묶음 넷(`twotone` 8 · `tonal` 6 · `pop` 7 · `block` 5 shade, `multi: true` · `line` · shade 마다 `hues`), 무늬 `pattern` 에 `multi: true`. 옛 묶음 · shade 글은 그대로
+- lib/prompt-element.js(index.html · prompt.html `?v=multicolor1`) — Outfit 줄 색은 묶음 `line` 이 있으면 그 글(`{color}` = shade en, 무늬 덧말 그대로 뒤), 없으면 `colorLine`. 자동 shade(`autoShade`)는 머리 갈래가 `hues` 어느 것이든 들면 피한다(다 피하면 안 피함). 원소는 늘 shade 를 쓰니 묶음 글이 `{color}` 에 들어가는 길 없음 — 말 겹침 없음
+- tools/casual-plan.cjs — `colorize`: 한 묶음 안 여러 색 · 단색 반반(지금까지 multi 가 적으면 multi 쪽 · 많으면 단색 쪽 · 같으면 난수), 그 쪽 안에서 「이미 쓴 묶음 뒤로」 그대로(명세 2판 — 무게 가중은 세계별로 쏠려 버림). `shadeize` · `check` 의 머리색 피하기 · 「같은 hue 되도록」 은 `hues` 로
+- 재기(그림 저장소 기록 · 쓴 수를 그대로 읽고 plan() 만, 파일 안 씀) — 200 묶음 1600 컷 중 옷 색 컷 954, 여러 색 475 = 49.8 %. 짜는 차례별 첫 세계 48.5 % · 둘째 51.4 % · 셋째 49.3 %, 머리 갈래 든 shade 0
+- 대조 — 그림 저장소 넷의 일상컷 기록 6250 · 계획 컷 5376 을 바꾸기 전 조립기와 다시 지어 11626 다 같음
+- tests/casual-shade.cjs — 묶음 열여섯 · 여러 색 표(line · hues) · 여러 색 line 글 · 무늬는 colorLine 그대로 · hues 머리 갈래 피함(계획기 · 조립부 · check) · 묶음 안 든 갈래 안 겹침 · 색 고정 옷엔 안 붙음 · 반반 · 새 넷 × shade 말 겹침 없음. tests/casual-plan.cjs — 여러 색 Outfit 줄은 line. tests/casual-events.cjs — 사건 전 조립기 대조에서 새 묶음 넷도 뺀다
+
 ## 2026-12-07 · claude · 1안 포인트 색은 2안 주색으로 안 씀
 
 - 왜 — 검토: 1안 팔레트가 포인트로만 쓰라고 적은 색(「a touch of Cherenkov blue」 · 「a touch of ripe-wheat gold」 · 「faint warm rose」 · 「faint vanishing violet」 · 「a hidden orange-red line」)이 2안 주색(옷 대부분)이 됐다. 덧색으로는 쓴다. h-star 의 violet 은 가문 팔레트 「pale violet」 이라 그대로

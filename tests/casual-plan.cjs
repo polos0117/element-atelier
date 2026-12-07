@@ -85,7 +85,8 @@ for (const key of pickKeys) {
       }
       if (P.colorFixed(C.outfitEn(c))) assert(!c.color && !c.shade, key + ' 색이 박힌 옷엔 색 없음');
       else { const SH = CL && CL.shades.find(x => x.key === c.shade);   /* 옷 색은 묶음 안 shade 하나 — 「such as」 예시 나열 없이(2026-11-16) */
-        assert(SH && ol.includes(' — in ' + SH.en + patOf(c, SH.en) + '; ') && !ol.includes(CL.en) && !/such as/.test(ol) && rec.scene.shade === c.shade, key + ' 옷 색 줄 — shade ' + c.shade + ' ' + ol.slice(0, 160)); }
+        const LN = SH && (CL.line || TS.CASUAL.colorLine).replace('{color}', SH.en + patOf(c, SH.en));   /* 여러 색 묶음(2026-12-07)은 제 line — 옛 묶음은 colorLine */
+        assert(SH && ol.includes(LN) && !ol.includes(CL.en) && !/such as/.test(ol) && rec.scene.shade === c.shade, key + ' 옷 색 줄 — shade ' + c.shade + ' ' + ol.slice(0, 160)); }
       if (c.denier) assert(ol.includes(TS.CASUAL.deniers.find(x => x.key === c.denier).top + '-denier yarn'), key + ' 데니어 줄'); else assert(!/-denier yarn/.test(ol));
       if (c.situ) { const SI = TS.CASUAL.situations.find(x => x.key === c.situ); assert(ol.includes('; right now — ' + SI.en) || (!!SI.enIn && ol.includes('; right now — ' + SI.enIn)), key + ' 상황 줄(실내면 물 튐 글 enIn — 2026-11-13)'); } else assert(!/; right now — /.test(ol));
     }

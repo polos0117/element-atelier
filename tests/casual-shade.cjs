@@ -13,12 +13,22 @@ const SEVEN = [1, 2, 3, 4, 5, 6, 7];
 /* 무늬(2026-11-29) — 옷 색 줄에 「with <무늬>」(색 글에 with 가 있으면 and) */
 const C2W = ctx.window.AtelierCasualTreeV2, T2W = C2W.make(tree2, tree), patOf = (c, en) => { const p = C2W.patternText(T2W, c, c.color); return p ? (/ with /.test(en) ? ' and ' : ' with ') + p : ''; };
 
-/* 1. 표 — 열두 묶음(2026-11-29 +4), shade 마다 key · ko · en(그 색 하나, such as 없음) · hue(열둘 중 하나), 열쇠는 묶음 안에서 하나 */
-assert.deepEqual([...CL.colors.map(g => g.key)], ['pastel', 'vivid', 'earth', 'mono', 'jewel', 'denim', 'pattern', 'neutral', 'metallic', 'neon', 'dusty', 'deep']);   /* 열둘 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크 */
+/* 1. 표 — 열여섯 묶음(2026-11-29 +4 · 2026-12-07 여러 색 +4), shade 마다 key · ko · en(그 색 하나, such as 없음 — 포인트의 「piece or trim」 은 색 나열이 아니다) · hue(열둘 중 하나), 열쇠는 묶음 안에서 하나.
+   여러 색 묶음(multi — 무늬 + 새 넷) · 새 넷은 line({color}) · shade 마다 hues(첫 갈래 = hue) */
+assert.deepEqual([...CL.colors.map(g => g.key)], ['pastel', 'vivid', 'earth', 'mono', 'jewel', 'denim', 'pattern', 'neutral', 'metallic', 'neon', 'dusty', 'deep', 'twotone', 'tonal', 'pop', 'block']);   /* 열둘 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크 · 2026-12-07 투톤 · 톤온톤 · 포인트 · 컬러 블록 */
+assert.deepEqual([...CL.colors.filter(g => g.multi).map(g => g.key)], ['pattern', 'twotone', 'tonal', 'pop', 'block'], '여러 색 묶음');
+assert(!CL.colors.some(g => 'weight' in g), '무게 칸 없음(명세 2판 — 반반)');
+assert.deepEqual([...CL.colors.filter(g => g.line).map(g => g.key)], ['twotone', 'tonal', 'pop', 'block'], '새 넷만 line — 무늬는 colorLine 그대로');
+for (const g of CL.colors.filter(g => g.line)) assert(g.line.startsWith(' — ') && g.line.split('{color}').length === 2 && /at first glance$/.test(g.line), g.key + ' line');
+assert.deepEqual([...CL.colors.filter(g => g.line).map(g => g.shades.length)], [8, 6, 7, 5], '새 넷 shade 수');
+for (const g of CL.colors) for (const s of g.shades) {
+  if (g.line) assert(Array.isArray(s.hues) && s.hues.length && s.hues[0] === s.hue && s.hues.every(h => CL.hues.includes(h)) && new Set(s.hues).size === s.hues.length, g.key + ' hues ' + s.key);
+  else assert(!('hues' in s), g.key + ' 옛 shade 는 hues 없이(글자 그대로) ' + s.key);
+}
 for (const g of CL.colors) {
   assert(g.shades.length >= 4, g.key + ' shade 넷 넘게');
   assert.equal(new Set(g.shades.map(s => s.key)).size, g.shades.length, g.key + ' 열쇠 겹침 없음');
-  for (const s of g.shades) assert(s.key && s.ko && s.en && !/such as|\bor\b/.test(s.en) && CL.hues.includes(s.hue), g.key + ' ' + JSON.stringify(s));
+  for (const s of g.shades) assert(s.key && s.ko && s.en && !/such as|\bor\b/.test(s.en.replace(/ piece or trim$/, ' piece')) && CL.hues.includes(s.hue), g.key + ' ' + JSON.stringify(s));
 }
 assert.deepEqual([...CL.hairHue.map(r => r[0])], [...CL.hues], '머리색 정규식 차례 = hue 열쇠');
 
@@ -37,13 +47,14 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(q
     const col = res.cuts.filter(c => c.color);
     assert(col.every(c => c.shade && P.shadesOf(c.color).some(s => s.key === c.shade)), 'he ' + w + ' shade 는 그 묶음 안');
     assert.equal(new Set(col.map(c => c.shade)).size, col.length, 'he ' + w + ' shade 겹침 없음');
-    const hues = col.map(c => P.shadesOf(c.color).find(s => s.key === c.shade).hue);
+    const hues = col.flatMap(c => { const s = P.shadesOf(c.color).find(s => s.key === c.shade); return s.hues || [s.hue]; });   /* 여러 색 shade 는 든 갈래 전부 */
     pinkSeen += hues.filter(h => h === 'pink').length; sh += col.length;
     for (const c of res.cuts) {
       if (C.isCosplay(c) || P.colorFixed(C.outfitEn(c)) || c.sfree) assert(!c.shade, 'he 코스프레 · 색 고정 옷 · 자유 칸엔 shade 없음');
       if (!c.shade) continue;
       const rec = C.record(card, w, c), ol = (rec.prompt.match(/^Outfit: .*$/m) || [''])[0], row = P.shadesOf(c.color).find(s => s.key === c.shade);
-      assert(rec.scene.shade === c.shade && ol.includes(' — in ' + row.en + patOf(c, row.en) + '; the outfit colour reads clearly at first glance') && !/such as/.test(rec.prompt), 'he 기록 · 지시문 shade ' + ol);
+      const line = (CL.colors.find(g => g.key === c.color).line || CL.colorLine).replace('{color}', row.en + patOf(c, row.en));   /* 여러 색 묶음은 제 line(2026-12-07) */
+      assert(rec.scene.shade === c.shade && ol.includes(line) && !/such as/.test(rec.prompt), 'he 기록 · 지시문 shade ' + ol);
     }
   }
   assert(sh > 10 && pinkSeen === 0, `분홍 머리 — 분홍 shade 없음(${pinkSeen}/${sh})`); }
@@ -106,6 +117,60 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(q
     assert(t.includes('soft pastel mint green') && !t.includes('such as powder pink'), st + ' — shade 글');
   } }
 
+/* 6-2. 여러 색 조합(2026-12-07) — (a) 여러 색 묶음이면 제 line 글 · 무늬는 colorLine 그대로 (b) hues 에 머리 갈래가 든 shade 는 피한다(계획기 · 조립부 · check) · 한 묶음 안 든 갈래도 되도록 안 겹침
+   (c) 색 고정 옷엔 안 붙는다 (d) 계획기는 한 묶음 안 여러 색 · 단색 반반(명세 2판) (e) line 앞말이 {color} 안에 또 나오지 않음 */
+{ const opts = (w, n) => ({ world: w, style: S['default'], tree, tree2, n }), ol = t => (t.match(/^Outfit: .*$/m) || [''])[0];
+  const cd = C.cardOf('he'); cd.world = 'fantasy';
+  const base = { ...C.plan(cd, SEVEN, [], { seed: 5 }).cuts.find(c => c.shade) }; delete base.n;
+  if (base.ostyle) { base.ostyle = { ...base.ostyle }; delete base.ostyle.pattern; }
+  const L = k => CL.colors.find(g => g.key === k).line;
+  /* (a) */
+  assert(ol(P.buildCasual(D, S, 'he', { ...base, color: 'twotone', shade: 'navy_white' }, opts('fantasy', 3))).includes(L('twotone').replace('{color}', 'navy blue and crisp white')), '투톤 line');
+  assert(ol(P.buildCasual(D, S, 'he', { ...base, color: 'tonal', shade: 'tonal_green' }, opts('fantasy', 3))).includes(' — in layered greens — sage, olive and deep pine, lighter and darker shades of one colour on different pieces; the tonal layering reads clearly at first glance'), '톤온톤 line');
+  assert(ol(P.buildCasual(D, S, 'he', { ...base, color: 'pop', shade: 'black_cobalt' }, opts('fantasy', 3))).includes(' — mostly black with one cobalt-blue piece or trim; the single accent piece stands out clearly at first glance'), '포인트 line');
+  assert(ol(P.buildCasual(D, S, 'he', { ...base, color: 'block', shade: 'block_red' }, opts('fantasy', 3))).includes(' — colour-blocked in red, navy and white, bold separate panels of each; every colour reads clearly at first glance'), '컬러 블록 line');
+  const pt = ol(P.buildCasual(D, S, 'he', { ...base, color: 'pattern', shade: 'stripe' }, opts('fantasy', 3)));
+  assert(pt.includes(' — in bold navy-and-white stripes; the outfit colour reads clearly at first glance'), '무늬는 colorLine 그대로 ' + pt);
+  const single = ol(P.buildCasual(D, S, 'he', { ...base, color: 'vivid', shade: 'cobalt' }, opts('fantasy', 3)));
+  assert(single.includes(' — in bright cobalt blue; the outfit colour reads clearly at first glance'), '단색 묶음 글 그대로');
+  /* 무늬 덧말(ostyle.pattern)은 line 의 {color} 뒤에 그대로 */
+  const pat = { ...base, ostyle: { ...(base.ostyle || {}), pattern: 'stripe' }, color: 'twotone', shade: 'navy_white' }, pw = patOf(pat, 'navy blue and crisp white');
+  if (pw) assert(ol(P.buildCasual(D, S, 'he', pat, opts('fantasy', 3))).includes(L('twotone').replace('{color}', 'navy blue and crisp white' + pw)), '투톤 + 무늬 덧말');
+  /* (b) 분홍 머리(헬륨) — 계획기 · 조립부 둘 다 hues 에 pink 든 shade 를 안 고른다 */
+  let x = 7; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+  const PINKY = new Set(CL.colors.flatMap(g => g.shades.filter(s => (s.hues || [s.hue]).includes('pink')).map(s => s.key)));
+  assert(['choc_pink', 'burgundy_blush', 'tonal_pink', 'grey_pink', 'block_fuchsia'].every(k => PINKY.has(k)), 'pink 든 여러 색 shade');
+  for (const g of ['twotone', 'tonal', 'pop', 'block']) {
+    const got = {}; for (let i = 0; i < 400; i++) { const c = { n: 1, color: g }; C.shadeize([c], cd, [], {}, rnd); got[c.shade] = 1; }
+    assert(!Object.keys(got).some(k => PINKY.has(k)) && Object.keys(got).length === CL.colors.find(r => r.key === g).shades.filter(s => !PINKY.has(s.key)).length, '계획기 — 분홍 머리 ' + g + ' ' + Object.keys(got));
+    for (let n = 1; n <= 60; n++) { const a = P.autoShade(g, 'he', 'fantasy', n, 'pink'); assert(a && !PINKY.has(a.key), '조립부 자동 — 분홍 머리 ' + g + ' ' + a.key); }
+  }
+  for (let n = 1; n <= 30; n++) assert(!PINKY.has(P.shadeFor(he, 'fantasy', { color: 'block' }, n).key), 'shadeFor — 머리 갈래 hues 피함');
+  const c0 = C.plan(cd, SEVEN, [], { seed: 4 }).cuts.find(c => c.shade), rest0 = C.plan(cd, SEVEN, [], { seed: 4 }).cuts.filter(c => c.n !== c0.n);
+  assert(C.check([{ ...c0, color: 'twotone', shade: 'choc_pink' }], cd, rest0).some(e => /머리색과 같은 갈래/.test(e)), 'check — 둘째 색이 머리 갈래');
+  assert(!C.check([{ ...c0, color: 'twotone', shade: 'navy_white' }], cd, rest0).some(e => /머리색과 같은 갈래/.test(e)), 'check — 머리 갈래 없는 투톤 통과');
+  /* 한 묶음 안 — 든 갈래 하나라도 겹치면 뒤로(철 — grey 머리) */
+  const fe = C.cardOf('fe'); fe.world = 'fantasy';
+  for (let i = 0; i < 200; i++) { const two = [{ n: 1, color: 'twotone' }, { n: 2, color: 'pop' }]; C.shadeize(two, fe, [], {}, rnd);
+    const h = two.map(c => { const r = P.shadesOf(c.color).find(s => s.key === c.shade); return r.hues; });
+    assert(!h[1].some(k => h[0].includes(k)) && !h.flat().includes('grey'), '든 갈래 안 겹침 · 머리 grey 피함 ' + JSON.stringify(h)); }
+  /* (c) 색 고정 옷 — 여러 색 묶음이어도 색 줄 없음 */
+  const fx = ol(P.buildCasual(D, S, 'he', { ...base, outfit: 'a black leather biker jacket over a fitted top and jeans', color: 'block', shade: 'block_red' }, opts('fantasy', 3)));
+  assert(fx && !/colour-blocked|reads clearly at first glance|stands out clearly/.test(fx), '색 고정 옷엔 안 붙는다 ' + fx);
+  /* (d) colorize — 한 묶음 안 여러 색 · 단색 반반(짝수면 딱 반, 홀수면 하나 차이) · 한 칸이면 반반 난수 · 묶음 겹침 없음 */
+  const MULTI = new Set(CL.colors.filter(g => g.multi).map(g => g.key));
+  for (const n of [4, 5, 6]) for (let i = 0; i < 300; i++) { const cs = Array.from({ length: n }, (_, j) => ({ ...base, n: j + 1 })); C.colorize(cs, [], [], rnd);
+    const m = cs.filter(c => MULTI.has(c.color)).length; assert(Math.abs(2 * m - n) <= 1 && new Set(cs.map(c => c.color)).size === n, '반반 ' + n + ' 칸 — multi ' + m); }
+  { let m = 0; const N = 2000; for (let i = 0; i < N; i++) { const c = { ...base }; C.colorize([c], [], [], rnd); if (MULTI.has(c.color)) m++; } assert(m / N > 0.45 && m / N < 0.55, '한 칸 반반 ' + (m / N).toFixed(3)); }
+  /* 이미 쓴 묶음은 뒤로 — 그 쪽 안에서 그대로(쓴 것 빼고 남은 하나면 그것) */
+  const used = CL.colors.map(g => g.key).filter(k => k !== 'tonal' && k !== 'vivid').map(k => ({ color: k })), got = new Set();
+  for (let i = 0; i < 60; i++) { const c = { ...base }; C.colorize([c], used, [], rnd); assert(['tonal', 'vivid'].includes(c.color), '쓴 묶음은 뒤로 ' + c.color); got.add(c.color); }
+  assert.equal(got.size, 2, '두 쪽 다');
+  /* (e) 새 넷 × shade 전부 — line 앞말(「in two clearly contrasting colours」 · 「colour-blocked in」 …)이 {color} 글에 또 나오지 않고, 묶음 글(en · such as)이 지시문에 안 들어간다 */
+  for (const g of CL.colors.filter(g => g.line)) { const head = g.line.split('{color}')[0].replace(/^ — /, '').replace(/^in /, '').replace(/,\s*$/, '').trim();
+    for (const sh of g.shades) { const o = ol(P.buildCasual(D, S, 'he', { ...base, color: g.key, shade: sh.key }, opts('fantasy', 3)));
+      assert(o.includes(g.line.replace('{color}', sh.en)) && !o.includes(g.en) && !/such as/.test(o) && (!head || o.split(head).length === 2) && !sh.en.includes(head || '\u0000'), '말 겹침 없음 ' + g.key + ' ' + sh.key + ' ' + o); } } }
+
 /* 7. 쓴 수 읽기 — 그린 기록 scene.shade + 안 그린 계획 파일(그린 번호 · 지난 판 · 지금 다시 짜는 카드 세계는 빼고, replan 이 이긴다) */
 { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'shade-use-'));
   try {
@@ -137,4 +202,4 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(q
     assert(!r1.scene.shade && r1.scene.color === other && (r1.prompt.match(/^Outfit: .*$/m) || [''])[0].includes(' — in ' + want.en + '; '), '묶음 — 갈래를 바꾸면 조립부가 정한 shade');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); } }
 
-console.log('PASS 옷 색 shade: 표 열두 묶음 · 머리 hue 읽기 · 계획(묶음 안 · 겹침 없음 · 분홍 머리에 분홍 없음 · 기록 · 지시문) · 덜 쓴 shade 먼저(1000 번) · 같은 hue 되도록 · check · 옛 장면 결정적 · 긴 꼴 · 구조판 · 쓴 수 읽기 · CLI · 지시문 묶음');
+console.log('PASS 옷 색 shade: 표 열여섯 묶음(여러 색 다섯 — line · hues) · 여러 색 line · hues 머리 갈래 피함 · 색 고정 옷 · 한 묶음 반반 · 말 겹침 없음 · 머리 hue 읽기 · 계획(묶음 안 · 겹침 없음 · 분홍 머리에 분홍 없음 · 기록 · 지시문) · 덜 쓴 shade 먼저(1000 번) · 같은 hue 되도록 · check · 옛 장면 결정적 · 긴 꼴 · 구조판 · 쓴 수 읽기 · CLI · 지시문 묶음');

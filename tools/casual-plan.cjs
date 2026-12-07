@@ -570,7 +570,7 @@ function check(cuts, card, base = [], others = []) {
       if (!c.color || isCosplay(c) || P.colorFixed(outfitEn(c))) { errs.push(`칸 ${c.n || '?'}: 옷 색 묶음이 없는 칸(색 고정 옷 · 코스프레)에 shade ${c.shade}`); continue; }
       const row = shadeRow(c);
       if (!row) errs.push(`칸 ${c.n || '?'}: shade ${c.shade} 는 옷 색 묶음 ${c.color} 에 없다`);
-      else if (hair && row.hue === hair && P.shadesOf(c.color).some(s => s.hue !== hair)) errs.push(`칸 ${c.n || '?'}: shade ${c.shade} 가 머리색과 같은 갈래(${hair})`);
+      else if (hair && huesOf(row).includes(hair) && P.shadesOf(c.color).some(s => !huesOf(s).includes(hair))) errs.push(`칸 ${c.n || '?'}: shade ${c.shade} 가 머리색과 같은 갈래(${hair})`);
     } }
   for (const c of cuts) if (c.situ && !P.situFits(c.situ, outfitEn(c))) errs.push(`칸 ${c.n || '?'}: 상황 ${c.situ} 는 이 옷에 안 맞는다`);
   for (const c of cuts) if (c.situ && SITU_NO_FRAME.includes(c.frame)) errs.push(`칸 ${c.n || '?'}: 상황 노출은 얼굴 클로즈업에 두지 않는다`);
@@ -661,15 +661,24 @@ function check(cuts, card, base = [], others = []) {
 /* 옷 색 갈래(2026-11-08 「일상컷 생성 옵션에 의상색 관련 다양성은 없었나?」 → 「응 넣어줘」) — 색이 박히지 않은 옷마다 서로 다른 갈래를 준다.
    이미 있는 컷 · 다른 세계 묶음이 쓴 갈래는 뒤로(다 쓰면 다시 처음부터). 장면 고르기(씨앗 r)와 따로 굴려 옛 씨앗의 장면이 그대로다 */
 const COLORS = (T.CASUAL.colors || []).map(c => c.key);
+/* 여러 색 반반(2026-12-07 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」 → 「응 진행해줘」) — 여러 색 묶음(multi — 투톤 · 톤온톤 · 포인트 · 컬러 블록 · 무늬)과
+   단색 묶음을 한 묶음 안에서 반반: 색 붙는 컷마다 지금까지 multi 가 적으면 multi 쪽, 많으면 단색 쪽, 같으면 난수 반반 — 그 쪽 안에서 「이미 쓴 묶음은 뒤로」 그대로.
+   (무게 가중은 「뒤로」 순서 때문에 세계별로 쏠렸다 — 도시 62 · 8 · 56 %, 명세 2판) */
+const MULTI_COLORS = new Set((T.CASUAL.colors || []).filter(c => c.multi).map(c => c.key));
+const huesOf = s => (s && (s.hues || [s.hue])) || [];   /* shade 의 든 색 갈래 — 여러 색 shade 는 hues, 옛 shade 는 hue 하나 */
 function outfitEn(c) { const it = C2.item(T2, c.ofam, c.item), fm = C2.family(T2, c.ofam); return (c.outfit || '').trim() || (it && it.en) || (fm && fm.en) || ''; }
 function colorize(cuts, old = [], others = [], rc = Math.random) {
   const used = new Set([...old, ...others].map(c => c.color).filter(Boolean)), mine = new Set();
+  let nm = 0, ns = 0;   /* 이 묶음의 여러 색 · 단색 컷 수 */
   for (const c of cuts) {
     if (isCosplay(c) || P.colorFixed(outfitEn(c))) { delete c.color; delete c.shade; continue; }   /* 게임 코스프레는 그 캐릭터 색(2026-11-15) · shade 도 없다(2026-11-16) */
-    let pool = COLORS.filter(k => !used.has(k) && !mine.has(k));
-    if (!pool.length) pool = COLORS.filter(k => !mine.has(k));
-    if (!pool.length) pool = COLORS.slice();
+    const multi = nm < ns ? true : nm > ns ? false : rc() < 0.5;   /* 여러 색 반반(2026-12-07) */
+    let side = COLORS.filter(k => MULTI_COLORS.has(k) === multi); if (!side.length) side = COLORS.slice();   /* 그 쪽이 비면 다른 쪽에서 */
+    let pool = side.filter(k => !used.has(k) && !mine.has(k));
+    if (!pool.length) pool = side.filter(k => !mine.has(k));
+    if (!pool.length) pool = side.slice();
     c.color = pool[Math.floor(rc() * pool.length)]; mine.add(c.color);
+    if (MULTI_COLORS.has(c.color)) nm++; else ns++;
   }
   return cuts;
 }
@@ -677,16 +686,16 @@ function colorize(cuts, old = [], others = [], rc = Math.random) {
    장면 · 묶음 고르기와 따로 된 난수라 옛 씨앗의 장면 · 묶음은 그대로다 */
 const shadeRow = c => (P.shadesOf(c && c.color) || []).find(s => s.key === (c || {}).shade) || null;
 function shadeize(cuts, card, old = [], counts = {}, rsh = Math.random) {
-  const hair = P.hairHue(card.c, card.world), keysU = new Set(old.map(c => c.shade).filter(Boolean)), huesU = new Set(old.map(shadeRow).filter(Boolean).map(s => s.hue));
+  const hair = P.hairHue(card.c, card.world), keysU = new Set(old.map(c => c.shade).filter(Boolean)), huesU = new Set(old.map(shadeRow).filter(Boolean).flatMap(huesOf));
   for (const c of cuts) {
     const all = c.color ? P.shadesOf(c.color) : [];
     if (!all.length) { delete c.shade; continue; }
-    let pool = all.filter(s => s.hue !== hair); if (!pool.length) pool = all;   /* 머리색 갈래는 피한다 — 다 피하면 피하지 않는다 */
+    let pool = all.filter(s => !huesOf(s).includes(hair)); if (!pool.length) pool = all;   /* 머리색 갈래는 피한다(여러 색 shade 는 든 갈래 어느 것이든 — 2026-12-07) — 다 피하면 피하지 않는다 */
     { const p = pool.filter(s => !keysU.has(s.key)); if (p.length) pool = p; }   /* 한 묶음 안 같은 shade 두 번 금지 */
-    { const p = pool.filter(s => !huesU.has(s.hue)); if (p.length) pool = p; }   /* 같은 hue 도 되도록 */
+    { const p = pool.filter(s => !huesOf(s).some(h => huesU.has(h))); if (p.length) pool = p; }   /* 같은 hue 도 되도록(든 갈래 하나라도 쓴 것이면 뒤로) */
     const n = s => counts[s.key] || 0, lo = Math.min(...pool.map(n)), cand = pool.filter(s => n(s) === lo);   /* 덜 쓴 것 먼저, 같으면 무작위 */
     const s = cand[Math.floor(rsh() * cand.length)];
-    c.shade = s.key; keysU.add(s.key); huesU.add(s.hue);
+    c.shade = s.key; keysU.add(s.key); for (const h of huesOf(s)) huesU.add(h);
   }
   return cuts;
 }

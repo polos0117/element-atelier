@@ -255,7 +255,7 @@ assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWor
     assert(p.includes(TS.FREE_DESIGN.lines.join('\n') + '\n' + TS.FREE_DESIGN.event.replace('{kind}', kd.en) + '\n' + TS.FREE_DESIGN.eventDistance + '\n'), x.n + '번 자유 설계 칸의 사건 종류 주문 · 거리 줄(2026-11-30)\n' + p);
   } }
 /* 사건이 없는 컷은 그대로 — 사건 칸을 뗀 장면과 같은 글, 사건 전 조립기(BASE)와 글자 하나 다르지 않다(git 이 있을 때) */
-{ const BASE = '1fc74d0', NEW_COLORS = ['metallic', 'neon', 'dusty', 'deep'];
+{ const BASE = '1fc74d0', NEW_COLORS = ['metallic', 'neon', 'dusty', 'deep', 'twotone', 'tonal', 'pop', 'block'];   /* + 여러 색 넷(2026-12-07) */
   /* 2026-12-03 누운 자세 다리 글(LEGS · 칸 꼴의 「다리:」) · 배경 사람은 어른 · 아이 자리 빈 곳(People) — 사건 전 조립기에 없다: 두 쪽에서 그 줄 · 말을 빼고 견준다. 놀이터(덮인 옷 줄 — 데니어도 뺀다)는 건너뛴다 */
   const since1203 = t => t.split(', any background people adults').join('').split('a few adult background people').join('a few background people').replace(/ · 다리: [^\]\n·]*/g, '').split('\n').filter(l => !/^(LEGS|People): /.test(l)).join('\n');
   /* 2026-12-01 기본 화풍 셋째 판 anime_25d_paint 는 shortMax(사건 전 조립기에 없다)를 쓴다 — 짧은 꼴 대조는 그 앞 판(jp_paint_anime_r2)으로 */
