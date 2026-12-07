@@ -7,94 +7,781 @@
   "again": "a daring adult cosplay of {character} from {game} — the costume's recognisable colours and parts, {cut}",
   "none": "none yet",
   "assigned": "a daring adult cosplay of {character} from {game} — the costume's recognisable colours and parts, {cut}",
-  "modest": "a faithful cosplay of {character} from {game} — the costume's recognisable colours and parts, {cut}; {modest}"
+  "modest": "a faithful cosplay of {character} from {game} — the costume's recognisable colours and parts, {cut}; {modest}",
+  "variant": "a daring adult cosplay of {character} from {game}, reinterpreted as {outfit}; retain the source costume's recognisable colours, motifs and one signature accessory, while keeping the selected garment's exact silhouette"
  },
  "modest_text": "the costume worn by the adult woman herself — she has her own adult face and body; it may show the legs or a little midriff, or be an ordinary swimsuit version at the beach or pool; no low neckline or cleavage focus, nothing sheer, never lingerie, a micro bikini, a bodysuit, a leotard, latex or a bunny suit; a natural, relaxed stance, no alluring pose, no situational exposure; the character's age is never shown — she is the atelier's adult woman wearing a costume-inspired outfit",
  "cuts": [
   {
    "key": "mini_dress",
    "ko": "미니 드레스",
-   "en": "cut as a fitted strapless mini dress"
+   "en": "cut as a fitted strapless mini dress",
+   "outfits": [
+    {
+     "key": "gc_mini_dress__cocktail_mini",
+     "design": "evening.cocktail_mini",
+     "ko": "칵테일 미니",
+     "en": "a structured cocktail mini dress with heels",
+     "features": [
+      "act_evening",
+      "allure",
+      "heels"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "evening",
+      "item": "cocktail_mini"
+     }
+    },
+    {
+     "key": "gc_mini_dress__sequin_mini",
+     "design": "evening.sequin_mini",
+     "ko": "스팽글 미니",
+     "en": "a sequined bodycon mini dress",
+     "features": [
+      "act_evening",
+      "act_sequin",
+      "allure",
+      "heels"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "evening",
+      "item": "sequin_mini"
+     }
+    },
+    {
+     "key": "gc_mini_dress__pt_ruched_mini",
+     "design": "party.pt_ruched_mini",
+     "ko": "셔링 원숄더 미니",
+     "en": "a ruched one-shoulder mini dress that hugs the figure, with strappy heels",
+     "features": [
+      "allure",
+      "heels"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "party",
+      "item": "pt_ruched_mini"
+     }
+    }
+   ]
   },
   {
    "key": "bodysuit",
    "ko": "바디수트",
-   "en": "cut as a high-cut bodysuit with sheer thigh-high stockings"
+   "en": "cut as a high-cut bodysuit with sheer thigh-high stockings",
+   "outfits": [
+    {
+     "key": "gc_bodysuit__bodysuit",
+     "design": "lingerie.bodysuit",
+     "ko": "보디수트",
+     "en": "a lingerie bodysuit with a scooped neckline, wide straps and lace side panels",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "lingerie",
+      "item": "bodysuit"
+     }
+    },
+    {
+     "key": "gc_bodysuit__lg_harness_body",
+     "design": "lingerie.lg_harness_body",
+     "ko": "하네스 보디수트",
+     "en": "a lined bodysuit overlaid with a geometric harness of narrow straps",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "lingerie",
+      "item": "lg_harness_body"
+     }
+    },
+    {
+     "key": "gc_bodysuit__lg_min_monochrome_body",
+     "design": "lingerie.lg_min_monochrome_body",
+     "ko": "모노크롬 보디수트",
+     "en": "a minimal monochrome bodysuit with a square neckline and no trim",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "lingerie",
+      "item": "lg_min_monochrome_body"
+     }
+    }
+   ]
   },
   {
    "key": "crop_set",
    "ko": "크롭 투피스",
-   "en": "cut as a cropped top and a micro skirt or hot pants that bare the midriff"
+   "en": "cut as a cropped top and a micro skirt or hot pants that bare the midriff",
+   "outfits": [
+    {
+     "key": "gc_crop_set__crop_wrap_skirt",
+     "design": "everyday.crop_wrap_skirt",
+     "ko": "크롭탑 + 슬릿 랩스커트",
+     "en": "a cropped top and a wrap skirt with a high slit",
+     "features": [
+      "allure"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "everyday",
+      "item": "crop_wrap_skirt"
+     }
+    },
+    {
+     "key": "gc_crop_set__halter_shorts",
+     "design": "everyday.halter_shorts",
+     "ko": "홀터 탑 + 짧은 반바지",
+     "en": "a halter top and short shorts",
+     "features": [
+      "allure",
+      "pocket",
+      "strap"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "everyday",
+      "item": "halter_shorts"
+     }
+    },
+    {
+     "key": "gc_crop_set__pt_sparkle_two",
+     "design": "party.pt_sparkle_two",
+     "ko": "반짝이 크롭 투피스",
+     "en": "a sparkling cropped top and matching high-waisted mini skirt set with block heels",
+     "features": [
+      "act_sequin",
+      "allure",
+      "heels"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "party",
+      "item": "pt_sparkle_two"
+     }
+    }
+   ]
   },
   {
    "key": "corset",
    "ko": "코르셋",
-   "en": "cut as a laced corset bustier with a short flared skirt"
+   "en": "cut as a laced corset bustier with a short flared skirt",
+   "outfits": [
+    {
+     "key": "gc_corset__gt_tulle_corset",
+     "design": "gothic.gt_tulle_corset",
+     "ko": "튤 미니 + 코르셋 톱",
+     "en": "a layered tulle mini skirt with a corset top, striped tights and platform shoes",
+     "features": [
+      "allure",
+      "legwear"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "gothic",
+      "item": "gt_tulle_corset"
+     }
+    },
+    {
+     "key": "gc_corset__front_lace_corset",
+     "design": "cosplay.corset.front_lace_corset",
+     "ko": "앞 끈 코르셋 + 플레어 미니",
+     "en": "a front-lacing corset bustier with a sweetheart neckline and a short flared skirt",
+     "features": [
+      "allure",
+      "cleavage",
+      "heels"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "lingerie",
+      "item": "front_lace_corset"
+     }
+    },
+    {
+     "key": "gc_corset__lg_overbust_corset",
+     "design": "cosplay.corset.lg_overbust_corset",
+     "ko": "오버버스트 코르셋 + 슬릿 미니",
+     "en": "a satin overbust corset and a fitted mini skirt with a high side slit",
+     "features": [
+      "allure",
+      "cleavage",
+      "heels"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "lingerie",
+      "item": "lg_overbust_corset"
+     }
+    }
+   ]
   },
   {
    "key": "bikini",
    "ko": "비키니",
-   "en": "cut as a bikini with a sheer sarong in the costume's colours"
+   "en": "cut as a bikini with a sheer sarong in the costume's colours",
+   "legacy": true
   },
   {
    "key": "one_piece",
    "ko": "원피스 수영복",
-   "en": "cut as a high-cut one-piece swimsuit"
+   "en": "cut as a high-cut one-piece swimsuit",
+   "legacy": true
   },
   {
    "key": "lingerie",
    "ko": "란제리",
-   "en": "cut as a lace bralette and high-waisted briefs with garter straps"
+   "en": "cut as a lace bralette and high-waisted briefs with garter straps",
+   "outfits": [
+    {
+     "key": "gc_lingerie__lg_tri_bralette",
+     "design": "lingerie.lg_tri_bralette",
+     "ko": "삼각 브라렛 세트",
+     "en": "a lingerie set with a soft triangle bralette and matching mid-rise briefs",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "lingerie",
+      "item": "lg_tri_bralette"
+     }
+    },
+    {
+     "key": "gc_lingerie__lg_halter_bralette",
+     "design": "lingerie.lg_halter_bralette",
+     "ko": "홀터 브라렛 세트",
+     "en": "a lingerie set with a halter-neck lace bralette and matching high-leg briefs",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "lingerie",
+      "item": "lg_halter_bralette"
+     }
+    },
+    {
+     "key": "gc_lingerie__velvet_set",
+     "design": "lingerie.velvet_set",
+     "ko": "벨벳 세트",
+     "en": "a deep-coloured velvet bralette and high-waisted bottoms",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "lingerie",
+      "item": "velvet_set"
+     }
+    }
+   ]
   },
   {
    "key": "leotard",
    "ko": "레오타드",
-   "en": "cut as a gymnastic leotard with sheer tights"
+   "en": "cut as a gymnastic leotard with sheer tights",
+   "outfits": [
+    {
+     "key": "gc_leotard__dance_leotard",
+     "design": "active.dance_leotard",
+     "ko": "레오타드 + 랩 스커트",
+     "en": "a leotard with a wrap skirt",
+     "features": [
+      "act_active",
+      "act_dance",
+      "allure",
+      "sportswear"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "active",
+      "item": "dance_leotard"
+     }
+    },
+    {
+     "key": "gc_leotard__ballet_practice",
+     "design": "active.ballet_practice",
+     "ko": "발레 연습복 — 레오타드 + 랩스커트",
+     "en": "a ballet leotard with a short wrap skirt, tights and leg warmers",
+     "features": [
+      "act_active",
+      "act_dance",
+      "allure",
+      "legwear",
+      "sportswear"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "active",
+      "item": "ballet_practice"
+     }
+    },
+    {
+     "key": "gc_leotard__jazz_leotard",
+     "design": "costume.jazz_leotard",
+     "ko": "재즈 무대",
+     "en": "a sequined jazz dance leotard with a short flared skirt",
+     "features": [
+      "act_dance",
+      "allure"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "costume",
+      "item": "jazz_leotard"
+     }
+    }
+   ]
   },
   {
    "key": "slit_gown",
    "ko": "트임 롱드레스",
-   "en": "cut as a floor-length gown with a thigh-high slit"
+   "en": "cut as a floor-length gown with a thigh-high slit",
+   "outfits": [
+    {
+     "key": "gc_slit_gown__high_slit_gown",
+     "design": "evening.high_slit_gown",
+     "ko": "하이슬릿 가운",
+     "en": "a long gown with a high leg slit",
+     "features": [
+      "act_evening",
+      "act_train",
+      "allure",
+      "heels"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "evening",
+      "item": "high_slit_gown"
+     }
+    },
+    {
+     "key": "gc_slit_gown__tango_dress",
+     "design": "costume.tango_dress",
+     "ko": "탱고 드레스",
+     "en": "a backless high-slit tango dress",
+     "features": [
+      "allure"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "costume",
+      "item": "tango_dress"
+     }
+    },
+    {
+     "key": "gc_slit_gown__gt_slit_maxi",
+     "design": "cosplay.slit_gown.gt_slit_maxi",
+     "ko": "홀터 슬릿 맥시",
+     "en": "a fitted halter-neck maxi dress with a deeply open back and a thigh-high side slit",
+     "features": [
+      "act_evening",
+      "allure",
+      "cleavage",
+      "heels",
+      "strap"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "gothic",
+      "item": "gt_slit_maxi"
+     }
+    }
+   ]
   },
   {
    "key": "idol",
    "ko": "아이돌 무대",
-   "en": "cut as a stage idol outfit — a cropped jacket and a pleated mini skirt"
+   "en": "cut as a stage idol outfit — a cropped jacket and a pleated mini skirt",
+   "outfits": [
+    {
+     "key": "gc_idol__idol_stage",
+     "design": "cosplay.idol.idol_stage",
+     "ko": "코르셋 크롭 + 핫팬츠",
+     "en": "a sparkling cropped corset top, high-waisted hot pants with a sheer side panel and glossy knee-high boots",
+     "features": [
+      "act_stage",
+      "allure",
+      "cleavage"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "roleplay",
+      "item": "idol_stage"
+     }
+    },
+    {
+     "key": "gc_idol__sailor_stage",
+     "design": "cosplay.idol.sailor_stage",
+     "ko": "크롭 재킷 + 플리츠 미니",
+     "en": "a fitted cropped stage jacket over a bralette, a pleated mini skirt and knee boots",
+     "features": [
+      "act_stage",
+      "allure",
+      "cleavage",
+      "collar",
+      "strap"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "roleplay",
+      "item": "sailor_stage"
+     }
+    },
+    {
+     "key": "gc_idol__dance_crew",
+     "design": "cosplay.idol.dance_crew",
+     "ko": "댄스 크롭 + 카고 미니",
+     "en": "a cropped tank top, a cargo mini skirt with fine chains and fingerless gloves",
+     "features": [
+      "act_stage",
+      "allure",
+      "pocket",
+      "strap"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "roleplay",
+      "item": "dance_crew"
+     }
+    }
+   ]
   },
   {
    "key": "knit",
    "ko": "니트 원피스",
-   "en": "cut as a cozy off-shoulder knit mini dress"
+   "en": "cut as a cozy off-shoulder knit mini dress",
+   "outfits": [
+    {
+     "key": "gc_knit__dongtan_knit_mini",
+     "design": "dongtan.dongtan_knit_mini",
+     "ko": "몸에 붙는 니트 미니 원피스",
+     "en": "a body-hugging ribbed knit mini dress that traces every curve of bust, waist and hips, with high heels",
+     "features": [
+      "allure",
+      "heels"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "dongtan",
+      "item": "dongtan_knit_mini"
+     }
+    },
+    {
+     "key": "gc_knit__knit_dress_home",
+     "design": "cosplay.knit.knit_dress_home",
+     "ko": "오프숄더 니트 미니",
+     "en": "an off-shoulder body-hugging knit mini dress with bare shoulders and a short hem",
+     "features": [
+      "allure",
+      "cleavage"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "homewear",
+      "item": "knit_dress_home"
+     }
+    },
+    {
+     "key": "gc_knit__knit_dress_longboots",
+     "design": "cosplay.knit.knit_dress_longboots",
+     "ko": "등 파인 니트 미니 + 롱부츠",
+     "en": "a backless halter knit mini dress with knee-high suede boots",
+     "features": [
+      "allure",
+      "strap"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "everyday",
+      "item": "knit_dress_longboots"
+     }
+    }
+   ]
   },
   {
    "key": "micro_bikini",
    "ko": "마이크로 비키니",
-   "en": "cut as a string micro bikini in the costume's colours, its signature accessory kept"
+   "en": "cut as a string micro bikini in the costume's colours, its signature accessory kept",
+   "legacy": true
   },
   {
    "key": "sheer_robe",
    "ko": "비치는 로브 + 란제리",
-   "en": "cut as a sheer short robe left open over matching lace lingerie"
+   "en": "cut as a sheer short robe left open over matching lace lingerie",
+   "outfits": [
+    {
+     "key": "gc_sheer_robe__night_robe",
+     "design": "cosplay.sheer_robe.night_robe",
+     "ko": "시폰 숏 로브 + 레이스 세트",
+     "en": "an open sheer short chiffon robe over an opaque-lined lace bralette and matching briefs",
+     "features": [
+      "act_robe",
+      "allure",
+      "cleavage",
+      "strap",
+      "undies"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "lingerie",
+      "item": "night_robe"
+     }
+    },
+    {
+     "key": "gc_sheer_robe__lg_kimono_robe",
+     "design": "cosplay.sheer_robe.lg_kimono_robe",
+     "ko": "와이드 소매 숏 로브 + 홀터 세트",
+     "en": "an open sheer short robe with wide sleeves over an opaque-lined halter bralette and high-leg briefs",
+     "features": [
+      "act_robe",
+      "allure",
+      "cleavage",
+      "strap",
+      "undies"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "lingerie",
+      "item": "lg_kimono_robe"
+     }
+    },
+    {
+     "key": "gc_sheer_robe__lg_feather_robe",
+     "design": "cosplay.sheer_robe.lg_feather_robe",
+     "ko": "깃털 트림 숏 로브 + 새틴 세트",
+     "en": "an open sheer short robe with feather-trimmed cuffs over an opaque satin bralette and briefs",
+     "features": [
+      "act_robe",
+      "allure",
+      "cleavage",
+      "strap",
+      "undies"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "lingerie",
+      "item": "lg_feather_robe"
+     }
+    }
+   ]
   },
   {
    "key": "cutout_dress",
    "ko": "컷아웃 미니",
-   "en": "cut as a bodycon mini dress with bold side and underbust cut-outs"
+   "en": "cut as a bodycon mini dress with bold side and underbust cut-outs",
+   "outfits": [
+    {
+     "key": "gc_cutout_dress__cutout_mini",
+     "design": "evening.cutout_mini",
+     "ko": "컷아웃 미니",
+     "en": "a cut-out mini dress",
+     "features": [
+      "act_evening",
+      "allure",
+      "heels"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "evening",
+      "item": "cutout_mini"
+     }
+    },
+    {
+     "key": "gc_cutout_dress__pt_cutout_mini",
+     "design": "party.pt_cutout_mini",
+     "ko": "사이드 컷아웃 미니",
+     "en": "a fitted mini dress with small side cutouts and pointed heels",
+     "features": [
+      "allure",
+      "heels"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "party",
+      "item": "pt_cutout_mini"
+     }
+    },
+    {
+     "key": "gc_cutout_dress__club_cutout",
+     "design": "cosplay.cutout_dress.club_cutout",
+     "ko": "기하학 컷아웃 미니",
+     "en": "a fitted bodycon mini dress with geometric waist cut-outs and a low back",
+     "features": [
+      "allure",
+      "heels"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "dongtan",
+      "item": "club_cutout"
+     }
+    }
+   ]
   },
   {
    "key": "backless",
    "ko": "등 파인 홀터 미니",
-   "en": "cut as a backless halter mini dress, the back bare to the waist"
+   "en": "cut as a backless halter mini dress, the back bare to the waist",
+   "outfits": [
+    {
+     "key": "gc_backless__sundress_backless",
+     "design": "resort.sundress_backless",
+     "ko": "등 파인 선드레스",
+     "en": "a backless halter sundress with a short flared hem and espadrilles",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "swimsuit"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "resort",
+      "item": "sundress_backless"
+     }
+    },
+    {
+     "key": "gc_backless__satin_bodycon",
+     "design": "cosplay.backless.satin_bodycon",
+     "ko": "등 파인 새틴 홀터 미니",
+     "en": "a fitted satin halter mini dress open at the back down to the waist",
+     "features": [
+      "allure",
+      "heels",
+      "strap"
+     ],
+     "kind": "dedicated"
+    },
+    {
+     "key": "gc_backless__ruched_halter",
+     "design": "cosplay.backless.ruched_halter",
+     "ko": "셔링 홀터 미니",
+     "en": "a ruched halter mini dress with a fully open back and an asymmetric short hem",
+     "features": [
+      "allure",
+      "heels",
+      "strap"
+     ],
+     "kind": "dedicated"
+    }
+   ]
   },
   {
    "key": "latex",
    "ko": "라텍스 캣수트",
-   "en": "cut as a glossy latex catsuit unzipped to the sternum"
+   "en": "cut as a glossy latex catsuit unzipped to the sternum",
+   "outfits": [
+    {
+     "key": "gc_latex__zip_catsuit",
+     "design": "cosplay.latex.zip_catsuit",
+     "ko": "지퍼 라텍스 캣수트",
+     "en": "a glossy latex catsuit with a front zipper opened to the sternum",
+     "features": [
+      "allure",
+      "cleavage"
+     ],
+     "kind": "dedicated"
+    },
+    {
+     "key": "gc_latex__halter_catsuit",
+     "design": "cosplay.latex.halter_catsuit",
+     "ko": "홀터 라텍스 캣수트",
+     "en": "a glossy latex halter catsuit with bare shoulders and an open back",
+     "features": [
+      "allure",
+      "strap"
+     ],
+     "kind": "dedicated"
+    },
+    {
+     "key": "gc_latex__side_cutout",
+     "design": "cosplay.latex.side_cutout",
+     "ko": "옆선 컷아웃 라텍스 캣수트",
+     "en": "a glossy latex catsuit with waist cut-outs and a sweetheart neckline",
+     "features": [
+      "allure",
+      "cleavage"
+     ],
+     "kind": "dedicated"
+    }
+   ]
   },
   {
    "key": "bunny",
    "ko": "바니 레오타드",
-   "en": "cut as a strapless bunny-style leotard with sheer tights, wrist cuffs and a collar in the costume's colours"
+   "en": "cut as a strapless bunny-style leotard with sheer tights, wrist cuffs and a collar in the costume's colours",
+   "outfits": [
+    {
+     "key": "gc_bunny__bunny",
+     "design": "roleplay.bunny",
+     "ko": "바니 코스튬",
+     "en": "a retro casino bunny costume with a fitted one-piece, cuffs, bow-tie collar and rabbit-ear headband",
+     "features": [
+      "act_ears",
+      "act_stage",
+      "act_tail",
+      "allure"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "roleplay",
+      "item": "bunny"
+     }
+    },
+    {
+     "key": "gc_bunny__sweetheart_bunny",
+     "design": "cosplay.bunny.sweetheart_bunny",
+     "ko": "스위트하트 바니",
+     "en": "a strapless sweetheart-neck bunny leotard with a high-cut leg, sheer tights, cuffs, bow-tie collar and rabbit-ear headband",
+     "features": [
+      "act_stage",
+      "allure",
+      "cleavage",
+      "legwear"
+     ],
+     "kind": "dedicated"
+    },
+    {
+     "key": "gc_bunny__backless_bunny",
+     "design": "cosplay.bunny.backless_bunny",
+     "ko": "오픈백 바니",
+     "en": "a backless halter bunny leotard with sheer tights, cuffs and a rabbit-ear headband",
+     "features": [
+      "act_stage",
+      "allure",
+      "legwear",
+      "strap"
+     ],
+     "kind": "dedicated"
+    }
+   ]
   },
   {
    "key": "faithful",
@@ -107,42 +794,441 @@
    "ko": "일상 버전",
    "en": "cut as an everyday street version in the costume's colours — a short jacket or top with trousers, shorts or a skirt; it may show the legs (shorts or a skirt above the knee) or a little midriff (a cropped top), only one of the two, the character's emblem or signature accessory kept",
    "en_adult": "cut as a daring street version in the costume's colours — a tiny cropped top or bralette under an open short jacket with micro shorts or a micro mini skirt, the character's emblem or signature accessory kept",
-   "modest_ok": true
+   "modest_ok": true,
+   "outfits": [
+    {
+     "key": "gc_street__crop_wrap_skirt",
+     "design": "everyday.crop_wrap_skirt",
+     "ko": "크롭탑 + 슬릿 랩스커트",
+     "en": "a cropped top and a wrap skirt with a high slit",
+     "features": [
+      "allure"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "everyday",
+      "item": "crop_wrap_skirt"
+     }
+    },
+    {
+     "key": "gc_street__halter_shorts",
+     "design": "everyday.halter_shorts",
+     "ko": "홀터 탑 + 짧은 반바지",
+     "en": "a halter top and short shorts",
+     "features": [
+      "allure",
+      "pocket",
+      "strap"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "everyday",
+      "item": "halter_shorts"
+     }
+    },
+    {
+     "key": "gc_street__short_jacket",
+     "design": "cosplay.street.short_jacket",
+     "ko": "오픈 숏 재킷 + 브라렛 + 미니",
+     "en": "an open cropped jacket over a bralette and a fitted micro mini skirt",
+     "features": [
+      "allure",
+      "cleavage",
+      "collar",
+      "strap"
+     ],
+     "kind": "dedicated"
+    }
+   ]
   },
   {
    "key": "winter",
    "ko": "겨울 버전",
    "en": "cut as a winter version — a short coat over a knit, scarf and gloves in the costume's colours, with a skirt above the knee and boots or with trousers, the signature accessory or emblem kept",
    "en_adult": "cut as a daring winter version — an open short coat over a cropped knit or bralette, a micro mini skirt and thigh-high boots, scarf and gloves in the costume's colours, the signature accessory kept",
-   "modest_ok": true
+   "modest_ok": true,
+   "outfits": [
+    {
+     "key": "gc_winter__fur_coat_mini",
+     "design": "everyday.fur_coat_mini",
+     "ko": "퍼 코트 + 미니 원피스",
+     "en": "a short faux-fur coat open over a fitted mini dress",
+     "features": [
+      "act_winter_knit",
+      "allure",
+      "cleavage"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "everyday",
+      "item": "fur_coat_mini"
+     }
+    },
+    {
+     "key": "gc_winter__wk_shearling",
+     "design": "cosplay.winter.wk_shearling",
+     "ko": "오픈 무스탕 + 오프숄더 니트 미니",
+     "en": "an open cropped shearling jacket over an off-shoulder ribbed knit mini dress and thigh-high boots",
+     "features": [
+      "act_winter_knit",
+      "allure",
+      "cleavage",
+      "collar"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "winter_knit",
+      "item": "wk_shearling"
+     }
+    },
+    {
+     "key": "gc_winter__wk_puffer_mini",
+     "design": "cosplay.winter.wk_puffer_mini",
+     "ko": "숏 패딩 + 크롭 니트 + 울 미니",
+     "en": "an open cropped puffer jacket over a fitted cropped knit top, a wool mini skirt and thigh-high boots",
+     "features": [
+      "act_winter_knit",
+      "allure",
+      "pocket"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "winter_knit",
+      "item": "wk_puffer_mini"
+     }
+    }
+   ]
   },
   {
    "key": "festival",
    "ko": "축제 유카타 버전",
    "en": "cut as a summer-festival version — a yukata in the costume's colours and motifs, the obi tied at the waist, its hem may be cut short to show the legs, the signature accessory kept",
    "en_adult": "cut as a daring festival version — a short off-shoulder yukata in the costume's colours and motifs, the hem high on the thigh, the obi tied at the waist, the signature accessory kept",
-   "modest_ok": true
+   "modest_ok": true,
+   "outfits": [
+    {
+     "key": "gc_festival__yukata_daily",
+     "design": "cosplay.festival.yukata_daily",
+     "ko": "짧은 유카타",
+     "en": "a short summer yukata wrapped left over right, with a high-thigh hem and an obi tied at the back",
+     "features": [
+      "act_robe",
+      "allure",
+      "cleavage"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "traditional",
+      "item": "yukata_daily"
+     }
+    },
+    {
+     "key": "gc_festival__yukata_offshoulder",
+     "design": "cosplay.festival.yukata_offshoulder",
+     "ko": "오프숄더 유카타",
+     "en": "a short off-shoulder yukata with bare shoulders, wide sleeves and a fitted obi",
+     "features": [
+      "act_robe",
+      "allure",
+      "cleavage"
+     ],
+     "kind": "dedicated"
+    },
+    {
+     "key": "gc_festival__yukata_slit",
+     "design": "cosplay.festival.yukata_slit",
+     "ko": "트임 유카타",
+     "en": "a fitted summer yukata-inspired dress with a low crossed neckline, a high side slit and a narrow obi",
+     "features": [
+      "act_robe",
+      "allure",
+      "cleavage"
+     ],
+     "kind": "dedicated"
+    }
+   ]
   },
   {
    "key": "formal",
    "ko": "예복 버전",
    "en": "cut as a formal version — a long-sleeved, high-necked gown in the costume's colours with its signature trim and emblem, a slit or a hem above the knee may show the legs",
    "en_adult": "cut as a daring formal version — a backless gown in the costume's colours with a plunging neckline and a thigh-high slit, its signature trim and emblem kept",
-   "modest_ok": true
+   "modest_ok": true,
+   "outfits": [
+    {
+     "key": "gc_formal__column_gown",
+     "design": "evening.column_gown",
+     "ko": "칼럼 가운",
+     "en": "a backless column gown",
+     "features": [
+      "act_evening",
+      "act_train",
+      "allure",
+      "heels"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "evening",
+      "item": "column_gown"
+     }
+    },
+    {
+     "key": "gc_formal__high_slit_gown",
+     "design": "evening.high_slit_gown",
+     "ko": "하이슬릿 가운",
+     "en": "a long gown with a high leg slit",
+     "features": [
+      "act_evening",
+      "act_train",
+      "allure",
+      "heels"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "evening",
+      "item": "high_slit_gown"
+     }
+    },
+    {
+     "key": "gc_formal__halter_evening",
+     "design": "cosplay.formal.halter_evening",
+     "ko": "플런지 홀터 가운",
+     "en": "a floor-length halter gown with a plunging neckline and a deeply open back",
+     "features": [
+      "act_evening",
+      "allure",
+      "cleavage",
+      "heels",
+      "strap"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "evening",
+      "item": "halter_evening"
+     }
+    }
+   ]
   },
   {
    "key": "sporty",
    "ko": "트레이닝 버전",
    "en": "cut as a sporty version — a zip-up track jacket in the costume's colours with track trousers or running shorts, or a short sports top showing a little midriff with full-length trousers — only one of legs or midriff shown, the emblem kept",
    "en_adult": "cut as a daring sporty version — a sports bra and tiny running shorts in the costume's colours, an open track jacket slipping off the shoulders, the emblem kept",
-   "modest_ok": true
+   "modest_ok": true,
+   "outfits": [
+    {
+     "key": "gc_sporty__sports_bra_leggings",
+     "design": "active.sports_bra_leggings",
+     "ko": "스포츠 브라 + 레깅스",
+     "en": "a sports bra and high-waisted leggings",
+     "features": [
+      "act_active",
+      "act_run",
+      "allure",
+      "cleavage",
+      "sportswear",
+      "strap"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "active",
+      "item": "sports_bra_leggings"
+     }
+    },
+    {
+     "key": "gc_sporty__sprint_kit",
+     "design": "active.sprint_kit",
+     "ko": "육상 차림",
+     "en": "a sprint crop top and briefs",
+     "features": [
+      "act_active",
+      "act_run",
+      "allure",
+      "cleavage",
+      "sportswear"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "active",
+      "item": "sprint_kit"
+     }
+    },
+    {
+     "key": "gc_sporty__running_set",
+     "design": "cosplay.sporty.running_set",
+     "ko": "스포츠 브라 + 러닝 쇼츠",
+     "en": "a sports bra and tiny split running shorts with an open cropped track jacket",
+     "features": [
+      "act_run",
+      "allure",
+      "cleavage",
+      "collar",
+      "sportswear",
+      "strap"
+     ],
+     "kind": "variation",
+     "ref": {
+      "family": "active",
+      "item": "running_set"
+     }
+    }
+   ]
   },
   {
    "key": "swim",
-   "ko": "수영복 버전",
+   "ko": "수영복",
    "en": "cut as a swimsuit version — an ordinary one-piece swimsuit, or a bikini worn with a sarong or board shorts, in the costume's colours with its signature motif (trim, cape-like wrap or emblem) kept; not micro, not high-cut",
    "en_adult": "cut as a daring swimsuit version — a string bikini or a high-cut one-piece in the costume's colours with its signature motif (trim, cape-like wrap or emblem) kept",
-   "modest_ok": true
+   "modest_ok": true,
+   "outfits": [
+    {
+     "key": "gc_swim__triangle_bikini",
+     "design": "swimwear.triangle_bikini",
+     "ko": "트라이앵글 비키니",
+     "en": "a triangle bikini with slider cups and tie-side bottoms",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "swimsuit",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "swimwear",
+      "item": "triangle_bikini"
+     },
+     "group": "bikini"
+    },
+    {
+     "key": "gc_swim__halter_bikini",
+     "design": "swimwear.halter_bikini",
+     "ko": "홀터 비키니",
+     "en": "a halter bikini with a neck tie and an underbust band",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "swimsuit",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "swimwear",
+      "item": "halter_bikini"
+     },
+     "group": "bikini"
+    },
+    {
+     "key": "gc_swim__oring_bikini",
+     "design": "swimwear.oring_bikini",
+     "ko": "링 장식 비키니",
+     "en": "a bikini joined at the centre and hips by polished metal rings",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "swimsuit",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "swimwear",
+      "item": "oring_bikini"
+     },
+     "group": "bikini"
+    },
+    {
+     "key": "gc_swim__triangle_bikini_micro",
+     "design": "cosplay.swim.triangle_bikini_micro",
+     "ko": "끈 마이크로 비키니",
+     "en": "an opaque-lined string micro bikini with small triangle cups and tie-side bottoms",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "swimsuit",
+      "undies"
+     ],
+     "kind": "dedicated",
+     "group": "bikini"
+    },
+    {
+     "key": "gc_swim__cutout_onepiece",
+     "design": "swimwear.cutout_onepiece",
+     "ko": "컷아웃 원피스",
+     "en": "a fully lined one-piece swimsuit with large cut-outs at the sides of the waist",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "swimsuit",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "swimwear",
+      "item": "cutout_onepiece"
+     },
+     "group": "onepiece"
+    },
+    {
+     "key": "gc_swim__plunge_onepiece",
+     "design": "swimwear.plunge_onepiece",
+     "ko": "딥 플런지 원피스",
+     "en": "a one-piece swimsuit with a deep plunging V and a secure wide waistband",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "swimsuit",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "swimwear",
+      "item": "plunge_onepiece"
+     },
+     "group": "onepiece"
+    },
+    {
+     "key": "gc_swim__sw_scoopback_onepiece",
+     "design": "swimwear.sw_scoopback_onepiece",
+     "ko": "등 깊은 원피스",
+     "en": "a scoop-neck one-piece swimsuit with a deep open back and a clean high-cut leg",
+     "features": [
+      "allure",
+      "cleavage",
+      "strap",
+      "swimsuit",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "swimwear",
+      "item": "sw_scoopback_onepiece"
+     },
+     "group": "onepiece"
+    },
+    {
+     "key": "gc_swim__highleg_onepiece",
+     "design": "swimwear.highleg_onepiece",
+     "ko": "하이레그 원피스",
+     "en": "a high-leg one-piece swimsuit with a high neckline",
+     "features": [
+      "allure",
+      "strap",
+      "swimsuit",
+      "undies"
+     ],
+     "kind": "linked",
+     "ref": {
+      "family": "swimwear",
+      "item": "highleg_onepiece"
+     },
+     "group": "onepiece"
+    }
+   ]
   }
  ],
  "games": [
@@ -1688,5 +2774,6 @@
     }
    ]
   }
- ]
+ ],
+ "outfit_version": 1
 }

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const CO = require('../lib/cosplay-outfits.js');
 /* 일상컷 묶음 계획 — 한 카드의 한 세계 일상컷 여덟 장(2026-11-30 — 전엔 일곱)을 서로 겹치지 않게 한 번에 짠다.
    2026-11-30 사용자 「인물 사건은 필수로 나오게 하는게 좋을거 같고, 갈래나 의상 등의 늘은거에 비해 일상컷 수가 적으니 최대 생성 이미지수를 한장씩 더 만드는걸로 할까?」 →
    여덟 장 = 장면 컷 여섯(필수 셋 + 보통 장면 컷 셋 — 하나 더) + 자유 설계 칸 둘(7 옷 자유 · 8 갈래 자유), 장면 컷 한 장엔 늘 인물 사건 하나(needChar — 아래 사건 절).
@@ -89,7 +90,7 @@ const COSPLAY = fs.existsSync(path.join(ROOT, 'data', 'game-cosplay.json')) ? JS
 if (require.main === module) { try { const gcSrc = path.join(ROOT, '..', 'game-atelier', 'data', 'game-cosplay.json'), gcMine = path.join(ROOT, 'data', 'game-cosplay.json');
   if (fs.existsSync(gcSrc) && fs.existsSync(gcMine) && fs.readFileSync(gcSrc, 'utf8') !== fs.readFileSync(gcMine, 'utf8')) console.warn('경고: data/game-cosplay.json 이 게임공방 원본과 다르다(사본이 옛것) — 게임공방에서 node tools/game-cosplay.cjs sync 하고 이 저장소에서 커밋한다'); } catch (e) { /* 읽기 실패는 계획을 막지 않는다 */ } }
 const COS_FAM = (tree.costume_required || {}).outfit || 'game_cosplay', COS_NO_FRAME = (tree.costume_required || {}).not_frames || ['face_close'];
-const COS_CUTS = (COSPLAY.cuts || []).map(c => c.key), COS_ERAS = tree.eras.filter(e => (e.outfits || []).includes(COS_FAM)).map(e => e.key);
+const COS_CUTS = CO.active(COSPLAY).map(c => c.key), COS_ERAS = tree.eras.filter(e => (e.outfits || []).includes(COS_FAM)).map(e => e.key);
 const COS_SWIM = (COSPLAY.cuts || []).filter(c => /\b(?:bikini|swimsuit)\b/i.test(c.en)).map(c => c.key);   /* 비키니 · 원피스 수영복 · 마이크로 비키니 · 수영복 버전 — 물가(수영장 · 해변)도 된다 */
 /* ══ 애니 · 만화 코스프레(2026-12-01 사용자 「A안으로 해줘」) — 목록 data/anime-cosplay.json(원본 game-atelier tools/anime-cosplay.cjs — 고치지 않는다, 꼴은 게임 목록과 같고 목록 칸도 games = 작품).
    한 묶음의 코스프레 한 장을 게임 / 애니 · 만화가 번갈아 맡는다 — 그 카드(캐릭터)의 쓴 코스프레(그린 기록 + 계획 예약 + 이번에 짠 앞 세계)를 출처마다 세어 적은 쪽, 같으면 카드 · 세계 해시로(cosSourceFor).
@@ -118,7 +119,7 @@ const cosSituOk = c => isCosplay(c) && !cosModest(c.cosplay);   /* 코스프레 
 /* 덮는 재단의 성인 판(2026-12-01 사용자 「성인케릭터는 덮는재단 의상쪽의 수위를 기존 성인케릭 재단정도로 높여서도 나오게 해줘」) — 목록 en_adult 가 있는 재단은
    성인 캐릭터면 옷 gc_<재단>_adult(allure 받음 · 지시문은 en_adult), 수위 낮춤 캐릭터는 gc_<재단>(en). cosItemOf — 칸의 cosplay 로 옷 열쇠 */
 const COS_ADULT = new Set((COSPLAY.cuts || []).filter(c => c.en_adult).map(c => c.key));
-const cosItemOf = cs => cosItem((cs || {}).cut) + (COS_ADULT.has((cs || {}).cut) && !cosModest(cs) ? '_adult' : '');
+const cosItemOf = cs => cs && cs.outfit ? cs.outfit.key : cosItem((cs || {}).cut) + (COS_ADULT.has((cs || {}).cut) && !cosModest(cs) ? '_adult' : '');
 const cosItem = cut => 'gc_' + cut, cutOfItem = item => ((CT.item(tree, COS_FAM, item) || {}).cut) || '';
 const isWater = place => ((C2.place(T2, place) || {}).group) === 'water';
 const cosCutOk = (cut, place) => isWater(place) ? COS_SWIM.includes(cut) : !COS_WATER_ONLY.includes(cut);
@@ -137,7 +138,7 @@ function cosplayReposOk(opt = {}) {
 function cosplayRow(r) {
   const g = ((r || {}).generation || {}).cosplay, s = ((r || {}).scene || {}).cosplay, filled = x => x && x.game && String(x.character || '').trim();
   const x = filled(g) ? g : filled(s) ? s : null;
-  return x ? { game: x.game, character: String(x.character).trim(), cut: x.cut || '', source: cosSourceOf(x) } : null;
+  return x ? { ...(x.outfit ? { outfit: x.outfit } : (s && s.outfit && s.game === x.game && s.cut === x.cut && String(s.character).trim() === String(x.character).trim() ? { outfit: s.outfit } : {})), game: x.game, character: String(x.character).trim(), cut: x.cut || '', source: cosSourceOf(x) } : null;
 }
 /* 계획 파일(2026-11-16 — 예약도 「쓴 것」): 원소 · 삼국지 records/<카드>/<세계>-casual-plan.json · <세계>-casualN-replan.json · <세계>-casualN.replanned.json
    (화풍 붙은 꼴 · casual7-plan 도). 옛 판을 남겨 둔 것(original · initial · before …)과 history 폴더는 지난 계획이라 안 센다 */
@@ -155,7 +156,7 @@ const cutNo = c => Number(c && (c.n != null ? c.n : c.cut));
 function cosplayUsage(roots = COSPLAY_ROOTS, { skip = [], plans = true, now = Date.now() } = {}) {
   const out = [], drawn = new Set(), planned = new Map(), skipSet = new Set(skip), rel = f => path.relative(path.join(ROOT, '..'), f);
   const readJSON = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
-  const filled = x => x && x.game && String(x.character || '').trim() ? { game: x.game, character: String(x.character).trim(), cut: x.cut || '', source: cosSourceOf(x) } : null;
+  const filled = x => x && x.game && String(x.character || '').trim() ? { ...(x.outfit ? { outfit: x.outfit } : {}), game: x.game, character: String(x.character).trim(), cut: x.cut || '', source: cosSourceOf(x) } : null;
   const pkm = [];
   const walk = (dir, depth, rootTag) => {
     let ents; try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
@@ -232,6 +233,7 @@ function shadeUsage(roots = COSPLAY_ROOTS, { skip = [], plans = true } = {}) {
 const normName = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 /* 게임마다 쓴 수 · 재단마다 쓴 수 · 캐릭터마다 입은 재단(이름은 글자 크기 · 빈칸을 무시하고 하나로) */
 function cosplayTally(used) {
+  used = CO.history(COSPLAY, used);
   const out = {};
   for (const u of used || []) {
     if (!u || !u.game) continue;
@@ -286,7 +288,8 @@ function cosplayWeight(g, tg = EMPTY_TALLY()) {
 const pickWeighted = (list, w, r) => { const ws = list.map(w), sum = ws.reduce((a, b) => a + b, 0); let x = r() * sum; for (let i = 0; i < list.length; i++) { x -= ws[i]; if (x < 0) return list[i]; } return list[list.length - 1]; };
 /* cutOk — 받는 재단만(--recosplay 가 장소를 지킬 때: 물가면 수영복 재단). 계획기 본 길은 재단을 먼저 정하고 장소를 그 재단에 맞춰 고른다.
    source — 'game'(data/game-cosplay.json, 기본 — 옛 부름) · 'anime'(data/anime-cosplay.json). 그 출처가 다 찼으면 다른 출처. 고른 것에 source 를 단다(2026-12-01) */
-function pickCosplay(used, r = Math.random, cutOk = () => true, source = 'game') {
+function pickCosplay(used, r = Math.random, cutOk = () => true, source = 'game') { return CO.choose(COSPLAY, pickCosplayBase(CO.history(COSPLAY, used), r, cutOk, source), used, r); }
+function pickCosplayBase(used, r = Math.random, cutOk = () => true, source = 'game') {
   const TL = cosplayTally(used), open = src => (cosList(src).games || []).filter(g => !cosplayFull(g, TL[g.key], cutOk));
   let src = COS_SOURCES.includes(source) ? source : 'game', games = open(src);
   if (!games.length) { src = src === 'anime' ? 'game' : 'anime'; games = open(src); }
@@ -329,7 +332,7 @@ function againScene(sc) {
   return { ...sc, item: cosItemOf(cs), cosplay: cs };
 }
 const cosplayKo = cs => { const g = cosGame((cs || {}).game) || {}, c = (COSPLAY.cuts || []).find(x => x.key === (cs || {}).cut) || {};
-  return `${cosSourceOf(cs) === 'anime' ? '애니 · 만화 ' : ''}${g.ko || (cs || {}).game} — ${(cs || {}).character ? (g.many ? (cs.character + (cs.round === 2 ? '(2회차)' : '(1회차)')) : (g.character_ko || cs.character)) : '캐릭터는 그리는 쪽이(옛 1회차 pick)'} · ${c.ko || (cs || {}).cut}${cosModest(cs) ? ' · 수위 낮춤' : ''}`; };
+  return `${cosSourceOf(cs) === 'anime' ? '애니 · 만화 ' : ''}${g.ko || (cs || {}).game} — ${(cs || {}).character ? (g.many ? (cs.character + (cs.round === 2 ? '(2회차)' : '(1회차)')) : (g.character_ko || cs.character)) : '캐릭터는 그리는 쪽이(옛 1회차 pick)'} · ${c.ko || (cs || {}).cut}${cs && cs.outfit ? ' / ' + cs.outfit.ko : ''}${cosModest(cs) ? ' · 수위 낮춤' : ''}`; };
 
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const pick = (r, list) => list[Math.floor(r() * list.length)];
@@ -583,7 +586,7 @@ function check(cuts, card, base = [], others = []) {
     if (modest && (c.situ || EXPR_ALLURE.includes(c.expr) || C2.sceneFeatures(T2, c).includes('allure') || !COS_COVER.has(cut) || /_adult$/.test(c.item || ''))) errs.push(`칸 ${c.n || '?'}: 수위 낮춤 캐릭터 ${cs.character} — 덮는 재단(성인 판 아님)만, 상황 노출 · 도발 표정 · 핀업 자세 없음`);
     else if (cut && cs.cut === cut && c.item !== cosItemOf(cs)) errs.push(`칸 ${c.n || '?'}: 코스프레 옷은 ${cosItemOf(cs)}(성인 캐릭터의 덮는 재단은 성인 판)`);
     if (cs.source && cs.source !== cosSourceOf({ game: cs.game })) errs.push(`칸 ${c.n || '?'}: 코스프레 출처 ${cs.source} 가 ${cs.game} 목록과 다르다`);
-    if (gm && gm.many && cs.character && cosChar(gm, cs.character) && cut && !cutsFor(gm, cs.character).includes(cut)) errs.push(`칸 ${c.n || '?'}: ${cs.character} 는 재단 ${cut} 를 못 입는다`);
+    if (gm && gm.many && cs.character && cosChar(gm, cs.character) && cut && !cutsFor(gm, cs.character).includes(CO.canonical(cut))) errs.push(`칸 ${c.n || '?'}: ${cs.character} 는 재단 ${cut} 를 못 입는다`);
     if (!gm) errs.push(`칸 ${c.n || '?'}: 게임 코스프레의 게임 ${cs.game || '없음'} 이 목록에 없다`);
     else if (!gm.many && cs.character !== gm.character) errs.push(`칸 ${c.n || '?'}: ${gm.key} 의 캐릭터는 ${gm.character}`);
     if (!cs.cut || cs.cut !== cut) errs.push(`칸 ${c.n || '?'}: 게임 코스프레의 재단 ${cs.cut || '없음'} 이 옷 ${c.item || '없음'} 과 다르다`);
@@ -652,6 +655,7 @@ function check(cuts, card, base = [], others = []) {
     } }
   /* 화면비 — 새 컷은 계획대로(aspectFor). 이미 그린 컷은 2:3 이라 2:3 도 받는다. 자유 설계 칸은 칸을 정한 뒤 2:3 으로 맞춘다 */
   for (const c of cuts) if (c.aspect && c.aspect !== '2:3' && !c.ofree && !c.sfree && c.aspect !== aspectOf(c)) errs.push(`칸 ${c.n || '?'}: 화면비 ${c.aspect} 가 계획(${aspectOf(c)})과 다르다`);
+  for (const c of cuts) if (c.cosplay && c.cosplay.outfit && (!CO.valid(COSPLAY, c.cosplay) || c.item !== c.cosplay.outfit.key)) errs.push('코스튬 의상 후보가 재단·의상과 다릅니다: ' + c.item);
   return errs;
 }
 /* 옷 색 갈래(2026-11-08 「일상컷 생성 옵션에 의상색 관련 다양성은 없었나?」 → 「응 넣어줘」) — 색이 박히지 않은 옷마다 서로 다른 갈래를 준다.
@@ -1323,7 +1327,7 @@ function recosplay(card, world, opt, recDir, used, seed) {
   for (const x of todo) {
     const was = x.cut.cosplay, next = recosplayCut(card, world, x.cut, used, rng((seed ^ (x.n * 0x9e3779b1)) >>> 0));
     if (!next) { console.log(`  ${x.n} ✗ 남은 코스프레가 없다(장소 ${x.cut.place}) · 그대로 둠`); continue; }
-    used.push({ game: next.cosplay.game, character: next.cosplay.character, cut: next.cosplay.cut });   /* 같은 배치의 뒤 칸이 센다 */
+    used.push({ game: next.cosplay.game, character: next.cosplay.character, cut: next.cosplay.cut, outfit: next.cosplay.outfit });   /* 같은 배치의 뒤 칸이 센다 */
     for (const f of x.files) {
       const p = f.plan, i = p.cuts.findIndex(c => cutNo(c) === x.n);
       if (i < 0) continue;
@@ -1373,7 +1377,7 @@ function main(argv) {
     for (const c of cuts.filter(isCosplay)) {
       const g = (JSON.parse(fs.readFileSync(path.join(opt.check, `${world}-casual${c.n}.${STYLE}-ui.json`), 'utf8')).generation || {}).cosplay || {}, cs = c.cosplay || {}, a = cs.again || null;
       const name = String(g.character || '').trim(), usedNames = (cs.used || []).map(normName);
-      if (g.game !== cs.game || !name || !COS_CUTS.includes(g.cut)) errs.push(`칸 ${c.n}: 게임 코스프레 칸인데 그린 코스프레가 기록에 없다 — generation.cosplay = { game: "${cs.game}", character: "<그린 캐릭터>", cut: "<재단>" }`);
+      if (g.game !== cs.game || !name || !COSPLAY.cuts.some(c => c.key === g.cut)) errs.push(`칸 ${c.n}: 게임 코스프레 칸인데 그린 코스프레가 기록에 없다 — generation.cosplay = { game: "${cs.game}", character: "<그린 캐릭터>", cut: "<재단>" }`);
       else if (cs.character && (normName(name) !== normName(cs.character) || g.cut !== cs.cut)) errs.push(`칸 ${c.n}: 정해 둔 코스프레는 ${cs.character} · ${cs.cut} — 기록은 ${name} · ${g.cut}`);
       else if (!cs.character && a && normName(name) === normName(a.character)) { if (g.cut !== a.cut) errs.push(`칸 ${c.n}: 2회차 몫 ${a.character} 의 재단은 ${a.cut}`); }
       else if (!cs.character && (usedNames.includes(normName(name)) || g.cut !== cs.cut)) errs.push(`칸 ${c.n}: 1회차 칸 — 이미 쓴 캐릭터(${(cs.used || []).join(', ')})가 아닌 새 캐릭터를 재단 ${cs.cut} 로(더 없으면 2회차 몫 ${a ? a.character + ' · ' + a.cut : '없음'})`);
@@ -1409,8 +1413,8 @@ function main(argv) {
     const others = [...card.worlds.filter(w => w !== world).flatMap(allOld), ...(fresh ? mine : []), ...extra, ...planned];
     const seed = seed0 + worlds.indexOf(world);
     const res = plan(card, slots, old, { seed, required: opt.required || '', usage: sceneUsage(usageDir, key), others, recent: recentScenes(usageDir), often: freeOften(usageDir),
-      cosplayUsed: [...cosUsed, ...extra.filter(c => isCosplay(c) && c.cosplay).map(c => ({ game: c.cosplay.game, character: c.cosplay.character || '', cut: c.cosplay.cut, source: cosSourceOf(c.cosplay) })),
-        ...planned.filter(c => isCosplay(c) && c.cosplay).map(c => ({ game: c.cosplay.game, character: c.cosplay.character || '', cut: c.cosplay.cut, source: cosSourceOf(c.cosplay), card: key }))],   /* 이번에 짠 앞 세계 것은 이 카드 몫 — 출처 번갈기가 센다 */
+      cosplayUsed: [...cosUsed, ...extra.filter(c => isCosplay(c) && c.cosplay).map(c => ({ game: c.cosplay.game, character: c.cosplay.character || '', cut: c.cosplay.cut, outfit: c.cosplay.outfit, source: cosSourceOf(c.cosplay) })),
+        ...planned.filter(c => isCosplay(c) && c.cosplay).map(c => ({ game: c.cosplay.game, character: c.cosplay.character || '', cut: c.cosplay.cut, outfit: c.cosplay.outfit, source: cosSourceOf(c.cosplay), card: key }))],   /* 이번에 짠 앞 세계 것은 이 카드 몫 — 출처 번갈기가 센다 */
       shadeUsed: [...extra, ...planned].reduce((m, c) => { if (c.shade) m[c.shade] = (m[c.shade] || 0) + 1; return m; }, { ...shUsed }) });   /* 이번에 짠 앞 세계 것도 센다 */   /* 이번에 짠 앞 세계 것도 센다(캐릭터까지 — 옛 pick 이면 게임 · 재단만) */
     temperCuts(card, res.cuts, [seed, key, world, 'temper'].join('|'), old);   /* 기질 반응(2026-12-03 — data/temper-cast.json 에 있는 카드만) */
     planned.push(...res.cuts);

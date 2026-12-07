@@ -3,6 +3,8 @@
 ## 코스튬 목록 현재 규칙(2026-12-07)
 게임·애니 코스튬은 공방의 성인 인물이 자신의 얼굴과 몸으로 입는다. `data/game-cosplay.json` · `data/anime-cosplay.json`의 캐릭터별 `modest` 지정은 모두 제거했다. 모든 목록 항목은 일반 의상·자세·프롬프트 규칙을 따른다. `modest_ok`는 재단 분류와 선택 무게에 쓰는 별도 필드이며 캐릭터 제한이 아니다. 옛 기록용 호환 코드·검사 자료는 현재 목록의 제한 근거로 쓰지 않는다. 원본은 game-atelier, 사본은 pkm·element·sam·city·bestiary에 동기화한다.
 
+코스튬 의상 구조(2026-12-07): 활성 재단 21개 → 실제 후보 65개. 새 계획은 `cosplay.outfit` 스냅샷과 `item`을 함께 보존한다. 예전 세 수영복 재단은 기록용으로 유지하고 새 선택은 `swim`으로 통합한다. 원본·파생 데이터는 game-atelier `tools/cosplay-outfits.cjs sync`로 다섯 공방에 동기화하며 일반 의상은 건드리지 않는다. 세부 계약은 `../game-atelier/docs/COSPLAY_OUTFITS.md`.
+
 **뼈대 · 설계표(일곱 나라) · 생성기 · 도감 · 그림 등록 자동화** 까지 왔다(2026-10-30). 지금은 철나라를 끝까지 그리는 단계 — `docs/ELEMENT_CONCEPT.md` 6절.
 자료 · 생성기 · 그림 등록 몫은 game-atelier 에서 가져왔다 — 무엇을 어디서 가져왔는지는 `docs/PORT_NOTES.md`. 화면 뼈대는 가져오지 않은 이 공방 것이다(2026-11-12 「들어가는 곳」) — `DESIGN.md`.
 

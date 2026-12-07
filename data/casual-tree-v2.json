@@ -20838,6 +20838,369 @@
    "gc_swim_adult": [
     "allure",
     "swimsuit"
+   ],
+   "gc_mini_dress__cocktail_mini": [
+    "act_evening",
+    "allure",
+    "heels"
+   ],
+   "gc_mini_dress__sequin_mini": [
+    "act_evening",
+    "act_sequin",
+    "allure",
+    "heels"
+   ],
+   "gc_mini_dress__pt_ruched_mini": [
+    "allure",
+    "heels"
+   ],
+   "gc_bodysuit__bodysuit": [
+    "allure",
+    "cleavage",
+    "strap",
+    "undies"
+   ],
+   "gc_bodysuit__lg_harness_body": [
+    "allure",
+    "cleavage",
+    "strap",
+    "undies"
+   ],
+   "gc_bodysuit__lg_min_monochrome_body": [
+    "allure",
+    "cleavage",
+    "strap",
+    "undies"
+   ],
+   "gc_crop_set__crop_wrap_skirt": [
+    "allure"
+   ],
+   "gc_crop_set__halter_shorts": [
+    "allure",
+    "pocket",
+    "strap"
+   ],
+   "gc_crop_set__pt_sparkle_two": [
+    "act_sequin",
+    "allure",
+    "heels"
+   ],
+   "gc_corset__gt_tulle_corset": [
+    "allure",
+    "legwear"
+   ],
+   "gc_corset__front_lace_corset": [
+    "allure",
+    "cleavage",
+    "heels"
+   ],
+   "gc_corset__lg_overbust_corset": [
+    "allure",
+    "cleavage",
+    "heels"
+   ],
+   "gc_swim__triangle_bikini": [
+    "allure",
+    "cleavage",
+    "strap",
+    "swimsuit",
+    "undies"
+   ],
+   "gc_swim__halter_bikini": [
+    "allure",
+    "cleavage",
+    "strap",
+    "swimsuit",
+    "undies"
+   ],
+   "gc_swim__oring_bikini": [
+    "allure",
+    "cleavage",
+    "strap",
+    "swimsuit",
+    "undies"
+   ],
+   "gc_swim__triangle_bikini_micro": [
+    "allure",
+    "cleavage",
+    "strap",
+    "swimsuit",
+    "undies"
+   ],
+   "gc_swim__cutout_onepiece": [
+    "allure",
+    "cleavage",
+    "strap",
+    "swimsuit",
+    "undies"
+   ],
+   "gc_swim__plunge_onepiece": [
+    "allure",
+    "cleavage",
+    "strap",
+    "swimsuit",
+    "undies"
+   ],
+   "gc_swim__sw_scoopback_onepiece": [
+    "allure",
+    "cleavage",
+    "strap",
+    "swimsuit",
+    "undies"
+   ],
+   "gc_swim__highleg_onepiece": [
+    "allure",
+    "strap",
+    "swimsuit",
+    "undies"
+   ],
+   "gc_lingerie__lg_tri_bralette": [
+    "allure",
+    "cleavage",
+    "strap",
+    "undies"
+   ],
+   "gc_lingerie__lg_halter_bralette": [
+    "allure",
+    "cleavage",
+    "strap",
+    "undies"
+   ],
+   "gc_lingerie__velvet_set": [
+    "allure",
+    "cleavage",
+    "strap",
+    "undies"
+   ],
+   "gc_leotard__dance_leotard": [
+    "act_active",
+    "act_dance",
+    "allure",
+    "sportswear"
+   ],
+   "gc_leotard__ballet_practice": [
+    "act_active",
+    "act_dance",
+    "allure",
+    "legwear",
+    "sportswear"
+   ],
+   "gc_leotard__jazz_leotard": [
+    "act_dance",
+    "allure"
+   ],
+   "gc_slit_gown__high_slit_gown": [
+    "act_evening",
+    "act_train",
+    "allure",
+    "heels"
+   ],
+   "gc_slit_gown__tango_dress": [
+    "allure"
+   ],
+   "gc_slit_gown__gt_slit_maxi": [
+    "act_evening",
+    "allure",
+    "cleavage",
+    "heels",
+    "strap"
+   ],
+   "gc_idol__idol_stage": [
+    "act_stage",
+    "allure",
+    "cleavage"
+   ],
+   "gc_idol__sailor_stage": [
+    "act_stage",
+    "allure",
+    "cleavage",
+    "collar",
+    "strap"
+   ],
+   "gc_idol__dance_crew": [
+    "act_stage",
+    "allure",
+    "pocket",
+    "strap"
+   ],
+   "gc_knit__dongtan_knit_mini": [
+    "allure",
+    "heels"
+   ],
+   "gc_knit__knit_dress_home": [
+    "allure",
+    "cleavage"
+   ],
+   "gc_knit__knit_dress_longboots": [
+    "allure",
+    "strap"
+   ],
+   "gc_sheer_robe__night_robe": [
+    "act_robe",
+    "allure",
+    "cleavage",
+    "strap",
+    "undies"
+   ],
+   "gc_sheer_robe__lg_kimono_robe": [
+    "act_robe",
+    "allure",
+    "cleavage",
+    "strap",
+    "undies"
+   ],
+   "gc_sheer_robe__lg_feather_robe": [
+    "act_robe",
+    "allure",
+    "cleavage",
+    "strap",
+    "undies"
+   ],
+   "gc_cutout_dress__cutout_mini": [
+    "act_evening",
+    "allure",
+    "heels"
+   ],
+   "gc_cutout_dress__pt_cutout_mini": [
+    "allure",
+    "heels"
+   ],
+   "gc_cutout_dress__club_cutout": [
+    "allure",
+    "heels"
+   ],
+   "gc_backless__sundress_backless": [
+    "allure",
+    "cleavage",
+    "strap",
+    "swimsuit"
+   ],
+   "gc_backless__satin_bodycon": [
+    "allure",
+    "heels",
+    "strap"
+   ],
+   "gc_backless__ruched_halter": [
+    "allure",
+    "heels",
+    "strap"
+   ],
+   "gc_latex__zip_catsuit": [
+    "allure",
+    "cleavage"
+   ],
+   "gc_latex__halter_catsuit": [
+    "allure",
+    "strap"
+   ],
+   "gc_latex__side_cutout": [
+    "allure",
+    "cleavage"
+   ],
+   "gc_bunny__bunny": [
+    "act_ears",
+    "act_stage",
+    "act_tail",
+    "allure"
+   ],
+   "gc_bunny__sweetheart_bunny": [
+    "act_stage",
+    "allure",
+    "cleavage",
+    "legwear"
+   ],
+   "gc_bunny__backless_bunny": [
+    "act_stage",
+    "allure",
+    "legwear",
+    "strap"
+   ],
+   "gc_street__crop_wrap_skirt": [
+    "allure"
+   ],
+   "gc_street__halter_shorts": [
+    "allure",
+    "pocket",
+    "strap"
+   ],
+   "gc_street__short_jacket": [
+    "allure",
+    "cleavage",
+    "collar",
+    "strap"
+   ],
+   "gc_winter__fur_coat_mini": [
+    "act_winter_knit",
+    "allure",
+    "cleavage"
+   ],
+   "gc_winter__wk_shearling": [
+    "act_winter_knit",
+    "allure",
+    "cleavage",
+    "collar"
+   ],
+   "gc_winter__wk_puffer_mini": [
+    "act_winter_knit",
+    "allure",
+    "pocket"
+   ],
+   "gc_festival__yukata_daily": [
+    "act_robe",
+    "allure",
+    "cleavage"
+   ],
+   "gc_festival__yukata_offshoulder": [
+    "act_robe",
+    "allure",
+    "cleavage"
+   ],
+   "gc_festival__yukata_slit": [
+    "act_robe",
+    "allure",
+    "cleavage"
+   ],
+   "gc_formal__column_gown": [
+    "act_evening",
+    "act_train",
+    "allure",
+    "heels"
+   ],
+   "gc_formal__high_slit_gown": [
+    "act_evening",
+    "act_train",
+    "allure",
+    "heels"
+   ],
+   "gc_formal__halter_evening": [
+    "act_evening",
+    "allure",
+    "cleavage",
+    "heels",
+    "strap"
+   ],
+   "gc_sporty__sports_bra_leggings": [
+    "act_active",
+    "act_run",
+    "allure",
+    "cleavage",
+    "sportswear",
+    "strap"
+   ],
+   "gc_sporty__sprint_kit": [
+    "act_active",
+    "act_run",
+    "allure",
+    "cleavage",
+    "sportswear"
+   ],
+   "gc_sporty__running_set": [
+    "act_run",
+    "allure",
+    "cleavage",
+    "collar",
+    "sportswear",
+    "strap"
    ]
   },
   "remove": {
@@ -20952,7 +21315,72 @@
    ],
    "od_hiking_dress": [
     "pocket"
-   ]
+   ],
+   "gc_mini_dress__cocktail_mini": [],
+   "gc_mini_dress__sequin_mini": [],
+   "gc_mini_dress__pt_ruched_mini": [],
+   "gc_bodysuit__bodysuit": [],
+   "gc_bodysuit__lg_harness_body": [],
+   "gc_bodysuit__lg_min_monochrome_body": [],
+   "gc_crop_set__crop_wrap_skirt": [],
+   "gc_crop_set__halter_shorts": [],
+   "gc_crop_set__pt_sparkle_two": [],
+   "gc_corset__gt_tulle_corset": [],
+   "gc_corset__front_lace_corset": [],
+   "gc_corset__lg_overbust_corset": [],
+   "gc_swim__triangle_bikini": [],
+   "gc_swim__halter_bikini": [],
+   "gc_swim__oring_bikini": [],
+   "gc_swim__triangle_bikini_micro": [],
+   "gc_swim__cutout_onepiece": [],
+   "gc_swim__plunge_onepiece": [],
+   "gc_swim__sw_scoopback_onepiece": [],
+   "gc_swim__highleg_onepiece": [],
+   "gc_lingerie__lg_tri_bralette": [],
+   "gc_lingerie__lg_halter_bralette": [],
+   "gc_lingerie__velvet_set": [],
+   "gc_leotard__dance_leotard": [],
+   "gc_leotard__ballet_practice": [],
+   "gc_leotard__jazz_leotard": [],
+   "gc_slit_gown__high_slit_gown": [],
+   "gc_slit_gown__tango_dress": [],
+   "gc_slit_gown__gt_slit_maxi": [],
+   "gc_idol__idol_stage": [],
+   "gc_idol__sailor_stage": [],
+   "gc_idol__dance_crew": [],
+   "gc_knit__dongtan_knit_mini": [],
+   "gc_knit__knit_dress_home": [],
+   "gc_knit__knit_dress_longboots": [],
+   "gc_sheer_robe__night_robe": [],
+   "gc_sheer_robe__lg_kimono_robe": [],
+   "gc_sheer_robe__lg_feather_robe": [],
+   "gc_cutout_dress__cutout_mini": [],
+   "gc_cutout_dress__pt_cutout_mini": [],
+   "gc_cutout_dress__club_cutout": [],
+   "gc_backless__sundress_backless": [],
+   "gc_backless__satin_bodycon": [],
+   "gc_backless__ruched_halter": [],
+   "gc_latex__zip_catsuit": [],
+   "gc_latex__halter_catsuit": [],
+   "gc_latex__side_cutout": [],
+   "gc_bunny__bunny": [],
+   "gc_bunny__sweetheart_bunny": [],
+   "gc_bunny__backless_bunny": [],
+   "gc_street__crop_wrap_skirt": [],
+   "gc_street__halter_shorts": [],
+   "gc_street__short_jacket": [],
+   "gc_winter__fur_coat_mini": [],
+   "gc_winter__wk_shearling": [],
+   "gc_winter__wk_puffer_mini": [],
+   "gc_festival__yukata_daily": [],
+   "gc_festival__yukata_offshoulder": [],
+   "gc_festival__yukata_slit": [],
+   "gc_formal__column_gown": [],
+   "gc_formal__high_slit_gown": [],
+   "gc_formal__halter_evening": [],
+   "gc_sporty__sports_bra_leggings": [],
+   "gc_sporty__sprint_kit": [],
+   "gc_sporty__running_set": []
   }
  },
  "awkward": [

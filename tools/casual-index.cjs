@@ -147,7 +147,8 @@ function rowOf(cardKey, cut, plan, source) {
   const s = sc.cosplay, g = gen.cosplay;
   if (CP.isCosplay(sc) && (s || g)) {
     const sChar = trim(s && s.character), game = (s && s.game) || (g && g.game) || null, character = sChar || trim(g && g.character) || null, cut2 = (s && s.cut) || (g && g.cut) || null;
-    row.cosplay = { game, gameKo: (gameOf(game) || {}).ko || null, character, characterKo: characterKo(game, character), cut: cut2, cutKo: cutKo(cut2),
+    const chosen = (s && s.outfit) || (g && g.outfit);
+    row.cosplay = { ...(chosen ? { outfit: chosen.key, outfitKo: chosen.ko } : {}), game, gameKo: (gameOf(game) || {}).ko || null, character, characterKo: characterKo(game, character), cut: cut2, cutKo: cutKo(cut2),
       by: sChar ? 'planner' : 'gpt', round: s && s.round != null ? s.round : null, source: CP.cosSourceOf({ game, source: (s && s.source) || (g && g.source) }) };   /* 출처(2026-12-01) — 옛 기록은 game */
   }
   const det = DETAIL(sc, rec, cardKey); if (det) row.s = det;
