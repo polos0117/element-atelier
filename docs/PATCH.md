@@ -10,6 +10,14 @@
 
 
 
+## 2026-12-07 · claude · 1안 포인트 색은 2안 주색으로 안 씀
+
+- 왜 — 검토: 1안 팔레트가 포인트로만 쓰라고 적은 색(「a touch of Cherenkov blue」 · 「a touch of ripe-wheat gold」 · 「faint warm rose」 · 「faint vanishing violet」 · 「a hidden orange-red line」)이 2안 주색(옷 대부분)이 됐다. 덧색으로는 쓴다. h-star 의 violet 은 가문 팔레트 「pale violet」 이라 그대로
+- lib/prompt-element.js(index.html · prompt.html `?v=silpal3`) — `palPoint`(touch · hint · single · accent · gleam · glint · slash · flash of · faint · sly · thin · hidden · with … accents) 를 주색 후보에서 뺀다(고르는 쪽 · `paletteAltErrors` 같이). `palTrim` 은 「with …」 마디를 떼고, 「with」 든 색은 주색이 못 된다(n 「aurora lilac-violet with a pink fringe」 → 「aurora lilac-violet」, f 「fluorite violet banded with sea-green」 → 「fluorite violet」)
+- data/element-design.json — `palette --fix` 5 카드 11 자리(u 셋 · n 스팀펑크 · kr 셋 · gd 스팀펑크 · at 셋), 2안 그림을 고른 자리 그대로. 주색 후보가 하나도 안 남는 카드 0(n · f · ta 는 끝 떼기, u 등 13 카드는 금속 색 낱말 든 색이 주색)
+- tests/element-design.py — 망가뜨린 표 둘(a touch of · faint 주색) · 포인트 색 덧색은 통과
+- 대조 — 그린 카드 1안 0, 새 판 그림 카드 2안은 n · kr Colours 줄만(96), GPT 주문 0. 남은 어색한 주색 줄 0 / 479
+
 ## 2026-12-07 · claude · 2안 주색은 옷 색만 · 머리 덮는 새 실루엣 걷기
 
 - 왜 — 검토(479줄): 「mostly smoky sharp black spectral lines」 · 「mostly bright pinpoint white sparks」 · 「mostly dusky velvet」 · 「mostly pale signal red and deep blue pole tips」 처럼 주색이 옷 색이 아니고, 「pale liquid-nitrogen mist white」 · 「dusky Tyrian royal purple」 처럼 명도가 톤 말에 겹쳤다. 새 실루엣 넷(necromancer · fortune_teller · parka_plate · rogue_bandolier)은 머리를 덮어 머리 설계가 안 보였다(삼국 공방과 같은 고침)

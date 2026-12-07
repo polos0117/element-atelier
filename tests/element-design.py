@@ -328,6 +328,9 @@ pal_cases = {
     "색 낱말 없는 주색": (lambda d: fe_pal(d, {"lead": "dark velvet", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, dark velvet, rust orange, ember red, black soot"), "주색 「dark velvet」"),
     "두 색 주색": (lambda d: fe_pal(d, {"lead": "teal and plum", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, teal and plum, rust orange, ember red, black soot"), "주색 「teal and plum」"),
     "톤 말이 든 주색": (lambda d: fe_pal(d, {"lead": "liquid-nitrogen pale blue", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, liquid-nitrogen pale blue, rust orange, ember red, black soot"), "주색 「liquid-nitrogen pale blue」"),
+    # 1안이 포인트로만 쓴 색(a touch of · faint …)은 2안 주색이 못 된다(덧색은 된다)
+    "포인트 색 주색(a touch of)": (lambda d: fe_pal(d, {"lead": "a touch of teal", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, a touch of teal, rust orange, ember red, black soot"), "주색 「a touch of teal」"),
+    "포인트 색 주색(faint)": (lambda d: fe_pal(d, {"lead": "faint warm rose", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, faint warm rose, rust orange, ember red, black soot"), "주색 「faint warm rose」"),
     "어두운 낱말에 pale": (lambda d: fe_pal(d, {"lead": "ink blue", "shade": "pale", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, ink blue, rust orange, ember red, black soot"), "명도 pale"),
 }
 for name, (mut, want) in pal_cases.items():
@@ -350,4 +353,6 @@ for key, lk, _, lived, _ in ed.todo_cards(doc):
 assert seats and not bad, "덧색 갈래 규칙에 걸리는 자리 %d / %d" % (bad, seats)
 ok2 = pal_errs(lambda d: fe_pal(d, {"lead": "ink blue", "shade": "deep", "metal": "chrome", "accent": "ember red"}, "iron grey, steel silver, ink blue, rust orange, ember red, black soot"))
 assert not ok2, "맞는 2안 주색이 걸린다: %r" % ok2
+ok3 = pal_errs(lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": "faint warm rose"}, "iron grey, steel silver, rust orange, faint warm rose, ember red, black soot"))
+assert not ok3, "포인트 색을 덧색으로 쓴 것이 걸린다: %r" % ok3
 print("PASS 2안 색 구성: 망가뜨린 %d가지 다 걸림 · 진짜 표 %d 자리 덧색 갈래 · 주색 규칙 걸림 0" % (len(pal_cases), seats))

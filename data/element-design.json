@@ -17388,9 +17388,9 @@
         "hem.tiers"
        ],
        "palette": {
-        "lead": "a touch of Cherenkov blue",
-        "shade": "bright",
-        "metal": "blackened_steel",
+        "lead": "polished silver",
+        "shade": "deep",
+        "metal": "chrome",
         "accent": "uranium-glass emerald-green glow"
        }
       },
@@ -17411,8 +17411,8 @@
         "waist.chatelaine"
        ],
        "palette": {
-        "lead": "a touch of Cherenkov blue",
-        "shade": "soft",
+        "lead": "polished silver",
+        "shade": "dusky",
         "metal": "pewter",
         "accent": "deep black"
        }
@@ -17434,9 +17434,9 @@
         "waist.hex_buckle"
        ],
        "palette": {
-        "lead": "a touch of Cherenkov blue",
+        "lead": "polished silver",
         "shade": "pale",
-        "metal": "chrome",
+        "metal": "gunmetal",
         "accent": "uranium-glass emerald-green glow"
        }
       }
@@ -17707,8 +17707,8 @@
         "shoulders.shoulder_harness"
        ],
        "palette": {
-        "lead": "a touch of ripe-wheat gold",
-        "shade": "bright",
+        "lead": "aurora lilac-violet with a pink fringe",
+        "shade": "pale",
         "metal": "brass",
         "accent": "frost blue"
        }
@@ -30814,10 +30814,10 @@
         "hem.train"
        ],
        "palette": {
-        "lead": "a hidden orange-red line",
-        "shade": "deep",
-        "metal": "chrome",
-        "accent": "pale white-violet glow"
+        "lead": "deep charcoal",
+        "shade": "smoky",
+        "metal": "dark_iron",
+        "accent": "a hidden orange-red line"
        }
       },
       "steampunk": {
@@ -30836,10 +30836,10 @@
         "hem.hitched_overskirt"
        ],
        "palette": {
-        "lead": "a hidden orange-red line",
-        "shade": "pale",
-        "metal": "blackened_steel",
-        "accent": "pale white-violet glow"
+        "lead": "deep charcoal",
+        "shade": "smoky",
+        "metal": "platinum",
+        "accent": "a hidden orange-red line"
        }
       },
       "mecha": {
@@ -30858,9 +30858,9 @@
         "back.cable_train"
        ],
        "palette": {
-        "lead": "a hidden orange-red line",
-        "shade": "dusky",
-        "metal": "gunmetal",
+        "lead": "deep charcoal",
+        "shade": "smoky",
+        "metal": "blackened_steel",
         "accent": "pale white-violet glow"
        }
       }
@@ -32645,10 +32645,10 @@
         "shoulders.gear_brooches"
        ],
        "palette": {
-        "lead": "faint warm rose",
-        "shade": "dusky",
-        "metal": "pewter",
-        "accent": "frost blue"
+        "lead": "frost blue",
+        "shade": "bright",
+        "metal": "blackened_steel",
+        "accent": "faint warm rose"
        }
       },
       "mecha": {
@@ -40451,9 +40451,9 @@
         "hem.plated_hem"
        ],
        "palette": {
-        "lead": "faint vanishing violet",
-        "shade": "dusky",
-        "metal": "platinum",
+        "lead": "cold halogen grey-blue",
+        "shade": "pale",
+        "metal": "blackened_steel",
         "accent": "pinpoint white sparks"
        }
       },
@@ -40473,9 +40473,9 @@
         "back.box_pleat"
        ],
        "palette": {
-        "lead": "faint vanishing violet",
-        "shade": "pale",
-        "metal": "blackened_steel",
+        "lead": "cold halogen grey-blue",
+        "shade": "deep",
+        "metal": "pewter",
         "accent": "pinpoint white sparks"
        }
       },
@@ -40496,10 +40496,10 @@
         "hem.glow_hem"
        ],
        "palette": {
-        "lead": "faint vanishing violet",
-        "shade": "deep",
+        "lead": "cold halogen grey-blue",
+        "shade": "dusky",
         "metal": "silver",
-        "accent": "pinpoint white sparks"
+        "accent": "faint vanishing violet"
        }
       }
      },
