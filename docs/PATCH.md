@@ -10,6 +10,14 @@
 
 
 
+## 2026-12-08 · claude · 원소 월드맵 스팀펑크 · 메카
+
+- 그림 저장소 element-atelier-img — backgrounds/maps/world-map_steampunk_jp_paint_anime.webp · world-map_mecha_jp_paint_anime.webp(API gpt-image-2.6-sunburst images/edits · 1536×1024 · quality high · 판타지 지도를 참고 그림으로 한 장씩, 다시 그리지 않음) · 기록 records/backgrounds/world-map_<세계>_jp_paint_anime.json(지시문 · 사용량 · sha · 확인). 사용자 「원소 월드맵 먼저 작업해줘」
+- data/world-map.json — map.steampunk · map.mecha. 같은 땅을 다시 칠한 그림이라 대륙 상자 · 이름 자리 · 지역 점 30 을 판타지 그대로(두 그림에 얹어 보고 맞춤)
+- lib/words.js — map.soon 에서 「지금은 판타지 지도만 있어」 뺌(?v=cos3, 다섯 쪽). lib/walk-map.js — 머리 주석
+- tests/map-screen.cjs — (j) 스팀펑크 · 메카는 그 세계 지도 그림 · 대륙 이름, 준비 중은 map.mecha 를 뺀 배치표로. tests/world-map.cjs — 두 세계 그림 이름 · 자리 = 판타지
+- AGENTS.md · IMAGE_RULES.md — 지도 그림 세계 셋
+
 ## 2026-12-07 · claude · 기질 덧손 되풀이 없음(공용 lib/temper.js 맞춤)
 
 - 왜 — pkm e0acc75: 둘째 기질의 덧손(accent) 행이 한 줄뿐이라 한 묶음에 같은 덧손이 두 번 붙었다(300 묶음 중 35). 「한 묶음 안 같은 행 되풀이 없음」 규칙 위반

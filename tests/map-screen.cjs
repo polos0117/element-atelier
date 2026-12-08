@@ -8,7 +8,7 @@
    (g) 하늘 · 물밑 · 땅속 — 자리로 다가가 판에 지역 · 나라, 판의 나라 → 나라 층
    (h) 손 — 끌기 · 휠 · ＋ − ⤢ · 키(화살표 · + · 0)
    (i) 움직임 줄이기 — 다가가기 없이 바로(같은 보기)
-   (j) 스팀펑크 · 메카 — 「준비 중」 한 줄 + 주기율표(지도 그림 없음), 판타지로 바꾸면 지도
+   (j) 스팀펑크 · 메카 — 그 세계 지도 그림(2026-12-08). 배치표에 자리가 없는 세계는 「준비 중」 한 줄 + 주기율표(지도 그림 없음), 판타지로 바꾸면 지도
    (k) 가로 넘침 0(390 · 884 · 1280) · 콘솔 오류 0
    다듬기(2026-11-25): (c) 휴대폰 대륙 · 지역 배율 ≥ 온 세상 배율(위아래 빈 띠 없음) · (d) 화면 밖 동맹 상대 가장자리 표(대장간 산성 → 탄소 · 산소 (숨 쉬는 숲)) · 누르면 그곳 ·
    (f) 지도에서 온 나라의 지나온 길 「지도 › 가운데 대륙 › 대장간 산성 › 철 Fe」 · 길 누르기 · (l) 전경 미리 받기(지역 · 나라 카드 — 누르기 전 요청, 느린 그림에도 첫 누르기 로딩 화면, 데이터 절약이면 없음) ·
@@ -31,7 +31,7 @@ const MAPF = path.join(H.ROOT, '..', 'element-atelier-img', 'backgrounds', 'maps
 const WIDE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1d4e6a"/><stop offset="1" stop-color="#6a8a4a"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>';
 const mapBody = fs.existsSync(MAPF) ? { body: fs.readFileSync(MAPF), contentType: 'image/webp' } : { body: WIDE_SVG, contentType: 'image/svg+xml' };
 /* 사진을 찍을 때만 — 대장간 산성 · 하늘 군도 나라의 그림은 옆 그림 저장소의 실제 파일로(없으면 하네스의 은빛 그림) */
-const FULFILL = [{ url: /\/data\/img\.json/, body: JSON.stringify(REG), contentType: 'application/json' }, Object.assign({ url: /world-map_fantasy_/ }, mapBody)];
+const FULFILL = [{ url: /\/data\/img\.json/, body: JSON.stringify(REG), contentType: 'application/json' }, Object.assign({ url: /world-map_[a-z]+_/ }, mapBody)];
 const shot = (p, name) => H.shot(p, name);
 
 const view = p => p.evaluate(() => window.AtelierMap && window.AtelierMap.view);
@@ -50,7 +50,7 @@ const crumbs = p => p.$$eval('.w-crumbs button', bs => bs.map(b => b.textContent
   const srv = await H.serve(), br = await H.launch();
   let checks = 0;
   const ok = () => checks++;
-  const open = (url, o = {}) => H.open(br, srv.base, url, Object.assign({ viewport: PHONE, touch: true, scale: process.env.SHOT_DIR ? 2 : 0 }, o, { fulfill: FULFILL }));
+  const open = (url, o = {}) => H.open(br, srv.base, url, Object.assign({ viewport: PHONE, touch: true, scale: process.env.SHOT_DIR ? 2 : 0 }, o, { fulfill: (o.fulfill || []).concat(FULFILL) }));
   const errorsAll = [];
   try {
     /* (a) 깊은 주소 — 휴대폰 · 폴드 · PC */
@@ -278,17 +278,27 @@ const crumbs = p => p.$$eval('.w-crumbs button', bs => bs.map(b => b.textContent
       errorsAll.push(...o.errors, ...o2.errors); await o.ctx.close(); await o2.ctx.close();
     }
 
-    /* (j) 스팀펑크 · 메카 — 준비 중 + 주기율표, 판타지로 바꾸면 지도 */
+    /* (j) 스팀펑크 · 메카 — 세계마다 지도 그림(2026-12-08, 자리는 판타지와 같다). 배치표에 그 세계 자리가 없으면 준비 중 + 주기율표, 판타지로 바꾸면 지도 */
     for (const w of ['steampunk', 'mecha']) {
       const o = await open('/index.html?view=map&w=' + w), p = o.page;
+      await p.waitForSelector('.w-map .w-ml');
+      assert((await p.getAttribute('.w-map-img', 'src')).endsWith(WM.map[w].image), w + ' (j) 그 세계 지도 그림');
+      assert.equal(await p.locator('.w-map-soon').count(), 0, w + ' (j) 준비 중 없음');
+      assert.equal(await p.locator('.w-ml').count(), Object.keys(WM.map[w].continents).length, w + ' (j) 대륙 이름');
+      assert(await H.noOverflow(p), w + ' (k) 넘침'); ok();
+      errorsAll.push(...o.errors); await o.ctx.close();
+    }
+    {
+      const noMecha = JSON.parse(JSON.stringify(WM)); delete noMecha.map.mecha;
+      const o = await open('/index.html?view=map&w=mecha', { fulfill: [{ url: /\/data\/world-map\.json/, body: JSON.stringify(noMecha), contentType: 'application/json' }] }), p = o.page;
       await p.waitForSelector('.w-map-soon');
-      assert.equal(await p.locator('.w-map').count(), 0, w + ' (j) 지도 그림 없음');
-      assert.equal(await p.locator('.w-table .pcell').count() > 100, true, w + ' (j) 주기율표');
-      assert.match(await p.textContent('.w-map-soon'), /준비 중/, w + ' (j) 준비 중');
-      assert.equal(await p.getAttribute('[data-first="map"]', 'aria-pressed'), 'true', w + ' (j) 지도 눌림 그대로');
-      assert(await H.noOverflow(p), w + ' (k) 넘침');
+      assert.equal(await p.locator('.w-map').count(), 0, '(j) 자리 없는 세계 — 지도 그림 없음');
+      assert.equal(await p.locator('.w-table .pcell').count() > 100, true, '(j) 주기율표');
+      assert.match(await p.textContent('.w-map-soon'), /준비 중/, '(j) 준비 중');
+      assert.equal(await p.getAttribute('[data-first="map"]', 'aria-pressed'), 'true', '(j) 지도 눌림 그대로');
+      assert(await H.noOverflow(p), '(k) 넘침');
       await p.click('.w-worlds [data-w="fantasy"]'); await p.waitForSelector('.w-map .w-ml');
-      assert.equal(await q(p), '?w=fantasy&view=map', w + ' (j) 판타지 → 지도'); ok();
+      assert.equal(await q(p), '?w=fantasy&view=map', '(j) 판타지 → 지도'); ok();
       errorsAll.push(...o.errors); await o.ctx.close();
     }
 

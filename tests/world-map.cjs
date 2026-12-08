@@ -17,6 +17,8 @@ const per = {}; for (const v of Object.values(W.nations)) per[v.region] = (per[v
 for (const r of W.regions) assert(per[r.key] >= 2, r.key + ' 나라 둘 이상');
 assert.deepEqual(W.continents.filter(c => c.layer !== 'surface').map(c => c.layer).sort(), ['sky', 'underground', 'undersea'], '자리 셋(하늘 · 물밑 · 땅속)');
 const M = W.map.fantasy;
+/* 스팀펑크 · 메카(2026-12-08) — 판타지 지도를 참고 그림으로 같은 땅이라 자리가 판타지와 같다 */
+for (const w of ['steampunk', 'mecha']) { const X = W.map[w]; assert.equal(X.image, 'backgrounds/maps/world-map_' + w + '_jp_paint_anime.webp'); assert.deepEqual(Object.assign({}, X, { image: M.image }), M, w + ' 자리 = 판타지'); }
 assert.equal(M.image, 'backgrounds/maps/world-map_fantasy_jp_paint_anime.webp'); assert.deepEqual(M.size, [1536, 1024]);
 for (const c of W.continents) { const b = M.continents[c.key]; assert(b && b.x >= 0 && b.y >= 0 && b.x + b.w <= 1 && b.y + b.h <= 1, c.key + ' 상자'); assert(b.label, c.key + ' 이름 자리'); }
 for (const r of W.regions) { const p = M.regions[r.key]; assert(p && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1, r.key + ' 점'); }
