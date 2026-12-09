@@ -251,6 +251,34 @@
    "ko": "배 · 탈것 위(물 위에 앉아 있다)",
    "en": "aboard a boat or water craft, seated above the water",
    "note": "2026-11-29 배 위(카약 · 래프트 · 바나나보트 · 오리배 · 운하 곤돌라 · 뱃놀이) — 물 특징(water)은 배 옆 물에 손 담그기 때문에 두고, 물에 몸 담그기 · 물에 뜨기 자세는 안 받는다(새 도시 설계 에이전트 보고 — 암스테르담 운하 배에서 「물에 몸 담그기」, 사용자 「고쳐줘」)"
+  },
+  "mat": {
+   "ko": "운동 매트(격투기 · 체조)",
+   "en": "training mats for martial arts, wrestling or gymnastics"
+  },
+  "dojo_wood": {
+   "ko": "검도장 마루",
+   "en": "a polished wooden kendo floor"
+  },
+  "weights": {
+   "ko": "웨이트 기구(바벨 · 덤벨 · 랙)",
+   "en": "barbells, dumbbells and squat racks"
+  },
+  "beam": {
+   "ko": "체조 기구(평균대 · 이단평행봉)",
+   "en": "a balance beam and other gymnastics apparatus"
+  },
+  "velo": {
+   "ko": "자전거 경기 트랙",
+   "en": "a cycling track to race a bike around"
+  },
+  "heavy_bag": {
+   "ko": "샌드백",
+   "en": "a heavy punching bag"
+  },
+  "k_sauna": {
+   "ko": "찜질방 · 사우나",
+   "en": "a Korean jjimjilbang or sauna, where towels are rolled into sheep-ear head wraps"
   }
  },
  "frames": {
@@ -1868,6 +1896,273 @@
    ],
    "outfit": "allure",
    "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+  },
+  {
+   "key": "tkd_kick",
+   "ko": "태권도 돌려차기",
+   "family": "stand",
+   "en": "mid-kick in a taekwondo roundhouse — balanced on the ball of one foot, the other leg snapped out high at hip height with the instep leading, her body leaning back to counter it",
+   "needs": [
+    "mat",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "fight_guard"
+   ],
+   "outfit": "act_tkd"
+  },
+  {
+   "key": "tkd_punch",
+   "ko": "태권도 앞굽이 지르기",
+   "family": "stand",
+   "en": "in a taekwondo front stance on the mat — front knee bent, back leg long and straight, one fist punching straight out at chest height while the other is pulled back to her hip",
+   "needs": [
+    "mat",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "act_tkd"
+  },
+  {
+   "key": "kendo_strike",
+   "ko": "검도 머리치기",
+   "family": "stand",
+   "en": "stepping in for a kendo head strike — the bamboo shinai raised above her head in both hands and about to come down, her front foot sliding forward over the boards",
+   "needs": [
+    "dojo_wood",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "act_kendo"
+  },
+  {
+   "key": "kendo_kamae",
+   "ko": "검도 중단 겨눔",
+   "family": "stand",
+   "en": "in a kendo middle stance — feet in a short step, the bamboo shinai held out in both hands at her centre, its tip level with an unseen opponent's throat",
+   "needs": [
+    "dojo_wood",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "act_kendo"
+  },
+  {
+   "key": "judo_stance",
+   "ko": "유도 맞잡기 준비",
+   "family": "stand",
+   "en": "in a low judo ready stance on the mat — knees bent, weight forward, both hands up and open, reaching to take a grip on an unseen partner's lapel and sleeve",
+   "needs": [
+    "mat",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "act_judo"
+  },
+  {
+   "key": "wrestle_stance",
+   "ko": "레슬링 기본 자세",
+   "family": "stand",
+   "en": "in a low wrestling stance on the mat — knees deeply bent, hips back, back flat, both hands out in front ready to shoot in",
+   "needs": [
+    "mat",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "act_wrestle"
+  },
+  {
+   "key": "box_jab",
+   "ko": "샌드백 잽",
+   "family": "stand",
+   "en": "throwing a jab at the heavy bag — her lead fist snapped out into the bag, the other hand guarding her chin, weight on the balls of her feet",
+   "needs": [
+    "heavy_bag",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "act_box"
+  },
+  {
+   "key": "lift_squat",
+   "ko": "바벨 스쿼트",
+   "family": "stand",
+   "en": "at the bottom of a barbell back squat in the rack — the bar across her upper back, both hands gripping it wide, thighs level, chest up",
+   "needs": [
+    "weights",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "act_lift"
+  },
+  {
+   "key": "lift_curl",
+   "ko": "덤벨 컬",
+   "family": "stand",
+   "en": "standing at the mirror curling a dumbbell — elbow pinned to her side, the weight drawn up to her shoulder, her other hand on her hip",
+   "needs": [
+    "weights",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "act_lift"
+  },
+  {
+   "key": "gym_beam",
+   "ko": "평균대 아라베스크",
+   "family": "stand",
+   "en": "balanced on the balance beam in an arabesque — up on one foot, the other leg lifted long behind her, arms spread wide",
+   "needs": [
+    "beam",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "act_gymn"
+  },
+  {
+   "key": "gym_ribbon",
+   "ko": "리듬체조 리본 돌리기",
+   "family": "stand",
+   "en": "mid-turn in a rhythmic gymnastics routine — up on her toes, one arm sweeping a long satin ribbon into spirals around her",
+   "needs": [
+    "beam",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "act_gymn"
+  },
+  {
+   "key": "cycle_sprint",
+   "ko": "트랙 자전거 질주",
+   "family": "sit",
+   "en": "racing a track bike low over the handlebar drops around the banked track — pedalling hard, back flat, elbows bent",
+   "needs": [
+    "velo"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "handle_both"
+   ],
+   "outfit": "act_cycle"
   }
  ],
  "hands": [
@@ -2314,11 +2609,13 @@
    "postures": [
     "ride_seat",
     "ride_astride",
-    "board_stand"
+    "board_stand",
+    "cycle_sprint"
    ],
    "needs_any": [
     "bike",
-    "handlebar"
+    "handlebar",
+    "velo"
    ]
   },
   {
@@ -2818,6 +3115,60 @@
     "kneel_arch"
    ],
    "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+  },
+  {
+   "key": "move_arms",
+   "ko": "운동 팔(동작대로)",
+   "zone": "any",
+   "both": true,
+   "en": "her arms are placed exactly as the move describes, firm and controlled"
+  },
+  {
+   "key": "fight_guard",
+   "ko": "주먹 가드",
+   "zone": "face",
+   "both": true,
+   "en": "both fists are raised in a tight guard in front of her chin"
+  },
+  {
+   "key": "cheek_poke",
+   "ko": "볼에 검지 콕",
+   "zone": "face",
+   "en": "her own {side} index finger pokes playfully into her own cheek, pressing in a little dimple"
+  },
+  {
+   "key": "finger_heart",
+   "ko": "한 손 손하트",
+   "zone": "face",
+   "en": "her own {side} thumb and index finger cross into a tiny Korean finger heart held up beside her face"
+  },
+  {
+   "key": "heart_both",
+   "ko": "양손 하트",
+   "zone": "chest",
+   "both": true,
+   "en": "both hands curve together, fingertips and thumbs touching, into a heart shape held in front of her chest"
+  },
+  {
+   "key": "arm_heart",
+   "ko": "머리 위 큰 하트",
+   "zone": "overhead",
+   "both": true,
+   "en": "both arms curve up over her head, fingertips touching on her crown, to make one big heart shape"
+  },
+  {
+   "key": "flower_chin",
+   "ko": "꽃받침",
+   "zone": "face",
+   "both": true,
+   "en": "both hands open flat beneath her chin like the petals around a flower, her face resting in the middle"
+  },
+  {
+   "key": "cat_paws",
+   "ko": "고양이 손",
+   "zone": "face",
+   "both": true,
+   "en": "both hands curl into loose cat paws held up beside her face"
   }
  ],
  "legs": [
@@ -3672,7 +4023,8 @@
    "indoor",
    "k_water",
    "soft",
-   "upright"
+   "upright",
+   "k_sauna"
   ],
   "spa_jjimjil": [
    "floor",
@@ -3681,7 +4033,8 @@
    "indoor",
    "k_water",
    "soft",
-   "upright"
+   "upright",
+   "k_sauna"
   ],
   "spa_hammam": [
    "edge",
@@ -3714,7 +4067,8 @@
    "edge",
    "indoor",
    "k_public",
-   "upright"
+   "upright",
+   "heavy_bag"
   ],
   "sports_court": [
    "floor",
@@ -6410,6 +6764,58 @@
    "rail_waist",
    "wall",
    "wfeat"
+  ],
+  "dojang": [
+   "floor",
+   "wall",
+   "indoor",
+   "k_public",
+   "upright",
+   "soft",
+   "mat"
+  ],
+  "kendo_hall": [
+   "floor",
+   "wall",
+   "indoor",
+   "k_public",
+   "upright",
+   "dojo_wood"
+  ],
+  "wrestling_room": [
+   "floor",
+   "wall",
+   "indoor",
+   "k_public",
+   "upright",
+   "soft",
+   "mat"
+  ],
+  "weight_room": [
+   "floor",
+   "wall",
+   "edge",
+   "indoor",
+   "k_public",
+   "upright",
+   "weights"
+  ],
+  "gymnastics_hall": [
+   "floor",
+   "wall",
+   "indoor",
+   "k_public",
+   "upright",
+   "soft",
+   "beam"
+  ],
+  "velodrome": [
+   "floor",
+   "edge",
+   "indoor",
+   "k_public",
+   "upright",
+   "velo"
   ]
  },
  "props": [
@@ -19417,7 +19823,8 @@
    "sports_bra_leggings": [
     "strap",
     "cleavage",
-    "act_run"
+    "act_run",
+    "act_lift"
    ],
    "yoga_set": [
     "strap",
@@ -20137,7 +20544,8 @@
     "collar"
    ],
    "ac_cycling_set": [
-    "collar"
+    "collar",
+    "act_cycle"
    ],
    "ac_running_singlet": [
     "strap",
@@ -20281,7 +20689,8 @@
     "act_archery"
    ],
    "unitard": [
-    "act_dance"
+    "act_dance",
+    "act_gymn"
    ],
    "dance_leotard": [
     "act_dance"
@@ -21204,6 +21613,48 @@
    ],
    "pt_sideboob_halter": [
     "strap"
+   ],
+   "tkd_dobok": [
+    "act_tkd"
+   ],
+   "tkd_dobok_crop": [
+    "act_tkd",
+    "cleavage"
+   ],
+   "kendo_gi": [
+    "act_kendo"
+   ],
+   "judo_gi": [
+    "act_judo",
+    "collar"
+   ],
+   "bjj_gi": [
+    "act_judo",
+    "collar"
+   ],
+   "wrestling_singlet": [
+    "act_wrestle",
+    "strap"
+   ],
+   "cycling_skinsuit": [
+    "act_cycle"
+   ],
+   "gym_crop_bikeshorts": [
+    "act_lift",
+    "cleavage"
+   ],
+   "gym_stringer": [
+    "act_lift",
+    "strap"
+   ],
+   "gym_leotard": [
+    "act_gymn"
+   ],
+   "rhythmic_leotard": [
+    "act_gymn"
+   ],
+   "cycling_kit": [
+    "act_cycle"
    ]
   },
   "remove": {
@@ -21390,7 +21841,20 @@
    "sideboob_triangle": [
     "cleavage"
    ]
-  }
+  },
+  "venue": [
+   "tkd_dobok",
+   "tkd_dobok_crop",
+   "kendo_gi",
+   "judo_gi",
+   "bjj_gi",
+   "wrestling_singlet",
+   "cycling_skinsuit",
+   "gym_crop_bikeshorts",
+   "gym_stringer",
+   "gym_leotard",
+   "rhythmic_leotard"
+  ]
  },
  "awkward": [
   {
@@ -26559,6 +27023,481 @@
    ],
    "start_median": true,
    "note": "2026-11-27 사용자 「전신샷인데 카메라가 아래에서 위로 찍는 구도가 없었나?」 → 「응 넣어줘. 그리고 뒷태구도도 완전 뒤로 나오는 비율을 줄이고, 살짝 틀은 뒷태가 더 많이 나오게 해줘.」"
+  },
+  {
+   "key": "tkd_kick_full",
+   "ko": "태권도 돌려차기",
+   "posture": "tkd_kick",
+   "support": "none",
+   "frame": "full_body",
+   "body": "side",
+   "head": "with_body",
+   "camera": "low",
+   "right": "fight_guard",
+   "left": "fight_guard",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "tkd_kick_env",
+   "ko": "도장에서 돌려차기 — 풍경 속",
+   "posture": "tkd_kick",
+   "support": "none",
+   "frame": "environmental",
+   "body": "front_3q",
+   "head": "with_body",
+   "camera": "eye",
+   "right": "fight_guard",
+   "left": "fight_guard",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "tkd_punch_full",
+   "ko": "태권도 지르기",
+   "posture": "tkd_punch",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front_3q",
+   "head": "with_body",
+   "camera": "eye",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "camera",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "kendo_strike_full",
+   "ko": "검도 머리치기",
+   "posture": "kendo_strike",
+   "support": "none",
+   "frame": "full_body",
+   "body": "side",
+   "head": "with_body",
+   "camera": "eye",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "kendo_kamae_3q",
+   "ko": "검도 중단 겨눔",
+   "posture": "kendo_kamae",
+   "support": "none",
+   "frame": "three_quarter",
+   "body": "front_3q",
+   "head": "with_body",
+   "camera": "eye",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "camera",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "judo_stance_3q",
+   "ko": "유도 맞잡기 준비",
+   "posture": "judo_stance",
+   "support": "none",
+   "frame": "three_quarter",
+   "body": "front_3q",
+   "head": "with_body",
+   "camera": "eye",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "camera",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "wrestle_stance_full",
+   "ko": "레슬링 기본 자세",
+   "posture": "wrestle_stance",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front_3q",
+   "head": "with_body",
+   "camera": "low",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "camera",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "box_jab_3q",
+   "ko": "샌드백 잽",
+   "posture": "box_jab",
+   "support": "none",
+   "frame": "three_quarter",
+   "body": "side",
+   "head": "with_body",
+   "camera": "eye",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "lift_squat_full",
+   "ko": "바벨 스쿼트",
+   "posture": "lift_squat",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front_3q",
+   "head": "with_body",
+   "camera": "eye",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "lift_curl_3q",
+   "ko": "거울 앞 덤벨 컬",
+   "posture": "lift_curl",
+   "support": "none",
+   "frame": "three_quarter",
+   "body": "front_3q",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "camera",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "gym_beam_full",
+   "ko": "평균대 아라베스크",
+   "posture": "gym_beam",
+   "support": "none",
+   "frame": "full_body",
+   "body": "side",
+   "head": "with_body",
+   "camera": "low",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "gym_ribbon_full",
+   "ko": "리듬체조 리본",
+   "posture": "gym_ribbon",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front_3q",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "camera",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "cycle_sprint_env",
+   "ko": "벨로드롬 질주 — 풍경 속",
+   "posture": "cycle_sprint",
+   "support": "none",
+   "frame": "environmental",
+   "body": "side",
+   "head": "with_body",
+   "camera": "eye",
+   "right": "handle_both",
+   "left": "handle_both",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "cycle_sprint_full",
+   "ko": "트랙 자전거 질주",
+   "posture": "cycle_sprint",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front_3q",
+   "head": "with_body",
+   "camera": "low",
+   "right": "handle_both",
+   "left": "handle_both",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "pout_close",
+   "ko": "입술 내밀기(눈 뜨고) 클로즈업",
+   "posture": "stand",
+   "support": "none",
+   "frame": "face_close",
+   "body": "front",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "out",
+   "left": "out",
+   "legs": "",
+   "gaze": "camera",
+   "act": "pose",
+   "pose": true,
+   "exprs": [
+    "pout"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "pout_kiss_close",
+   "ko": "입술 내밀기(눈 감고) 클로즈업",
+   "posture": "stand",
+   "support": "none",
+   "frame": "face_close",
+   "body": "front",
+   "head": "tilt",
+   "camera": "high",
+   "right": "out",
+   "left": "out",
+   "legs": "",
+   "gaze": "",
+   "act": "pose",
+   "pose": true,
+   "exprs": [
+    "pout_kiss"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "poke_close",
+   "ko": "볼 콕 클로즈업",
+   "posture": "stand",
+   "support": "none",
+   "frame": "face_close",
+   "body": "front_3q",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "cheek_poke",
+   "left": "out",
+   "legs": "",
+   "gaze": "camera",
+   "act": "pose",
+   "pose": true,
+   "exprs": [
+    "pout",
+    "playful",
+    "soft_smile",
+    "half_smile",
+    "amused",
+    "mischievous",
+    "wink",
+    "confident"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "poke_chest",
+   "ko": "볼 콕 — 가슴 위",
+   "posture": "stand",
+   "support": "none",
+   "frame": "chest_up",
+   "body": "front",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "cheek_poke",
+   "left": "natural",
+   "legs": "",
+   "gaze": "camera",
+   "act": "pose",
+   "pose": true,
+   "exprs": [
+    "pout",
+    "playful",
+    "soft_smile",
+    "half_smile",
+    "amused",
+    "mischievous",
+    "wink",
+    "confident"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "fheart_close",
+   "ko": "한 손 손하트 클로즈업",
+   "posture": "stand",
+   "support": "none",
+   "frame": "face_close",
+   "body": "front_3q",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "finger_heart",
+   "left": "out",
+   "legs": "",
+   "gaze": "camera",
+   "act": "pose",
+   "pose": true,
+   "exprs": [
+    "playful",
+    "soft_smile",
+    "half_smile",
+    "amused",
+    "mischievous",
+    "wink",
+    "confident"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "fheart_sit",
+   "ko": "앉아서 한 손 손하트",
+   "posture": "sit_chair",
+   "support": "back_seat",
+   "frame": "waist_up",
+   "body": "front_3q",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "finger_heart",
+   "left": "natural",
+   "legs": "",
+   "gaze": "camera",
+   "act": "pose",
+   "pose": true,
+   "exprs": [
+    "playful",
+    "soft_smile",
+    "half_smile",
+    "amused",
+    "mischievous",
+    "wink",
+    "confident"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "heart_both_chest",
+   "ko": "양손 하트 — 가슴 위",
+   "posture": "stand",
+   "support": "none",
+   "frame": "chest_up",
+   "body": "front",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "heart_both",
+   "left": "heart_both",
+   "legs": "",
+   "gaze": "camera",
+   "act": "pose",
+   "pose": true,
+   "exprs": [
+    "playful",
+    "soft_smile",
+    "half_smile",
+    "amused",
+    "mischievous",
+    "wink",
+    "confident"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "arm_heart_waist",
+   "ko": "머리 위 큰 하트 — 허리 위",
+   "posture": "stand",
+   "support": "none",
+   "frame": "waist_up",
+   "body": "front",
+   "head": "with_body",
+   "camera": "eye",
+   "right": "arm_heart",
+   "left": "arm_heart",
+   "legs": "",
+   "gaze": "camera",
+   "act": "pose",
+   "pose": true,
+   "exprs": [
+    "playful",
+    "soft_smile",
+    "half_smile",
+    "amused",
+    "mischievous",
+    "wink",
+    "confident"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "flower_close",
+   "ko": "꽃받침 클로즈업",
+   "posture": "stand",
+   "support": "none",
+   "frame": "face_close",
+   "body": "front",
+   "head": "tilt",
+   "camera": "high",
+   "right": "flower_chin",
+   "left": "flower_chin",
+   "legs": "",
+   "gaze": "camera",
+   "act": "pose",
+   "pose": true,
+   "exprs": [
+    "pout",
+    "playful",
+    "soft_smile",
+    "half_smile",
+    "amused",
+    "mischievous",
+    "wink",
+    "confident"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "cat_paws_chest",
+   "ko": "고양이 손 — 가슴 위",
+   "posture": "stand",
+   "support": "none",
+   "frame": "chest_up",
+   "body": "front_3q",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "cat_paws",
+   "left": "cat_paws",
+   "legs": "",
+   "gaze": "camera",
+   "act": "pose",
+   "pose": true,
+   "exprs": [
+    "playful",
+    "soft_smile",
+    "half_smile",
+    "amused",
+    "mischievous",
+    "wink",
+    "confident"
+   ],
+   "start_median": true
   }
  ],
  "expressions": {
@@ -26596,7 +27535,9 @@
   "wink": "one eye closed in a playful wink while the other stays open and bright, one mouth corner lifted in a small smile, brows relaxed",
   "lip_bite": "lower lip caught lightly between her teeth, eyes half-lidded and steady",
   "heavy_lidded": "heavy-lidded, half-closed eyes, lips softly parted and relaxed",
-  "knowing_smirk": "one corner of her mouth tugged up in a knowing smirk, eyes narrowed slightly"
+  "knowing_smirk": "one corner of her mouth tugged up in a knowing smirk, eyes narrowed slightly",
+  "pout": "lips pushed forward in a playful pout, cheeks a little puffed, eyes open and bright",
+  "pout_kiss": "lips pursed forward in a small kiss pout, eyes gently closed, brows relaxed"
  },
  "legacy": {
   "note": "버전1 기록(하는 일 act · 자세 pose · 방향 orient) → 버전2 칸. 시대 · 장소 · 의상 · 옷 · 프레이밍 · 표정은 같은 열쇠라 그대로 둔다. 렌즈는 버린다(자동)",
@@ -27938,6 +28879,14 @@
    },
    "pinned_up": {
     "long": true
+   },
+   "sheep_towel": {
+    "needs_any": [
+     "k_sauna"
+    ],
+    "slot": [
+     "head"
+    ]
    }
   },
   "looks": [
@@ -30984,7 +31933,17 @@
   "gyaru_chest",
   "gyaru_sit",
   "veye_close",
-  "veye_chest"
+  "veye_chest",
+  "pout_close",
+  "pout_kiss_close",
+  "poke_close",
+  "poke_chest",
+  "fheart_close",
+  "fheart_sit",
+  "heart_both_chest",
+  "arm_heart_waist",
+  "flower_close",
+  "cat_paws_chest"
  ],
  "note_preset_once": "preset_once(2026-11-23 사용자 「1,2,3 은 해주고」) — 두 손 모으기 · 무릎 꿇기 · 쉿이 자주 나와 기도 · 쉿 그림이 반복됐다. 이 추천은 한 캐릭터(세 세계 · 묶음 통틀어) 한 장까지(계획기). 두 손 모으기 손 글은 허리 앞 깍지로, 무릎 꿇고 손 모으기는 무릎 위 손으로 바꿨다(기도로 읽혔다). 같은 날 조건 없는 가슴 위 · 허리 위 추천 열을 더함(가까운 컷이 얼굴 클로즈업 여섯에 몰렸다). 2026-11-25 — 몸짓 추천 여덟(경례 · 가로 브이 · 갸루 피스 · 눈가리기 브이, 사용자 「일상컷에 … 경례하기, 가로브이, 갸루피스, 눈가리기 브이 장면도 넣어줘」)도 이 무리 — 한 캐릭터 한 장까지.",
  "aspect_rules": {
@@ -31055,7 +32014,9 @@
     "chain_both",
     "slide_edges",
     "seesaw_both",
-    "bar_overhead"
+    "bar_overhead",
+    "move_arms",
+    "fight_guard"
    ]
   },
   "chest_item": {
@@ -31067,6 +32028,17 @@
     "phone_chest",
     "fan_tuck",
     "fan_chest"
+   ]
+  },
+  "cute": {
+   "ko": "귀여운 몸짓(볼 콕 · 손하트 · 양손 하트 · 머리 위 하트 · 꽃받침 · 고양이 손)",
+   "hands": [
+    "cheek_poke",
+    "finger_heart",
+    "heart_both",
+    "arm_heart",
+    "flower_chin",
+    "cat_paws"
    ]
   }
  },
@@ -58646,6 +59618,380 @@
    ],
    "eras": [
     "fantasy"
+   ]
+  },
+  {
+   "key": "sp_tkd_board",
+   "kind": "challenge",
+   "ko": "송판 격파가 한 번에 안 깨짐",
+   "en": "her kick has bounced off the wooden breaking board without cracking it — she is hopping on one foot, wincing, while the board is still held up in front of her",
+   "world": "a training partner's hands still hold the board up, unbroken",
+   "exprs": [
+    "flustered",
+    "determined",
+    "amused"
+   ],
+   "outfit": [
+    "act_tkd"
+   ],
+   "places": [
+    "dojang"
+   ]
+  },
+  {
+   "key": "sp_tkd_belt",
+   "kind": "mishap",
+   "ko": "돌려차기 하다 띠가 풀림",
+   "en": "her belt has come undone mid-kick and her dobok jacket is falling open — she is snatching the two ends together at her waist, cheeks flushed",
+   "exprs": [
+    "flustered",
+    "amused",
+    "surprised"
+   ],
+   "outfit": [
+    "act_tkd"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "sp_tkd_pad",
+   "kind": "celebration",
+   "ko": "발차기로 미트를 크게 울림",
+   "en": "her spinning kick has just slapped the kick pad with a crack — she is landing light on the mat, guard back up, a proud grin",
+   "world": "the partner holding the pad has been knocked back a step",
+   "exprs": [
+    "proud",
+    "confident",
+    "determined"
+   ],
+   "outfit": [
+    "act_tkd"
+   ],
+   "places": [
+    "dojang"
+   ]
+  },
+  {
+   "key": "sp_kendo_men_off",
+   "kind": "stillness",
+   "ko": "호면을 벗고 땀에 젖은 얼굴",
+   "en": "she has just lifted off the heavy kendo helmet after a bout — her hair damp and stuck to her temples under the cloth, steam rising from her flushed face",
+   "exprs": [
+    "relieved",
+    "calm",
+    "proud"
+   ],
+   "outfit": [
+    "act_kendo"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "sp_kendo_tenugui",
+   "kind": "mishap",
+   "ko": "머리수건을 묶다 눈을 가림",
+   "en": "the cloth she is tying over her hair has slipped down over her eyes — she is tugging it back up with both hands, peeking out from under the edge",
+   "exprs": [
+    "flustered",
+    "amused",
+    "surprised"
+   ],
+   "outfit": [
+    "act_kendo"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "sp_judo_thrown",
+   "kind": "mishap",
+   "ko": "업어치기를 당해 매트에 벌렁",
+   "en": "she has just been thrown and lies flat on her back on the mat, arms slapped out wide, staring up at the ceiling with a stunned little smile",
+   "world": "her partner leans over her, offering a hand",
+   "exprs": [
+    "surprised",
+    "amused",
+    "relieved"
+   ],
+   "outfit": [
+    "act_judo"
+   ],
+   "places": [
+    "dojang",
+    "wrestling_room"
+   ]
+  },
+  {
+   "key": "sp_judo_belt",
+   "kind": "mishap",
+   "ko": "띠가 풀려 도복이 벌어짐",
+   "en": "after a throw drill her belt has worked loose and her gi jacket is sliding open — she is hastily wrapping it shut and knotting the belt again",
+   "exprs": [
+    "flustered",
+    "amused",
+    "focused"
+   ],
+   "outfit": [
+    "act_judo"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "sp_wrestle_sprawl",
+   "kind": "challenge",
+   "ko": "태클 연습 뒤 매트에 엎드려 숨 고르기",
+   "en": "after a takedown drill she is sprawled on her front on the mat, propped on her forearms and catching her breath, sweat shining on her shoulders",
+   "exprs": [
+    "exhausted",
+    "determined",
+    "relieved"
+   ],
+   "outfit": [
+    "act_wrestle"
+   ],
+   "places": [
+    "wrestling_room",
+    "dojang"
+   ]
+  },
+  {
+   "key": "sp_wrestle_strap",
+   "kind": "mishap",
+   "ko": "싱글렛 어깨끈이 흘러내림",
+   "en": "a scramble has pulled one strap of her singlet down off her shoulder — she is hooking it back up with a thumb, still breathing hard",
+   "exprs": [
+    "flustered",
+    "amused",
+    "determined"
+   ],
+   "outfit": [
+    "act_wrestle"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "sp_cycle_chain",
+   "kind": "breakdown",
+   "ko": "체인이 빠져 손에 기름",
+   "en": "her chain has jumped off at the bottom of the banking — she is crouched beside the bike threading it back on, fingertips black with grease",
+   "exprs": [
+    "focused",
+    "mildly_annoyed",
+    "determined"
+   ],
+   "outfit": [
+    "act_cycle"
+   ],
+   "places": [
+    "velodrome",
+    "@street"
+   ]
+  },
+  {
+   "key": "sp_cycle_finish",
+   "kind": "celebration",
+   "ko": "두 팔 들고 결승선 통과",
+   "en": "she is crossing the finish line with both arms flung up off the handlebars, sitting tall on the saddle as the bike rolls on",
+   "world": "a few people at the rail are on their feet",
+   "exprs": [
+    "proud",
+    "confident",
+    "relieved"
+   ],
+   "outfit": [
+    "act_cycle"
+   ],
+   "places": [
+    "velodrome"
+   ]
+  },
+  {
+   "key": "sp_lift_stuck",
+   "kind": "challenge",
+   "ko": "스쿼트 마지막 한 개에서 버티기",
+   "en": "she is stuck at the bottom of her last squat rep, straining with the bar on her back, face scrunched in effort",
+   "world": "a spotter's hands hover just under the bar, ready",
+   "exprs": [
+    "determined",
+    "focused",
+    "exhausted"
+   ],
+   "outfit": [
+    "act_lift"
+   ],
+   "places": [
+    "weight_room"
+   ]
+  },
+  {
+   "key": "sp_lift_pr",
+   "kind": "celebration",
+   "ko": "개인 기록 성공 — 바벨을 내려놓으며",
+   "en": "she has just racked the bar after a new personal best, the plates still rattling — she is stepping back from the rack, fists clenched in triumph",
+   "exprs": [
+    "proud",
+    "relieved",
+    "confident"
+   ],
+   "outfit": [
+    "act_lift"
+   ],
+   "places": [
+    "weight_room"
+   ]
+  },
+  {
+   "key": "sp_lift_chalk",
+   "kind": "mishap",
+   "ko": "초크를 털다 하얀 구름",
+   "en": "she has clapped her hands over the chalk bowl a little too hard — a white cloud of chalk is drifting up around her face and shoulders",
+   "exprs": [
+    "surprised",
+    "amused",
+    "flustered"
+   ],
+   "outfit": [
+    "act_lift"
+   ],
+   "places": [
+    "weight_room"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "sp_gym_chalk",
+   "kind": "mishap",
+   "ko": "평균대 앞 초크를 털다 하얀 구름",
+   "en": "she has clapped her chalked hands together a little too hard beside the beam — a white cloud of chalk is drifting up around her face and shoulders",
+   "exprs": [
+    "surprised",
+    "amused",
+    "flustered"
+   ],
+   "outfit": [
+    "act_gymn"
+   ],
+   "places": [
+    "gymnastics_hall"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "sp_gym_wobble",
+   "kind": "challenge",
+   "ko": "평균대에서 휘청",
+   "en": "she has wobbled on the balance beam — up on one foot with her arms windmilling, fighting to keep her balance",
+   "exprs": [
+    "focused",
+    "determined",
+    "flustered"
+   ],
+   "outfit": [
+    "act_gymn"
+   ],
+   "places": [
+    "gymnastics_hall"
+   ]
+  },
+  {
+   "key": "sp_gym_ribbon_tangle",
+   "kind": "mishap",
+   "ko": "리본이 몸에 칭칭 감김",
+   "en": "her ribbon has looped back mid-twirl and wrapped itself around her waist and arm — she is turning slowly to unwind it",
+   "exprs": [
+    "flustered",
+    "amused",
+    "surprised"
+   ],
+   "outfit": [
+    "act_gymn"
+   ],
+   "places": [
+    "gymnastics_hall"
+   ]
+  },
+  {
+   "key": "sp_box_bag",
+   "kind": "challenge",
+   "ko": "샌드백이 되돌아와 휘청",
+   "en": "the heavy bag has swung back from her punch and bumped into her shoulder — she is stumbling half a step back, guard still up",
+   "exprs": [
+    "surprised",
+    "amused",
+    "determined"
+   ],
+   "outfit": [
+    "act_box"
+   ],
+   "needs": [
+    "heavy_bag"
+   ]
+  },
+  {
+   "key": "sp_towel_rest",
+   "kind": "stillness",
+   "ko": "운동 끝 — 수건을 머리에 얹고 쉬기",
+   "en": "training is over — she is sitting on the edge of the bench with a towel draped over her head, sipping water, sweat still on her collarbones",
+   "exprs": [
+    "relieved",
+    "exhausted",
+    "calm"
+   ],
+   "outfit": [
+    "act_active"
+   ],
+   "places": [
+    "dojang",
+    "kendo_hall",
+    "wrestling_room",
+    "weight_room",
+    "gymnastics_hall",
+    "velodrome",
+    "sports_gym"
+   ],
+   "needs": [
+    "edge"
    ]
   }
  ],

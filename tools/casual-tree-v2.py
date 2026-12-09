@@ -334,9 +334,10 @@ def check(doc, v1):
             for f in r.get("frames", []):
                 ref(f"{name} {r['key']}", f, frames, "프레이밍")
     # 자세의 옷 특징(2026-11-25 — 헤엄 · 공기매트 swimsuit, 요가 · 조깅 sportswear)
+    acts = {x for v in list(doc["outfit_features"]["defaults"].values()) + list(doc["outfit_features"].get("add", {}).values()) for x in v if x.startswith("act_")}   # 운동 자세는 그 운동 옷(act_*)만(2026-12-09)
     for r in doc["postures"]:
         if r.get("outfit"):
-            ref(f"자세 {r['key']}", r["outfit"], FEATURES, "의상 특징")
+            ref(f"자세 {r['key']}", r["outfit"], FEATURES | acts, "의상 특징")
         for x in r.get("not_has", []):   # 그 장소 특징이면 안 되는 자세(배 위 aboard — 2026-11-29)
             ref(f"자세 {r['key']}", x, doc["has"], "장소 특징")
     # 손 자세
@@ -449,6 +450,8 @@ def check(doc, v1):
             for x in feats:
                 if not x.startswith("act_"):
                     ref(f"의상 특징 {item}", x, FEATURES, "특징")
+    for item in of.get("venue", []):   # 운동 장비 옷(계획기가 그 운동 자세가 열리는 곳에서만 입힌다, 2026-12-09)
+        ref("운동 장비 옷", item, items1, "옷")
     for x in {h["outfit"] for h in doc["hands"] + doc["prop_uses"] + doc["postures"] + doc["legs"] + doc.get("moments", []) if h.get("outfit")} - ACCESSORY:
         if not any(x in v for v in of["defaults"].values()) and not any(x in v for v in of.get("add", {}).values()):
             err.append(f"의상 특징 {x} 를 가진 옷이 없다")

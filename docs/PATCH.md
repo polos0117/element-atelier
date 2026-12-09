@@ -10,6 +10,14 @@
 
 
 
+## 2026-12-09 · claude · 일상컷 운동복 · 운동 장소 · 운동 동작 · 운동 중 상황 · 양머리 · 귀여운 포즈(도시 공방과 같이)
+- data/casual-tree.json — 운동복 11(태권도 · 크롭 도복 · 검도복 · 유도복 · 주짓수 도복 · 레슬링 싱글렛 · 사이클 스킨슈트 · 헬스 크롭 · 스트링어 · 체조 · 리듬체조 레오타드) · 운동 장소 6(도장 · 검도장 · 레슬링장 · 웨이트장 · 체조장 · 벨로드롬)
+- data/casual-tree-v2.json — 장소 특징 7 · 운동 자세 12 · 손 2 · 운동 추천 14 · 운동 중 상황 19 · 귀여운 추천 10(입술 내밀기 눈 뜨고 · 감고 · 볼 콕 · 한 손 하트 · 양손 하트 · 머리 위 하트 · 꽃받침 · 고양이 손) · 표정 pout · pout_kiss · 머리 연출 양머리(찜질방 · 사우나) · outfit_features.venue
+- lib/prompt-spec.js — 머리 연출 sheep_towel(찜질방 양머리) · 표정 pout · pout_kiss 글
+- tools/casual-plan.cjs — 운동 컷: 세계 묶음마다 SPORT_RATE(0.5)로 「지금」 시대 보통 칸 하나(운동 추천 프레이밍 칸 — 시대가 다르면 다른 「지금」 칸과 맞바꿈)를 운동 자세가 열리는 곳 · 운동복으로, 운동 장비 옷은 그 운동 자세가 열리는 곳에서만, 운동 컷엔 그 운동의 상황 먼저. 입술 내밀기 표정은 그 추천에서만, 그 컷은 기질 반응 대신 표정 줄 그대로
+- tools/casual-tree-v2.py — 자세 outfit 에 act_* 허용, outfit_features.venue 검사
+- data/casual-tree-v2.json — 초크 구름 사건은 헬스(sp_lift_chalk · act_lift) · 체조(sp_gym_chalk · act_gymn) 둘로 — 옷 조건은 옷 하나가 다 가져야 열린다
+
 ## 2026-12-09 · claude · 즐겨찾기 removeMany · restore — 공방 모음의 골라서 빼기
 
 - lib/favorites.js — 화풍공방 shared 원본에서 맞춤(sync.cjs). 여러 칸을 한 번에 빼고(한 번 읽고 한 번 쓴다 · 사건 한 번) 되돌리는 removeMany · restore 를 더했다. 허브 favorites.html 「골라서 빼기」 가 쓴다 — 공방 도감 동작은 그대로

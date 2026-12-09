@@ -4806,6 +4806,84 @@
    ],
    "kids": true,
    "start_median": true
+  },
+  {
+   "key": "dojang",
+   "group": "sports",
+   "ko": "태권도 · 유도 도장",
+   "en": "a martial-arts dojang — red and blue foam mats, a long mirror wall, belts and kick pads hung on hooks and a flag above the front",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "active"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "kendo_hall",
+   "group": "sports",
+   "ko": "검도장",
+   "en": "a kendo hall — polished wooden floorboards, rows of armour and bamboo swords racked along the wall and a hanging scroll at the front",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "active"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "wrestling_room",
+   "group": "sports",
+   "ko": "레슬링 훈련장",
+   "en": "a wrestling room — a wide circular mat, padded walls, climbing ropes hanging from the ceiling and a scoreboard in the corner",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "active"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "weight_room",
+   "group": "sports",
+   "ko": "헬스장 웨이트 존",
+   "en": "a gym weight floor — squat racks, barbells and plates, rows of dumbbells and a long mirror wall under bright lights",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "active"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "gymnastics_hall",
+   "group": "sports",
+   "ko": "체조 훈련장",
+   "en": "a gymnastics hall — a balance beam, uneven bars, a sprung blue floor and chalk bowls, with foam pits beyond",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "active"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "velodrome",
+   "group": "sports",
+   "ko": "벨로드롬",
+   "en": "an indoor velodrome — a steeply banked wooden track sweeping around a bright infield, empty stands rising behind",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "active"
+   ],
+   "start_median": true
   }
  ],
  "families": {
@@ -10331,6 +10409,72 @@
      "key": "droparm_tank",
      "ko": "사이드 트임 머슬 탱크 + 러닝 쇼츠",
      "en": "a loose muscle tank with deep dropped armholes that show the side curve of her bust, over short running shorts",
+     "start_median": true
+    },
+    {
+     "key": "tkd_dobok",
+     "ko": "태권도 도복",
+     "en": "a white taekwondo dobok — a V-neck wrap top with a black-trimmed collar tied with a black belt, over loose white trousers, barefoot",
+     "start_median": true
+    },
+    {
+     "key": "tkd_dobok_crop",
+     "ko": "태권도 도복 — 짧은 상의 + 스포츠 브라",
+     "en": "a cropped white taekwondo dobok top worn open over a black sports bra, tied with a black belt at the waist, loose white dobok trousers, barefoot",
+     "start_median": true
+    },
+    {
+     "key": "kendo_gi",
+     "ko": "검도복 — 도복 + 하카마",
+     "en": "a deep indigo kendo keikogi jacket and pleated indigo hakama, a white tenugui cloth tied over her hair",
+     "start_median": true
+    },
+    {
+     "key": "judo_gi",
+     "ko": "유도복",
+     "en": "a heavy white judo gi tied with a black belt, its thick lapels loosened a little from training, barefoot",
+     "start_median": true
+    },
+    {
+     "key": "bjj_gi",
+     "ko": "주짓수 도복 + 래시가드",
+     "en": "a fitted navy jiu-jitsu gi jacket worn open over a short-sleeved rash guard, gi trousers and a purple belt, barefoot",
+     "start_median": true
+    },
+    {
+     "key": "wrestling_singlet",
+     "ko": "레슬링 싱글렛",
+     "en": "a fitted wrestling singlet with high-cut legs and a scooped back, in two-tone team colours, with lace-up wrestling shoes",
+     "start_median": true
+    },
+    {
+     "key": "cycling_skinsuit",
+     "ko": "사이클 스킨수트",
+     "en": "a sleek one-piece track-cycling skinsuit with short sleeves and padded short legs, cycling shoes and fingerless gloves",
+     "start_median": true
+    },
+    {
+     "key": "gym_crop_bikeshorts",
+     "ko": "헬스복 — 크롭 탱크 + 바이크 쇼츠",
+     "en": "a cropped fitted gym tank and high-waisted bike shorts, lifting gloves and a wide lifting belt",
+     "start_median": true
+    },
+    {
+     "key": "gym_stringer",
+     "ko": "헬스복 — 스트링어 탱크 + 짧은 쇼츠",
+     "en": "a loose stringer tank cut deep at the sides over a sports bra, with short split gym shorts and training shoes",
+     "start_median": true
+    },
+    {
+     "key": "gym_leotard",
+     "ko": "기계체조 레오타드",
+     "en": "a long-sleeved competition gymnastics leotard with high-cut legs, scattered with crystals, bare feet",
+     "start_median": true
+    },
+    {
+     "key": "rhythmic_leotard",
+     "ko": "리듬체조 레오타드",
+     "en": "a sleeveless rhythmic gymnastics leotard with a short attached chiffon skirt, crystal-studded, and half-toe shoes",
      "start_median": true
     }
    ],
