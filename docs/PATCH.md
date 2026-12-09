@@ -10,6 +10,16 @@
 
 
 
+## 2026-12-09 · claude · 세계컷 가슴 재단(언더붑 · 사이드붑)
+
+- 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」. 이 공방은 세계컷(우리 1안 · 2안) 몫 — 일상컷 옷 목록(data/casual-tree*.json)은 안 건드림, 그림 API 안 씀
+- lib/prompt-spec.js — CHEST(underboob 언더붑 · sideboob 사이드붑, 공방 공통 영어 글 — 낱말 상한 때문에 짧은 판). 비면 cleavage(노출 글 그대로)
+- lib/prompt-element.js — chestOf(1안 look.worlds.<세계>.chest · 2안 look.alt.worlds.<세계>.chest, 그 사람 것만) · chestCut(노출 글의 「(natural )cleavage」 든 첫 마디 앞부분을 재단 글로, 꼬리 「 framed by the chest plates」 등은 살림) · exposureFor. 줄 꼴(worldLines — 칸 꼴 · 짧은 판 · kv · GPT 칸 채우기 틀)과 구조판(s3World · 고른 노출) 둘 다 이것. 기록에 chest(기본이면 안 적음)
+- tools/element-design.py — chest [--redo] [--dry](그림 없는 1안 · 새 판에 그림 없는 2안만, 카드 → 세계 → 안 차례로 몫 3:1:1 에 가장 덜 쓴 것, 같은 세계 1안 · 2안 같은 언더붑 · 사이드붑 없음, 칸 꼴 낱말 상한을 넘는 자리는 cleavage, 난수 없음) · check_chest(값 · 사는 세계 · 1안 · 2안 같은 재단). 고른 그림이 있는 설계(1안 drawn_any 520 자리 · 2안 drawn_new 210 자리)는 그대로
+- data/element-design.json — 자리 368 에 chest: underboob 72(1안 4 · 2안 68) · sideboob 73(1안 6 · 2안 67) · cleavage 223(pa 메카 2안은 낱말 상한으로 cleavage). 카드 look.chestcut 날짜
+- tests/prompt-element.cjs — 언더붑 · 사이드붑 설계는 노출 글에 cleavage 가 있고 지시문에 재단 글 · 노출 줄만 다름 · 메카 꼬리 · 구조판 · kv · GPT 틀 · 기록, 주민 과감 줄 견주기를 chestCut 으로. tests/element-design.py — 걸림 다섯 · 다시 돌려도 같다 · 몫
+- AGENTS.md — 1-2 가슴 재단 한 단락 · 검사 줄
+
 ## 2026-12-08 · claude · 원소 월드맵 스팀펑크 · 메카
 
 - 그림 저장소 element-atelier-img — backgrounds/maps/world-map_steampunk_jp_paint_anime.webp · world-map_mecha_jp_paint_anime.webp(API gpt-image-2.6-sunburst images/edits · 1536×1024 · quality high · 판타지 지도를 참고 그림으로 한 장씩, 다시 그리지 않음) · 기록 records/backgrounds/world-map_<세계>_jp_paint_anime.json(지시문 · 사용량 · sha · 확인). 사용자 「원소 월드맵 먼저 작업해줘」

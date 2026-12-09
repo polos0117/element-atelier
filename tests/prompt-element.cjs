@@ -45,7 +45,7 @@ for (const key of cards) {
     /* 과감 노출은 세계마다 — 판타지·스팀펑크는 제 문장(코르셋 없이), 메카는 메카 전용 문장(2026-11-11 — 전엔 공용 겉옷 문장). 세계 옷 뼈대가 서로 다르다(2026-10-30 — 둘이 같은 코르셋 옷으로 나왔다) */
     /* 주민은 물건이 먼저(2026-10-31) — 세계 옷 뼈대 대신 citizenTail · 주민 과감(옷 뼈대 말 없이) · 메카는 물건이 설계를 이끈다 */
     const cit = c.tier === 'citizen';
-    if (cit && w !== 'mecha') assert(t.includes('COSTUME (citizen, ' + w + '): her object leads') && t.includes(T.CITIZEN_EXPOSURE_BOLD) && !t.includes('pauldron') && !t.includes('high-necked blouse') && !/corset-like/.test(t), key + ' ' + w + ' 주민 옷·과감');
+    if (cit && w !== 'mecha') assert(t.includes('COSTUME (citizen, ' + w + '): her object leads') && t.includes(P.chestCut(T.CITIZEN_EXPOSURE_BOLD, P.chestOf(c, w))) && !t.includes('pauldron') && !t.includes('high-necked blouse') && !/corset-like/.test(t), key + ' ' + w + ' 주민 옷·과감');
     else if (w === 'fantasy') assert(t.includes('between pauldron and bracer') && t.includes('COSTUME (fantasy)') && t.includes('No corset, no bustle') && !/corset-like/.test(t), key + ' 판타지 옷·과감');
     else if (w === 'steampunk') assert(t.includes('bare forearms, and bare legs above the boots or through a high slit where the silhouette allows') && !/riding trousers|muted palette|hazy gaslight/.test(t) && t.includes('COSTUME (steampunk)') && t.includes('high-necked blouse') && !/corset-like/.test(t), key + ' 스팀펑크 옷·과감');
     else assert(t.includes('her mecha frame is cut open by design in only these places') && !t.includes('her outer layer (coat, cloak, robe or armor)') && t.includes(T.CITIZEN_MECHA) === cit, key + ' 메카 과감은 메카 전용 문장(주민도 — 2026-11-11 감사 E6) · 주민은 물건이 설계를 이끈다');
@@ -764,4 +764,65 @@ console.log('PASS 옮긴 화풍: kv ' + nk + '장 · 영어 틀 ' + TXT.length +
   assert(stx.includes(T.STRUCT.words.detailCit + r2.map(r => r.ko).join('; ')), '구조판 상의 칸 끝에 한글 디테일');
   assert(P.record(D, SN, 'c-steel-charcoal', 'fantasy', { variant: 2 }).outfit_detail.length === 2 && !('outfit_detail' in P.record(D, SN, 'fe', 'fantasy', { variant: 1 })), '기록 — 디테일이 있을 때만 outfit_detail');
   console.log('PASS 의상 디테일: 2안 ' + n2 + ' · 그림 없는 1안 ' + n1 + ' · 그린 카드 1안 없음 · 실루엣 뒤 한 줄 · 주민 작은 장식 · 아래 층 안 내려감 · 부딪침 빠짐 · 노출 말 없음 · 판 넷 · 기록');
+}
+
+/* ══ 가슴 재단(2026-12-09 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」) ══
+   설계표 1안 look.worlds.<세계>.chest · 2안 look.alt.worlds.<세계>.chest(cleavage · underboob · sideboob). chestCut 은 노출 글의 「(natural )cleavage」 마디만 바꾼다.
+   언더붑 · 사이드붑 설계는 그 노출 글에 cleavage 가 있어야 하고(바꾼 게 진짜 바뀐다), 지은 지시문엔 재단 글이 들어가고 「natural cleavage」 는 없다 */
+{
+  assert.deepEqual(Object.keys(T.CHEST).sort(), ['sideboob', 'underboob'], 'CHEST 둘');
+  const U = T.CHEST.underboob.en, SB = T.CHEST.sideboob.en;
+  /* 함수 — 꼬리 살리기 · 경계 그대로 · with cleavage · 없으면 그대로 · cleavage/빈 값은 그대로 */
+  assert.equal(P.chestCut('A, and a deep open chest window with natural cleavage framed by the chest plates; B', 'sideboob'), 'A, ' + SB + ' framed by the chest plates; B', '꼬리 · 앞 공백');
+  assert.equal(P.chestCut('skin shows — a deep open neckline with natural cleavage, a fitted waist', 'underboob'), 'skin shows — ' + U + ', a fitted waist', '줄표 경계');
+  assert.equal(P.chestCut('plates part with cleavage and bare shoulders', 'underboob'), U + ' and bare shoulders', 'with cleavage 도');
+  assert.equal(P.chestCut('no such words', 'underboob'), 'no such words', '없으면 그대로');
+  for (const k of ['cleavage', '', undefined, 'nope']) assert.equal(P.chestCut('a deep neckline with natural cleavage', k), 'a deep neckline with natural cleavage', '그대로 — ' + k);
+  /* 설계표 전부 — 값 · 노출 글에 cleavage · 지은 지시문(기본 칸 꼴 · 긴 줄 꼴)에 재단 글 */
+  const keys = ['cleavage', 'underboob', 'sideboob'], cnt = { underboob: 0, sideboob: 0 };
+  for (const key of cards) for (const w of P.worldsOf(D, key)) {
+    const got = {};
+    for (const v of [1, 2]) {
+      const c = P.card(D, key, { variant: v }); if (P.variantOf(c, w) !== v) continue;
+      const own = c.citizen || c.family || c.nation, box = v === 2 ? (((own.look.alt || {}).worlds || {})[w] || {}) : (((own.look.worlds || {})[w]) || {});
+      if (box.chest !== undefined) assert(keys.includes(box.chest), key + ' ' + w + ' ' + v + '안 chest 값 ' + box.chest);
+      const x = P.chestOf(c, w); got[v] = x;
+      if (!x || x === 'cleavage') continue;
+      cnt[x]++;
+      const look = P.normLook({}), ex = P.exposureLine(look, w, c.tier === 'citizen');
+      assert(/cleavage/.test(ex), key + ' ' + w + ' ' + v + '안 — ' + x + ' 인데 노출 글에 cleavage 가 없다(바뀌지 않는다)');
+      const cut = P.exposureFor(c, look, w);
+      assert(cut !== ex && cut.includes(T.CHEST[x].en) && !/natural cleavage/.test(cut), key + ' ' + w + ' ' + v + '안 노출 바꿈');
+      const t = P.build(D, SN, key, w, { variant: v }), tl = P.build(D, LONG, key, w, { style: 'kr_mmorpg', variant: v });
+      assert(t.includes(T.CHEST[x].en) && !/natural cleavage/.test(t), key + ' ' + w + ' ' + v + '안 기본 지시문');
+      assert(tl.includes(cut) && !tl.includes(ex), key + ' ' + w + ' ' + v + '안 긴 줄 꼴 — 노출 줄만 바뀐다');
+      assert.equal(P.record(D, SN, key, w, { variant: v }).chest, x, key + ' ' + w + ' 기록 chest');
+    }
+    assert(!(got[1] && got[1] === got[2] && got[1] !== 'cleavage'), key + ' ' + w + ' 1안 · 2안이 같은 ' + got[1]);
+  }
+  assert(cnt.underboob > 20 && cnt.sideboob > 20, '언더붑 ' + cnt.underboob + ' · 사이드붑 ' + cnt.sideboob);
+  /* 다른 줄은 한 글자도 안 바뀐다 — chest 를 지운 사본과 노출 줄만 다르다 */
+  const D0 = JSON.parse(JSON.stringify(D)); let diffN = 0;
+  const strip = o => { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) return o.forEach(strip); delete o.chest; Object.values(o).forEach(strip); };
+  strip(D0);
+  for (const key of cards) for (const w of P.worldsOf(D, key)) for (const v of [1, 2]) {
+    const c = P.card(D, key, { variant: v }); if (P.variantOf(c, w) !== v) continue;
+    const x = P.chestOf(c, w), a = P.build(D, SN, key, w, { variant: v }), b = P.build(D0, SN, key, w, { variant: v });
+    if (!x || x === 'cleavage') { assert.equal(a, b, key + ' ' + w + ' ' + v + '안 cleavage 는 글자 그대로'); continue; }
+    const la = a.split('\n'), lb = b.split('\n'); assert.equal(la.length, lb.length, key + ' 줄 수');
+    const dl = la.filter((l, i) => l !== lb[i]); assert(dl.length === 1 && /^Exposure \(/.test(dl[0]), key + ' ' + w + ' ' + v + '안 — 노출 줄만 다르다: ' + dl.map(l => l.slice(0, 40)).join(' | '));
+    diffN++;
+  }
+  /* 구조판(3절 철학 칸) · kv 판 · 메카 가슴 창 · GPT 칸 채우기 틀(1안 노출이 고정 줄로 — 바뀐 글 그대로) */
+  const D2 = JSON.parse(JSON.stringify(D)), fe2 = D2.nations.find(n => n.key === 'fe'), K = 'fe';
+  delete fe2.struct;   /* 손글 칸(struct)이 있으면 구조판 3절 철학 칸은 손글이 쥐어 기본 노출을 안 붙인다(옛 규칙) — 노출이 붙는 꼴을 보려고 뺀 사본 */
+  fe2.look.alt.worlds.mecha.chest = 'sideboob'; fe2.look.worlds.fantasy.chest = 'underboob'; fe2.look.alt.worlds.fantasy.chest = 'cleavage';
+  const mech = P.build(D2, LONG, K, 'mecha', { style: 'kr_mmorpg', variant: 2 });
+  assert(mech.includes(SB + ' framed by the chest plates;'), '메카 가슴 창 — 꼬리 살림');
+  assert(P.build(D2, SN, K, 'mecha', { style: 'mmorpg2d', variant: 2 }).includes(SB), '구조판 3절');
+  assert(P.build(D2, SN, K, 'mecha', { style: 'kv_jp_paint', variant: 2 }).includes(SB), 'kv 판');
+  const tpl = P.worldFillTemplate(D2, SN, K, 'fantasy', { style: SN.default }), brief = P.buildWorldFree(D2, SN, K, 'fantasy', { style: SN.default });
+  assert(tpl.includes(U) && brief.includes(U) && !/natural cleavage/.test(brief), 'GPT 칸 채우기 틀 · 주문 — 1안 재단 글이 고정 노출 줄로 — ' + K);
+  assert(!P.build(D2, SN, K, 'fantasy', { variant: 2 }).includes(U), '2안 cleavage 는 그대로');
+  console.log('PASS 가슴 재단: 언더붑 ' + cnt.underboob + ' · 사이드붑 ' + cnt.sideboob + ' · 노출 줄만 다름 ' + diffN + ' · 함수 · 메카 꼬리 · 구조판 · kv · GPT 틀 · 기록');
 }

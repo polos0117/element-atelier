@@ -18,6 +18,7 @@
     python3 tools/element-design.py eyes --unlock-drawn [--dry]   # 그린 카드 1안의 눈 색 칸만 잠금을 풀어 같이 고른다(사용자 2026-12-02 「응 그 칸만 풀어서 바꿔줘」 — 1안 다른 칸은 그대로)
     python3 tools/element-design.py silalt [--dry]   # 2안 실루엣만 다시(2026-12-07 세계컷 확장 둘째 — 새 실루엣 서른여섯이 들어가게) — 새 판에 그림 없는 카드의 2안 sil 을 묶음 안에서 덜 쓴 것부터, 부딪치는 2안 의상 디테일만 다시. 1안 · 얼굴 · 머리는 그대로
     python3 tools/element-design.py palette [--redo | --fix] [--dry] [<카드> …]   # 2안 색 구성(2026-12-07 「1,2 안의 색상 구성을 다르게 … 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」) — 2안 세계마다 주색 · 명도 · 금속 · 덧색(look.alt.worlds.<세계>.palette), 그 세계에서 2안 그림을 고른 자리(look.pick = 2)는 건너뛴다. alt 뒤에 다시. --fix 는 규칙에 걸린 자리만 다시(2026-12-07 주색 · 명도 규칙)
+    python3 tools/element-design.py chest [--redo] [--dry]   # 가슴 재단(2026-12-09 「언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」) — 그림 없는 1안(drawn_any 아님) · 새 판에 그림 없는 2안(drawn_new 아님)의 사는 세계마다 chest(cleavage · underboob · sideboob)를 다섯에 하나 · 하나 · 셋 꼴로(가장 덜 쓴 것 — 몫 나누기, 같은 세계 1안 · 2안이 같은 언더붑 · 사이드붑은 안 됨). 적힌 자리는 그대로, --redo 면 그 자리들을 지우고 다시
     python3 tools/element-design.py ages [--dry]   # 나이 재분배(2026-12-06 — 열아홉 · 동안 · 20대 초 · 중 · 후반 20/20/25/20/15 %, 층마다, 그린 카드도, 30대 후반은 그대로 · 차례 보존 · 다시 돌리면 0)
 
 규칙(docs/ELEMENT_CONCEPT.md):
@@ -41,6 +42,8 @@
   주색은 1안 첫 색이 아니고 덧색은 1안 덧색이 아니며, 금속은 1안 팔레트에 없는 같은 계열(차가운 · 따뜻한) — 세 칸 모두 1안과 다르다. 명도는 주색의 밝기 갈래에 맞게. 맞는지는 paletteAltErrors(조립기와 같은 낱말 나누기).
 - 의상 디테일(2026-11-29) — look.worlds.<세계>.outfit_detail(1안) · look.alt.worlds.<세계>.outfit_detail(2안) = ['<부위>.<열쇠>' 둘], 표는 lib/prompt-spec.js OUTFIT_DETAILS.
   다른 부위 둘, 그 세계 실루엣과 부딪치지 않게(not · partNot), 주민은 마감 부위만(물건이 의상을 이끈다), 2안은 1안 디테일과 하나도 겹치지 않게. 그 사람 것만.
+- 가슴 재단(2026-12-09) — look.worlds.<세계>.chest(1안) · look.alt.worlds.<세계>.chest(2안) = cleavage · underboob · sideboob(비면 cleavage). 글은 lib/prompt-spec.js CHEST,
+  조립은 lib/prompt-element.js chestCut(노출 글의 「(natural )cleavage」 마디를 바꾼다 — 바뀌었는지는 tests/prompt-element.cjs). 같은 세계 1안 · 2안이 같은 언더붑 · 사이드붑은 오류. 그 사람 것만.
 - 가문이 여러 나라에 걸치면(elements 둘 이상) 그 나라들 모두에 같은 열쇠의 가문이 있어야 하는 것은 아니다 — 있으면 도감이 잇는다. 다만 elements 에 적힌 원소는 전부 있어야 한다.
 """
 import re
@@ -138,7 +141,7 @@ def check_look(where, look, full, errs):
                 if not box.get(k):
                     errs.append("%s look.%s.%s 가 비었다" % (where, grp, k))
     for k in look:
-        if k not in ("face", "silhouette", "why", "worlds", "reface", "alt", "pick", "hairdetail", "outfit_detail", "outfitdetail"):   # outfit_detail — 그 세계 의상 디테일 둘 · outfitdetail — 채운 날(2026-11-29, check_outfit_detail) · hairdetail — 가르마 · 머리 길이를 채운 날(2026-11-29) · reface — 외형 문구 늘리기를 한 날(2026-11-29) · alt · pick — 우리 2안(2026-11-29, check_alt)
+        if k not in ("face", "silhouette", "why", "worlds", "reface", "alt", "pick", "hairdetail", "outfit_detail", "outfitdetail", "chest", "chestcut"):   # chest — 그 세계 가슴 재단 · chestcut — 채운 날(2026-12-09, check_chest)   # outfit_detail — 그 세계 의상 디테일 둘 · outfitdetail — 채운 날(2026-11-29, check_outfit_detail) · hairdetail — 가르마 · 머리 길이를 채운 날(2026-11-29) · reface — 외형 문구 늘리기를 한 날(2026-11-29) · alt · pick — 우리 2안(2026-11-29, check_alt)
             errs.append("%s look 의 %r 는 모르는 칸" % (where, k))
     # 세계마다 다른 사람(2026-10-30) — 나라는 세 세계 다, 머리·얼굴형·눈이 차고 세 세계가 서로 다르다. 가문은 있으면 본다
     ws = look.get("worlds")
@@ -265,6 +268,7 @@ def check(doc):
         check_alt(here, n.get("look"), list(WORLDS), [n.get("look")], n.get("sil") or {}, errs)
         check_hair_detail(here, n.get("look"), list(WORLDS), [n.get("look")], errs)
         check_outfit_detail(here, n.get("look"), list(WORLDS), False, n.get("sil") or {}, errs)
+        check_chest(here, n.get("look"), list(WORLDS), errs)
         ws = n.get("worlds") or {}
         for w in worlds:
             if w not in ws:
@@ -292,6 +296,7 @@ def check(doc):
             check_alt(fhere, f.get("look"), list(WORLDS), [f.get("look")], f.get("sil") or {}, errs)
             check_hair_detail(fhere, f.get("look"), list(WORLDS), [f.get("look")], errs)
             check_outfit_detail(fhere, f.get("look"), list(WORLDS), False, f.get("sil") or {}, errs)
+            check_chest(fhere, f.get("look"), list(WORLDS), errs)
             fe = f.get("elements") or []
             if k not in fe:
                 errs.append(fhere + " elements 에 제 나라 %s 가 없다" % k)
@@ -323,6 +328,7 @@ def check(doc):
                 check_alt(chere, c.get("look"), [w for w in WORLDS if w in (c.get("worlds") or [])], [c.get("look"), f.get("look")], {}, errs)
                 check_hair_detail(chere, c.get("look"), [w for w in WORLDS if w in (c.get("worlds") or [])], [c.get("look"), f.get("look")], errs)
                 check_outfit_detail(chere, c.get("look"), [w for w in WORLDS if w in (c.get("worlds") or [])], True, {}, errs)
+                check_chest(chere, c.get("look"), [w for w in WORLDS if w in (c.get("worlds") or [])], errs)
                 en(chere + " object.en", (c.get("object") or {}).get("en"), 12)
                 cw = c.get("worlds") or []
                 check_struct(chere, c.get("struct"), cw, errs)
@@ -804,7 +810,7 @@ def check_alt(where, look, lived, chain, sil1, errs):
             errs.append("%s look.alt.worlds 의 %r 는 사는 세계가 아니다" % (where, w)); continue
         vals(sub, ".worlds." + w)
         for k in sub:
-            if k not in ("face", "silhouette", "sil", "outfit_detail", "palette"):
+            if k not in ("face", "silhouette", "sil", "outfit_detail", "palette", "chest"):
                 errs.append("%s look.alt.worlds.%s 의 %r 는 모르는 칸" % (where, w, k))
     sig = []
     for w in lived:
@@ -1439,6 +1445,125 @@ def outfitdetail_cmd(keys=None, only2=False, dry=False):
     return 0
 
 
+# ── 가슴 재단(2026-12-09 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」) ─────────────────────────────
+# 세계컷 설계(우리 1안 · 2안)마다 chest — cleavage(기본, 비면 이것) · underboob · sideboob. 1안 look.worlds.<세계>.chest · 2안 look.alt.worlds.<세계>.chest(그 사람 것만).
+# 글(영어)은 lib/prompt-spec.js CHEST(공방 공통), 조립은 lib/prompt-element.js chestCut — 노출 글의 「(natural )cleavage」 마디만 바꾼다(메카 가슴 창도 같은 함수).
+# 고른 그림이 있는 설계는 손대지 않는다 — 1안은 drawn_any(어느 판이든 그림), 2안은 drawn_new(새 판에 그림)면 잠김(다른 칸과 같은 잠금).
+# 나누기는 카드(설계표 차례) → 세계(WORLDS) → 안(1 → 2) 차례로, 몫(CHEST_SHARE — 다섯에 하나 · 하나 · 셋)에 비해 가장 덜 쓴 것(같으면 cleavage → underboob → sideboob).
+# 같은 세계 1안 · 2안은 같은 언더붑 · 사이드붑이 되지 않는다. 난수 없음 — 다시 돌려도 같다. 적힌 자리(cleavage 도 적는다 — 「정한 자리」)는 그대로, --redo 면 잠기지 않은 자리를 지우고 다시.
+CHEST_KEYS = ("cleavage", "underboob", "sideboob")
+CHEST_SHARE = {"cleavage": 3, "underboob": 1, "sideboob": 1}
+
+
+def check_chest(where, look, lived, errs):
+    """가슴 재단 — 값 · 사는 세계 · 같은 세계 1안 · 2안이 같은 언더붑 · 사이드붑 아님"""
+    if not isinstance(look, dict):
+        return
+    for tag, ws in (("", look.get("worlds") or {}), (" 2안", ((look.get("alt") or {}).get("worlds")) or {})):
+        for w, box in ws.items():
+            v = (box or {}).get("chest")
+            if v is None:
+                continue
+            if v not in CHEST_KEYS:
+                errs.append("%s%s %s 가슴 재단 %r 는 %s 중 하나" % (where, tag, w, v, " · ".join(CHEST_KEYS)))
+            if w not in lived:
+                errs.append("%s%s 가슴 재단 — %s 는 사는 세계가 아니다" % (where, tag, w))
+    for w in lived:
+        c1 = (((look.get("worlds") or {}).get(w) or {}).get("chest"))
+        c2 = ((((look.get("alt") or {}).get("worlds") or {}).get(w) or {}).get("chest"))
+        if c1 and c1 == c2 and c1 != "cleavage":
+            errs.append("%s %s 가슴 재단 — 1안 · 2안이 둘 다 %s" % (where, w, c1))
+
+
+def chest_slots(d, img):
+    """잠기지 않은 자리 [(카드 열쇠, 세계, 안, 그 칸 dict 를 여는 함수)] — 카드 → 세계 → 안 차례"""
+    out = []
+    for k, lk, lived, cit, sil1 in detail_rows(d):
+        for w in lived:
+            if not drawn_any(img, k):
+                out.append((k, w, 1, lk))
+            if lk.get("alt") and not drawn_new(img, k):
+                out.append((k, w, 2, lk))
+    return out
+
+
+def chest_box(lk, w, v):
+    return lk.setdefault("worlds", {}).setdefault(w, {}) if v == 1 else lk["alt"].setdefault("worlds", {}).setdefault(w, {})
+
+
+def chest_fill(d, img, redo=False):
+    """잠기지 않은 자리에 chest — 바뀐 수 {값: 수}. 적힌 자리는 그대로(redo 면 지우고 다시)"""
+    slots = chest_slots(d, img)
+    if redo:
+        for k, w, v, lk in slots:
+            chest_box(lk, w, v).pop("chest", None)
+    cnt = {x: 0 for x in CHEST_KEYS}
+    for k, w, v, lk in slots:
+        x = chest_box(lk, w, v).get("chest")
+        if x in cnt:
+            cnt[x] += 1
+    made, cards = {}, set()
+    for k, w, v, lk in slots:
+        box = chest_box(lk, w, v)
+        if box.get("chest") in CHEST_KEYS:
+            continue
+        other = chest_box(lk, w, 3 - v).get("chest") if (v == 1 and lk.get("alt")) or v == 2 else None
+        cand = [x for x in CHEST_KEYS if x == "cleavage" or x != other]
+        x = min(cand, key=lambda x: ((cnt[x] + 1) / CHEST_SHARE[x], CHEST_KEYS.index(x)))
+        box["chest"] = x
+        cnt[x] += 1
+        made[x] = made.get(x, 0) + 1
+        cards.add(k)
+    for k, w, v, lk in slots:
+        if k in cards and lk.get("chestcut") != "2026-12-09":
+            lk["chestcut"] = "2026-12-09"
+            lk["why"] = (lk.get("why") or "").rstrip() + " · 2026-12-09 가슴 재단(tools/element-design.py chest — 세계컷 1안 · 2안 cleavage · underboob · sideboob)"
+    return made, cnt
+
+
+# 낱말 상한(2026-12-09 둘째 지시 — 「바뀐 지시문이 상한을 넘으면 그 설계는 cleavage」): 기본 화풍 세계컷(칸 꼴)이 tests/prompt-sections.cjs 상한
+# (1000 + 늘어난 화풍 낱말)을 넘는 언더붑 · 사이드붑 자리 — [[카드, 세계, 안]]. 기질 없이 잰다(그 검사와 같이 — 기질 자세는 기질 전에 상한 안이면 안으로 줄인다)
+CHEST_CAP_JS = ("const fs=require('fs'),vm=require('vm'),path=require('path'),R=process.argv[1];const ctx={window:{}};vm.createContext(ctx);"
+                "for(const f of ['lib/prompt-spec.js','lib/look-spec.js','lib/casual-tree.js','lib/casual-tree-v2.js','lib/prompt-element.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),ctx);"
+                "const P=ctx.window.AtelierPrompt,S=JSON.parse(fs.readFileSync(path.join(R,'data/style.json'),'utf8')),D=JSON.parse(fs.readFileSync(0,'utf8'));"
+                "const cap=1000+Math.max(0,P.splitNo(P.shortStyle(S,S['default'])).text.split(/\\s+/).length-82),out=[];"
+                "for(const k of P.cards(D))for(const w of P.worldsOf(D,k))for(const v of [1,2]){const c=P.card(D,k,{variant:v});if(!c||P.variantOf(c,w)!==v)continue;const x=P.chestOf(c,w);if(!x||x==='cleavage')continue;"
+                "if(P.build(D,S,k,w,{variant:v}).split(/\\s+/).length>=cap)out.push([k,w,v]);}process.stdout.write(JSON.stringify(out))")
+
+
+def chest_over_cap(d):
+    import json, subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    r = subprocess.run(["node", "-e", CHEST_CAP_JS, root], input=json.dumps(d), capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def chest_cmd(redo=False, dry=False):
+    import json
+    d = roster.design()
+    img = roster.read("img").get("img", {})
+    made, cnt = chest_fill(d, img, redo=redo)
+    rows = {r[0]: r[1] for r in detail_rows(d)}
+    over = chest_over_cap(d)
+    for k, w, v in over:   # 상한을 넘는 자리는 cleavage(같은 세계 다른 안은 그대로)
+        box = chest_box(rows[k], w, v)
+        made[box["chest"]] = made.get(box["chest"], 0) - 1; cnt[box["chest"]] -= 1
+        box["chest"] = "cleavage"; made["cleavage"] = made.get("cleavage", 0) + 1; cnt["cleavage"] += 1
+    if over:
+        print("낱말 상한을 넘어 cleavage 로: " + " · ".join("%s %s %d안" % tuple(x) for x in over))
+    if not made:
+        print("가슴 재단 — 채울 자리가 없다"); return 0
+    errs, _ = check(d)
+    if errs:
+        print("규칙에 걸린다 — 쓰지 않는다:\n  " + "\n  ".join(errs[:40])); return 1
+    if not dry:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    print("가슴 재단%s — 새로 %s · 잠기지 않은 자리 전체 %s" % (" (보기만)" if dry else "", " ".join("%s %d" % (x, made.get(x, 0)) for x in CHEST_KEYS),
+                                                  " ".join("%s %d" % (x, cnt[x]) for x in CHEST_KEYS)))
+    return 0
+
+
 # ── 2안 실루엣 다시(2026-12-07 세계컷 확장 둘째 — 사용자 「실루엣을 많이 늘려줘」) ─────────────────────────────
 # 새 실루엣 서른여섯(lib/prompt-spec.js *_SILHOUETTES · SIL_POOLS)이 그려질 자리에 들어가게. 1안 sil 은 근본 · 가문주가 모두 그린 카드라 그대로다.
 # 새 판에 그림 없는 카드(drawn_new 아님)의 2안 세계 실루엣만 — 그 카드 묶음(silPool)에서 1안 실루엣 · 가문주 실루엣을 빼고, 세계마다 1안 + 2안 전체에서 덜 쓴 것부터(같으면 해시, 다시 돌려도 같다).
@@ -1718,6 +1843,8 @@ def main(argv):
         return hairdetail_cmd([a for a in argv[2:] if not a.startswith("--")] or None, only2="--only2" in argv, dry="--dry" in argv)
     if len(argv) >= 2 and argv[1] == "eyes":
         return eyes_cmd(dry="--dry" in argv, unlock_drawn="--unlock-drawn" in argv)
+    if len(argv) >= 2 and argv[1] == "chest":
+        return chest_cmd(redo="--redo" in argv, dry="--dry" in argv)
     if len(argv) >= 2 and argv[1] == "ages":
         return ages_cmd(dry="--dry" in argv)
     if len(argv) >= 2 and argv[1] == "silalt":

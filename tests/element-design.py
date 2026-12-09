@@ -137,7 +137,7 @@ for w in lived:   # 가르마 · 머리 길이는 hair_fill 이 따로 얹는다
     for ax in ed.HAIR_DETAIL:
         stored["worlds"][w]["silhouette"].pop(ax, None)
     stored["worlds"][w].pop("outfit_detail", None)   # 의상 디테일도 detail_fill 이 따로(2026-11-29)
-    for ax in ("sil", "palette"):   # 2안 실루엣 · 색 구성은 silalt · palette 가 따로(2026-12-07 세계컷 확장 둘째)
+    for ax in ("sil", "palette", "chest"):   # 2안 실루엣 · 색 구성은 silalt · palette 가 따로(2026-12-07 세계컷 확장 둘째) · 가슴 재단은 chest 가 따로(2026-12-09)
         stored["worlds"][w].pop(ax, None)
         again["worlds"][w].pop(ax, None)
 assert again == stored, "2안을 다시 지으면 다르다"
@@ -356,3 +356,31 @@ assert not ok2, "맞는 2안 주색이 걸린다: %r" % ok2
 ok3 = pal_errs(lambda d: fe_pal(d, {"lead": "rust orange", "shade": "deep", "metal": "chrome", "accent": "faint warm rose"}, "iron grey, steel silver, rust orange, faint warm rose, ember red, black soot"))
 assert not ok3, "포인트 색을 덧색으로 쓴 것이 걸린다: %r" % ok3
 print("PASS 2안 색 구성: 망가뜨린 %d가지 다 걸림 · 진짜 표 %d 자리 덧색 갈래 · 주색 규칙 걸림 0" % (len(pal_cases), seats))
+
+# 가슴 재단(2026-12-09 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」) — 값 · 사는 세계 · 같은 세계 1안 · 2안 같은 재단.
+# 표가 lib/prompt-spec.js CHEST 와 맞고, 나누기는 다시 돌려도 같으며(적힌 자리 그대로), --redo 도 같은 값을 짓는다. 노출 글이 진짜 바뀌는지는 tests/prompt-element.cjs
+_cj = _sp.run(["node", "-e", "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync('lib/prompt-spec.js','utf8'),c);"
+               "process.stdout.write(JSON.stringify(Object.keys(c.window.AtelierSpec.CHEST).sort()))"], capture_output=True, text=True, check=True, cwd=os.path.dirname(HERE)).stdout
+assert ed.CHEST_KEYS[0] == "cleavage" and sorted(ed.CHEST_KEYS[1:]) == json.loads(_cj), "CHEST_KEYS 가 lib/prompt-spec.js CHEST(+ cleavage) 와 다르다"
+def cit_few(d):   # 세 세계를 다 살지 않는 첫 주민
+    return [c for n in d["nations"] for f in n.get("families") or [] for c in f.get("citizens") or [] if len(c.get("worlds") or []) < 3][0]
+ccases = {
+    "모르는 재단": lambda d: fe(d)["look"]["worlds"]["fantasy"].__setitem__("chest", "topless"),
+    "2안 모르는 재단": lambda d: alt_w(fe(d)["look"], "mecha").__setitem__("chest", "deep"),
+    "1안 · 2안 같은 언더붑": lambda d: (fe(d)["look"]["worlds"]["steampunk"].__setitem__("chest", "underboob"), alt_w(fe(d)["look"], "steampunk").__setitem__("chest", "underboob")),
+    "1안 · 2안 같은 사이드붑": lambda d: (fe(d)["look"]["worlds"]["mecha"].__setitem__("chest", "sideboob"), alt_w(fe(d)["look"], "mecha").__setitem__("chest", "sideboob")),
+    "주민 안 사는 세계": lambda d: cit_few(d)["look"].setdefault("worlds", {}).setdefault([w for w in ed.WORLDS if w not in cit_few(d)["worlds"]][0], {}).__setitem__("chest", "underboob"),
+}
+for name, mut in ccases.items():
+    assert broken(mut), "가슴 재단 — 안 걸린다: " + name
+assert not broken(lambda d: (fe(d)["look"]["worlds"]["mecha"].__setitem__("chest", "cleavage"), alt_w(fe(d)["look"], "mecha").__setitem__("chest", "cleavage"))), "둘 다 cleavage 는 된다"
+d = copy.deepcopy(doc)
+made, _ = ed.chest_fill(d, img)
+assert not made and json.dumps(d, sort_keys=True) == json.dumps(doc, sort_keys=True), "다시 돌려도 같다(적힌 자리 그대로)"
+d = copy.deepcopy(doc)
+made, cnt = ed.chest_fill(d, img, redo=True)
+for k, w, v in ed.chest_over_cap(d):
+    ed.chest_box({r[0]: r[1] for r in ed.detail_rows(d)}[k], w, v)["chest"] = "cleavage"
+assert json.dumps(d, sort_keys=True) == json.dumps(doc, sort_keys=True), "--redo 도 같은 값(난수 없음)"
+assert 0.15 <= cnt["underboob"] / sum(cnt.values()) <= 0.25 and 0.15 <= cnt["sideboob"] / sum(cnt.values()) <= 0.25, "다섯에 하나씩 — %r" % cnt
+print("PASS 가슴 재단: 걸림 %d · 다시 돌려도 같다 · 몫 %s" % (len(ccases), " ".join("%s %d" % x for x in sorted(cnt.items()))))
