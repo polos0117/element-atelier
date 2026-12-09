@@ -9096,6 +9096,12 @@
      "ko": "코튼 홈 카프탄",
      "en": "a light cotton house kaftan with wide sleeves",
      "start_median": true
+    },
+    {
+     "key": "deep_armhole_tank",
+     "ko": "깊은 암홀 박스 탱크 + 라운지 쇼츠",
+     "en": "an oversized boxy tank with deep armholes that show the side curve of her bust, with soft lounge shorts",
+     "start_median": true
     }
    ],
    "en": "soft homewear or loungewear"
@@ -10011,6 +10017,20 @@
      "low": false,
      "cls": "sporty",
      "start_median": true
+    },
+    {
+     "key": "underboob_bikini",
+     "ko": "언더붑 컷 비키니",
+     "en": "a bikini with a short bandeau top cut high at the underbust so the soft lower curve of her bust shows beneath it, with high-cut bottoms",
+     "cls": "cutout",
+     "start_median": true
+    },
+    {
+     "key": "sideboob_triangle",
+     "ko": "사이드붑 트라이앵글 비키니",
+     "en": "a narrow triangle bikini top set toward the centre so the side curve of her bust shows, with tie-side bottoms",
+     "cls": "bikini",
+     "start_median": true
     }
    ],
    "en": "modern swimwear, fully lined and secure during movement",
@@ -10305,6 +10325,12 @@
      "key": "ac_climb_set",
      "ko": "클라이밍 탱크 + 초크백",
      "en": "a fitted climbing tank and stretchy climbing trousers with a chalk bag at the hip",
+     "start_median": true
+    },
+    {
+     "key": "droparm_tank",
+     "ko": "사이드 트임 머슬 탱크 + 러닝 쇼츠",
+     "en": "a loose muscle tank with deep dropped armholes that show the side curve of her bust, over short running shorts",
      "start_median": true
     }
    ],
@@ -12459,6 +12485,18 @@
      "ko": "오리가미 톱 + 펜슬 스커트",
      "en": "an origami-folded structured top with a long pencil skirt",
      "start_median": true
+    },
+    {
+     "key": "sideopen_column",
+     "ko": "사이드 오픈 칼럼 가운",
+     "en": "a sculptural high-necked column gown cut away at both sides from the underarm to the hip, showing the side curve of her bust",
+     "start_median": true
+    },
+    {
+     "key": "underbust_bustier",
+     "ko": "언더붑 조형 뷔스티에 + 롱스커트",
+     "en": "a sculpted cropped bustier cut short at the underbust so the soft lower curve of her bust shows beneath its edge, over a long fluid column skirt",
+     "start_median": true
     }
    ],
    "en": "an editorial couture look whose cut and tailoring read clearly"
@@ -13207,6 +13245,12 @@
      "ko": "크롭 바시티 재킷",
      "en": "a cropped varsity jacket with plain patches over a ribbed tank and a denim mini skirt",
      "start_median": true
+    },
+    {
+     "key": "sw_underboob_tee",
+     "ko": "언더붑 크롭 티 + 카고",
+     "en": "a cropped tee cut short at the underbust so the lower curve of her bust shows beneath the raw hem, with low-slung cargo trousers and chunky sneakers",
+     "start_median": true
     }
    ],
    "en": "a contemporary streetwear or techwear look — layered, utilitarian and fitted to her"
@@ -13518,6 +13562,18 @@
      "key": "pt_vinyl_skirt",
      "ko": "비닐 미니 + 니트 톱",
      "en": "a glossy vinyl mini skirt with a fine fitted knit top and knee boots",
+     "start_median": true
+    },
+    {
+     "key": "pt_underboob_crop",
+     "ko": "언더붑 컷아웃 크롭 + 새틴 미니",
+     "en": "a sleek cropped top with a curved cut-out at the underbust showing the soft lower curve of her bust, with a high-waisted satin mini skirt and strappy heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_sideboob_halter",
+     "ko": "사이드 오픈 홀터 미니",
+     "en": "a halter mini dress cut open at both sides from the underarm to the waist, showing the side curve of her bust, with ankle-strap heels",
      "start_median": true
     }
    ],

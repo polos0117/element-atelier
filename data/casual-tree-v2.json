@@ -21201,6 +21201,9 @@
     "collar",
     "sportswear",
     "strap"
+   ],
+   "pt_sideboob_halter": [
+    "strap"
    ]
   },
   "remove": {
@@ -21380,7 +21383,13 @@
    "gc_formal__halter_evening": [],
    "gc_sporty__sports_bra_leggings": [],
    "gc_sporty__sprint_kit": [],
-   "gc_sporty__running_set": []
+   "gc_sporty__running_set": [],
+   "underboob_bikini": [
+    "cleavage"
+   ],
+   "sideboob_triangle": [
+    "cleavage"
+   ]
   }
  },
  "awkward": [
