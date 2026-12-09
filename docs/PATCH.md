@@ -10,6 +10,13 @@
 
 
 
+## 2026-12-09 · claude · 가슴 재단 메카 줄 다듬기 — 가슴 창은 창 자리만 바꾼다
+
+- 왜 — 사용자 「응 메카 줄 다듬어줘」. 「…no cleavage line framed by the chest plates」 · 「open by design only at the top cut short…」 처럼 어색하게 이어졌다.
+- lib/prompt-spec.js — CHEST 에 window(가슴 창 자리 명사구 — 언더붑 「an underbust opening, …」 · 사이드붑 「side openings from the underarm, …」).
+- lib/prompt-element.js — chestCut 이 「… window with (natural) cleavage (framed by the chest plates)」 를 만나면 창 자리만 window 글로 바꿔 앞 「, and」 를 살린다. 그 밖엔 꼬리 「framed by …」 · 「and …」 를 쉼표로(다섯 공방 같은 규칙).
+- tests/prompt-element.cjs — chestCut 기대 글 · 바뀐 노출 줄에 en 이나 window · 메카 가슴 창.
+
 ## 2026-12-09 · claude · 일상컷 옷에 언더붑 · 사이드붑 아홉 벌
 
 - 왜 — 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 범위 「모든 공방」. 신수 · 도시 · 삼국 · 원소 · 포켓몬 다섯 공방에 같은 옷을 넣었다.

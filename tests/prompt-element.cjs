@@ -771,11 +771,11 @@ console.log('PASS 옮긴 화풍: kv ' + nk + '장 · 영어 틀 ' + TXT.length +
    언더붑 · 사이드붑 설계는 그 노출 글에 cleavage 가 있어야 하고(바꾼 게 진짜 바뀐다), 지은 지시문엔 재단 글이 들어가고 「natural cleavage」 는 없다 */
 {
   assert.deepEqual(Object.keys(T.CHEST).sort(), ['sideboob', 'underboob'], 'CHEST 둘');
-  const U = T.CHEST.underboob.en, SB = T.CHEST.sideboob.en;
+  const U = T.CHEST.underboob.en, SB = T.CHEST.sideboob.en, SBW = T.CHEST.sideboob.window, has = (t, r) => t.includes(r.en) || t.includes(r.window);
   /* 함수 — 꼬리 살리기 · 경계 그대로 · with cleavage · 없으면 그대로 · cleavage/빈 값은 그대로 */
-  assert.equal(P.chestCut('A, and a deep open chest window with natural cleavage framed by the chest plates; B', 'sideboob'), 'A, ' + SB + ' framed by the chest plates; B', '꼬리 · 앞 공백');
+  assert.equal(P.chestCut('A, and a deep open chest window with natural cleavage framed by the chest plates; B', 'sideboob'), 'A, and ' + SBW + '; B', '가슴 창은 창 자리만 window 글로(앞 and 는 살림)');
   assert.equal(P.chestCut('skin shows — a deep open neckline with natural cleavage, a fitted waist', 'underboob'), 'skin shows — ' + U + ', a fitted waist', '줄표 경계');
-  assert.equal(P.chestCut('plates part with cleavage and bare shoulders', 'underboob'), U + ' and bare shoulders', 'with cleavage 도');
+  assert.equal(P.chestCut('plates part with cleavage and bare shoulders', 'underboob'), U + ', bare shoulders', 'with cleavage 도 · 꼬리 and 는 쉼표로');
   assert.equal(P.chestCut('no such words', 'underboob'), 'no such words', '없으면 그대로');
   for (const k of ['cleavage', '', undefined, 'nope']) assert.equal(P.chestCut('a deep neckline with natural cleavage', k), 'a deep neckline with natural cleavage', '그대로 — ' + k);
   /* 설계표 전부 — 값 · 노출 글에 cleavage · 지은 지시문(기본 칸 꼴 · 긴 줄 꼴)에 재단 글 */
@@ -792,9 +792,9 @@ console.log('PASS 옮긴 화풍: kv ' + nk + '장 · 영어 틀 ' + TXT.length +
       const look = P.normLook({}), ex = P.exposureLine(look, w, c.tier === 'citizen');
       assert(/cleavage/.test(ex), key + ' ' + w + ' ' + v + '안 — ' + x + ' 인데 노출 글에 cleavage 가 없다(바뀌지 않는다)');
       const cut = P.exposureFor(c, look, w);
-      assert(cut !== ex && cut.includes(T.CHEST[x].en) && !/natural cleavage/.test(cut), key + ' ' + w + ' ' + v + '안 노출 바꿈');
+      assert(cut !== ex && has(cut, T.CHEST[x]) && !/natural cleavage/.test(cut), key + ' ' + w + ' ' + v + '안 노출 바꿈');
       const t = P.build(D, SN, key, w, { variant: v }), tl = P.build(D, LONG, key, w, { style: 'kr_mmorpg', variant: v });
-      assert(t.includes(T.CHEST[x].en) && !/natural cleavage/.test(t), key + ' ' + w + ' ' + v + '안 기본 지시문');
+      assert(has(t, T.CHEST[x]) && !/natural cleavage/.test(t), key + ' ' + w + ' ' + v + '안 기본 지시문');
       assert(tl.includes(cut) && !tl.includes(ex), key + ' ' + w + ' ' + v + '안 긴 줄 꼴 — 노출 줄만 바뀐다');
       assert.equal(P.record(D, SN, key, w, { variant: v }).chest, x, key + ' ' + w + ' 기록 chest');
     }
@@ -818,9 +818,9 @@ console.log('PASS 옮긴 화풍: kv ' + nk + '장 · 영어 틀 ' + TXT.length +
   delete fe2.struct;   /* 손글 칸(struct)이 있으면 구조판 3절 철학 칸은 손글이 쥐어 기본 노출을 안 붙인다(옛 규칙) — 노출이 붙는 꼴을 보려고 뺀 사본 */
   fe2.look.alt.worlds.mecha.chest = 'sideboob'; fe2.look.worlds.fantasy.chest = 'underboob'; fe2.look.alt.worlds.fantasy.chest = 'cleavage';
   const mech = P.build(D2, LONG, K, 'mecha', { style: 'kr_mmorpg', variant: 2 });
-  assert(mech.includes(SB + ' framed by the chest plates;'), '메카 가슴 창 — 꼬리 살림');
-  assert(P.build(D2, SN, K, 'mecha', { style: 'mmorpg2d', variant: 2 }).includes(SB), '구조판 3절');
-  assert(P.build(D2, SN, K, 'mecha', { style: 'kv_jp_paint', variant: 2 }).includes(SB), 'kv 판');
+  assert(mech.includes(SBW + ';') && !/framed by the chest plates/.test(mech.split('\n').find(l => /^Exposure/.test(l)) || ''), '메카 가슴 창 — 창 자리만 window 글로');
+  assert(P.build(D2, SN, K, 'mecha', { style: 'mmorpg2d', variant: 2 }).includes(SBW), '구조판 3절');
+  assert(P.build(D2, SN, K, 'mecha', { style: 'kv_jp_paint', variant: 2 }).includes(SBW), 'kv 판');
   const tpl = P.worldFillTemplate(D2, SN, K, 'fantasy', { style: SN.default }), brief = P.buildWorldFree(D2, SN, K, 'fantasy', { style: SN.default });
   assert(tpl.includes(U) && brief.includes(U) && !/natural cleavage/.test(brief), 'GPT 칸 채우기 틀 · 주문 — 1안 재단 글이 고정 노출 줄로 — ' + K);
   assert(!P.build(D2, SN, K, 'fantasy', { variant: 2 }).includes(U), '2안 cleavage 는 그대로');
