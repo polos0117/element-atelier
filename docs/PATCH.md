@@ -10,6 +10,17 @@
 
 
 
+## 2026-12-10 · claude · 세계컷 설계 다듬기 — 센 얼굴 · 볼 · 체형 · 인상 · 표정 · GPT 머리색
+
+사용자 「원소공방도 같은 식으로 검토해줘. 머리색은 우리가 예쁜데 얼굴이나 체형등의 설계가 안이뻐서 못쓴게 많아」 → 「1,2,3,4,5 해줘. 1안도 바꿔줘. 앞으로 그릴 가문,주민에도 적용해주고」. 기본 화풍 세계컷 225명 뽑힌 비율(센 낱말 0개 76% · 3개 20%, 굳은 체형 19%, 애교살 64% · 무거운 눈꺼풀 16%, GPT 가 뽑힌 61장 중 58장이 우리 것 아닌 머리색)을 따라 새 판에 그림이 없는 123 카드의 1안 · 2안을 다듬었다.
+
+- tools/element-design.py — `soften_errors`(check 에서 — 센 얼굴 낱말 한 안에 하나 · 한 안 0, 광대 채움 · 애교살 하나 · 무거운 눈꺼풀 없음, 굳은 체형 · 덜 뽑힌 인상 · 표정 없음, drawn_new 아닌 카드만) · `soften` 명령(그림 없는 카드를 검사 안에서 고침) · `make_alt` 가 같은 풀에서 2안을 짓고 광대를 늘 채움
+- data/element-design.json — soften: 123 카드 · 센 낱말 849 · 볼 300 · 눈매 104 · 인상 91 · 체형 73 · 표정 54, 새 판 그린 카드 지시문 그대로(prompt-snapshot 대조)
+- lib/prompt-element.js · lib/prompt-spec.js — GPT 주문 머리색 칸이 우리 1안 · 2안 색(설계 1 = 1안 색 · 2 = 2안 색, `hcol_design`), 빠져 있던 표정 pout · pout_kiss 풀이 · 한글, 일상컷 머리 sheep_towel 한글
+- tools/world-fill-check.cjs — `--design 1|2`(파일 이름 -gpt1 · -gpt2 에서도)
+- tests/element-design.py · tests/prompt-element.cjs — 다듬기 걸림 아홉 · 고침 · 다시 돌려 0, 머리색 목록 · 설계 몫, 2안 결정성 · 가슴 --redo 를 두 번 지어 견주기로(데이터가 바뀌어도 서도록)
+- AGENTS.md · docs/IMAGE_AUTOMATION.md · tools/prompt-pack.cjs · .claude/skills/design-expand — 규칙 · 머리색 글, index.html · prompt.html ?v=soften1
+
 ## 2026-12-09 · claude · 일상컷 계획기 겹침 고치기 — 다른 세계 컷 늘 읽기 · 안 그린 다른 카드 계획 세기
 - tools/casual-plan.cjs — 다른 세계 컷을 --records 로 준 폴더에서만 읽어(그 폴더에 없으면) 같은 카드 다른 세계가 같은 추천을 다시 골랐다(신수 공방 중복 조사) → 그림 저장소의 그 카드 기록 · --out 계획 폴더까지 합친다(otherWorldCuts). 아직 안 그린 다른 카드 계획(pack/ · --out 두 칸 위, --pending)을 쓴 횟수에 더한다(pendingPlans · pendingUsage — 몰아 짜면 같은 「가장 덜 쓴」 쪽으로 몰렸다). 그림 저장소가 없으면 멈춘다. plan.json 에 read
 - IMAGE_RULES.md — 계획기가 읽는 것 한 단락

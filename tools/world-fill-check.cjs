@@ -12,7 +12,7 @@
 
    2026-11-29 세계컷 확장 — [COSTUME DETAILS: …](의상 디테일 목록 글 그대로 둘 · 다른 부위 · 우리 1안 · 2안과 같은 짝 아님 · 고른 실루엣과 부딪치지 않음 · 두 설계가 같은 짝 아님 · 주민은 마감 부위만).
 
-   node tools/world-fill-check.cjs <카드> <세계> <채운 글> [--style <화풍>] [--other <다른 GPT 설계 글>] [--prior-dir <폴더>] */
+   node tools/world-fill-check.cjs <카드> <세계> <채운 글> [--style <화풍>] [--other <다른 GPT 설계 글>] [--prior-dir <폴더>] [--design 1|2] */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const ROOT = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -23,6 +23,7 @@ const a = process.argv.slice(2), opt = k => { const i = a.indexOf(k); return i >
 const [card, world, file] = a.filter((x, i) => !x.startsWith('--') && !(i > 0 && a[i - 1].startsWith('--')));
 if (!card || !world || !file) { console.error('node tools/world-fill-check.cjs <카드> <세계> <채운 글> [--style <화풍>] [--other <글>] [--prior-dir <폴더>]'); process.exit(2); }
 const prior = require('./gpt-prior.cjs').priorFrom(opt('--prior-dir') || path.dirname(path.resolve(file)), P.worldsOf(D, card), world);
-const errs = P.worldFillErrors(D, S, card, world, fs.readFileSync(file, 'utf8'), { style: opt('--style') || S.default, prior }, opt('--other') ? fs.readFileSync(opt('--other'), 'utf8') : null);
+const design = +(opt('--design') || (/-gpt([12])\.txt$/.exec(file) || [])[1] || 0);   /* 설계 1 · 2(2026-12-10 — 머리색은 1안 · 2안 색, 파일 이름 -gpt1 · -gpt2 에서) */
+const errs = P.worldFillErrors(D, S, card, world, fs.readFileSync(file, 'utf8'), { style: opt('--style') || S.default, prior, design }, opt('--other') ? fs.readFileSync(opt('--other'), 'utf8') : null);
 if (errs.length) { console.log('✗ ' + errs.join('\n✗ ')); process.exit(1); }
 console.log('통과 — 칸만 채웠다');

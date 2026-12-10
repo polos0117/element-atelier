@@ -19,6 +19,7 @@
     python3 tools/element-design.py silalt [--dry]   # 2안 실루엣만 다시(2026-12-07 세계컷 확장 둘째 — 새 실루엣 서른여섯이 들어가게) — 새 판에 그림 없는 카드의 2안 sil 을 묶음 안에서 덜 쓴 것부터, 부딪치는 2안 의상 디테일만 다시. 1안 · 얼굴 · 머리는 그대로
     python3 tools/element-design.py palette [--redo | --fix] [--dry] [<카드> …]   # 2안 색 구성(2026-12-07 「1,2 안의 색상 구성을 다르게 … 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」) — 2안 세계마다 주색 · 명도 · 금속 · 덧색(look.alt.worlds.<세계>.palette), 그 세계에서 2안 그림을 고른 자리(look.pick = 2)는 건너뛴다. alt 뒤에 다시. --fix 는 규칙에 걸린 자리만 다시(2026-12-07 주색 · 명도 규칙)
     python3 tools/element-design.py chest [--redo] [--dry]   # 가슴 재단(2026-12-09 「언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」) — 그림 없는 1안(drawn_any 아님) · 새 판에 그림 없는 2안(drawn_new 아님)의 사는 세계마다 chest(cleavage · underboob · sideboob)를 다섯에 하나 · 하나 · 셋 꼴로(가장 덜 쓴 것 — 몫 나누기, 같은 세계 1안 · 2안이 같은 언더붑 · 사이드붑은 안 됨). 적힌 자리는 그대로, --redo 면 그 자리들을 지우고 다시
+    python3 tools/element-design.py soften [--dry] [<카드> …]   # 세계컷 설계 다듬기(2026-12-10 「1,2,3,4,5 해줘. 1안도 바꿔줘. 앞으로 그릴 가문,주민에도 적용해주고」) — 기본 화풍 판에 그림 없는 카드의 1안 · 2안: 센 얼굴 낱말 한 안 하나 · 한 안은 0, 덜 뽑힌 인상 · 표정 · 딱딱한 체형 없이, 볼 채움, 애교살 한 안. 새 카드는 alt 뒤에 이것. check 가 같은 규칙(soften_errors)
     python3 tools/element-design.py ages [--dry]   # 나이 재분배(2026-12-06 — 열아홉 · 동안 · 20대 초 · 중 · 후반 20/20/25/20/15 %, 층마다, 그린 카드도, 30대 후반은 그대로 · 차례 보존 · 다시 돌리면 0)
 
 규칙(docs/ELEMENT_CONCEPT.md):
@@ -373,6 +374,7 @@ def check(doc):
     check_eye_yellow(doc, errs, warns)
     check_ages(doc, errs, warns)
     check_palette(doc, errs)
+    errs += soften_errors(doc)   # 세계컷 설계 다듬기(2026-12-10) — 기본 화풍 판에 그림 없는 카드(앞으로 더할 가문 · 주민도)
     return errs, warns
 
 
@@ -623,7 +625,9 @@ REFINE = {   # 칸: {옛 값: [(새 값, 몫 %)]}
 }
 # 광대는 세계마다(얼굴형이 세계마다 다르다) — 얼굴형 글에 이미 광대 · 볼이 있는 것(round · baby_face · diamond · inverted_triangle · angular)은 더하지 않는다.
 # 계란형은 구조판 한글(「매끈한 볼」)에 볼이 있어 광대(high)만
-CHEEK_OF = {"heart": ["high"], "v_line": ["lean"], "long": ["lean", "high"], "square_soft": ["high"], "oval": ["high"]}
+CHEEK_OF = {"heart": ["full", "high"], "v_line": ["full", "lean"], "long": ["lean", "high"], "square_soft": ["high", "full"], "oval": ["full", "high"]}
+# ↑ 2026-12-10 도톰한 볼(full)을 앞에 — 기본 화풍 세계컷에서 GPT 가 이긴 그림 61 중 볼을 적은 것이 대부분(도톰 26), 우리 설계엔 full 이 하나도 없었다. 2026-12-10 부터 이 얼굴형엔 볼이 꼭 찬다(soften_errors)
+CHEEK_IN_SHAPE = ("round", "baby_face", "diamond", "inverted_triangle", "angular")   # 얼굴형 글에 볼 · 광대가 이미 있다 — cheeks 를 두지 않는다
 SOFT_IMP = {"cute", "innocent", "cheerful", "soft", "shy", "coquettish", "boyish", "dreamy", "wistful"}
 SHARP_IMP = {"sharp", "fierce", "icy", "cool", "stoic", "haughty", "femme_fatale", "rugged", "regal"}
 LIDS_IMP = {"languid", "decadent", "seductive", "mature", "femme_fatale", "mysterious", "provocative", "glamorous"}
@@ -859,21 +863,23 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
     def all1(g, k):
         return {d1[w][g].get(k) for w in lived if d1[w][g].get(k)}
     f1c = lk.get("face") or {}
-    imp = pick("imp", FD["impression"], all1("face", "impression"))
+    soft = lambda ax, pool: [x for x in pool if x not in STRONG.get(ax, ())] or list(pool)   # 세계컷 설계 다듬기(2026-12-10) — 센 얼굴 낱말 · 덜 뽑힌 인상 · 딱딱한 체형은 2안 후보에서 뺀다(남는 게 있을 때)
+    imp = pick("imp", [x for x in FD["impression"] if x not in IMP_BAN], all1("face", "impression")) or pick("imp", FD["impression"], all1("face", "impression"))
     face = {"impression": imp, "skin_tone": pick("skin", FD["skin_tone"], all1("face", "skin_tone"))}
     for ax in ("brows", "nose"):
-        face[ax] = pick(ax, V[ax], all1("face", ax))
+        face[ax] = pick(ax, soft(ax, V[ax]), all1("face", ax)) or pick(ax, V[ax], all1("face", ax))
     expr = f1c.get("expr")
     dark = set(DARK_NO_LIPS + DARK_NO_MARK) if face["skin_tone"] in DARK_SKIN else set()   # 어두운 피부 — 도톰한 입술 · 붉은 립 없이
-    face["lips"] = pick("lips", V["lips"], all1("face", "lips") | set(NO_LAUGH_LIPS) | ({"downturned"} if expr in SMILE_EXPR else set()) | dark)
+    lip_no = all1("face", "lips") | set(NO_LAUGH_LIPS) | ({"downturned"} if expr in SMILE_EXPR else set()) | dark
+    face["lips"] = pick("lips", soft("lips", V["lips"]), lip_no) or pick("lips", V["lips"], lip_no)
     face["mark"] = pick("mark", FD["mark"], all1("face", "mark") | set(ALT_MARK_NO) | dark)
     # 팔레트 안 색이 1안 것뿐이면 팔레트 색 낱말이 하나라도 겹치는 색(loose — 2026-11-29 에르븀 눈), 그것도 없을 때만 어휘 전체
     face["eye_color"] = alt_eye(key, info, V, all1("face", "eye_color"))
     face["eye_size"] = pick("size", [x for x in FD["eye_size"]], {f1c.get("eye_size")})
-    face["eye_tilt"] = pick("tilt", [x for x in FD["eye_tilt"]], {f1c.get("eye_tilt")})
+    face["eye_tilt"] = pick("tilt", soft("eye_tilt", FD["eye_tilt"]), {f1c.get("eye_tilt")}) or pick("tilt", [x for x in FD["eye_tilt"]], {f1c.get("eye_tilt")})
     sil = {"hair_color": pick("hc", info["hair_pal"], all1("silhouette", "hair_color"), top=4) or pick("hc", info.get("hair_loose") or [], all1("silhouette", "hair_color"), top=4)
            or pick("hc", V["hair_color"], all1("silhouette", "hair_color")),
-           "body": pick("body", ALT_GLAM if hkey(key + "|alt|glam") % 100 < 80 else V["body"], all1("silhouette", "body")) or pick("body2", V["body"], all1("silhouette", "body"))}
+           "body": pick("body", [x for x in (ALT_GLAM if hkey(key + "|alt|glam") % 100 < 80 else V["body"]) if x not in BODY_HARD], all1("silhouette", "body")) or pick("body2", V["body"], all1("silhouette", "body"))}
     fam_of = {h: f["key"] for f in fams for h in f["keys"]}
     worlds, used_h = {}, set()
     hairs1 = all1("silhouette", "hair")
@@ -884,11 +890,11 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
         hair = pick("hair|" + w, strict or hpool)
         used_h.add(hair)
         bangs = "swept_back" if hair == "slicked_back" and one["silhouette"].get("bangs") != "swept_back" else pick("bangs|" + w, FD["bangs"], {one["silhouette"].get("bangs")})
-        fs = pick("fs|" + w, V["face_shape"], {one["face"].get("face_shape")})
-        eyes = pick("eyes|" + w, V["eyes"], {one["face"].get("eyes")})
+        fs = pick("fs|" + w, soft("face_shape", V["face_shape"]), {one["face"].get("face_shape")}) or pick("fs|" + w, V["face_shape"], {one["face"].get("face_shape")})
+        eyes = pick("eyes|" + w, soft("eyes", V["eyes"]), {one["face"].get("eyes")}) or pick("eyes|" + w, V["eyes"], {one["face"].get("eyes")})
         wf = {"face_shape": fs, "eyes": eyes}
         ck_opts = [x for x in CHEEK_OF.get(fs, []) if x != one["face"].get("cheeks")]
-        if ck_opts and hkey(key + "|alt|ck|" + w) % 100 < 65:
+        if ck_opts:   # 2026-12-10 부터 늘 — 볼이 없는 얼굴형엔 볼을 채운다(soften_errors)
             wf["cheeks"] = ck_opts[hkey(key + "|alt|ck2|" + w) % len(ck_opts)]
         elif one["face"].get("cheeks"):
             wf["cheeks"] = ""
@@ -902,7 +908,6 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
         avoid = {info["worlds"][w]["sil"], info["worlds"][w]["lordSil"]}
         rows["sil"] = pick("sil|" + w, pool, avoid)
         worlds[w] = rows
-    eyes2 = {worlds[w]["face"]["eyes"] for w in lived}
     for ax, salt in (("eye_spacing", "sp"), ("eye_detail", "dt")):
         old = f1c.get(ax)
         new = None
@@ -910,9 +915,7 @@ def make_alt(key, lk, chain, lived, info, V, FD, fams, d1):
             if ax == "eye_spacing":
                 new = "wide" if imp in SOFT_IMP else "close" if imp in SHARP_IMP else ["close", "wide"][hkey(key + "|alt|sp2") % 2]
             else:
-                new = "aegyo_sal" if imp in SOFT_IMP else "heavy_lids" if imp in LIDS_IMP else "long_lashes"
-                if new == "heavy_lids" and eyes2 & {"doe", "round_large", "hooded", "sleepy"}:
-                    new = "long_lashes"
+                new = "aegyo_sal" if imp in SOFT_IMP or old != "aegyo_sal" else "long_lashes"   # 2026-12-10 — 무거운 눈꺼풀 없이, 1안이 애교살이 아니면 2안이 애교살
         if new and new != old:
             face[ax] = new
         elif old:
@@ -1828,6 +1831,323 @@ def pick_cmd(argv):
     print("고른 안 — " + (" · ".join(changed) if changed else "달라진 것 없음"))
     return 0
 
+# ── 세계컷 설계 다듬기(2026-12-10) ─────────────────────────────────────────────
+# 사용자 「머리색은 우리가 예쁜데 얼굴이나 체형등의 설계가 안이뻐서 못쓴게 많아」 → 「1,2,3,4,5 해줘. 1안도 바꿔줘. 앞으로 그릴 가문,주민에도 적용해주고」.
+# 기본 화풍(anime_25d_paint) 세계컷 225 자리에서 고른 결과(우리 1안 83 · 2안 81 · GPT 61): 센 얼굴 낱말이 0개면 76%, 1개 48%, 2개 33%, 3개 20%, 4개 16%, 5개 6% 뽑혔다.
+# 딱딱한 체형 아홉은 19%(나머지 45%), 애교살 64% · 무거운 눈꺼풀 16%, 볼을 적은 안이 더 뽑혔고 GPT 가 이긴 그림은 거의 늘 볼을 적었다(도톰 26).
+# 기본 화풍 판(NEW_STYLES)에 그림이 하나도 없는 카드(drawn_new 아님 — 근본 · 가문주 · 주민, 앞으로 더할 카드도)의 1안 · 2안 둘 다 — 옛 판 그림이 있는 1안도 다시 그릴 몫이라 바꾼다.
+#   ① 센 얼굴 낱말(STRONG)은 세계마다 한 안에 하나까지(STRONG_MAX), 두 안 중 하나는 0  ② 덜 뽑힌 인상(IMP_BAN) · 표정(EXPR_BAN) 없음
+#   ③ 볼 — 얼굴형 글에 볼이 없는 얼굴형(CHEEK_OF)은 cheeks 가 꼭 차고, 볼이 든 얼굴형(CHEEK_IN_SHAPE)엔 두지 않는다 · 눈매 디테일은 두 안 중 하나가 애교살, 무거운 눈꺼풀 없음
+#   ④ 딱딱한 체형(BODY_HARD) 없음.  고치기는 `soften`(카드마다 다른 검사가 늘지 않을 때만), 새 2안(`alt`)도 같은 목록으로 고른다.
+SOFTEN_DATE = "2026-12-10"
+SOFTEN_QUOTE = "사용자 「1,2,3,4,5 해줘. 1안도 바꿔줘. 앞으로 그릴 가문,주민에도 적용해주고」"
+STRONG = {"face_shape": ("angular", "diamond", "square_soft", "long"),
+          "eyes": ("double_lid", "monolid_long", "cat", "deep_set", "phoenix", "narrow_upturned"),
+          "brows": ("straight_thick", "low_heavy", "thick_arched", "angled_sharp", "arched_thin"),
+          "nose": ("broad_soft", "upturned", "snub", "aquiline"),
+          "lips": ("thin_bow", "soft_medium", "cat_mouth", "thin_long", "m_lip"),
+          "eye_tilt": ("up",)}   # 뽑힌 비율이 평균(36%)보다 한참 낮은 값 — 얼굴형 15~35% · 눈 17~29% · 눈썹 10~31% · 코 21~30% · 입술 13~28% · 눈꼬리 올림 26%(내림 59%)
+STRONG_MAX = 1
+SOFT_PREF = {"face_shape": ("v_line", "heart", "round", "oval", "inverted_triangle", "baby_face"),
+             "eyes": ("droopy_soft", "peach_blossom", "sleepy", "doe", "round_large", "hooded", "almond_wide", "fox"),
+             "brows": ("feathered", "faint", "soft_round", "straight_short", "high_arched", "straight_thin"),
+             "nose": ("small_button", "petite_straight", "high_bridge", "pointed_tip", "straight_narrow"),
+             "lips": ("small_bow", "heart_full", "plush_pout", "downturned", "full_wide"),
+             "eye_tilt": ("down", "level")}   # 잘 뽑힌 차례
+IMP_BAN = ("provocative", "sharp", "stoic", "boyish", "languid", "femme_fatale", "icy", "androgynous", "fierce", "haughty", "mischievous")   # 0~26%
+IMP_TO = {"provocative": "seductive", "sharp": "elegant", "stoic": "mysterious", "boyish": "cheerful", "languid": "dreamy", "femme_fatale": "seductive",
+          "icy": "elegant", "androgynous": "elegant", "fierce": "regal", "haughty": "regal", "mischievous": "coquettish"}   # 결이 가까운 값
+IMP_GOOD = ("cute", "shy", "coquettish", "seductive", "wistful", "soft", "dreamy", "mysterious", "regal", "decadent", "glamorous", "elegant", "innocent", "cheerful")
+EXPR_BAN = ("focused", "cold_smile", "determined", "provocative", "mischievous", "half_smile")   # 8~27%
+EXPR_TO = {"focused": "calm", "cold_smile": "gentle", "determined": "calm", "provocative": "smug", "mischievous": "playful", "half_smile": "soft_smile"}
+EXPR_CALM = ("calm", "curious", "pensive", "flustered")   # 입꼬리가 처진 입(downturned)과 같이 둘 때 — 웃는 표정 말고
+BODY_HARD = ("broad_strong", "muscular_curvy", "athletic", "athletic_hourglass", "lanky", "curvy_athletic", "strong_curvy", "lean_toned", "tall_statuesque")   # 8~27%
+BODY_GOOD = ("petite_curvy", "tall_curvy", "petite", "pear_curvy", "hourglass", "petite_voluptuous", "busty_slender", "top_heavy_slim", "slender",
+             "long_legged_curvy", "voluptuous", "wasp_waist", "willowy_curvy", "curvy", "soft_plush")
+DETAIL_BAN = ("heavy_lids",)
+DETAIL_GOOD = "aegyo_sal"
+
+
+def soften_rows(d):
+    """(카드 열쇠, look, 사슬, 사는 세계, 층, 1안 실루엣) — check 와 같은 차례. look 이 dict 가 아닌 카드는 건너뛴다(그 오류는 check 가 따로 건다)"""
+    out = []
+    ok = lambda x: isinstance(x, dict)
+    for n in d.get("nations") or []:
+        if ok(n.get("look")):
+            out.append((n.get("key"), n["look"], [n["look"]], list(WORLDS), "root", n.get("sil") or {}))
+        for f in n.get("families") or []:
+            fk = "%s%s%s" % (n.get("key"), roster.SEP, f.get("key"))
+            if ok(f.get("look")):
+                out.append((fk, f["look"], [f["look"]], list(WORLDS), "lord", f.get("sil") or {}))
+            for c in f.get("citizens") or []:
+                if ok(c.get("look")):
+                    out.append((fk + roster.SEP + str(c.get("key")), c["look"], [c["look"]] + ([f["look"]] if ok(f.get("look")) else []), [w for w in WORLDS if w in (c.get("worlds") or [])], "citizen", {}))
+    return out
+
+
+def strong_of(face):
+    return [k for k, vs in STRONG.items() if face.get(k) in vs]
+
+
+def card_errs(row):
+    """한 카드의 설계 오류(check 의 카드 몫 — 얼굴 · 2안). soften 이 고친 뒤 늘었는지 본다"""
+    key, lk, chain, lived, tier, sil1 = row
+    errs = []
+    if tier == "root":
+        check_look(key, lk, True, errs)
+        check_face_design(key, lk, WORLDS, errs)
+    else:
+        check_designed(key, lk, lived, tier == "lord", errs)
+    check_alt(key, lk, lived, chain, sil1, errs)
+    for w in lived:
+        for v, f in variants_of(row, w):
+            for axis, val, shapes in EYE_CLASH:
+                if f.get(axis) == val and f.get("eyes") in shapes:
+                    errs.append("%s %d안 %s %s %s 가 눈 모양 %s 와 부딪친다" % (key, v, w, axis, val, f.get("eyes")))
+    return errs
+
+
+def variants_of(row, w):
+    """[(안, 그 세계 얼굴+실루엣 한 dict)]"""
+    key, lk, chain = row[0], row[1], row[2]
+    out = []
+    for v, L in ((1, eff_look(chain, w)),) + (((2, alt_look(chain, w)),) if lk.get("alt") else ()):
+        f = dict(L["face"]); f.update({"_" + k: x for k, x in L["silhouette"].items()})
+        out.append((v, f))
+    return out
+
+
+def soften_errors(doc, img=None):
+    """세계컷 설계 다듬기 규칙(2026-12-10) — 기본 화풍 판에 그림이 없는 카드만"""
+    img = roster.read("img").get("img", {}) if img is None else img
+    errs = []
+    for row in soften_rows(doc):
+        if drawn_new(img, row[0]):
+            continue
+        key, lk = row[0], row[1]
+        a = lk.get("alt") or {}
+        dets = [(lk.get("face") or {}).get("eye_detail")]
+        if lk.get("alt"):
+            d2 = (a.get("face") or {}).get("eye_detail")
+            dets.append(dets[0] if d2 is None else d2)
+        for v, dv in enumerate(dets, 1):
+            if dv in DETAIL_BAN:
+                errs.append("%s %d안 눈매 디테일 %s — 덜 뽑혔다(16%%), 애교살 · 긴 속눈썹 · 없음으로" % (key, v, dv))
+        if DETAIL_GOOD not in dets:
+            errs.append("%s 두 안 다 애교살(aegyo_sal)이 없다 — 한 안엔 둔다(뽑힌 비율 64%%)" % key)
+        for w in row[3]:
+            vs = variants_of(row, w)
+            ns = [(v, strong_of(f)) for v, f in vs]
+            for v, s in ns:
+                if len(s) > STRONG_MAX:
+                    errs.append("%s %d안 %s 센 얼굴 낱말 %d개(%s) — 한 안에 %d개까지" % (key, v, w, len(s), ", ".join("%s %s" % (k, dict(vs)[v][k]) for k in s), STRONG_MAX))
+            if len(ns) == 2 and all(s for _, s in ns):
+                errs.append("%s %s 두 안 모두 센 얼굴 낱말이 있다 — 한 안은 0개로" % (key, w))
+            for v, f in vs:
+                if f.get("impression") in IMP_BAN:
+                    errs.append("%s %d안 덜 뽑힌 인상 %s" % (key, v, f["impression"]))
+                if f.get("expr") in EXPR_BAN:
+                    errs.append("%s %d안 덜 뽑힌 표정 %s" % (key, v, f["expr"]))
+                if f.get("_body") in BODY_HARD:
+                    errs.append("%s %d안 딱딱한 체형 %s — 덜 뽑혔다(19%%)" % (key, v, f["_body"]))
+                fs, ck = f.get("face_shape"), f.get("cheeks")
+                if fs in CHEEK_OF and ck not in CHEEK_OF[fs]:
+                    errs.append("%s %d안 %s 볼이 비었거나 얼굴형 %s 와 안 맞는다(%s) — %s 중 하나" % (key, v, w, fs, ck, " · ".join(CHEEK_OF[fs])))
+                elif fs in CHEEK_IN_SHAPE and ck:
+                    errs.append("%s %d안 %s 얼굴형 %s 글에 볼이 이미 있다 — cheeks %s 를 뺀다" % (key, v, w, fs, ck))
+    return [e + " (" + SOFTEN_DATE + " 세계컷 설계 다듬기 — tools/element-design.py soften)" for e in errs]
+
+
+def soft_put(row, v, w, grp, k, val):
+    """한 칸 넣기 — w 가 None 이면 카드 칸. val None 은 「없음」. 1안을 고칠 때 2안이 물려받지 않게 2안 값을 먼저 적어 둔다"""
+    key, lk, chain, lived = row[0], row[1], row[2], row[3]
+    a = lk.get("alt")
+    if v == 1 and a is not None:
+        for ww in ([w] if w else lived[:1]):
+            cur2 = alt_look(chain, ww)[grp].get(k)
+            if w:
+                aw = (((a.get("worlds") or {}).get(w) or {}).get(grp) or {})
+                if k not in aw and k not in (a.get(grp) or {}):
+                    a.setdefault("worlds", {}).setdefault(w, {}).setdefault(grp, {})[k] = cur2 if cur2 is not None else ""
+            elif k not in (a.get(grp) or {}):
+                a.setdefault(grp, {})[k] = cur2 if cur2 is not None else ""
+    if v == 1:
+        box = (lk if w is None else lk.setdefault("worlds", {}).setdefault(w, {})).setdefault(grp, {})
+        if val is None:
+            box.pop(k, None)
+        else:
+            box[k] = val
+        return
+    box = (a if w is None else a.setdefault("worlds", {}).setdefault(w, {})).setdefault(grp, {})
+    if w is None:   # 카드 칸 — 세계 칸이 덮지 않게
+        for sub in (a.get("worlds") or {}).values():
+            (sub.get(grp) or {}).pop(k, None)
+    has1 = any(eff_look(chain, ww)[grp].get(k) for ww in ([w] if w else lived))
+    if val is None:
+        if has1:
+            box[k] = ""
+        else:
+            box.pop(k, None)
+    else:
+        box[k] = val
+
+
+def soften_card(row, cnt):
+    """한 카드 다듬기 — 칸 하나씩 넣어 보고 카드 오류가 늘면 되돌린다. 고친 것 목록"""
+    import json
+    key, lk, chain, lived = row[0], row[1], row[2], row[3]
+    base = set(card_errs(row))
+    notes = []
+    two = bool(lk.get("alt"))
+    V = (1, 2) if two else (1,)
+
+    def val(v, w, k, grp="face"):
+        L = eff_look(chain, w) if v == 1 else alt_look(chain, w)
+        return L[grp].get(k)
+
+    def attempt(v, w, grp, k, cands, why):
+        old = val(v, w or lived[0], k, grp)
+        for x in cands:
+            if x == old:
+                continue
+            snap = json.dumps(lk)
+            soft_put(row, v, w, grp, k, x)
+            if set(card_errs(row)) <= base:
+                notes.append("%d안 %s%s %s→%s" % (v, (w + " ") if w else "", k, old, x if x is not None else "없음"))
+                cnt[why] += 1
+                return True
+            lk.clear(); lk.update(json.loads(snap))
+        return False
+
+    def rot(salt, xs, top=3):
+        xs = list(xs)
+        if not xs:
+            return xs
+        i = hkey(key + "|soft|" + salt) % min(top, len(xs))
+        return xs[i:i + 1] + xs[:i] + xs[i + 1:]
+
+    w0 = lived[0]
+    # 인상 · 표정 · 체형 · 눈썹 · 코 · 입술 — 카드 칸
+    for v in V:
+        o = 3 - v
+        imp = val(v, w0, "impression")
+        if imp in IMP_BAN:
+            other = val(o, w0, "impression") if two else None
+            attempt(v, None, "face", "impression", [IMP_TO.get(imp)] + rot("imp%d" % v, [x for x in IMP_GOOD if x != other]), "인상")
+        ex = val(v, w0, "expr")
+        if ex in EXPR_BAN and (v == 1 or "expr" in ((lk.get("alt") or {}).get("face") or {})):
+            down = any(val(x, w0, "lips") == "downturned" for x in V)
+            cands = [EXPR_TO[ex]] if not (down and EXPR_TO[ex] in SMILE_EXPR) else []
+            attempt(v, None, "face", "expr", cands + rot("expr", EXPR_CALM), "표정")
+        b = val(v, w0, "body", "silhouette")
+        if b in BODY_HARD:
+            other = val(o, w0, "body", "silhouette") if two else None
+            attempt(v, None, "silhouette", "body", rot("body%d" % v, [x for x in BODY_GOOD if x != other], 5), "체형")
+        for ax in ("brows", "nose", "lips"):
+            cur = val(v, w0, ax)
+            if cur not in STRONG[ax]:
+                continue
+            pool = [x for x in SOFT_PREF[ax] if not (two and x == val(o, w0, ax))]
+            if ax == "lips":
+                skin = val(v, w0, "skin_tone")
+                smile = val(v, w0, "expr") in SMILE_EXPR
+                pool = [x for x in pool if not (skin in DARK_SKIN and x in DARK_NO_LIPS) and not (smile and x == "downturned") and x not in NO_LAUGH_LIPS]
+            attempt(v, None, "face", ax, rot(ax + str(v), pool), "센 낱말")
+    # 세계 칸 — 눈 · 눈꼬리 · 얼굴형. 센 낱말이 적은 안을 0 으로, 다른 안은 하나까지
+    for w in lived:
+        def counts():
+            return {v: strong_of(f) for v, f in variants_of(row, w)}
+        c = counts()
+        if two:
+            z = 1 if (len(c[1]), hkey(key + w) % 2) < (len(c[2]), 1 - hkey(key + w) % 2) else 2
+        else:
+            z = 1
+
+        def fix(v, limit, ax, keep_fox=True):
+            c = counts()
+            if len(c[v]) <= limit or ax not in c[v] and ax != "eyes":
+                return
+            f = dict(variants_of(row, w))
+            other = f.get(3 - v, {}).get(ax) if two else None
+            sigs = {(dict(variants_of(row, ww))[v].get("_hair"), dict(variants_of(row, ww))[v].get("face_shape"), dict(variants_of(row, ww))[v].get("eyes")) for ww in lived if ww != w}
+            me = f[v]
+            pool = []
+            for x in SOFT_PREF[ax]:
+                if x == other or (not keep_fox and x == "fox"):
+                    continue
+                t = dict(me, **{ax: x})
+                if (t.get("_hair"), t.get("face_shape"), t.get("eyes")) in sigs:
+                    continue
+                if any(t.get(a2) == v2 and t.get("eyes") in sh for a2, v2, sh in EYE_CLASH):
+                    continue
+                pool.append(x)
+            attempt(v, w, "face", ax, rot(ax + w + str(v), pool), "센 낱말")
+
+        def settle(v, limit):
+            for ax in ("eyes", "eye_tilt", "face_shape"):
+                if ax in counts()[v]:
+                    fix(v, limit, ax)
+            if "eye_tilt" in counts()[v] and len(counts()[v]) > limit:   # 눈꼬리를 못 내리면(여우눈 — 내림과 부딪침) 눈을 다른 부드러운 눈으로 바꾸고 다시
+                fix(v, limit, "eyes", keep_fox=False)
+                fix(v, limit, "eye_tilt")
+        # 0 으로 만들 안 — 센 낱말이 적은 안부터, 카드 칸(입술 등)이 남아 0 이 못 되면 다른 안
+        for zz in ((z, 3 - z) if two else (1,)):
+            settle(zz, 0)
+            if not counts()[zz]:
+                z = zz
+                break
+        for v in V:
+            if v != z:
+                settle(v, STRONG_MAX)
+        # 볼 — 얼굴형에 맞게(도톰한 볼 먼저)
+        for v in V:
+            f = dict(variants_of(row, w))
+            fs, ck = f[v].get("face_shape"), f[v].get("cheeks")
+            other = f.get(3 - v, {}).get("cheeks") if two else None
+            if fs in CHEEK_OF and ck not in CHEEK_OF[fs]:
+                attempt(v, w, "face", "cheeks", [x for x in CHEEK_OF[fs] if x != other], "볼")
+            elif fs in CHEEK_IN_SHAPE and ck:
+                attempt(v, w, "face", "cheeks", [None], "볼")
+    # 눈매 디테일 — 무거운 눈꺼풀 없이, 두 안 중 하나는 애교살
+    d1 = val(1, w0, "eye_detail")
+    d2 = val(2, w0, "eye_detail") if two else None
+    if d1 in DETAIL_BAN:
+        attempt(1, None, "face", "eye_detail", ([DETAIL_GOOD] if d2 != DETAIL_GOOD else []) + [None], "눈매")
+    if two and d2 in DETAIL_BAN:
+        attempt(2, None, "face", "eye_detail", ([DETAIL_GOOD] if val(1, w0, "eye_detail") != DETAIL_GOOD else []) + ["long_lashes", None], "눈매")
+    dets = [val(x, w0, "eye_detail") for x in V]
+    if DETAIL_GOOD not in dets:
+        v = 1 if hkey(key + "|aegyo") % 2 == 0 or not two else 2
+        if not attempt(v, None, "face", "eye_detail", [DETAIL_GOOD], "눈매") and two:
+            attempt(3 - v, None, "face", "eye_detail", [DETAIL_GOOD], "눈매")
+    return notes
+
+
+def soften(dry=False, keys=None):
+    """기본 화풍 판에 그림이 없는 카드(또는 이름 준 카드)의 1안 · 2안을 다듬는다 — 다시 돌리면 바뀜 0"""
+    import json
+    import collections
+    d = roster.design()
+    img = roster.read("img").get("img", {})
+    rows = [r for r in soften_rows(d) if (r[0] in keys if keys else not drawn_new(img, r[0]))]
+    cnt = collections.Counter()
+    n = 0
+    for row in rows:
+        notes = soften_card(row, cnt)
+        if notes:
+            n += 1
+            lk = row[1]
+            lk["why"] = (lk.get("why") or "").rstrip() + " · %s 세계컷 설계 다듬기(기본 화풍 고른 결과 — %s): %s" % (SOFTEN_DATE, SOFTEN_QUOTE, ", ".join(notes))
+    if not dry:
+        with open(roster.path("element-design"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    left = soften_errors(d, img)
+    print("세계컷 설계 다듬기%s — 카드 %d 가운데 %d 고침 · %s · 남은 규칙 오류 %d" % (" (보기만)" if dry else "", len(rows), n, " ".join("%s %d" % x for x in cnt.most_common()), len(left)))
+    for e in left:
+        print("  " + e)
+    return 0
+
+
 def main(argv):
     if len(argv) >= 2 and argv[1] == "rehair":
         rehair(dry="--dry" in argv); return 0
@@ -1849,6 +2169,8 @@ def main(argv):
         return ages_cmd(dry="--dry" in argv)
     if len(argv) >= 2 and argv[1] == "silalt":
         return silalt_cmd(dry="--dry" in argv)
+    if len(argv) >= 2 and argv[1] == "soften":
+        return soften(dry="--dry" in argv, keys=[a for a in argv[2:] if not a.startswith("--")] or None)
     if len(argv) >= 2 and argv[1] == "palette":
         return palette_cmd([a for a in argv[2:] if not a.startswith("--")] or None, redo="--redo" in argv, dry="--dry" in argv, fix="--fix" in argv)
     if len(argv) < 2 or argv[1] != "check":

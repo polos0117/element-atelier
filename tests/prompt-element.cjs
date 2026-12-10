@@ -573,7 +573,7 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
     /* 틀은 늘 1안 지시문(2026-11-29) — 칸 밖 줄이 1안 지시문 줄 그대로 */
     const one = P.build(D, SN, key, w, { style: SN.default, variant: 1 }).split('\n');
     assert(tpl.split('\n').filter(l => !/…/.test(l)).every(l => one.includes(l)), key + ' ' + w + ' 틀은 1안 지시문');
-    const hcol = first(t, 'Must differ — hair colour: '), body = first(t, 'Must differ — build: '), pick = cit ? '' : first(t, 'Must differ — costume silhouette: ');
+    const hcol = first(t, 'Keep ours — hair colour: '), body = first(t, 'Must differ — build: '), pick = cit ? '' : first(t, 'Must differ — costume silhouette: ');
     assert(tpl.includes('[HAIR COLOUR: …]') && hcol && body, key + ' ' + w + ' 머리색 칸 · 체형 칸(2026-11-29 B7 · B9)');
     const good = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', 'a sleek low chignon').replace('[HAIR COLOUR: …]', hcol).replace('[COSTUME SILHOUETTE: …]', pick).replace('[COSTUME DETAILS: …]', detailFill(key, w, pick)).replace('Costume variation: …', 'Costume variation: a shorter layered build of the same object').replace('Design idea: …', 'Design idea: plates layered like crystals').replace('Stance and hands: …\n', '').replace('Setting detail: …', 'Setting detail: a forge glow behind her.').replace('[BUILD: …]', body).replace(faceRe, fillFace(key, w));
     const fo = Object.values(P.worldFillFace(D, key, w));
@@ -595,7 +595,13 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
     assert(P.worldFillErrors(D, SN, key, w, good.replace(body, 'a giant muscular build'), { style: SN.default }).some(e => /체형이 우리 체형 목록의 글이 아니다/.test(e)), key + ' ' + w + ' 목록 밖 체형은 걸린다');
     const ours1 = P.lookFor(D, key, w, 1).silhouette;
     assert(P.worldFillErrors(D, SN, key, w, good.replace(body, T.VOCAB_EN.body[ours1.body] + ' build'), { style: SN.default }).some(e => /체형이 우리 체형 목록의 글이 아니다/.test(e)), key + ' ' + w + ' 우리 체형 그대로는 걸린다(B9)');
-    assert(P.worldFillErrors(D, SN, key, w, good.replace(hcol, T.VOCAB_EN.hair_color[ours1.hair_color]), { style: SN.default }).some(e => /머리색이 목록의 글이 아니다/.test(e)), key + ' ' + w + ' 우리 머리색 그대로는 걸린다(B7)');
+    /* 머리색(2026-12-10 「머리색은 우리가 예쁜데」) — 설계 1 = 우리 1안 색 · 2 = 2안 색, 팔레트의 다른 색은 걸린다 */
+    { const ours2 = P.lookFor(D, key, w, 2).silhouette, c1 = T.VOCAB_EN.hair_color[ours1.hair_color].replace(/\.$/, ''), c2 = T.VOCAB_EN.hair_color[ours2.hair_color].replace(/\.$/, '');
+      assert(hcol === c1 && t.includes('2) ' + c2), key + ' ' + w + ' 머리색 목록은 우리 1안 · 2안 색 — ' + hcol);
+      const pal = P.paletteColors(D, P.card(D, key), 'hair_color').map(k => T.VOCAB_EN.hair_color[k].replace(/\.$/, '')).find(x => x !== c1 && x !== c2);
+      if (pal) assert(P.worldFillErrors(D, SN, key, w, good.replace(hcol, pal), { style: SN.default }).some(e => /머리색이 목록의 글이 아니다/.test(e)), key + ' ' + w + ' 팔레트의 다른 색은 걸린다');
+      assert(!P.worldFillErrors(D, SN, key, w, good.replace(hcol, c2), { style: SN.default, design: 2 }).length && P.worldFillErrors(D, SN, key, w, good, { style: SN.default, design: 2 }).some(e => /그 설계 몫이 아니다/.test(e)), key + ' ' + w + ' 설계 2 는 2안 색');
+      assert(P.worldFillErrors(D, SN, key, w, good, { style: SN.default }, good.replace(hcol, c1)).some(e => /두 설계의 머리색이 같다/.test(e)), key + ' ' + w + ' 두 설계 같은 색은 걸린다'); }
     assert(P.worldFillErrors(D, SN, key, w, good.replace(/^(Light: )/m, '$1bright daylight; '), { style: SN.default }).some(e => /줄이 바뀌었다/.test(e)), key + ' ' + w + ' 칸 밖이 바뀌면 걸린다');
   }
   /* 우리 2안이 있는 카드(2026-11-29 B6) — 목록이 2안 값도 빼고, 2안 헤어스타일 · 다른 세계 우리 설계와 같은 칸은 걸린다. 고른 안이 2안이어도 틀은 1안 */
@@ -604,8 +610,8 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
     const fo = P.worldFillFace(D, key, w1);
     assert(!fo.face_shape.list.includes(T.VOCAB_EN.face_shape[two.face.face_shape]) && !fo.brows.list.includes(T.VOCAB_EN.brows[two.face.brows]) && fo.eye_color.list.includes(T.VOCAB_EN.eye_color[two.face.eye_color]), '2안 얼굴 값도 목록에서 빠진다(눈 색은 그대로 둘 수 있다)');
     const t = P.buildWorldFree(D, SN, key, w1, opt), tpl = P.worldFillTemplate(D, SN, key, w1, opt);
-    assert(t.includes(T.VOCAB_EN.hair[two.silhouette.hair]) && !first(t, 'Must differ — hair colour: ').includes(T.VOCAB_EN.hair_color[two.silhouette.hair_color]) && /^Our own designs in every world she lives in .*\bours2 — hairstyle /m.test(t), '주문 — 2안 머리 · 머리색 · 우리 설계 줄');
-    const base = 'SUMMARY: x\n' + tpl.replace('[HAIR COLOUR: …]', first(t, 'Must differ — hair colour: ')).replace('[COSTUME DETAILS: …]', detailFill(key, w1, null)).replace('Costume variation: …', 'Costume variation: a cropped kiln-banded build').replace('Design idea: …', 'Design idea: lattice cut-outs').replace('Stance and hands: …\n', '').replace('Setting detail: …', 'Setting detail: kiln smoke.').replace('[BUILD: …]', first(t, 'Must differ — build: ')).replace(faceRe, fillFace(key, w1));
+    assert(t.includes(T.VOCAB_EN.hair[two.silhouette.hair]) && t.includes('Keep ours — hair colour: ') && t.includes('2) ' + T.VOCAB_EN.hair_color[two.silhouette.hair_color].replace(/\.$/, '')) && /^Our own designs in every world she lives in .*\bours2 — hairstyle /m.test(t), '주문 — 2안 머리 · 머리색 · 우리 설계 줄');
+    const base = 'SUMMARY: x\n' + tpl.replace('[HAIR COLOUR: …]', first(t, 'Keep ours — hair colour: ')).replace('[COSTUME DETAILS: …]', detailFill(key, w1, null)).replace('Costume variation: …', 'Costume variation: a cropped kiln-banded build').replace('Design idea: …', 'Design idea: lattice cut-outs').replace('Stance and hands: …\n', '').replace('Setting detail: …', 'Setting detail: kiln smoke.').replace('[BUILD: …]', first(t, 'Must differ — build: ')).replace(faceRe, fillFace(key, w1));
     assert.equal(JSON.stringify(P.worldFillErrors(D, SN, key, w1, base.replace('[HAIRSTYLE: …]', 'a sleek low chignon'), opt)), '[]', '2안 카드 채운 글 통과');
     assert(P.worldFillErrors(D, SN, key, w1, base.replace('[HAIRSTYLE: …]', T.VOCAB_EN.hair[two.silhouette.hair]), opt).some(e => /헤어스타일이 우리 설계와 같다/.test(e)), '2안 헤어스타일 그대로는 걸린다');
     const other = P.lookFor(D, key, w2, 2).silhouette.hair;
@@ -620,7 +626,7 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
   for (const key of P.cards(D)) { const fam = Object.values(P.hairFamilyPlan(D, key)).flat().map(f => f.key); assert(fam.length === 2 * P.worldsOf(D, key).length && new Set(fam).size === fam.length, key + ' 머리 갈래 세계끼리 안 겹침 ' + fam); }
   { const key = 'fe', [w1, w2] = P.worldsOf(D, key), opt = { style: SN.default };
     const fillOf = (w, hair, n) => { const t = P.buildWorldFree(D, SN, key, w, opt), tpl = P.worldFillTemplate(D, SN, key, w, opt);
-      return 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', hair).replace('[HAIR COLOUR: …]', first(t, 'Must differ — hair colour: ')).replace('[COSTUME SILHOUETTE: …]', first(t, 'Must differ — costume silhouette: ')).replace('[COSTUME DETAILS: …]', detailFill(key, w, first(t, 'Must differ — costume silhouette: '), n.IMPRESSION || 0)).replace('Design idea: …', 'Design idea: plates layered like crystals').replace('Stance and hands: …\n', '').replace('Setting detail: …', 'Setting detail: a forge glow behind her.').replace('[BUILD: …]', first(t, 'Must differ — build: '))
+      return 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', hair).replace('[HAIR COLOUR: …]', first(t, 'Keep ours — hair colour: ')).replace('[COSTUME SILHOUETTE: …]', first(t, 'Must differ — costume silhouette: ')).replace('[COSTUME DETAILS: …]', detailFill(key, w, first(t, 'Must differ — costume silhouette: '), n.IMPRESSION || 0)).replace('Design idea: …', 'Design idea: plates layered like crystals').replace('Stance and hands: …\n', '').replace('Setting detail: …', 'Setting detail: a forge glow behind her.').replace('[BUILD: …]', first(t, 'Must differ — build: '))
         .replace(faceRe, fillFace(key, w, n)); };
     const a = fillOf(w1, 'a sleek low chignon', {}), shift = { IMPRESSION: 3, 'SKIN TONE': 1, 'FACE SHAPE': 2, 'EYE SHAPE': 2, 'EYE COLOUR': 5 }, prior = [{ world: w1, tag: 'gpt1', text: a }];
     assert.equal(JSON.stringify(P.worldFillErrors(D, SN, key, w2, fillOf(w2, 'twin braids looped at the nape', shift), Object.assign({ prior }, opt))), '[]', '다른 세계 — 얼굴 셋까지 같으면 통과(수수한 값은 안 센다)');

@@ -140,7 +140,13 @@ for w in lived:   # 가르마 · 머리 길이는 hair_fill 이 따로 얹는다
     for ax in ("sil", "palette", "chest"):   # 2안 실루엣 · 색 구성은 silalt · palette 가 따로(2026-12-07 세계컷 확장 둘째) · 가슴 재단은 chest 가 따로(2026-12-09)
         stored["worlds"][w].pop(ax, None)
         again["worlds"][w].pop(ax, None)
-assert again == stored, "2안을 다시 지으면 다르다"
+# 2026-12-10 — 그림 없는 카드의 2안은 soften(세계컷 설계 다듬기)이 덧고쳐 설계표 2안과 make_alt 가 달라졌다. 그래서 같은 입력으로 두 번 지어 같은지(난수 없음)만 본다
+again2 = ed.make_alt("c-steel-charcoal", c0["look"], [c0["look"]], lived, ci, info["vocab"], info["fd"], info["families"], {w: ci["worlds"][w]["look"] for w in lived})
+for w in lived:
+    for ax in ("sil", "palette", "chest"):
+        again2["worlds"][w].pop(ax, None)
+assert again == again2, "2안을 다시 지으면 다르다"
+assert not set(ed.strong_of(dict(again["face"]))) - {"eye_tilt"} and again["face"].get("impression") not in ed.IMP_BAN and again["silhouette"].get("body") not in ed.BODY_HARD, "새 2안은 센 낱말 · 덜 뽑힌 인상 · 딱딱한 체형을 피한다(2026-12-10)"
 print("PASS 고른 안 적기: 2 적기 · 같으면 그대로 · 1 지우기 · 2안 없는 카드 · 안 사는 세계 · 그림 기록에서 · 2안 다시 지어도 같다")
 
 # 가르마 · 머리 길이(2026-11-29 core v10) — 길이 없는 스타일은 어휘 글에서 가른다 · 다시 채워도 같은 규칙 · 채운 카드는 건너뛴다 · 그린 카드는 2안만도 된다
@@ -381,6 +387,75 @@ d = copy.deepcopy(doc)
 made, cnt = ed.chest_fill(d, img, redo=True)
 for k, w, v in ed.chest_over_cap(d):
     ed.chest_box({r[0]: r[1] for r in ed.detail_rows(d)}[k], w, v)["chest"] = "cleavage"
-assert json.dumps(d, sort_keys=True) == json.dumps(doc, sort_keys=True), "--redo 도 같은 값(난수 없음)"
+_d2 = copy.deepcopy(doc)   # 2026-12-10 — 12-09 뒤 새로 그린 카드가 자리에서 빠져 설계표 값과 --redo 가 어긋났다. 두 번 돌려 같은지(난수 없음)를 본다
+ed.chest_fill(_d2, img, redo=True)
+for k, w, v in ed.chest_over_cap(_d2):
+    ed.chest_box({r[0]: r[1] for r in ed.detail_rows(_d2)}[k], w, v)["chest"] = "cleavage"
+assert json.dumps(d, sort_keys=True) == json.dumps(_d2, sort_keys=True), "--redo 도 같은 값(난수 없음)"
 assert 0.15 <= cnt["underboob"] / sum(cnt.values()) <= 0.25 and 0.15 <= cnt["sideboob"] / sum(cnt.values()) <= 0.25, "다섯에 하나씩 — %r" % cnt
 print("PASS 가슴 재단: 걸림 %d · 다시 돌려도 같다 · 몫 %s" % (len(ccases), " ".join("%s %d" % x for x in sorted(cnt.items()))))
+
+# 세계컷 설계 다듬기(2026-12-10 사용자 「1,2,3,4,5 해줘. 1안도 바꿔줘. 앞으로 그릴 가문,주민에도 적용해주고」) — 기본 화풍 판에 그림 없는 카드만
+_rows = ed.soften_rows(doc)
+_free = [r[0] for r in _rows if not ed.drawn_new(img, r[0]) and r[4] == "root"][0]
+_drawn = [r[0] for r in _rows if ed.drawn_new(img, r[0]) and r[4] == "root"][0]
+
+
+def nat(d, k):
+    return [n for n in d["nations"] if n["key"] == k][0]
+
+
+def soft_errs(mut, k=None):
+    d = copy.deepcopy(doc)
+    mut(nat(d, k or _free)["look"])
+    return [e for e in ed.soften_errors(d, img) if e.startswith((k or _free) + " ")]
+
+
+def two_strong(lk):   # 1안 판타지 — 센 낱말 둘(얼굴형 · 눈)
+    f = lk["worlds"]["fantasy"].setdefault("face", {})
+    f["face_shape"], f["eyes"] = "angular", "monolid_long"
+
+
+def both_strong(lk):   # 1안 · 2안 둘 다 센 낱말 하나씩(1안 판타지 눈 · 2안 판타지 얼굴형)
+    lk["worlds"]["fantasy"]["face"]["eyes"] = "deep_set"
+    alt_w(lk, "fantasy").setdefault("face", {})["face_shape"] = "square_soft"
+
+
+def other_shape(lk, xs, w="mecha"):   # 2안 그 세계 얼굴형과 다른 것(같으면 「2안이 1안과 같은 칸」 이 따로 걸린다)
+    two = ((((lk.get("alt") or {}).get("worlds") or {}).get(w) or {}).get("face") or {}).get("face_shape")
+    return [x for x in xs if x != two][0]
+
+
+scases = {
+    "센 얼굴 낱말 둘": (two_strong, "센 얼굴 낱말"),
+    "두 안 모두 센 낱말": (both_strong, "두 안 모두"),
+    "덜 뽑힌 인상": (lambda lk: lk["face"].__setitem__("impression", "sharp"), "덜 뽑힌 인상"),
+    "덜 뽑힌 표정": (lambda lk: lk["face"].__setitem__("expr", "determined"), "덜 뽑힌 표정"),
+    "딱딱한 체형": (lambda lk: lk["alt"]["silhouette"].__setitem__("body", "broad_strong"), "딱딱한 체형"),
+    "볼 빔": (lambda lk: (lk["worlds"]["mecha"]["face"].__setitem__("face_shape", other_shape(lk, ("oval", "heart"))), lk["worlds"]["mecha"]["face"].pop("cheeks", None)), "볼이 비었거나"),
+    "볼 든 얼굴형에 볼": (lambda lk: (lk["worlds"]["fantasy"]["face"].__setitem__("face_shape", other_shape(lk, ("round", "baby_face"), "fantasy")), lk["worlds"]["fantasy"]["face"].__setitem__("cheeks", "high")), "볼이 이미 있다"),
+    "무거운 눈꺼풀": (lambda lk: lk["face"].__setitem__("eye_detail", "heavy_lids"), "눈매 디테일 heavy_lids"),
+    "애교살 없음": (lambda lk: (lk["face"].__setitem__("eye_detail", "long_lashes"), lk["alt"]["face"].__setitem__("eye_detail", "")), "애교살"),
+}
+assert not ed.soften_errors(doc, img), "진짜 표 — 다듬기 규칙 오류 0"
+for name, (mut, want) in scases.items():
+    got = soft_errs(mut)
+    assert any(want in e for e in got), "다듬기 — 안 걸린다: %s %r" % (name, got)
+assert not soft_errs(two_strong, _drawn) and not soft_errs(lambda lk: lk["face"].__setitem__("impression", "sharp"), _drawn), "기본 화풍에 그린 카드는 안 본다"
+# soften 이 망가뜨린 사본을 고친다 · 고친 뒤 카드 오류가 늘지 않는다 · 진짜 표는 바꿀 것 없다
+d = copy.deepcopy(doc)
+for mut, _ in scases.values():
+    if mut is not both_strong:
+        try:
+            mut(nat(d, _free)["look"])
+        except KeyError:
+            pass
+row = [r for r in ed.soften_rows(d) if r[0] == _free][0]
+_before = set(ed.card_errs(row))
+import collections  # noqa: E402
+ed.soften_card(row, collections.Counter())
+assert set(ed.card_errs(row)) <= _before and not [e for e in ed.soften_errors(d, img) if e.startswith(_free + " ")], "soften 이 고친다: %r" % [e for e in ed.soften_errors(d, img) if e.startswith(_free + " ")]
+d = copy.deepcopy(doc)
+assert not any(ed.soften_card(r, collections.Counter()) for r in ed.soften_rows(d) if not ed.drawn_new(img, r[0])), "다시 돌려도 바뀜 0"
+assert all(k in ed.STRONG for k in ("face_shape", "eyes", "brows", "nose", "lips", "eye_tilt")) and not set(ed.BODY_HARD) & set(ed.BODY_GOOD) and not set(ed.IMP_BAN) & set(ed.IMP_GOOD)
+print("PASS 세계컷 설계 다듬기: 걸림 %d · 그린 카드 안 봄 · soften 이 고침 · 다시 돌려도 0" % len(scases))

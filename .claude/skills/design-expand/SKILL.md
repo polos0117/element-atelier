@@ -94,6 +94,7 @@ node tools/prompt-snapshot.cjs diff before.json after.json --undrawn            
 - **주민은 물건이 의상을 이끈다** — 주민 의상 디테일은 마감 부위(소매 · 목선 · 허리 · 다리)만, 줄 머리 「small accents only — her object still leads the costume」. 주민은 세계 그림에서 물건을 들지 않는다(입는 물건은 `wear: true`). GPT 주문도 주민은 실루엣 대신 Costume variation 줄.
 - **근본 · 가문주의 2안은 아래로 새지 않는다** — `lookBase` 는 1안끼리. 새 칸이 그 사람 것이면 `OWN_FACE` · `OWN_HAIR` 에 넣어야 가문주 · 주민이 안 물려받는다(안 넣으면 그린 주민 1안이 바뀌어 대조에서 걸린다).
 - **2안 머리 · 눈 색은 팔레트 안** — `paletteColors(D, c, axis, loose)`. 팔레트 안 색이 1안 것뿐이면 loose(에르븀 눈 rose). 머리색 새 값은 팔레트 낱말과 맞아야 뽑힌다.
+- **세계컷 설계 다듬기(2026-12-10)** — 새 값 · 새 2안을 넣은 뒤 `python3 tools/element-design.py check` 의 「세계컷 설계 다듬기」 걸림(센 낱말 한 안에 하나 · 한 안 0, 광대 채움 · 애교살 하나, 굳은 체형 · 덜 뽑힌 인상 · 표정 없음)은 `soften` 으로 고친다. 새 얼굴 값이 각지거나 짙으면 `STRONG` 에, 굳은 체형이면 `BODY_HARD` 에 넣는다. GPT 머리색은 우리 1안 · 2안 색 그대로.
 - **눈 색은 노란 계열을 피한다**(2026-12-02) — 2안 눈 색은 `alt_eye`(정체 나라 EYE_YELLOW_NATIONS 밖은 노란 계열 빼고, 팔레트에 갈색이 있으면 갈색 먼저). 다 지은 뒤 `python3 tools/element-design.py eyes --dry` 로 남은 노랑이 없는지, `check` 의 「눈 색 N안」 경고 · 오류를 본다. 새 눈 색 글에 「not …」 를 쓰면 palWords 가 그 구절을 색으로 안 센다.
 - **코르셋 금지** — 판타지 · 스팀펑크 옷 뼈대 「No corset, no bustle」, `/corset-like/` 는 어디에도(새 실루엣 · 디테일 글에 corset · bustier · 허리 조이기를 쓰지 않는다 — `tests/prompt-element.cjs`). 노출은 노출 칸 하나가 정한다 — 디테일 · 실루엣 글에 살 드러내는 말을 넣지 않는다.
 - 세계컷 `look.face` 에 크게 웃는 표정(`laughing` · `laughing_open`) · 웃는 입(`wide_smile`) 없음. 큰 눈 · 덮인 눈에 무거운 눈꺼풀 없음, 웃는 표정에 처진 입 없음(reface 규칙).
