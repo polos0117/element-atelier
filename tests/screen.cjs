@@ -167,7 +167,17 @@ const lineOf = (txt, head) => (String(txt).split('\n').find(l => l.startsWith(he
     if (await openOf(p) !== 'denier') await p.click('[data-open="denier"]');
     assert.equal(await openOf(p), 'denier', '옷 색 다음 데니어');
     await p.click('#panel .opt[data-pick=""]'); assert.equal(await openOf(p), 'situ', '데니어 다음 상황');
-    await p.click('#panel .opt[data-pick=""]'); assert.equal(await openOf(p), 'hair', '상황 다음 머리 변화');
+    await p.click('#panel .opt[data-pick=""]'); assert.equal(await openOf(p), 'wcol', '상황 다음 세계컷 색(2026-12-11)');
+    /* 세계컷 색 · 디테일(2026-12-11) — 끄기가 첫 선택지, 켜면 장면에 표시(세계컷 색은 옷 색 묶음 · shade 를 지우고 옷 색 칩이 숨는다), 끄면 표시가 빠진다 */
+    assert.match(await p.locator('#panel .opt[data-pick=""]').textContent(), /세계컷 색 없음/, '세계컷 색 없음이 첫 선택지');
+    await p.click('#panel .opt[data-pick="on"]'); assert.equal(await openOf(p), 'wdet', '세계컷 색 다음 세계컷 디테일');
+    { const s0 = (await state(p)).scene; assert(s0.wcol === true && !s0.color && !s0.shade && await p.locator('.hchip[data-open="color"]').count() === 0, '세계컷 색 — 표시 · 옷 색 칩 숨김 ' + JSON.stringify(s0)); }
+    assert.match(await p.locator('.hchip[data-open="wcol"]').textContent(), /세계컷 색/, '세계컷 색 칩 글');
+    await p.click('#panel .opt[data-pick="on"]'); assert((await state(p)).scene.wdet === true, '세계컷 디테일 표시');
+    await p.click('[data-open="wdet"]'); await p.click('#panel .opt[data-pick=""]'); await p.click('[data-open="wcol"]'); await p.click('#panel .opt[data-pick=""]');
+    { const s1 = (await state(p)).scene; assert(!s1.wcol && !s1.wdet && await p.locator('.hchip[data-open="color"]').count() === 1, '끄면 표시가 빠지고 옷 색 칩이 돌아온다'); }
+    if (await openOf(p) !== 'wdet') await p.click('[data-open="wdet"]');
+    await p.click('#panel .opt[data-pick=""]'); assert.equal(await openOf(p), 'hair', '세계컷 디테일 다음 머리 변화');
     assert.match(await p.locator('#panel .opt[data-pick=""]').textContent(), /그대로/, '머리 그대로가 첫 선택지');
     await p.click('#panel .opt[data-pick="tied"]'); assert.equal(await openOf(p), 'preset', '머리 다음 자세 추천');
     /* 추천 하나 → 몸 쪽이 다 차고 시선으로 뛴다 */

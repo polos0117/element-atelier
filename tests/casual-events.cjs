@@ -257,7 +257,10 @@ assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWor
 /* 사건이 없는 컷은 그대로 — 사건 칸을 뗀 장면과 같은 글, 사건 전 조립기(BASE)와 글자 하나 다르지 않다(git 이 있을 때) */
 { const BASE = '1fc74d0', NEW_COLORS = ['metallic', 'neon', 'dusty', 'deep', 'twotone', 'tonal', 'pop', 'block'];   /* + 여러 색 넷(2026-12-07) */
   /* 2026-12-03 누운 자세 다리 글(LEGS · 칸 꼴의 「다리:」) · 배경 사람은 어른 · 아이 자리 빈 곳(People) — 사건 전 조립기에 없다: 두 쪽에서 그 줄 · 말을 빼고 견준다. 놀이터(덮인 옷 줄 — 데니어도 뺀다)는 건너뛴다 */
-  const since1203 = t => t.split(', any background people adults').join('').split('a few adult background people').join('a few background people').replace(/ · 다리: [^\]\n·]*/g, '').split('\n').filter(l => !/^(LEGS|People): /.test(l)).join('\n');
+  /* 2026-12-11 세계컷 색 · 디테일 줄(World colours · World detail · WORLD CUT · 디테일 컷의 머리 장식 줄) · 원소 줄 「늘 한 군데」(짧은 꼴 legend · 긴 꼴 DESIGN) — 사건 전 조립기에 없다: 떼고 옛 말로 되돌려 견준다 */
+  const WCt = TS.CASUAL.worldCut, since1211 = t => t.split('\n').filter(l => !/^World (?:colours|detail): /.test(l) && l !== WCt.long).join('\n').split('\n\n' + WCt.long).join('').split(WCt.headwear).join(TS.CASUAL.short.headwear)
+    .split(' — always shows in one small detail: a motif, print or trim on the outfit, or one small accessory.').join(" — may show in the outfit's details, motifs or small accessories.").split('always shows in exactly one small accessory').join('may inform at most one small accessory');
+  const since1203 = t => since1211(t).split(', any background people adults').join('').split('a few adult background people').join('a few background people').replace(/ · 다리: [^\]\n·]*/g, '').split('\n').filter(l => !/^(LEGS|People): /.test(l)).join('\n');
   /* 2026-12-01 기본 화풍 셋째 판 anime_25d_paint 는 shortMax(사건 전 조립기에 없다)를 쓴다 — 짧은 꼴 대조는 그 앞 판(jp_paint_anime_r2)으로 */
   const SHORT_OLD = +(((SJ.styles[SHORT] || {}).versions || [])[0] || {}).shortMax ? 'jp_paint_anime_r2' : SHORT;
   let OLD = null; try { OLD = load(LIBS.map(f => [f, /prompt-(spec|element)\.js$/.test(f) ? cp.execFileSync('git', ['-C', R, 'show', BASE + ':' + f], { stdio: ['ignore', 'pipe', 'ignore'] }).toString() : read(f)])); } catch (e) { OLD = null; }
@@ -266,7 +269,7 @@ assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWor
     for (const w of card.worlds) { card.world = w;
       for (const c of C.plan(card, SEVEN, [], { seed: 21 }).cuts) for (const [style, long] of [[SHORT_OLD, false], [LONG, true], [STRUCT, false]]) {
         const bare = { ...c }; delete bare.event; delete bare.evkind;
-        if (OLD) { if (bare.ostyle) { bare.ostyle = { ...bare.ostyle }; delete bare.ostyle.pattern; } if (NEW_COLORS.includes(bare.color)) { delete bare.color; delete bare.shade; } }   /* 무늬 · 새 색 묶음(2026-11-29)은 사건 전 조립기에 없다 — 빼고 견준다 */
+        if (OLD) { if (bare.ostyle) { bare.ostyle = { ...bare.ostyle }; delete bare.ostyle.pattern; } if (NEW_COLORS.includes(bare.color)) { delete bare.color; delete bare.shade; } delete bare.wcol; delete bare.wdet; }   /* 세계컷 색 · 디테일(2026-12-11)도 사건 전 조립기에 없다 */   /* 무늬 · 새 색 묶음(2026-11-29)은 사건 전 조립기에 없다 — 빼고 견준다 */
         const now = build(W, key, w, bare, style, long);
         assert(!/^EVENT — |^ACTION: she is caught|her eyes are on whatever the event|Show it clearly|^Event \(required/m.test(now), key + ' ' + w + ' ' + c.n + '번 사건 없는 컷에 사건 줄');
         if (OLD && !C.isCosplay(c) && !/^Coverage: /m.test(now)) { assert.equal(since1203(now), since1203(build(OLD, key, w, bare, style, long)),   /* 코스프레 컷은 2026-12-01 에 바뀌었다(상징 소품 줄 · 작품 · 수위 낮춤 · 성인 상황) — tests/casual-cosplay.cjs 가 본다 */ key + ' ' + w + ' ' + c.n + '번 ' + style + ' 사건 없는 컷은 사건 전과 같다'); n++; }

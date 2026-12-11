@@ -39,7 +39,7 @@ assert.equal(P.hairHue(P.card(D, 'fe'), 'fantasy'), 'grey', '철 — iron-grey')
 assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(quicksilver)');
 
 /* 3. 계획기 — 분홍 머리 캐릭터: shade 는 그 묶음 안 · 묶음 안 겹침 없음 · 분홍 갈래 없음 · 같은 hue 도 되도록 · 기록에 scene.shade · 지시문은 shade 글 */
-{ const card = C.cardOf('he'); let pinkSeen = 0, sh = 0;
+{ const card = C.cardOf('he'); let pinkSeen = 0, sh = 0, wc = 0;
   for (const w of card.worlds) for (const seed of [1, 2, 3]) {
     card.world = w;
     const res = C.plan(card, SEVEN, [], { seed });
@@ -48,16 +48,16 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(q
     assert(col.every(c => c.shade && P.shadesOf(c.color).some(s => s.key === c.shade)), 'he ' + w + ' shade 는 그 묶음 안');
     assert.equal(new Set(col.map(c => c.shade)).size, col.length, 'he ' + w + ' shade 겹침 없음');
     const hues = col.flatMap(c => { const s = P.shadesOf(c.color).find(s => s.key === c.shade); return s.hues || [s.hue]; });   /* 여러 색 shade 는 든 갈래 전부 */
-    pinkSeen += hues.filter(h => h === 'pink').length; sh += col.length;
+    pinkSeen += hues.filter(h => h === 'pink').length; sh += col.length; wc += res.cuts.filter(c => c.wcol).length;   /* 세계컷 색 컷(2026-12-11)은 옷 색 묶음 · shade 가 없다 */
     for (const c of res.cuts) {
-      if (C.isCosplay(c) || P.colorFixed(C.outfitEn(c)) || c.sfree) assert(!c.shade, 'he 코스프레 · 색 고정 옷 · 자유 칸엔 shade 없음');
+      if (C.isCosplay(c) || P.colorFixed(C.outfitEn(c)) || c.sfree || c.wcol) assert(!c.shade && !(c.wcol && c.color), 'he 코스프레 · 색 고정 옷 · 자유 칸 · 세계컷 색 컷엔 shade 없음');
       if (!c.shade) continue;
       const rec = C.record(card, w, c), ol = (rec.prompt.match(/^Outfit: .*$/m) || [''])[0], row = P.shadesOf(c.color).find(s => s.key === c.shade);
       const line = (CL.colors.find(g => g.key === c.color).line || CL.colorLine).replace('{color}', row.en + patOf(c, row.en));   /* 여러 색 묶음은 제 line(2026-12-07) */
       assert(rec.scene.shade === c.shade && ol.includes(line) && !/such as/.test(rec.prompt), 'he 기록 · 지시문 shade ' + ol);
     }
   }
-  assert(sh > 10 && pinkSeen === 0, `분홍 머리 — 분홍 shade 없음(${pinkSeen}/${sh})`); }
+  assert(sh + wc > 10 && wc > 0 && pinkSeen === 0, `분홍 머리 — 분홍 shade 없음(${pinkSeen}/${sh}, 세계컷 색 ${wc})`); }   /* 세계컷 색(2026-12-11)이 묶음마다 넷 — 옷 색 컷이 줄어 shade 수는 둘을 합쳐 센다 */
 
 /* 4. shadeize — 덜 쓴 shade 먼저(분포). 빈 기록이면 고르게, 앞서 많이 쓴 shade 는 덜 */
 { const card = C.cardOf('fe'); card.world = 'fantasy';   /* 철 — grey 머리(파스텔엔 grey 가 없다) */
@@ -84,7 +84,10 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(q
   const nc = { n: 1 }; C.shadeize([nc], card, [], {}, rnd); assert(!('shade' in nc)); }
 
 /* 5. check — 그 묶음에 없는 shade · 겹침 · 코스프레 · 색 고정 옷 · 머리 갈래 */
-{ const card = C.cardOf('he'); card.world = 'fantasy'; const cuts = C.plan(card, SEVEN, [], { seed: 4 }).cuts, c0 = cuts.find(c => c.shade), rest = cuts.filter(c => c !== c0);
+{ const card = C.cardOf('he'); card.world = 'fantasy'; const cuts = C.plan(card, SEVEN, [], { seed: 4 }).cuts;
+  /* 세계컷 색 컷(2026-12-11 — 묶음마다 넷)은 옷 색이 없다 — 이 검사는 옷 색 컷을 보니 표시를 떼고 색 · shade 를 다시 준다 */
+  { const unw = cuts.filter(c => c.wcol); unw.forEach(c => { delete c.wcol; }); C.colorize(unw, cuts.filter(c => !unw.includes(c)), [], () => 0.42); C.shadeize(unw, card, cuts.filter(c => !unw.includes(c)), {}, () => 0.42); }
+  const c0 = cuts.find(c => c.shade), rest = cuts.filter(c => c !== c0);
   const errs = x => C.check([{ ...c0, ...x }], card, rest);
   assert.deepEqual(errs({}), [], 'shade 그대로 통과');
   assert(errs({ shade: 'nope' }).some(e => /묶음 .* 에 없다/.test(e)), '묶음에 없는 shade');
@@ -146,7 +149,7 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(q
     for (let n = 1; n <= 60; n++) { const a = P.autoShade(g, 'he', 'fantasy', n, 'pink'); assert(a && !PINKY.has(a.key), '조립부 자동 — 분홍 머리 ' + g + ' ' + a.key); }
   }
   for (let n = 1; n <= 30; n++) assert(!PINKY.has(P.shadeFor(he, 'fantasy', { color: 'block' }, n).key), 'shadeFor — 머리 갈래 hues 피함');
-  const c0 = C.plan(cd, SEVEN, [], { seed: 4 }).cuts.find(c => c.shade), rest0 = C.plan(cd, SEVEN, [], { seed: 4 }).cuts.filter(c => c.n !== c0.n);
+  const c0 = C.plan(cd, SEVEN, [], { seed: 4, world: false }).cuts.find(c => c.shade), rest0 = C.plan(cd, SEVEN, [], { seed: 4, world: false }).cuts.filter(c => c.n !== c0.n);   /* world: false — 옷 색 컷이 남게(2026-12-11 세계컷 색) */
   assert(C.check([{ ...c0, color: 'twotone', shade: 'choc_pink' }], cd, rest0).some(e => /머리색과 같은 갈래/.test(e)), 'check — 둘째 색이 머리 갈래');
   assert(!C.check([{ ...c0, color: 'twotone', shade: 'navy_white' }], cd, rest0).some(e => /머리색과 같은 갈래/.test(e)), 'check — 머리 갈래 없는 투톤 통과');
   /* 한 묶음 안 — 든 갈래 하나라도 겹치면 뒤로(철 — grey 머리) */
@@ -187,8 +190,8 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(q
     assert.deepEqual(C.shadeUsage(roots), { mint: 1, cobalt: 1, rust: 1, jet: 1 }, '기록 + 예약 ' + JSON.stringify(C.shadeUsage(roots)));
     assert.deepEqual(C.shadeUsage(roots, { plans: false }), { mint: 1 }, '기록만');
     assert.deepEqual(C.shadeUsage(roots, { skip: ['y|steampunk'] }), { mint: 1, cobalt: 1, rust: 1 }, '지금 다시 짜는 카드 · 세계는 안 센다');
-    /* CLI — --shade-usage 로 읽고 plan.json 에 shade 가 적힌다 */
-    const out = path.join(tmp, 'out'), o = require('node:child_process').spawnSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), 'he', '--world', 'fantasy', '--slots', '1,2,3,4,5,6,7', '--records', path.join(tmp, 'none'), '--usage', 'none', '--cosplay-usage', 'none', '--shade-usage', roots[0], '--seed', '3', '--out', out], { encoding: 'utf8' });
+    /* CLI — --shade-usage 로 읽고 plan.json 에 shade 가 적힌다. 여덟 장 · 씨앗 8 — 세계컷 색(2026-12-11)이 묶음마다 넷이라 옷 색 컷이 남는 씨앗 */
+    const out = path.join(tmp, 'out'), o = require('node:child_process').spawnSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), 'he', '--world', 'fantasy', '--slots', '1,2,3,4,5,6,7,8', '--records', path.join(tmp, 'none'), '--usage', 'none', '--cosplay-usage', 'none', '--shade-usage', roots[0], '--seed', '8', '--out', out], { encoding: 'utf8' });
     assert.equal(o.status, 0, o.stderr);
     const plan = JSON.parse(fs.readFileSync(path.join(out, 'plan.json'), 'utf8')), cs = plan.cuts.filter(c => c.color);
     assert(cs.length && cs.every(c => c.shade) && !cs.some(c => ['mint', 'cobalt', 'rust', 'jet'].includes(c.shade)) && plan.shadeRead === roots[0], '계획에 shade · 쓴 shade 는 뒤로 ' + cs.map(c => c.shade));

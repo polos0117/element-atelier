@@ -19,7 +19,7 @@ const SIX = [1, 2, 3, 4, 5, 6], SEVEN = [1, 2, 3, 4, 5, 6, 7], EIGHT = [1, 2, 3,
 /* 무늬(2026-11-29 「1~5 다 해줘」 4 — 옷 꾸밈 무늬 축): 옷 색 줄에 「with <무늬>」(색 글에 with 가 있으면 and) — 공용 모듈 patternText */
 const C2W = ctx.window.AtelierCasualTreeV2, T2W = C2W.make(JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')));
 const patOf = (c, en) => { const p = C2W.patternText(T2W, c, c.color); return p ? (/ with /.test(en) ? ' and ' : ' with ') + p : ''; };
-let n = 0; const dn = { fit: 0, set: 0 }, situSeen = new Set(), famSeen = new Set(), cosSeen = new Set(), srcSeen = { game: 0, anime: 0 };
+let n = 0; const wcSeen = { col: 0, det: 0, both: 0 }; const dn = { fit: 0, set: 0 }, situSeen = new Set(), famSeen = new Set(), cosSeen = new Set(), srcSeen = { game: 0, anime: 0 };
 for (const key of pickKeys) {
   const card = C.cardOf(key);
   for (const w of card.worlds) for (const seed of [3]) {
@@ -29,6 +29,14 @@ for (const key of pickKeys) {
     assert.equal(res.cuts.filter(c => !c.sfree).length, 6, key + ' ' + w + ' 장면 컷 여섯(필수 셋 + 보통 셋)');
     assert.equal(res.cuts.filter(C.isCharEvent).length, 1, key + ' ' + w + ' 인물 사건 딱 한 장(2026-11-30)');
     assert.deepEqual(C.check(res.cuts, card, []), [], key + ' ' + w + ' 묶음 규칙');
+    /* 세계컷 색 · 디테일(2026-12-11) — 묶음마다 셋 · 둘(모자라면 있는 만큼), 따로 고른다 · 코스프레 · 자유 설계 칸 없음 · 세계컷 색은 색 고정 옷 없음 · 옷 색 · shade · 무늬 지움 · 한 갈래로 안 몰림 */
+    { const okC = res.cuts.filter(C.wcolOk), okD = res.cuts.filter(C.worldOk), col = res.cuts.filter(c => c.wcol), det = res.cuts.filter(c => c.wdet), kinds = xs => new Set(xs.map(C.worldKind)).size;
+      assert.equal(col.length, Math.min(C.WCOL_N, okC.length), key + ' ' + w + ' 세계컷 색 넷(되는 컷 ' + okC.length + ')');
+      assert.equal(det.length, Math.min(C.WDET_N, okD.length), key + ' ' + w + ' 세계컷 디테일 셋(되는 컷 ' + okD.length + ')');
+      assert(col.every(C.wcolOk) && det.every(C.worldOk) && res.cuts.filter(c => c.sfree || C.isCosplay(c)).every(c => !c.wcol && !c.wdet), key + ' ' + w + ' 세계컷 — 코스프레 · 자유 설계 칸 · 색 고정 옷 없음');
+      assert(col.every(c => !c.color && !c.shade && !(c.ostyle && c.ostyle.pattern)), key + ' ' + w + ' 세계컷 색 컷엔 옷 색 · shade · 무늬 없음');
+      assert(kinds(col) >= Math.min(2, kinds(okC)) && kinds(det) >= Math.min(2, kinds(okD)), key + ' ' + w + ' 세계컷 — 한 갈래로 안 몰림');
+      wcSeen.col += col.length; wcSeen.det += det.length; if (col.some(c => c.wdet)) wcSeen.both++; }
     const ex = res.cuts.filter(c => C.EXPOSE_TYPES.includes(C.requiredType(c))), inw = res.cuts.filter(c => C.requiredType(c) === 'nation');
     assert(ex.length && inw.length, key + ' ' + w + ' 정해 둔 갈래 — 노출 한 장 · 나라 안 한 장');
     /* 셋째 필수 — 게임 코스프레 한 장(2026-11-15): 지금 현실 · 무대·환상, 표의 코스프레 장소, 얼굴 클로즈업 아님, 재단 = 옷, 물가면 수영복 재단, 옷 색 · 데니어 · 상황 없음 */
@@ -62,11 +70,11 @@ for (const key of pickKeys) {
       assert.equal(rec.ref, `${key}_${w}_${C.STYLE}_f.webp`, '참고 그림은 그 세계 그림');
       assert(rec.prompt.length > 500 && rec.treeV === 2 && rec.world === w);
       assert.equal(c.aspect, C.aspectOf(c), key + ' ' + w + ' 칸 ' + c.n + ' 화면비는 aspectFor(2026-11-23)');
-      if (SHORT) assert(rec.prompt.includes(TS.CASUAL.short.face) && rec.prompt.includes(TS.CASUAL.short.outputs[c.aspect || '2:3']) && /\n\nStyle: /.test(rec.prompt) && (C.isCosplay(c) ? rec.prompt.includes(TS.CASUAL.cosplay.short.slice(0, 30)) && rec.prompt.includes(C.cosSourceOf(c.cosplay) === 'anime' ? 'that anime or manga character' : 'that game character') : rec.prompt.includes(TS.CASUAL.short.headwear)) && !/^(?:WARDROBE|ANGLE|OUTPUT|AGE|ANATOMY):/m.test(rec.prompt), '짧은 일상컷');
+      if (SHORT) assert(rec.prompt.includes(TS.CASUAL.short.face) && rec.prompt.includes(TS.CASUAL.short.outputs[c.aspect || '2:3']) && /\n\nStyle: /.test(rec.prompt) && (C.isCosplay(c) ? rec.prompt.includes(TS.CASUAL.cosplay.short.slice(0, 30)) && rec.prompt.includes(C.cosSourceOf(c.cosplay) === 'anime' ? 'that anime or manga character' : 'that game character') : rec.prompt.includes(c.wdet ? TS.CASUAL.worldCut.headwear : TS.CASUAL.short.headwear)) && !/^(?:WARDROBE|ANGLE|OUTPUT|AGE|ANATOMY):/m.test(rec.prompt), '짧은 일상컷');
       const ol = (rec.prompt.match(/^Outfit: .*$/m) || [''])[0], CL = TS.CASUAL.colors.find(x => x.key === c.color);
       if (C.isCosplay(c)) {   /* 코스프레 Outfit 줄 — 목록 글(게임 이름), 원소 옷 줄 없음 */
         const g = C.cosGame(c.cosplay.game), sig = TS.CASUAL.cosplay.signature.replace('{character}', c.cosplay.character);
-        assert(ol.includes(' from ' + g.en) && ol.includes(c.cosplay.character) && !ol.startsWith('Outfit: … (') && !rec.prompt.includes("may show in the outfit's details") && !/-denier yarn|reads clearly at first glance/.test(ol) && /; right now — /.test(ol) === !!c.situ, key + ' 코스프레 Outfit 줄 ' + ol.slice(0, 120));
+        assert(ol.includes(' from ' + g.en) && ol.includes(c.cosplay.character) && !ol.startsWith('Outfit: … (') && !rec.prompt.includes('always shows in one small detail') && !/^World (?:colours|detail): /m.test(rec.prompt) && !/-denier yarn|reads clearly at first glance/.test(ol) && /; right now — /.test(ol) === !!c.situ, key + ' 코스프레 Outfit 줄 ' + ol.slice(0, 120));
         assert(rec.prompt.includes(ol + '\n' + sig + '\n'), key + ' 상징 소품 줄 — Outfit 줄 바로 뒤(2026-12-01)');
         continue;
       }
@@ -83,10 +91,12 @@ for (const key of pickKeys) {
         assert(!/-denier yarn|reads clearly at first glance/.test(ol), key + ' 자유 칸엔 옷 색 · 데니어 없음');
         continue;
       }
-      if (P.colorFixed(C.outfitEn(c))) assert(!c.color && !c.shade, key + ' 색이 박힌 옷엔 색 없음');
+      if (P.colorFixed(C.outfitEn(c))) assert(!c.color && !c.shade && !c.wcol, key + ' 색이 박힌 옷엔 색 · 세계컷 색 없음');
+      else if (c.wcol) assert(!c.color && !c.shade && !(c.ostyle && c.ostyle.pattern) && rec.scene.wcol === true && !/reads clearly at first glance/.test(ol) && rec.prompt.includes('\n' + (C.refFree(key, w) ? TS.CASUAL.worldCut.colourFree : TS.CASUAL.worldCut.colour.replace('{palette}', P.paletteText(P.card(D, key, { variant: C.refVariant(key, w) }), w))) + '\n'), key + ' 세계컷 색 컷 — 옷 색 줄 대신 World colours 줄(2026-12-11) ' + ol.slice(0, 100));
       else { const SH = CL && CL.shades.find(x => x.key === c.shade);   /* 옷 색은 묶음 안 shade 하나 — 「such as」 예시 나열 없이(2026-11-16) */
         const LN = SH && (CL.line || TS.CASUAL.colorLine).replace('{color}', SH.en + patOf(c, SH.en));   /* 여러 색 묶음(2026-12-07)은 제 line — 옛 묶음은 colorLine */
         assert(SH && ol.includes(LN) && !ol.includes(CL.en) && !/such as/.test(ol) && rec.scene.shade === c.shade, key + ' 옷 색 줄 — shade ' + c.shade + ' ' + ol.slice(0, 160)); }
+      assert.equal(rec.prompt.includes('\n' + TS.CASUAL.worldCut.detail + '\n'), !!c.wdet, key + ' ' + c.n + ' 세계컷 디테일 줄은 wdet 컷에만');
       if (c.denier) assert(ol.includes(TS.CASUAL.deniers.find(x => x.key === c.denier).top + '-denier yarn'), key + ' 데니어 줄'); else assert(!/-denier yarn/.test(ol));
       if (c.situ) { const SI = TS.CASUAL.situations.find(x => x.key === c.situ); assert(ol.includes('; right now — ' + SI.en) || (!!SI.enIn && ol.includes('; right now — ' + SI.enIn)), key + ' 상황 줄(실내면 물 튐 글 enIn — 2026-11-13)'); } else assert(!/; right now — /.test(ol));
     }
@@ -290,6 +300,69 @@ try {
   if (fs.existsSync(img)) { const u = C.sceneUsage(img, 'fe'); assert(Object.keys(u.place).length > 10 && Object.keys(u.preset).length > 10, '그림 저장소 기록에서 센다');
     const rc = C.recentScenes(img); assert(rc.length === 8 && rc.every(x => typeof x === 'string' && x.length < 300), '최근 장면 여덟 — ' + rc.join(' | ')); } }
 /* 기질(2026-12-03 — data/temper-cast.json 에 있는 카드면 계획 끝에 반응을 적는다 · 보여 주는 줄에 「기질」 · 같은 씨앗 같은 답 · --check 그대로) */
+/* 세계컷 색 · 디테일(2026-12-11 사용자 「1,2,3 다 해줘」) — 고른 안의 팔레트 글 · GPT 설계 글 · 디테일 컷 머리 장식 줄 · 표시 없는 옛 장면은 그대로 · 긴 꼴 · 구조판 · 이미 있는 컷의 표시 · 90번 · 계획 파일 */
+{ const WC = TS.CASUAL.worldCut, tree = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')), tree2 = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8'));
+  assert(wcSeen.col >= C.WCOL_N * n - C.WCOL_N && wcSeen.det >= C.WDET_N * n - C.WDET_N && wcSeen.both >= 1, '세계컷 색 · 디테일 표본 ' + JSON.stringify(wcSeen) + ' / ' + n + ' 묶음');
+  const key = 'fe-steel', w = 'fantasy', cd = C.cardOf(key); cd.world = w;
+  const base = C.plan(cd, EIGHT, [], { seed: 5 }).cuts.find(c => C.wcolOk(c) && !c.situ && !c.event);
+  assert(base, '세계컷 표본 컷');
+  const bare = { ...base }; delete bare.wcol; delete bare.wdet; delete bare.n;
+  const opt = o => ({ world: w, style: C.STYLE, tree, tree2, cosplay: C.COSPLAY, n: 3, ...o }), build = (sc, o) => P.buildCasual(D, SJ, key, sc, opt(o));
+  const old = build(bare, {});
+  assert(!/^World (?:colours|detail): /m.test(old) && old.includes(TS.CASUAL.short.headwear) && !old.includes(WC.long), '표시 없는 옛 장면 — 세계컷 줄 없음 · 머리 장식 줄 그대로');
+  /* 우리 1안 · 2안 — 그 안의 팔레트 글(paletteText), GPT 설계 — 글 없이 첨부 그림만 */
+  const pal1 = P.paletteText(P.card(D, key, { variant: 1 }), w), pal2 = P.paletteText(P.card(D, key, { variant: 2 }), w);
+  assert(pal1 && pal2 && pal1 !== pal2, '1안 · 2안 팔레트 글이 다르다');
+  const sc = { ...bare, wcol: true }, v1 = build(sc, { variant: 1 }), v2 = build(sc, { variant: 2 }), gpt = build(sc, { refFree: true });
+  assert(v1.includes('\n' + WC.colour.replace('{palette}', pal1) + '\n') && v2.includes('\n' + WC.colour.replace('{palette}', pal2) + '\n'), '세계컷 색 — 고른 안의 팔레트 글');
+  assert(gpt.includes('\n' + WC.colourFree + '\n') && !gpt.includes(pal1) && !gpt.includes(pal2), '세계컷 색 — GPT 설계는 팔레트 글 없이 첨부 그림만');
+  assert(/the attached image/.test(WC.colour) && /the attached image/.test(WC.colourFree), '팔레트 글이 있어도 첨부 그림의 옷 조합이라고 말한다');
+  { const L = v1.split('\n'), i = L.findIndex(l => /^Outfit: /.test(l)); assert(i >= 0 && /^World colours: /.test(L[i + 1]) && !/reads clearly at first glance/.test(L[i]), '세계컷 색 — Outfit 줄 바로 뒤 · 옷 색 줄 없음'); }
+  const withColor = build({ ...sc, color: bare.color || 'vivid', shade: bare.shade }, { variant: 1 });
+  assert(!/reads clearly at first glance/.test((withColor.match(/^Outfit: .*$/m) || [''])[0]), '세계컷 색이면 남은 옷 색 묶음은 싣지 않는다(색 두 벌 없음)');
+  /* 디테일 — 한 줄 + 머리 장식 줄이 「물건은 두고 무늬 하나만」 판. 옷 색은 그대로 */
+  const dt = build({ ...bare, wdet: true }, {});
+  assert(dt.includes('\n' + WC.detail + '\n') && dt.includes(WC.headwear) && !dt.includes(TS.CASUAL.short.headwear), '세계컷 디테일 줄 · 머리 장식 줄');
+  assert.equal(dt.replace('\n' + WC.detail, '').replace(WC.headwear, TS.CASUAL.short.headwear), old, '세계컷 디테일 — 다른 줄은 한 글자도 안 바뀐다(옷 색 그대로)');
+  /* 색 고정 옷 · 코스프레 · 자유 설계 칸엔 줄이 없다(장면에 표시가 남아 있어도) */
+  assert(!/^World (?:colours|detail): /m.test(build({ ...bare, outfit: 'a black slip dress', wcol: true }, {})), '색 고정 옷 — 세계컷 색 없음');
+  { const fr = C.plan(cd, EIGHT, [], { seed: 5 }).cuts.find(c => c.sfree); assert(!/^World (?:colours|detail): /m.test(build({ ...fr, wcol: true, wdet: true }, {})), '자유 설계 칸 — 세계컷 줄 없음'); }
+  /* 긴 꼴(casualShort: false) — SCENE 에 두 줄 + WARDROBE 뒤 예외 줄, 구조판 — 색 칸 · 상의 칸 */
+  { const SL = JSON.parse(JSON.stringify(SJ)), st = SL.styles[C.STYLE], ver = st.versions.find(x => x.v === st.current); ver.casualShort = false;
+    const lg = P.buildCasual(D, SL, key, { ...sc, wdet: true }, opt({ variant: 1 })), lo = P.buildCasual(D, SL, key, bare, opt({}));
+    assert(/^SCENE \(chosen\):/m.test(lg) && lg.includes('\n' + WC.colour.replace('{palette}', pal1) + '\n' + WC.detail + '\n') && lg.includes(WC.long) && !lo.includes(WC.long), '긴 꼴 세계컷 줄 · 예외 줄');
+    assert(lo.includes('always shows in exactly one small accessory'), '긴 꼴 DESIGN — 늘 한 군데(3)');
+    const sk = Object.keys(SJ.styles).find(k => P.casualShortOn(SJ, k) === false && (SJ.styles[k].versions.find(x => x.v === SJ.styles[k].current) || {}).format === 'structured');
+    if (sk) { const sv = P.buildCasual(D, SJ, key, { ...sc, wdet: true }, opt({ style: sk, variant: 1 }));
+      assert(sv.includes(WC.colour.replace('{palette}', pal1).replace(/^World colours: /, '').replace(/\.$/, '')) && sv.includes(WC.detail.replace(/^World detail: /, '').replace(/\.$/, '')) && !/World (?:colours|detail): /.test(sv), '구조판 — 세계컷 줄이 색 칸 · 상의 칸에'); } }
+  /* 3 — 원소 줄은 늘 한 군데(짧은 꼴) */
+  assert(old.includes(TS.CASUAL.short.legend.replace('{traits}', P.card(D, key).nation.traits.en.trim())) && /always shows in one small detail/.test(TS.CASUAL.short.legend), '원소 줄 — 늘 한 군데(2026-12-11 3)');
+  /* 이미 있는 컷의 표시도 센다 · 한 갈래로 몰리지 않는다 · 같은 씨앗 같은 답 */
+  { const mk = (k, i) => ({ n: i, ofam: 'everyday', item: '', frame: k === 'far' ? 'full_body' : 'chest_up' });
+    const pool = [mk('far', 1), mk('far', 2), mk('far', 3), mk('near', 4)], cuts1 = JSON.parse(JSON.stringify(pool)), cuts2 = JSON.parse(JSON.stringify(pool));
+    C.worldize(cuts1, [{ wcol: true }, { wcol: true }, { wdet: true }], () => 0.3); C.worldize(cuts2, [{ wcol: true }, { wcol: true }, { wdet: true }], () => 0.3);
+    assert.deepEqual(cuts1, cuts2, '같은 난수 같은 답');
+    assert.equal(cuts1.filter(c => c.wcol).length, C.WCOL_N - 2, '이미 있는 세계컷 색 둘 — 새 칸엔 남은 몫'); assert.equal(cuts1.filter(c => c.wdet).length, C.WDET_N - 1, '이미 있는 디테일 하나 — 새 칸엔 남은 몫');
+    assert(cuts1.filter(c => c.wcol).some(c => c.frame === 'chest_up') && cuts1.filter(c => c.wdet).some(c => c.frame === 'chest_up'), '두 장이면 먼 컷 · 가까운 컷 하나씩(한 갈래로 안 몰림)');
+    const few = [mk('far', 1)]; C.worldize(few, [], () => 0.5); assert(few[0].wcol && few[0].wdet, '되는 컷이 모자라면 있는 만큼'); }
+  /* 90번 — 직업 옷 글이 색을 적었으면(colorFixed) 그대로, 아니면 늘 세계컷 색 */
+  { const OWN = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-own.json'), 'utf8')), rows = [];
+    for (const [k, v] of Object.entries(OWN.cards)) for (const [ww, r] of Object.entries(v.worlds || {})) rows.push({ k, w: ww, fixed: P.colorFixed(r.outfit.bold) });
+    for (const fx of [true, false]) { const r = rows.find(x => x.fixed === fx); if (!r) continue; const oc0 = C.cardOf(r.k); oc0.world = r.w; const oc = C.ownWorld(C.ownCut(oc0, r.w, 'bold', () => 0.4));
+      assert.equal(!!oc.wcol, !fx, '90번 ' + r.k + ' ' + r.w + ' — 색 고정 옷이면 세계컷 색 없음(' + fx + ')'); assert(!oc.color && !oc.shade);
+      if (!fx) assert(/^World colours: /m.test(C.record(oc0, r.w, oc).prompt) && C.record(oc0, r.w, oc).scene.wcol === true, '90번 기록 장면 · 지시문에 세계컷 색'); } }
+  /* 계획 파일 · 기록 — 표시가 남는다 */
+  { const cp = require('node:child_process'), tmpW = fs.mkdtempSync(path.join(os.tmpdir(), 'wcut-plan-'));
+    try { fs.mkdirSync(path.join(tmpW, 'rec'));
+      const r = cp.spawnSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), key, '--world', w, '--fresh', '--records', path.join(tmpW, 'rec'), '--usage', 'none', '--cosplay-usage', 'none', '--shade-usage', 'none', '--seed', '5', '--out', path.join(tmpW, 'o')], { encoding: 'utf8' });
+      assert.equal(r.status, 0, '세계컷 계획 ' + r.stderr);
+      const pj = JSON.parse(fs.readFileSync(path.join(tmpW, 'o/plan.json'), 'utf8'));
+      assert(pj.cuts.some(c => c.wcol) && pj.cuts.some(c => c.wdet) && / · 세계컷 색/.test(r.stdout) && / · 세계컷 디테일/.test(r.stdout), '계획 파일 · 보여 주는 줄에 세계컷 표시');
+      for (const c of pj.cuts) { const rec = JSON.parse(fs.readFileSync(path.join(tmpW, 'o', `${w}-casual${c.n}.${C.STYLE}-ui.json`), 'utf8'));
+        assert.equal(!!rec.scene.wcol, !!c.wcol, c.n + ' 기록 장면 wcol'); assert.equal(!!rec.scene.wdet, !!c.wdet, c.n + ' 기록 장면 wdet');
+        assert.equal(/^World colours: /m.test(rec.prompt), !!c.wcol, c.n + ' 기록 지시문 세계컷 색'); }
+    } finally { fs.rmSync(tmpW, { recursive: true, force: true }); } }
+  console.log('PASS 세계컷 색 · 디테일: 묶음마다 셋 · 둘 · 되는 컷만 · 고른 안 팔레트 · GPT 글 · 디테일 머리 장식 줄 · 옛 장면 그대로 · 긴 꼴 · 구조판 · 옛 표시 세기 · 90번 · 계획 파일'); }
 { const cp = require('node:child_process'), tmpT = fs.mkdtempSync(path.join(os.tmpdir(), 'temper-plan-'));
   try {
     fs.mkdirSync(path.join(tmpT, 'rec'));

@@ -10,6 +10,19 @@
 
 
 
+## 2026-12-11 · claude · 일상컷 세계컷 색 · 디테일 · 원소 줄 늘 한 군데
+
+사용자 「일상컷에 세계컷 색 · 특징을 더 싣자」 → 「1,2,3 다 해줘」.
+
+- tools/casual-plan.cjs — `worldize`: 묶음마다 장면 컷 셋에 `wcol`(카탈로그 색 · shade · 무늬 지움) · 따로 둘에 `wdet`(여덟 장 묶음이라 도시 · 신수의 넷 · 셋을 줄임), 코스프레 · 자유 설계 칸 빼고 · wcol 은 색 고정 옷 빼고 · 갈래 고루(결정 rng), 90번은 색 고정 아니면 늘 wcol(`ownWorld`), check · 줄 표시
+- lib/prompt-spec.js — `T.CASUAL.worldCut`(World colours 팔레트 · GPT 판 · World detail · 디테일 컷 두고 오는 줄 · 긴 꼴 예외 줄), 원소 줄이 늘 작은 디테일 하나(짧은 판 legend · 긴 꼴 design)
+- lib/prompt-element.js — `worldCutOf` · `worldCutLines`: 고른 안 팔레트(`paletteText`, GPT 설계면 팔레트 없이), wcol 컷은 색 줄 없음, 짧은 판 · 긴 꼴 · 구조판, SCENE_V2 에 wcol · wdet — 플래그 없는 옛 기록은 그대로
+- tools/prompt-pack.cjs — 색 덮어쓰기면 wcol 지움, GPT 설계를 고르면 World colours 줄도 colourFree 로 바꾸라는 안내
+- lib/studio.js · lib/words.js — 생성기 「세계컷 색」 · 「세계컷 디테일」 단계(켜면 색 · 갈래 숨김, 코스프레엔 없음)
+- index.html · prompt.html · list.html · styles.html · alchemy.html — ?v=wcut1
+- tests/casual-plan.cjs · tests/prompt-element.cjs · tests/casual-shade.cjs · tests/casual-events.cjs · tests/screen.cjs — 세계컷 색 · 디테일 검사, 새 원소 줄 · 새 단계에 맞춤
+- IMAGE_RULES.md · AGENTS.md · docs/IMAGE_AUTOMATION.md — 일상 묶음 설명 · 원소 성질 규칙 · 대조 항목
+
 ## 2026-12-10 · claude · 세계컷 설계 다듬기 — 센 얼굴 · 볼 · 체형 · 인상 · 표정 · GPT 머리색
 
 사용자 「원소공방도 같은 식으로 검토해줘. 머리색은 우리가 예쁜데 얼굴이나 체형등의 설계가 안이뻐서 못쓴게 많아」 → 「1,2,3,4,5 해줘. 1안도 바꿔줘. 앞으로 그릴 가문,주민에도 적용해주고」. 기본 화풍 세계컷 225명 뽑힌 비율(센 낱말 0개 76% · 3개 20%, 굳은 체형 19%, 애교살 64% · 무거운 눈꺼풀 16%, GPT 가 뽑힌 61장 중 58장이 우리 것 아닌 머리색)을 따라 새 판에 그림이 없는 123 카드의 1안 · 2안을 다듬었다.

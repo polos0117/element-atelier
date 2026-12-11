@@ -335,7 +335,7 @@ if (ownTables) {
   assert(ol(vpick).startsWith('Outfit: … (a daring adult cosplay of one character of your choice from League of Legends — not any of these already used: Ahri;') && ol(vpick).includes('cut as ' + swO.en), '의상 후보 — 옛 1회차 pick ' + ol(vpick));
   for (const [lb, t] of [['fixed', fixed], ['pick', pick], ['assigned', assigned], ['again', again], ['variant', vfix], ['variant assigned', vasg]]) {
     assert(!/reads clearly at first glance|-denier yarn|; right now — /.test(ol(t)), lb + ' 옷 색 · 데니어 · 상황 없음');
-    assert(t.includes('\n\n' + CP.short + '\n\n') && !t.includes(CL.short.headwear) && !t.includes("may show in the outfit's details"), lb + ' 코스튬 줄 · 원소 옷 줄 없음');
+    assert(t.includes('\n\n' + CP.short + '\n\n') && !t.includes(CL.short.headwear) && !t.includes('always shows in one small detail'), lb + ' 코스튬 줄 · 원소 옷 줄 없음');
     assert(/\n\nFigure: /.test(t) && ol(t).includes(CL.short.body), lb + ' 체형 · 몸 줄 그대로');
     assert(words(t) <= 1300, lb + ' 길이 ' + words(t));
   }
