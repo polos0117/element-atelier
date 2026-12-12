@@ -259,7 +259,9 @@ assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWor
   /* 2026-12-03 누운 자세 다리 글(LEGS · 칸 꼴의 「다리:」) · 배경 사람은 어른 · 아이 자리 빈 곳(People) — 사건 전 조립기에 없다: 두 쪽에서 그 줄 · 말을 빼고 견준다. 놀이터(덮인 옷 줄 — 데니어도 뺀다)는 건너뛴다 */
   /* 2026-12-11 세계컷 색 · 디테일 줄(World colours · World detail · WORLD CUT · 디테일 컷의 머리 장식 줄) · 원소 줄 「늘 한 군데」(짧은 꼴 legend · 긴 꼴 DESIGN) — 사건 전 조립기에 없다: 떼고 옛 말로 되돌려 견준다 */
   const WCt = TS.CASUAL.worldCut, since1211 = t => t.split('\n').filter(l => !/^World (?:colours|detail): /.test(l) && l !== WCt.long).join('\n').split('\n\n' + WCt.long).join('').split(WCt.headwear).join(TS.CASUAL.short.headwear)
-    .split(' — always shows in one small detail: a motif, print or trim on the outfit, or one small accessory.').join(" — may show in the outfit's details, motifs or small accessories.").split('always shows in exactly one small accessory').join('may inform at most one small accessory');
+    .split(' — always shows in one small detail: a motif, print or trim on the outfit, or one small accessory.').join(" — may show in the outfit's details, motifs or small accessories.").split('always shows in exactly one small accessory').join('may inform at most one small accessory')
+    /* 2026-12-09 입술 내밀기 표정(pout · pout_kiss)의 칸 꼴 한글 풀이 — 사건 전 조립기엔 없어 영어 풀이가 나온다: 한글을 영어로 되돌려 견준다 */
+    .split(TS.STRUCT.ko.expr.pout).join(TS.EXPRESSION_DETAIL.pout).split(TS.STRUCT.ko.expr.pout_kiss).join(TS.EXPRESSION_DETAIL.pout_kiss);
   const since1203 = t => since1211(t).split(', any background people adults').join('').split('a few adult background people').join('a few background people').replace(/ · 다리: [^\]\n·]*/g, '').split('\n').filter(l => !/^(LEGS|People): /.test(l)).join('\n');
   /* 2026-12-01 기본 화풍 셋째 판 anime_25d_paint 는 shortMax(사건 전 조립기에 없다)를 쓴다 — 짧은 꼴 대조는 그 앞 판(jp_paint_anime_r2)으로 */
   const SHORT_OLD = +(((SJ.styles[SHORT] || {}).versions || [])[0] || {}).shortMax ? 'jp_paint_anime_r2' : SHORT;
@@ -388,7 +390,8 @@ const must = {};
       const h = C.hookOf(row(ch[0].event), sub); hooks[h.includes(':') ? h.split(':')[0] : CATS.includes(h) ? 'category' : h === 'synthetic' ? 'synthetic' : 'element'] = (hooks[h.includes(':') ? h.split(':')[0] : CATS.includes(h) ? 'category' : h === 'synthetic' ? 'synthetic' : 'element'] || 0) + 1;
       sets++; others.push(...cuts); } }
   assert(pick.length >= 8 && sets >= 18, '표본 ' + pick.length + ' 카드 · ' + sets + ' 묶음');
-  assert(Object.keys(hooks).length >= 3, '걸쇠가 여럿 — ' + JSON.stringify(hooks));
+  /* 2026-12-03 OWN_FIRST — 그 사람 몫 사건(원소 · 주민 물건 · 가문 걸쇠)을 먼저 고른다: 표본은 모두 그 몫이고 그 안에서 걸쇠가 여럿(나라 갈래 · 상태 · 합성은 몫이 없을 때만) */
+  assert(Object.keys(hooks).length >= 2 && Object.keys(hooks).every(k => ['element', 'obj', 'fam'].includes(k)), '걸쇠 — 그 사람 몫 사건 먼저 · 여럿 ' + JSON.stringify(hooks));
   /* 그 사람 몫 걸쇠(2026-11-30 evOwn — 원소 열쇠 0.2 · 주민 물건 0.25(2026-12-03) · 가문 0.1, 돌림 벌점 0.3 보다 작게): 개인 사건(나라 갈래 밖 걸쇠)이 이 표본 묶음의 반은 넘는다 */
   const personal = (sets - (hooks.category || 0)) / sets;
   assert(personal >= 0.5, '개인 사건(원소 · 상태 · 합성 · 가문 · 주민 물건 걸쇠)이 묶음의 반은 — ' + (personal * 100).toFixed(0) + '%');

@@ -36,7 +36,7 @@ assert.deepEqual([...CL.hairHue.map(r => r[0])], [...CL.hues], '머리색 정규
 const he = P.card(D, 'he');
 assert.equal(P.hairHue(he, 'fantasy'), 'pink', '헬륨 — pale peach-pink');
 assert.equal(P.hairHue(P.card(D, 'fe'), 'fantasy'), 'grey', '철 — iron-grey');
-assert.equal(P.hairHue(P.card(D, 'hg'), 'fantasy'), '', '못 읽으면 빈 칸(quicksilver)');
+assert.equal(P.hairHue(P.card(D, 'hg'), 'steampunk'), '', '못 읽으면 빈 칸(quicksilver — 판타지는 이제 moon_silver)');
 
 /* 3. 계획기 — 분홍 머리 캐릭터: shade 는 그 묶음 안 · 묶음 안 겹침 없음 · 분홍 갈래 없음 · 같은 hue 도 되도록 · 기록에 scene.shade · 지시문은 shade 글 */
 { const card = C.cardOf('he'); let pinkSeen = 0, sh = 0, wc = 0;
