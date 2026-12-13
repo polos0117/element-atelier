@@ -732,6 +732,99 @@
    ]
   },
   {
+   "key": "pottery_studio",
+   "group": "studio",
+   "ko": "도예 공방",
+   "en": "a bright pottery studio — a potter's wheel with a low stool, a clay-dusted worktable, tall shelves of drying bowls and a wide window of daylight",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "homewear",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "돌 · 나무 도예 공방",
+     "en": "a bright pottery studio of pale wood and stone — a kick wheel with a low stool, a clay-dusted worktable, tall shelves of drying bowls and a wide arched window of daylight"
+    },
+    "steampunk": {
+     "ko": "황동 발물레 공방",
+     "en": "a bright pottery studio — a brass treadle potter's wheel with a low stool, a clay-dusted worktable, tall shelves of drying bowls and a tall paned window of daylight"
+    },
+    "mecha": {
+     "ko": "정착지 공작실 도예",
+     "en": "a colony craft bay — a white potter's wheel with a low stool, a clay-dusted worktable, tall shelves of drying bowls and a wide viewport of soft daylight"
+    }
+   }
+  },
+  {
+   "key": "piano_room",
+   "group": "studio",
+   "ko": "피아노 연습실",
+   "en": "a quiet piano practice room — an upright piano with a padded bench, a music stand by the window, a soft rug on the floor and a shelf of scores",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "homewear",
+    "evening",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "하프시코드 음악실",
+     "en": "a quiet music room of carved pale wood — a tall harpsichord with a padded bench, a music stand by the arched window, a soft rug on the wooden floor and a shelf of bound scores"
+    },
+    "steampunk": {
+     "ko": "황동 촛대 피아노실",
+     "en": "a quiet piano practice room — an upright piano with polished brass sconces and a padded bench, a music stand by the paned window, a soft rug and a shelf of scores"
+    },
+    "mecha": {
+     "ko": "함선 음악실",
+     "en": "a quiet music cabin on a starship — a white upright piano with a padded bench, a music stand by a curved viewport, a soft rug on the deck and a shelf of scores"
+    }
+   }
+  },
+  {
+   "key": "candle_workshop",
+   "group": "studio",
+   "ko": "향초 공방",
+   "en": "a cosy candle-making workshop — a long worktable with jars of wax, wicks and dried flowers, tall shelves of finished candles, stools and a sunny window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "homewear",
+    "retro",
+    "dongtan",
+    "streetwear"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "초 장인의 공방",
+     "en": "a cosy candle-maker's workshop — a long pale-wood worktable with pots of beeswax, wicks and dried herbs, tall shelves of finished candles, stools and a sunny arched window"
+    },
+    "steampunk": {
+     "ko": "황동 밀랍 공방",
+     "en": "a cosy chandler's workshop — a long worktable with brass wax pots, wicks and dried flowers, tall shelves of finished candles, stools and a sunny paned window"
+    },
+    "mecha": {
+     "ko": "정착지 향 공방",
+     "en": "a cosy aroma workshop in a colony craft bay — a long white worktable with jars of scented wax, wicks and dried flowers, tall shelves of finished wax lights, stools and a viewport"
+    }
+   }
+  },
+  {
    "key": "water_pool",
    "group": "water",
    "ko": "수영장",
@@ -2227,6 +2320,38 @@
    ]
   },
   {
+   "key": "rooftop_cinema",
+   "group": "night",
+   "ko": "옥상 영화관",
+   "en": "a rooftop open-air cinema at night — rows of deck chairs and floor cushions, a large blank screen glowing with soft light, string lights and a low parapet",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "evening",
+    "streetwear",
+    "retro",
+    "dongtan",
+    "party",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "옥상 그림자 극장",
+     "en": "a rooftop open-air shadow theatre at night — rows of carved deck chairs and floor cushions, a large blank silk sheet glowing with soft lantern light, strings of spirit lights and a low parapet"
+    },
+    "steampunk": {
+     "ko": "옥상 환등 상영",
+     "en": "a rooftop magic-lantern show at night — rows of deck chairs and floor cushions, a large blank linen sheet glowing with soft light, strings of gas globes and a low brass-capped parapet"
+    },
+    "mecha": {
+     "ko": "정착지 옥상 영화관",
+     "en": "an open-deck cinema on a colony roof at night — rows of white loungers and floor cushions, a large blank screen glowing with soft light, small indicator lights and a low curved parapet"
+    }
+   }
+  },
+  {
    "key": "stage_open_air",
    "group": "stage",
    "ko": "야외 공연장",
@@ -3042,6 +3167,68 @@
    "start_median": true
   },
   {
+   "key": "harbour_jetty",
+   "group": "water",
+   "ko": "항구 잔교",
+   "en": "a long timber jetty in a small harbour — mooring bollards to sit on, a waist-high rope rail, a ladder down to the water and small boats rocking alongside",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "resort",
+    "outdoor",
+    "streetwear",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "돛배 항구 잔교",
+     "en": "a long timber jetty in a small harbour — carved mooring posts to sit on, a waist-high rope rail, a ladder down to the water and painted sailing skiffs rocking alongside"
+    },
+    "steampunk": {
+     "ko": "증기정 항구 잔교",
+     "en": "a long timber jetty in a gleaming harbour — brass mooring bollards to sit on, a waist-high rail, a ladder down to the water and small steam launches rocking alongside"
+    },
+    "mecha": {
+     "ko": "정착지 항구 잔교",
+     "en": "a long docking jetty in a colony harbour — white mooring bollards to sit on, a waist-high rail with indicator lights, a ladder down to the water and small shuttle boats alongside"
+    }
+   }
+  },
+  {
+   "key": "rock_pools",
+   "group": "water",
+   "ko": "갯바위 웅덩이",
+   "en": "a rocky shoreline at low tide — flat sun-warmed rocks to sit and lie on, clear shallow rock pools with shells and seaweed, and gentle waves beyond",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "swimwear",
+    "everyday",
+    "resort",
+    "active",
+    "outdoor",
+    "adventure"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "빛나는 갯바위 웅덩이",
+     "en": "a rocky enchanted shoreline at low tide — flat sun-warmed rocks to sit and lie on, clear shallow rock pools glowing faintly with shells and seaweed, and gentle waves beyond"
+    },
+    "steampunk": {
+     "ko": "산책로 아래 갯바위",
+     "en": "a rocky shoreline at low tide below a brass-railed promenade — flat sun-warmed rocks to sit and lie on, clear shallow rock pools with shells and seaweed, gentle waves beyond"
+    },
+    "mecha": {
+     "ko": "정착지 해안 갯바위",
+     "en": "a rocky colony shoreline at low tide — flat sun-warmed rocks to sit and lie on, clear shallow rock pools with pale alien shells, a white survey buoy beyond the gentle waves"
+    }
+   }
+  },
+  {
    "key": "hotspring_pool",
    "group": "spa",
    "ko": "온천 리조트 야외 풀",
@@ -3136,6 +3323,194 @@
    "start_median": true
   },
   {
+   "key": "lavender_field",
+   "group": "travel",
+   "ko": "라벤더 · 해바라기 들판",
+   "en": "a rolling lavender field edged with tall sunflowers — a weathered wooden bench, a low dry-stone wall and a narrow dirt path between the purple rows",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "active",
+    "outdoor",
+    "dongtan",
+    "resort"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "정령빛 라벤더 들판",
+     "en": "a rolling lavender field edged with tall sunflowers in a high-fantasy valley — a carved pale-wood bench, a low mossy stone wall and a narrow earthen path, spirit lights drifting over the purple rows"
+    },
+    "steampunk": {
+     "ko": "풍향계 라벤더 들판",
+     "en": "a rolling lavender field edged with tall sunflowers — a wrought-iron and polished-wood bench, a low clean stone wall, a narrow gravel path and a small brass weather vane above the purple rows"
+    },
+    "mecha": {
+     "ko": "정착지 돔 라벤더 들판",
+     "en": "a colony garden dome planted with rolling lavender and tall sunflowers — a white composite bench, a low curved hull-panel wall and a narrow path between the purple rows under the bright dome"
+    }
+   }
+  },
+  {
+   "key": "blossom_lane",
+   "group": "travel",
+   "ko": "벚꽃 길",
+   "en": "a long riverside lane under arching cherry blossom trees — petals drifting onto a wooden bench, a low stone railing and a short flight of steps down to the water",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "dongtan",
+    "streetwear",
+    "traditional",
+    "office"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "등롱 벚꽃 강변길",
+     "en": "a long riverside lane under arching cherry blossom trees — petals drifting onto a carved pale-wood bench, a low stone balustrade and a short flight of mossy steps down to the water, paper lanterns in the boughs"
+    },
+    "steampunk": {
+     "ko": "가스등 벚꽃 강변길",
+     "en": "a long riverside lane under arching cherry blossom trees — petals drifting onto a wrought-iron bench, a low brass-capped stone railing and a short flight of steps down to the water, gas lamps among the boughs"
+    },
+    "mecha": {
+     "ko": "정착지 운하 벚꽃길",
+     "en": "a long colony canal path under arching cherry blossom trees — petals drifting onto a white composite bench, a low curved railing with soft indicator lights and a short flight of steps down to the water"
+    }
+   }
+  },
+  {
+   "key": "ginkgo_avenue",
+   "group": "travel",
+   "ko": "노란 은행나무 길",
+   "en": "a wide avenue lined with golden ginkgo trees in autumn — fallen yellow leaves carpeting the pavement, a slatted bench, a low stone wall and an old lamppost",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "winter_knit",
+    "office",
+    "dongtan",
+    "streetwear",
+    "outdoor"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "돌길 은행나무 가로수길",
+     "en": "a wide avenue lined with golden ginkgo trees in autumn — fallen yellow leaves carpeting the flagstones, a carved wooden bench, a low stone wall and a wrought lantern post"
+    },
+    "steampunk": {
+     "ko": "가스등 은행나무 가로수길",
+     "en": "a wide avenue lined with golden ginkgo trees in autumn — fallen yellow leaves carpeting the cobbles, a wrought-iron bench, a low stone wall and a tall brass gas lamp"
+    },
+    "mecha": {
+     "ko": "정착지 은행나무 대로",
+     "en": "a wide colony boulevard lined with golden ginkgo trees in autumn — fallen yellow leaves across clean white paving, a composite bench, a low curved wall and a slim indicator-light post"
+    }
+   }
+  },
+  {
+   "key": "orchard_pick",
+   "group": "travel",
+   "ko": "과수원 따기",
+   "en": "a sunny apple orchard at harvest — low branches heavy with fruit, a wooden picking ladder, stacked crates to sit on and a woven basket on the grass",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "active",
+    "workwear",
+    "outdoor",
+    "retro",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "요정 과수원 수확",
+     "en": "a sunny elven orchard at harvest — low branches heavy with fruit, a pale-wood picking ladder, stacked wooden crates to sit on and a woven basket on the grass"
+    },
+    "steampunk": {
+     "ko": "태엽 수레 과수원",
+     "en": "a sunny orchard at harvest — low branches heavy with fruit, a polished-wood picking ladder with brass fittings, stacked crates to sit on and a wicker basket beside a small clockwork fruit cart"
+    },
+    "mecha": {
+     "ko": "정착지 과수원 데크",
+     "en": "a colony orchard deck at harvest — low branches heavy with fruit, a white composite picking ladder, stacked cargo crates to sit on and a mesh basket, hull panels curving overhead"
+    }
+   }
+  },
+  {
+   "key": "vineyard_rows",
+   "group": "travel",
+   "ko": "포도밭",
+   "en": "a sunlit hillside vineyard — long trellised rows heavy with grapes, a post-and-rail fence at waist height, an upturned barrel to sit on and a gravel path",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "resort",
+    "outdoor",
+    "active",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "언덕 포도밭",
+     "en": "a sunlit hillside vineyard — long trellised rows heavy with grapes, a pale-wood rail fence at waist height, an upturned oak barrel to sit on and a stone path"
+    },
+    "steampunk": {
+     "ko": "황동 줄 포도밭",
+     "en": "a sunlit hillside vineyard — long rows trellised on brass wires, a polished-wood rail at waist height, an upturned brass-hooped barrel to sit on, a gravel path and a copper irrigation pipe"
+    },
+    "mecha": {
+     "ko": "정착지 돔 포도밭",
+     "en": "a colony vineyard terrace under a bright dome — long trellised rows heavy with grapes, a white composite rail at waist height, a cask-shaped seat and a clean walkway"
+    }
+   }
+  },
+  {
+   "key": "lighthouse_cliff",
+   "group": "travel",
+   "ko": "등대 절벽",
+   "en": "a grassy clifftop by a white lighthouse above the sea — a low stone wall at the edge, a wooden bench facing the water and worn steps to its door",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "outdoor",
+    "adventure",
+    "streetwear",
+    "winter_knit",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "봉화탑 절벽",
+     "en": "a grassy clifftop beside a white stone beacon tower above the sea — a low stone wall at the edge, a carved wooden bench facing the water and worn steps up to the tower door"
+    },
+    "steampunk": {
+     "ko": "황동 등실 등대 절벽",
+     "en": "a grassy clifftop beside a white lighthouse with a gleaming brass lamp room above the sea — a low stone wall at the edge, a wrought-iron bench facing the water and worn steps up to the door"
+    },
+    "mecha": {
+     "ko": "정착지 항로 표지 곶",
+     "en": "a colony headland beside a white navigation beacon above an alien sea — a low curved wall at the edge, a composite bench facing the water and steps up to the beacon hatch"
+    }
+   }
+  },
+  {
    "key": "suite_balcony",
    "group": "evening",
    "ko": "호텔 스위트 발코니",
@@ -3153,6 +3528,69 @@
     "gothic"
    ],
    "start_median": true
+  },
+  {
+   "key": "planetarium",
+   "group": "evening",
+   "ko": "천문관 돔",
+   "en": "a planetarium dome with a starry sky projected across the ceiling — rows of reclining padded seats, a soft carpeted aisle with low step lights and a central star projector",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "evening",
+    "retro",
+    "office",
+    "dongtan",
+    "streetwear"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "별의 방 돔",
+     "en": "a domed star chamber with a starry sky glowing across the ceiling — rows of reclining cushioned seats, a soft carpeted aisle with low spirit lights and a central crystal orrery"
+    },
+    "steampunk": {
+     "ko": "황동 천구의 극장",
+     "en": "a domed orrery theatre with a starry sky cast across the ceiling — rows of reclining velvet seats, a soft carpeted aisle with low gas lamps and a great central brass orrery"
+    },
+    "mecha": {
+     "ko": "함선 관측 돔",
+     "en": "a starship observation dome with the real starfield across the curved ceiling — rows of reclining padded seats, a soft aisle with low indicator lights and a central navigation console"
+    }
+   }
+  },
+  {
+   "key": "wine_cellar",
+   "group": "evening",
+   "ko": "와인 셀러",
+   "en": "a vaulted stone wine cellar — racks of bottles up the walls, oak barrels, a tasting table with tall stools and warm lamplight on the brick arches",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "evening",
+    "retro",
+    "office",
+    "party",
+    "gothic",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "등불 와인 저장고",
+     "en": "a vaulted stone wine cellar — racks of glass bottles up the walls, oak barrels, a tasting table with tall stools and warm lantern-light on the brick arches"
+    },
+    "steampunk": {
+     "ko": "가스등 와인 셀러",
+     "en": "a vaulted stone wine cellar — racks of bottles up the walls, brass-hooped oak barrels, a tasting table with tall stools and warm gaslight on the brick arches"
+    },
+    "mecha": {
+     "ko": "함선 와인 저장실",
+     "en": "a climate-sealed wine store on a colony ship — racks of bottles up the white bulkheads, composite casks, a tasting table with tall stools and soft indicator light on the curved arches"
+    }
+   }
   },
   {
    "key": "window_seat",
@@ -4808,6 +5246,69 @@
    "start_median": true
   },
   {
+   "key": "record_shop",
+   "group": "street",
+   "ko": "레코드 가게",
+   "en": "a small record shop — wooden crates of records in plain colour-block sleeves, a listening counter with a turntable and a stool, and shelves up the wall",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "streetwear",
+    "subculture",
+    "dongtan",
+    "gothic"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "오르골 가게",
+     "en": "a small music-box shop — wooden crates of song cylinders in plain colour-block cloth cases, a listening counter with a carved music box and a stool, and shelves up the wall"
+    },
+    "steampunk": {
+     "ko": "축음기 가게",
+     "en": "a small phonograph shop — wooden crates of wax cylinders in plain colour-block cases, a listening counter with a brass-horned gramophone and a stool, and shelves up the wall"
+    },
+    "mecha": {
+     "ko": "정착지 음반 가게",
+     "en": "a small music shop on a colony concourse — white crates of records in plain colour-block sleeves, a listening counter with a turntable and a stool, and shelves up the bulkhead"
+    }
+   }
+  },
+  {
+   "key": "vintage_shop",
+   "group": "street",
+   "ko": "빈티지 옷가게",
+   "en": "a cosy vintage clothing shop — packed rails of old coats and dresses, a tall standing mirror, a velvet armchair, a glass counter and a curtained fitting nook",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "streetwear",
+    "subculture",
+    "dongtan",
+    "gothic",
+    "party"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "헌 옷 가게",
+     "en": "a cosy old-clothes shop of carved wood — packed rails of embroidered cloaks and gowns, a tall standing mirror, a velvet armchair, a wooden counter and a curtained fitting nook"
+    },
+    "steampunk": {
+     "ko": "중고 양복점",
+     "en": "a cosy secondhand outfitter — packed brass rails of old frock coats and lace dresses, a tall standing mirror, a velvet armchair, a glass counter and a curtained fitting nook"
+    },
+    "mecha": {
+     "ko": "정착지 빈티지 가게",
+     "en": "a cosy vintage clothing shop on a colony concourse — packed rails of old coats and dresses, a tall mirror, a velvet armchair, a white counter and a curtained fitting nook"
+    }
+   }
+  },
+  {
    "key": "dojang",
    "group": "sports",
    "ko": "태권도 · 유도 도장",
@@ -5342,7 +5843,9 @@
     "tram_stop",
     "scooter_cafe",
     "golf_cart",
-    "nation_games"
+    "nation_games",
+    "rooftop_cinema",
+    "planetarium"
    ],
    "en": "resting on a seat for a moment, catching her breath",
    "seat": [
@@ -5388,7 +5891,11 @@
     "airship_deck",
     "balloon_basket",
     "car_convertible",
-    "nation_skyship"
+    "nation_skyship",
+    "blossom_lane",
+    "ginkgo_avenue",
+    "lighthouse_cliff",
+    "harbour_jetty"
    ],
    "en": "looking out at the view, one hand resting on the nearest ledge"
   },
@@ -5456,7 +5963,8 @@
     "tram_stop",
     "roller_boardwalk",
     "plane_stairs",
-    "nation_games"
+    "nation_games",
+    "planetarium"
    ],
    "en": "strolling through the place at an easy pace",
    "hands": "free"
@@ -5547,7 +6055,9 @@
     "nation_skyship",
     "nation_balloon",
     "nation_boat_ride",
-    "nation_games"
+    "nation_games",
+    "harbour_jetty",
+    "rock_pools"
    ],
    "en": "taking a photo of the scenery with a small camera"
   },
@@ -5699,7 +6209,8 @@
     "glamping_tent",
     "ryokan_room",
     "campus_lawn",
-    "boardgame_cafe"
+    "boardgame_cafe",
+    "piano_room"
    ],
    "en": "reading an unlettered book, one page about to turn"
   },
@@ -5725,7 +6236,8 @@
     "fitting_room",
     "bath_changing",
     "hair_salon",
-    "nation_salon"
+    "nation_salon",
+    "vintage_shop"
    ],
    "en": "checking her outfit in a full-length mirror before going out",
    "hands": "free"
@@ -5825,7 +6337,11 @@
     "bookstore_aisle",
     "nail_salon",
     "boardgame_cafe",
-    "escape_room"
+    "escape_room",
+    "record_shop",
+    "vintage_shop",
+    "wine_cellar",
+    "candle_workshop"
    ],
    "en": "browsing a shelf and pulling one item out for a closer look"
   },
@@ -5952,7 +6468,11 @@
     "nation_aquarium",
     "gallery_white",
     "campus_lawn",
-    "flower_market"
+    "flower_market",
+    "lavender_field",
+    "blossom_lane",
+    "ginkgo_avenue",
+    "lighthouse_cliff"
    ],
    "en": "sketching the scenery in a small notebook"
   },
@@ -5971,7 +6491,11 @@
     "nation_training",
     "park_pond",
     "campus_lawn",
-    "glamping_deck"
+    "glamping_deck",
+    "lavender_field",
+    "blossom_lane",
+    "orchard_pick",
+    "vineyard_rows"
    ],
    "en": "having a small picnic on a blanket with fruit and a basket",
    "seat": [
@@ -6017,7 +6541,8 @@
    "family": "sit",
    "places": [
     "studio_art",
-    "site_kiln"
+    "site_kiln",
+    "pottery_studio"
    ],
    "en": "shaping clay on a pottery wheel, hands wet",
    "seat": [
@@ -6090,7 +6615,8 @@
     "travel_coast",
     "travel_lake",
     "beach_club",
-    "surf_beach"
+    "surf_beach",
+    "rock_pools"
    ],
    "en": "walking along the water's edge, shallow water at her ankles",
    "hands": "free"
@@ -6121,7 +6647,8 @@
     "glamping_deck",
     "waterpark_slide",
     "jetski_jetty",
-    "yacht_helm"
+    "yacht_helm",
+    "harbour_jetty"
    ],
    "en": "sitting on the edge with her feet over the water",
    "seat": [
@@ -6522,7 +7049,8 @@
     "water_pool",
     "water_resort",
     "street_cafe",
-    "street_diner"
+    "street_diner",
+    "wine_cellar"
    ],
    "en": "perched at the counter lifting a coloured drink",
    "seat": [
@@ -6610,7 +7138,10 @@
     "beach_club",
     "suite_balcony",
     "airship_cabin",
-    "airship_deck"
+    "airship_deck",
+    "vineyard_rows",
+    "rooftop_cinema",
+    "wine_cellar"
    ],
    "en": "raising a glass in a toast"
   },
@@ -6902,7 +7433,8 @@
    "places": [
     "travel_lake",
     "travel_trail",
-    "travel_coast"
+    "travel_coast",
+    "rock_pools"
    ],
    "en": "taking a water break on a flat rock",
    "seat": [
@@ -6917,7 +7449,8 @@
    "places": [
     "travel_lookout",
     "travel_coast",
-    "travel_lake"
+    "travel_lake",
+    "lighthouse_cliff"
    ],
    "en": "looking through compact binoculars"
   },
@@ -7121,7 +7654,8 @@
    "family": "stand",
    "places": [
     "fx_chapel",
-    "evening_hotel"
+    "evening_hotel",
+    "candle_workshop"
    ],
    "en": "lighting a row of candles"
   },
@@ -7153,7 +7687,9 @@
    "family": "stand",
    "places": [
     "street_grocery",
-    "street_market"
+    "street_market",
+    "orchard_pick",
+    "vineyard_rows"
    ],
    "en": "picking produce into a basket"
   },
@@ -7162,7 +7698,8 @@
    "ko": "계산대에서 받기",
    "family": "stand",
    "places": [
-    "street_grocery"
+    "street_grocery",
+    "record_shop"
    ],
    "en": "picking up a small parcel at the counter"
   },
@@ -7184,7 +7721,8 @@
    "places": [
     "home_kitchen",
     "street_shop",
-    "nation_kitchen"
+    "nation_kitchen",
+    "pottery_studio"
    ],
    "en": "reaching up for a box on a high shelf"
   },
@@ -7311,7 +7849,8 @@
     "fx_skygarden",
     "fx_jungle_ruins",
     "fx_marble_temple",
-    "fx_oasis"
+    "fx_oasis",
+    "lavender_field"
    ],
    "en": "weaving a crown of fresh flowers"
   },
@@ -7340,7 +7879,8 @@
     "home_living",
     "home_bedroom",
     "studio_sound",
-    "street_park"
+    "street_park",
+    "piano_room"
    ],
    "en": "practising a small acoustic instrument"
   },
@@ -7388,7 +7928,8 @@
    "places": [
     "water_river",
     "travel_lake",
-    "travel_coast"
+    "travel_coast",
+    "harbour_jetty"
    ],
    "en": "casting a fishing line from the water's edge, a tackle box at her feet"
   },
@@ -9037,6 +9578,38 @@
      "ko": "영화관 데이트룩 — 오프숄더 니트 + 새틴 스커트",
      "en": "a soft off-shoulder knit top with a satin slip midi skirt and ankle boots",
      "start_median": true
+    },
+    {
+     "key": "dy_hooded_rain",
+     "ko": "후드 레인재킷 + 니트 미니",
+     "en": "a hooded rain jacket over a fitted knit mini dress, with glossy rain boots"
+    },
+    {
+     "key": "dy_clear_hood_trench",
+     "ko": "투명 후드 트렌치",
+     "en": "a clear-hooded trench coat belted over a short shirt dress, with ankle rain boots"
+    },
+    {
+     "key": "dy_spring_blouse",
+     "ko": "봄 — 퍼프 블라우스 + 플리츠 스커트",
+     "en": "a spring look — a puff-sleeve blouse tucked into a pleated midi skirt, a cropped cardigan over the shoulders and ballet flats",
+     "low": true
+    },
+    {
+     "key": "dy_summer_linen_set",
+     "ko": "여름 — 린넨 캐미 + 린넨 쇼츠",
+     "en": "a summer look — a cropped linen camisole top with matching high-waisted linen shorts and woven sandals",
+     "low": true
+    },
+    {
+     "key": "dy_autumn_suede",
+     "ko": "가을 — 스웨이드 재킷 + 니트 원피스",
+     "en": "an autumn look — a cropped suede jacket over a fitted ribbed knit dress with knee-high boots"
+    },
+    {
+     "key": "dy_winter_puffer",
+     "ko": "겨울 — 크롭 패딩 + 울 스커트",
+     "en": "a winter look — a cropped puffer jacket over a snug turtleneck sweater, a short wool skirt, thick tights and shearling boots"
     }
    ],
    "en": "everyday clothes that suit the place and activity"
@@ -9180,6 +9753,40 @@
      "ko": "깊은 암홀 박스 탱크 + 라운지 쇼츠",
      "en": "an oversized boxy tank with deep armholes that show the side curve of her bust, with soft lounge shorts",
      "start_median": true
+    },
+    {
+     "key": "hw_gingham_pj",
+     "ko": "깅엄 파자마 셋",
+     "en": "a short gingham pyjama set of a cropped button top and frilled shorts",
+     "low": true
+    },
+    {
+     "key": "hw_cable_lounge",
+     "ko": "케이블 니트 라운지 셋",
+     "en": "a soft cable-knit lounge set of a cropped cardigan and matching knit shorts, with knee socks",
+     "low": true
+    },
+    {
+     "key": "hw_short_waffle_robe",
+     "ko": "짧은 와플 로브 + 캐미솔",
+     "en": "a short waffle-cotton robe tied at the waist over a ribbed camisole",
+     "low": true
+    },
+    {
+     "key": "hw_satin_long_pj",
+     "ko": "긴 새틴 파자마",
+     "en": "long satin pyjamas of a button shirt and wide trousers, piped in a contrast colour"
+    },
+    {
+     "key": "hw_slouch_sweater_dress",
+     "ko": "슬라우치 니트 원피스 + 수면 양말",
+     "en": "an oversized slouchy knit sweater dress slipping off one shoulder, with fluffy bed socks",
+     "low": true
+    },
+    {
+     "key": "hw_jersey_wrap_lounge",
+     "ko": "저지 랩 라운지 셋",
+     "en": "a fitted jersey lounge set of a long-sleeve wrap top and matching flared lounge trousers"
     }
    ],
    "en": "soft homewear or loungewear"
@@ -13277,6 +13884,46 @@
      "ko": "작업 셔츠 + 공구 벨트",
      "en": "a fitted work shirt and durable trousers with a loaded tool belt at the hips",
      "start_median": true
+    },
+    {
+     "key": "ww_potter_apron",
+     "ko": "도예 앞치마 + 크롭 니트",
+     "en": "a clay-streaked canvas potter's apron over a cropped ribbed knit top and high-waisted wide trousers, sleeves pushed up"
+    },
+    {
+     "key": "ww_denim_jumpsuit",
+     "ko": "벨트 데님 작업 점프수트",
+     "en": "a fitted short-sleeve denim work jumpsuit, unzipped a little at the collar, with a wide canvas belt and work boots"
+    },
+    {
+     "key": "ww_barista_apron",
+     "ko": "바리스타 앞치마",
+     "en": "a fitted black tee tucked into high-waisted jeans under a short denim barista apron with leather straps, sleeves rolled and white sneakers"
+    },
+    {
+     "key": "ww_chef_whites",
+     "ko": "몸에 맞는 셰프 화이트",
+     "en": "fitted chef whites — a double-breasted chef jacket cinched by a short bistro apron over slim black trousers, sleeves rolled"
+    },
+    {
+     "key": "ww_florist_apron",
+     "ko": "플로리스트 앞치마",
+     "en": "a long waxed-canvas florist apron over a fitted knit top and a slim midi skirt, pruning shears tucked in the pocket"
+    },
+    {
+     "key": "ww_fitted_scrubs",
+     "ko": "몸에 맞는 스크럽",
+     "en": "fitted scrubs — a v-neck scrub top tucked into slim jogger scrub trousers, a short cardigan over it and clean white trainers"
+    },
+    {
+     "key": "ww_harvest_set",
+     "ko": "과수원 작업복",
+     "en": "an orchard harvest look — a cropped gingham shirt knotted at the waist, high-waisted work shorts, a canvas picking apron and rubber boots"
+    },
+    {
+     "key": "ww_cellar_vest",
+     "ko": "셀러 조끼 + 롱 앞치마",
+     "en": "a cellar hand's look — a fitted waistcoat over a crisp shirt with rolled sleeves, a long black waist apron and slim trousers"
     }
    ]
   },

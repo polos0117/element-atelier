@@ -812,6 +812,7 @@ function momentize(cuts, old = [], ra = Math.random, usage = null) {
    묶음이 안 쓴 것, 없으면 비운다. 날씨 · 시간대는 ambient 뒤에 그 사건과 안 맞으면 비운다(eventAmbience). 사건 컷의 몸 칸은 지시문에 안 실린다 — 몸은 사건이 정한다 */
 const EVENT_ROWS = tree2.events || [], EVENT_KINDS = (tree2.event_kinds || []).map(k => k.key);
 const CHAR_FRESH_TRIES = 60;   /* 인물 사건 — 같은 카드 다른 세계가 쓴 것을 다시 쓰기 전에 다른 묶음으로 다시 짜 보는 수(2026-11-30) */
+const CHAR_OWN_TRIES = 20;   /* 인물 사건 — 그 사람 몫 사건(원소 · 주민 물건 · 가문)이 있는 카드에 나라 갈래 · 상태 · 합성 사건만 얹혔으면 다른 묶음으로 다시 짜 보는 수(2026-12-13 — 툴륨 몫 사건은 다 하늘이 보이는 곳인데 묶음에 하늘 장소가 없어 란타넘족 사건으로 갔다) */
 const EVENT_MIN = 2, EVENT_N = 3, REQ_EVENT_MAX = 2, TYPE_EVENT_MAX = 1, EVENT_FRAMES = C2.EVENT_FRAMES || ['environmental', 'full_body', 'three_quarter'];
 /* 옷 활동 사건(2026-12-01 사용자 「농구저지나 비치발리(수영복,유니폼 등)을 입었을 땐 공 돌리기, 남이 던진 공을 잡기위해 뛰었는데 손이 안닿거나 바닥에 엎어지는 등」) — 표 outfit 에 act_* 특징.
    옷마다 붙인 특징(outfit_features.add — wear_* 사건)과 의상 계열 특징(defaults — fam_* 사건). 공통 사건을 얹는 컷의 옷에 맞는 옷 사건이 있으면 OUTFIT_EVENT_RATE 로 그 가운데서 먼저(옷마다 특징),
@@ -1166,6 +1167,7 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
   const needSig = card.g.signature_hold.length > 0 && !old.some(sigProp) && slots.length >= 3;
   /* 인물 사건 필수(2026-11-30) — 여덟 장 묶음(새 계획)에 이미 있는 컷에 없으면 이번 장면 칸에 꼭 한 장. 그 카드에 맞는 인물 사건이 없거나 얹을 장면 칸(코스프레 아닌 것)이 없으면 크게 멈춘다 */
   const needChar = events && total >= CHAR_FROM && !old.some(isCharEvent);
+  const ownSub = subjectOf(card), hasOwn = needChar && charRows(card).some(r => evOwn(r, ownSub) > 0);
   if (needChar && !charRows(card).length) throw new Error(`${card.key} — 걸쇠가 맞는 인물 사건이 표에 하나도 없다(걸쇠 ${subjectOf(card).types.join(' · ')}) — data/casual-tree-v2.json events 에 이 카드의 걸쇠(나라 갈래 · 원소 · 가문 · 주민 물건) 사건을 더한다`);
   if (needChar && slots.length - (cos ? 1 : 0) < 1) throw new Error(`${card.key} ${card.world || ''} — 인물 사건을 얹을 장면 칸이 없다(이미 있는 컷에 인물 사건이 없고 짤 칸 ${slots.join(',') || '없음'} 은 코스프레 · 자유 설계 칸뿐) — --slots 에 장면 칸을 더한다`);
   let charMiss = 0;
@@ -1242,6 +1244,7 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
       if (needChar && !cuts.some(isCharEvent)) { charMiss++; continue; }
       /* 같은 카드 다른 세계 묶음이 쓴 인물 사건을 다시 썼으면 — 처음 CHAR_FRESH_TRIES 번은 다른 묶음으로(다른 장소면 안 쓴 인물 사건이 될 수 있다), 그 뒤엔 받는다 */
       if (needChar && attempt <= CHAR_FRESH_TRIES && !prune && evPicked.some(x => x.reuse)) { charMiss++; continue; }
+      if (hasOwn && attempt <= CHAR_OWN_TRIES && !prune && !cuts.some(c => isCharEvent(c) && evOwn(eventRow(c.event), ownSub) > 0)) { charMiss++; continue; }
       /* 상황 노출 늘 한 장(2026-11-16 「늘 1장은 나오게」) — 장면 컷이 있는데 맞는 옷이 없어 못 얹었으면 다른 묶음으로(그 세계에 이미 상황 컷이 있으면 그대로) */
       if (SITU_RATE >= 1 && !old.some(c => c.situ) && cuts.some((c, i) => i >= wants.length && !requiredType(c) && !isCosplay(c)) && !cuts.some(c => c.situ)) continue;
       const freeOf = () => { const fr = makeFree(card.key, freeNums, freeKinds, cuts, old, others, recent, rng((seed ^ mix ^ 0x1b873593) >>> 0)); if (fr && events) kindize(fr, [...old, ...cuts], usage, rng((seed ^ mix ^ 0x5f356495) >>> 0)); if (fr && often.length) for (const c of fr) c.often = [...often]; return fr; };   /* often — 공방 안 자주 쓴 것(2026-12-03) */   /* 자유 설계 칸의 사건 종류(2026-11-29) */

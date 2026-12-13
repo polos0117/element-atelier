@@ -6816,6 +6816,177 @@
    "k_public",
    "upright",
    "velo"
+  ],
+  "lavender_field": [
+   "chair",
+   "wall",
+   "edge",
+   "floor",
+   "lie",
+   "sky",
+   "k_nature",
+   "upright"
+  ],
+  "blossom_lane": [
+   "chair",
+   "rail_waist",
+   "stairs",
+   "edge",
+   "floor",
+   "sky",
+   "k_nature",
+   "k_public",
+   "upright"
+  ],
+  "ginkgo_avenue": [
+   "chair",
+   "wall",
+   "edge",
+   "floor",
+   "sky",
+   "k_public",
+   "k_street",
+   "k_nature",
+   "upright"
+  ],
+  "orchard_pick": [
+   "stool",
+   "shelf_high",
+   "edge",
+   "floor",
+   "lie",
+   "sky",
+   "k_nature",
+   "k_work",
+   "upright"
+  ],
+  "vineyard_rows": [
+   "rail_waist",
+   "stool",
+   "edge",
+   "floor",
+   "sky",
+   "k_nature",
+   "upright"
+  ],
+  "lighthouse_cliff": [
+   "chair",
+   "wall",
+   "edge",
+   "stairs",
+   "doorway",
+   "floor",
+   "sky",
+   "k_nature",
+   "upright"
+  ],
+  "harbour_jetty": [
+   "edge",
+   "rail_waist",
+   "stool",
+   "floor",
+   "sky",
+   "water",
+   "k_water",
+   "k_public",
+   "upright"
+  ],
+  "rock_pools": [
+   "edge",
+   "floor",
+   "lie",
+   "shallow_water",
+   "water",
+   "sky",
+   "k_water",
+   "k_nature",
+   "upright"
+  ],
+  "pottery_studio": [
+   "stool",
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "piano_room": [
+   "chair",
+   "floor",
+   "wall",
+   "window",
+   "shelf_high",
+   "indoor",
+   "soft",
+   "upright"
+  ],
+  "record_shop": [
+   "stool",
+   "rail_waist",
+   "shelf_high",
+   "wall",
+   "floor",
+   "indoor",
+   "k_public",
+   "upright"
+  ],
+  "vintage_shop": [
+   "chair",
+   "rail_waist",
+   "shelf_high",
+   "wall",
+   "floor",
+   "indoor",
+   "soft",
+   "k_public",
+   "upright"
+  ],
+  "rooftop_cinema": [
+   "chair",
+   "floor",
+   "lie",
+   "soft",
+   "wall",
+   "edge",
+   "sky",
+   "night",
+   "k_public",
+   "upright"
+  ],
+  "planetarium": [
+   "chair",
+   "lie",
+   "soft",
+   "floor",
+   "indoor",
+   "night",
+   "k_public",
+   "upright"
+  ],
+  "wine_cellar": [
+   "stool",
+   "table",
+   "wall",
+   "shelf_high",
+   "floor",
+   "indoor",
+   "upright"
+  ],
+  "candle_workshop": [
+   "worktable",
+   "table",
+   "stool",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
   ]
  },
  "props": [
@@ -21655,6 +21826,57 @@
    ],
    "cycling_kit": [
     "act_cycle"
+   ],
+   "ww_potter_apron": [
+    "act_apron"
+   ],
+   "ww_denim_jumpsuit": [
+    "collar"
+   ],
+   "ww_barista_apron": [
+    "act_apron"
+   ],
+   "ww_chef_whites": [
+    "collar",
+    "act_apron"
+   ],
+   "ww_florist_apron": [
+    "act_apron"
+   ],
+   "ww_harvest_set": [
+    "collar",
+    "act_apron"
+   ],
+   "ww_cellar_vest": [
+    "collar",
+    "act_apron"
+   ],
+   "hw_gingham_pj": [
+    "collar"
+   ],
+   "hw_short_waffle_robe": [
+    "strap"
+   ],
+   "hw_satin_long_pj": [
+    "collar"
+   ],
+   "dy_hooded_rain": [
+    "act_rain"
+   ],
+   "dy_clear_hood_trench": [
+    "collar",
+    "act_rain",
+    "act_coat"
+   ],
+   "dy_summer_linen_set": [
+    "strap"
+   ],
+   "dy_autumn_suede": [
+    "collar"
+   ],
+   "dy_winter_puffer": [
+    "act_padding",
+    "legwear"
    ]
   },
   "remove": {

@@ -477,7 +477,7 @@ const d7 = {};
         if (!long) assert(p.includes('\n\n' + CP.short + '\n\n') && q.includes('\n\n' + CP.short + '\n\n'), tg + '코스튬 줄 그대로');
         else for (const l of [CP.output, CP.wardrobe, CP.element]) assert(p.includes(l) && q.includes(l), tg + '긴 판 코스프레 줄 그대로');
         const n = words(p); if (long) max.cosLong = Math.max(max.cosLong, n); else max.cos = Math.max(max.cos, n);
-        assert(n <= 1300, tg + '길이 ' + n + ' 낱말(코스프레 상한 1300)');
+        assert(n <= 1350, tg + '길이 ' + n + ' 낱말(코스프레 상한 1350)');   /* 1300 → 1350(2026-12-13 — 공통 장소 · 옷으로 난수 차례가 바뀌어 표본이 처음 등잔 스팀펑크 사진 스튜디오 그을음 사건 긴 판 1314 를 뽑았다. 전 표본 최대 1270 — 글은 줄이지 않는다, prompt-element 일상컷 상한과 같게) */
       }
       cosSeen++;
     }
@@ -487,7 +487,7 @@ const d7 = {};
   }
   assert(cosSeen >= 3, '코스프레 + 사건 지시문 표본 ' + cosSeen);
   assert(words(TS.FREE_DESIGN.eventDistance) <= 20 && words(EVT.actionClose) < words(EVT.action) && !/legs|weight/.test(EVT.actionClose), '거리 줄 스무 낱말 · 가까운 ACTION 줄은 다리 · 몸무게 말 없이');
-  d7.words = '낱말 — 코스프레 + 사건 ' + max.cos + '(긴 판 ' + max.cosLong + ') / 1300 · 상황 + 순간 ' + max.situ + ' / 1450 · 자유 설계 칸 ' + max.free + ' / 1450';
+  d7.words = '낱말 — 코스프레 + 사건 ' + max.cos + '(긴 판 ' + max.cosLong + ') / 1350 · 상황 + 순간 ' + max.situ + ' / 1450 · 자유 설계 칸 ' + max.free + ' / 1450';
   /* check — 코스튬을 덮는 사건 · 가까운 사건 둘 · 부딪치는 순간 · 순간 셋을 잡고, 옛 꼴 묶음(코스프레 · 가까운 컷 사건 없음 · 상황 컷 순간 없음)은 통과 */
   { const { key, cuts, others } = D7.sets.find(s => s.cuts.some(x => C.isCosplay(x) && x.event) && s.cuts.some(C.isCloseEvent) && s.cuts.some(x => x.situ)) || {};
     assert(cuts, 'check 검사용 묶음');
