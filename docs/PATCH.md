@@ -10,6 +10,9 @@
 
 
 
+## 2026-12-13 · gpt · 루테튬 직업컷 구도 중복 해소
+- data/casual-own.json — 메카 모자 디자이너의 추천 구도를 light_check로 바꿔 스팀펑크 고서상의 raise_chest와 겹치지 않게 했다. 직업·장소·활동·의상은 그대로다.
+
 ## 2026-12-12 · claude · 원소 검사 셋 바로잡기 — 기질 · 수은 머리색 · 사건 대조 · 걸쇠
 - tests/casual-plan.cjs — 사용자 「응 원소 실패 검사 셋도 고쳐줘」. 기질 계획: 얼굴이 안 보이는 컷(등 돌림 · 뒤돌아보기 아님 · 사건 없음)은 lib/temper.js situationOf 가 기질 · 반응을 안 단다 — 그 컷은 「없음」으로 따로 보고 나머지만 temper · reaction 을 본다(삼국 검사와 같게, 계획기 · 엔진 그대로)
 - tests/casual-shade.cjs — 수은 판타지 머리색이 이제 moon_silver(「… cold blue moonlight」 → blue 로 읽힘)라 「못 읽으면 빈 칸」은 아직 quicksilver 인 수은 스팀펑크로 본다

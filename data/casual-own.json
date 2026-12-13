@@ -7710,7 +7710,7 @@
      "base": "nation_study",
      "place": "a milliner's studio of her element's kingdom — hat blocks on shelves, spools of ribbon and a tall mirror by a bright window",
      "activity": "she is the milliner trying a newly finished hat in the mirror",
-     "preset": "raise_chest",
+     "preset": "light_check",
      "use": "sig_raise",
      "prop": "a wide-brimmed hat with a slate-blue ribbon",
      "outfit": {
