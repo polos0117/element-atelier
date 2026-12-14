@@ -279,6 +279,14 @@
   "k_sauna": {
    "ko": "찜질방 · 사우나",
    "en": "a Korean jjimjilbang or sauna, where towels are rolled into sheep-ear head wraps"
+  },
+  "podium": {
+   "ko": "지휘대",
+   "en": "a conductor's podium facing an orchestra"
+  },
+  "blocks": {
+   "ko": "육상 출발대",
+   "en": "starting blocks set on a running track"
   }
  },
  "frames": {
@@ -2163,6 +2171,164 @@
     "handle_both"
    ],
    "outfit": "act_cycle"
+  },
+  {
+   "key": "ladder_climb",
+   "ko": "사다리 반쯤 올라서기",
+   "family": "stand",
+   "en": "standing two rungs up a short step ladder set against the high shelves, one foot on a higher rung, her weight leaning in toward them",
+   "needs": [
+    "shelf_high",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "ladder_hold",
+    "reach_high",
+    "prop",
+    "natural"
+   ]
+  },
+  {
+   "key": "board_kneel",
+   "ko": "패들보드 무릎 꿇고 노 젓기",
+   "family": "low",
+   "en": "kneeling on her paddleboard on calm water, sitting back a little on her heels, reaching forward with a long paddle",
+   "needs": [
+    "board",
+    "water"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "paddle_both"
+   ]
+  },
+  {
+   "key": "side_plank",
+   "ko": "옆으로 버티기(사이드 플랭크)",
+   "family": "low",
+   "en": "holding a side plank on a mat — propped on one straight arm with her body in one long line from head to stacked feet, hips lifted off the floor",
+   "needs": [
+    "soft",
+    "floor"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "sportswear"
+  },
+  {
+   "key": "block_crouch",
+   "ko": "출발대 웅크리기",
+   "family": "low",
+   "en": "crouched in the sprinter's set position at the starting blocks — fingertips bridged on the line, feet braced against the blocks, hips raised just above her shoulders",
+   "needs": [
+    "blocks",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "move_arms"
+   ],
+   "outfit": "sportswear"
+  },
+  {
+   "key": "curtsy",
+   "ko": "커튼콜 인사(무릎 굽혀)",
+   "family": "stand",
+   "en": "dropping into a curtain-call curtsy — one foot slipped behind the other, both knees softly bent, her head inclined",
+   "needs": [
+    "k_stage",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "skirt_spread",
+    "chest_hand"
+   ]
+  },
+  {
+   "key": "conduct",
+   "ko": "지휘대에 서기",
+   "family": "stand",
+   "en": "standing on the low podium facing the orchestra, arms lifted a moment before the first beat",
+   "needs": [
+    "podium",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "baton_beat"
+   ]
+  },
+  {
+   "key": "stair_down",
+   "ko": "계단 내려오기",
+   "family": "walk",
+   "en": "walking down the stairs one step at a time, her front foot reaching for the next step",
+   "needs": [
+    "stairs",
+    "upright"
+   ],
+   "supports": [
+    "none"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "hands": [
+    "rail",
+    "natural",
+    "prop"
+   ]
   }
  ],
  "hands": [
@@ -2367,7 +2533,8 @@
    "zone": "overhead",
    "en": "her own {side} arm reaches up, the hand on the shelf or line above her head",
    "postures": [
-    "reach_up"
+    "reach_up",
+    "ladder_climb"
    ],
    "needs": [
     "shelf_high"
@@ -2412,7 +2579,8 @@
     "stand",
     "lean_counter",
     "step_up",
-    "float_zg"
+    "float_zg",
+    "stair_down"
    ]
   },
   {
@@ -3169,6 +3337,68 @@
    "zone": "face",
    "both": true,
    "en": "both hands curl into loose cat paws held up beside her face"
+  },
+  {
+   "key": "ladder_hold",
+   "ko": "사다리 손잡이 잡기",
+   "zone": "chest",
+   "en": "her own {side} hand grips the ladder rail at shoulder height",
+   "postures": [
+    "ladder_climb"
+   ],
+   "needs": [
+    "shelf_high"
+   ]
+  },
+  {
+   "key": "paddle_both",
+   "ko": "두 손으로 노",
+   "zone": "chest",
+   "both": true,
+   "en": "both hands hold the long paddle, its blade dipping into the water beside the board",
+   "postures": [
+    "board_kneel"
+   ],
+   "needs": [
+    "board"
+   ]
+  },
+  {
+   "key": "skirt_spread",
+   "ko": "치맛단 살짝 잡기",
+   "zone": "waist",
+   "both": true,
+   "en": "both hands lightly hold the sides of her skirt or hem out a little",
+   "postures": [
+    "curtsy"
+   ]
+  },
+  {
+   "key": "curtain_open",
+   "ko": "커튼 걷기",
+   "zone": "chest",
+   "both": true,
+   "en": "both hands draw the curtains apart at the window, the light spilling in around her",
+   "postures": [
+    "stand"
+   ],
+   "needs": [
+    "window",
+    "indoor"
+   ]
+  },
+  {
+   "key": "baton_beat",
+   "ko": "지휘봉 첫 박",
+   "zone": "face",
+   "both": true,
+   "en": "her right hand lifts a slim conductor's baton for the first beat, her left hand raised open beside it",
+   "postures": [
+    "conduct"
+   ],
+   "needs": [
+    "podium"
+   ]
   }
  ],
  "legs": [
@@ -4085,7 +4315,8 @@
    "sky",
    "k_public",
    "upright",
-   "run_path"
+   "run_path",
+   "blocks"
   ],
   "sports_studio": [
    "floor",
@@ -6986,6 +7217,45 @@
    "floor",
    "indoor",
    "k_work",
+   "upright"
+  ],
+  "lighthouse_stair": [
+   "stairs",
+   "wall",
+   "window",
+   "rail_waist",
+   "chair",
+   "indoor",
+   "upright"
+  ],
+  "sea_cave_skylight": [
+   "edge",
+   "floor",
+   "wall",
+   "lie",
+   "water",
+   "shallow_water",
+   "k_water",
+   "k_nature",
+   "upright"
+  ],
+  "skylight_attic": [
+   "lie",
+   "soft",
+   "floor",
+   "window",
+   "sky",
+   "wall",
+   "indoor",
+   "k_private",
+   "upright"
+  ],
+  "conductor_podium": [
+   "podium",
+   "rail_waist",
+   "floor",
+   "indoor",
+   "k_stage",
    "upright"
   ]
  },
@@ -21877,6 +22147,21 @@
    "dy_winter_puffer": [
     "act_padding",
     "legwear"
+   ],
+   "ac_kneeskin_race": [
+    "swimsuit",
+    "strap"
+   ],
+   "lg_bralette_bloomers": [
+    "strap"
+   ],
+   "ev_bell_bolero_longline": [
+    "cleavage"
+   ],
+   "rt_pannier_corset": [
+    "cleavage",
+    "legwear",
+    "allure"
    ]
   },
   "remove": {
@@ -27720,6 +28005,240 @@
     "confident"
    ],
    "start_median": true
+  },
+  {
+   "key": "ladder_reach_full",
+   "ko": "사다리에 올라 위 칸에 손 뻗기",
+   "posture": "ladder_climb",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front_3q",
+   "head": "turn_side",
+   "camera": "low",
+   "right": "reach_high",
+   "left": "ladder_hold",
+   "legs": "",
+   "gaze": "up",
+   "act": "chore",
+   "start_median": true
+  },
+  {
+   "key": "ladder_look_waist",
+   "ko": "사다리 위에서 내려다보기",
+   "posture": "ladder_climb",
+   "support": "none",
+   "frame": "waist_up",
+   "body": "front_3q",
+   "head": "tilt",
+   "camera": "high",
+   "right": "ladder_hold",
+   "left": "natural",
+   "legs": "",
+   "gaze": "camera",
+   "act": "look",
+   "start_median": true
+  },
+  {
+   "key": "paddle_kneel_env",
+   "ko": "패들보드 무릎 꿇고 노 젓기 — 풍경 속",
+   "posture": "board_kneel",
+   "support": "none",
+   "frame": "environmental",
+   "body": "side",
+   "head": "with_body",
+   "camera": "high",
+   "right": "paddle_both",
+   "left": "paddle_both",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "ride",
+   "places": [
+    "sup_cove",
+    "wake_lake"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "paddle_kneel_full",
+   "ko": "패들보드 무릎 꿇고 노 젓기",
+   "posture": "board_kneel",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front_3q",
+   "head": "with_body",
+   "camera": "eye",
+   "right": "paddle_both",
+   "left": "paddle_both",
+   "legs": "",
+   "gaze": "camera",
+   "act": "ride",
+   "places": [
+    "sup_cove",
+    "wake_lake"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "side_plank_full",
+   "ko": "사이드 플랭크",
+   "posture": "side_plank",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front",
+   "head": "with_body",
+   "camera": "low",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "camera",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "block_set_full",
+   "ko": "출발대에서 웅크린 준비 자세",
+   "posture": "block_crouch",
+   "support": "none",
+   "frame": "full_body",
+   "body": "side",
+   "head": "with_body",
+   "camera": "low",
+   "right": "move_arms",
+   "left": "move_arms",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "sport",
+   "start_median": true
+  },
+  {
+   "key": "curtsy_full",
+   "ko": "커튼콜 인사",
+   "posture": "curtsy",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "skirt_spread",
+   "left": "skirt_spread",
+   "legs": "",
+   "gaze": "camera",
+   "act": "pose",
+   "pose": true,
+   "start_median": true
+  },
+  {
+   "key": "curtsy_waist",
+   "ko": "커튼콜 인사 — 허리 위",
+   "posture": "curtsy",
+   "support": "none",
+   "frame": "waist_up",
+   "body": "front_3q",
+   "head": "tilt",
+   "camera": "eye",
+   "right": "skirt_spread",
+   "left": "skirt_spread",
+   "legs": "",
+   "gaze": "down",
+   "act": "pose",
+   "pose": true,
+   "start_median": true
+  },
+  {
+   "key": "curtain_open_waist",
+   "ko": "창가 커튼 걷기",
+   "posture": "stand",
+   "support": "none",
+   "frame": "waist_up",
+   "body": "rear_3q",
+   "head": "over_shoulder",
+   "camera": "eye",
+   "right": "curtain_open",
+   "left": "curtain_open",
+   "legs": "",
+   "gaze": "camera",
+   "act": "look",
+   "start_median": true
+  },
+  {
+   "key": "curtain_open_full",
+   "ko": "창가 커튼 걷고 밖 보기",
+   "posture": "stand",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front_3q",
+   "head": "turn_side",
+   "camera": "eye",
+   "right": "curtain_open",
+   "left": "curtain_open",
+   "legs": "",
+   "gaze": "window",
+   "act": "look",
+   "start_median": true
+  },
+  {
+   "key": "conduct_beat_three",
+   "ko": "지휘봉 첫 박",
+   "posture": "conduct",
+   "support": "none",
+   "frame": "three_quarter",
+   "body": "side",
+   "head": "over_shoulder",
+   "camera": "low",
+   "right": "baton_beat",
+   "left": "baton_beat",
+   "legs": "",
+   "gaze": "camera",
+   "act": "ready",
+   "start_median": true
+  },
+  {
+   "key": "conduct_beat_waist",
+   "ko": "지휘봉 첫 박 — 허리 위",
+   "posture": "conduct",
+   "support": "none",
+   "frame": "waist_up",
+   "body": "front_3q",
+   "head": "with_body",
+   "camera": "low",
+   "right": "baton_beat",
+   "left": "baton_beat",
+   "legs": "",
+   "gaze": "horizon",
+   "act": "ready",
+   "start_median": true
+  },
+  {
+   "key": "stair_down_full",
+   "ko": "계단 내려오기",
+   "posture": "stair_down",
+   "support": "none",
+   "frame": "full_body",
+   "body": "front",
+   "head": "with_body",
+   "camera": "low",
+   "right": "rail",
+   "left": "natural",
+   "legs": "",
+   "gaze": "camera",
+   "act": "walk",
+   "start_median": true
+  },
+  {
+   "key": "stair_down_env",
+   "ko": "계단 내려오기 — 풍경 속",
+   "posture": "stair_down",
+   "support": "none",
+   "frame": "environmental",
+   "body": "front_3q",
+   "head": "turn_side",
+   "camera": "eye",
+   "right": "natural",
+   "left": "natural",
+   "legs": "",
+   "gaze": "down",
+   "act": "walk",
+   "start_median": true
   }
  ],
  "expressions": {
@@ -30429,7 +30948,8 @@
    "fit",
    "layer",
    "acc",
-   "pattern"
+   "pattern",
+   "placement"
   ],
   "axes": {
    "material": {
@@ -30698,8 +31218,336 @@
        "streetwear"
       ],
       "warm": true
+     },
+     {
+      "key": "w_elven_silk",
+      "ko": "요정 비단",
+      "en": "a fine elven-silk sheen with a faint pearly shimmer",
+      "worlds": [
+       "fantasy"
+      ],
+      "fams": [
+       "evening",
+       "party",
+       "bridal",
+       "retro",
+       "editorial",
+       "everyday",
+       "homewear",
+       "dongtan",
+       "resort"
+      ]
+     },
+     {
+      "key": "w_handspun",
+      "ko": "손으로 자은 모직",
+      "en": "a soft hand-spun wool texture",
+      "worlds": [
+       "fantasy"
+      ],
+      "fams": [
+       "everyday",
+       "homewear",
+       "retro",
+       "dongtan",
+       "office",
+       "resort",
+       "outdoor",
+       "workwear",
+       "streetwear",
+       "winter_knit"
+      ]
+     },
+     {
+      "key": "w_stitched_suede",
+      "ko": "손바느질 스웨이드",
+      "en": "a supple hand-stitched suede finish",
+      "worlds": [
+       "fantasy"
+      ],
+      "fams": [
+       "everyday",
+       "adventure",
+       "outdoor",
+       "workwear",
+       "streetwear",
+       "dongtan"
+      ]
+     },
+     {
+      "key": "w_waxed_cotton",
+      "ko": "왁스 코튼",
+      "en": "a waxed-cotton finish with small brass fastenings",
+      "worlds": [
+       "steampunk"
+      ],
+      "fams": [
+       "everyday",
+       "adventure",
+       "outdoor",
+       "workwear",
+       "streetwear",
+       "office"
+      ]
+     },
+     {
+      "key": "w_heathered_tweed",
+      "ko": "헤더 트위드 · 황동 단추",
+      "en": "a fine heathered tweed with small brass buttons",
+      "worlds": [
+       "steampunk"
+      ],
+      "fams": [
+       "everyday",
+       "homewear",
+       "retro",
+       "dongtan",
+       "office",
+       "resort",
+       "outdoor",
+       "workwear",
+       "streetwear",
+       "winter_knit",
+       "evening"
+      ]
+     },
+     {
+      "key": "w_taffeta",
+      "ko": "빳빳한 태피터",
+      "en": "a crisp rustling taffeta",
+      "worlds": [
+       "steampunk"
+      ],
+      "fams": [
+       "evening",
+       "party",
+       "bridal",
+       "retro",
+       "editorial",
+       "everyday",
+       "dongtan"
+      ]
+     },
+     {
+      "key": "w_iridescent",
+      "ko": "무지갯빛 코팅",
+      "en": "a thin iridescent coated sheen",
+      "worlds": [
+       "cyberpunk"
+      ],
+      "fams": [
+       "evening",
+       "party",
+       "bridal",
+       "retro",
+       "editorial",
+       "everyday",
+       "streetwear",
+       "subculture",
+       "dongtan",
+       "active"
+      ]
+     },
+     {
+      "key": "w_tech_mesh",
+      "ko": "테크 메시 패널",
+      "en": "breathable technical mesh panels",
+      "worlds": [
+       "cyberpunk"
+      ],
+      "fams": [
+       "everyday",
+       "streetwear",
+       "subculture",
+       "active",
+       "dongtan",
+       "workwear"
+      ]
+     },
+     {
+      "key": "w_reflect_nylon",
+      "ko": "반사 파이핑 나일론",
+      "en": "smooth ripstop nylon with thin reflective piping",
+      "worlds": [
+       "cyberpunk"
+      ],
+      "fams": [
+       "everyday",
+       "streetwear",
+       "outdoor",
+       "active",
+       "workwear",
+       "adventure"
+      ]
+     },
+     {
+      "key": "w_ripstop",
+      "ko": "무광 립스탑",
+      "en": "a matte technical ripstop texture",
+      "worlds": [
+       "mecha"
+      ],
+      "fams": [
+       "everyday",
+       "streetwear",
+       "outdoor",
+       "active",
+       "workwear",
+       "adventure",
+       "office"
+      ]
+     },
+     {
+      "key": "w_bonded",
+      "ko": "본딩 원단",
+      "en": "a smooth bonded-fabric finish with clean taped seams",
+      "worlds": [
+       "mecha"
+      ],
+      "fams": [
+       "everyday",
+       "homewear",
+       "retro",
+       "dongtan",
+       "office",
+       "resort",
+       "outdoor",
+       "workwear",
+       "streetwear",
+       "winter_knit",
+       "evening",
+       "party",
+       "bridal",
+       "retro",
+       "editorial"
+      ]
+     },
+     {
+      "key": "w_flight_twill",
+      "ko": "비행복 능직",
+      "en": "a durable flight-suit twill",
+      "worlds": [
+       "mecha"
+      ],
+      "fams": [
+       "everyday",
+       "workwear",
+       "outdoor",
+       "adventure",
+       "streetwear"
+      ]
+     },
+     {
+      "key": "w_hemp_linen",
+      "ko": "대마 리넨",
+      "en": "a soft natural hemp-linen texture",
+      "worlds": [
+       "solarpunk"
+      ],
+      "fams": [
+       "everyday",
+       "homewear",
+       "retro",
+       "dongtan",
+       "office",
+       "resort",
+       "outdoor",
+       "workwear",
+       "streetwear",
+       "winter_knit",
+       "evening"
+      ]
+     },
+     {
+      "key": "w_recycled_knit",
+      "ko": "재활용 실 니트",
+      "en": "a chunky recycled-yarn knit",
+      "worlds": [
+       "solarpunk"
+      ],
+      "fams": [
+       "everyday",
+       "homewear",
+       "winter_knit",
+       "dongtan",
+       "streetwear",
+       "retro"
+      ]
+     },
+     {
+      "key": "w_plant_leather",
+      "ko": "식물성 가죽",
+      "en": "a supple plant-based leather finish",
+      "worlds": [
+       "solarpunk"
+      ],
+      "fams": [
+       "everyday",
+       "streetwear",
+       "adventure",
+       "outdoor",
+       "dongtan",
+       "party"
+      ]
+     },
+     {
+      "key": "w_silk_gauze",
+      "ko": "비단 사(紗)",
+      "en": "a light silk-gauze texture",
+      "worlds": [
+       "samguk"
+      ],
+      "fams": [
+       "evening",
+       "party",
+       "bridal",
+       "retro",
+       "editorial",
+       "everyday",
+       "homewear",
+       "dongtan",
+       "resort"
+      ]
+     },
+     {
+      "key": "w_ramie",
+      "ko": "모시",
+      "en": "a crisp ramie-linen texture",
+      "worlds": [
+       "samguk"
+      ],
+      "fams": [
+       "everyday",
+       "homewear",
+       "retro",
+       "dongtan",
+       "office",
+       "resort",
+       "outdoor",
+       "workwear",
+       "streetwear",
+       "winter_knit"
+      ]
+     },
+     {
+      "key": "w_damask",
+      "ko": "능라 비단",
+      "en": "a soft silk with a woven damask sheen",
+      "worlds": [
+       "samguk"
+      ],
+      "fams": [
+       "evening",
+       "party",
+       "bridal",
+       "retro",
+       "editorial",
+       "everyday",
+       "dongtan"
+      ]
      }
-    ]
+    ],
+    "world_rate": 0.5
    },
    "wear": {
     "ko": "입은 모양",
@@ -32138,6 +32986,71 @@
        "resort",
        "party",
        "active"
+      ]
+     }
+    ]
+   },
+   "placement": {
+    "ko": "배색 위치",
+    "rate": 0.3,
+    "line": "color",
+    "excl": [
+     "pattern"
+    ],
+    "clash": "",
+    "not_colors": [
+     "pattern",
+     "twotone",
+     "tonal",
+     "pop",
+     "block"
+    ],
+    "options": [
+     {
+      "key": "contrast_trim",
+      "ko": "대비색 테두리",
+      "en": "a contrasting trim at the neckline and hems"
+     },
+     {
+      "key": "piping",
+      "ko": "솔기 파이핑",
+      "en": "fine contrast piping along the seams"
+     },
+     {
+      "key": "top_only",
+      "ko": "윗옷만 그 색",
+      "en": "the colour on the top only, the bottom in a soft neutral",
+      "clash": "\\b(dress|gown|jumpsuit|romper|playsuit|swimsuit|one-piece|bodysuit|leotard|unitard|robe|kimono|onesie|slip)\\b",
+      "frames": [
+       "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ]
+     },
+     {
+      "key": "bottom_only",
+      "ko": "아래옷만 그 색",
+      "en": "the colour on the bottom only, the top in a soft neutral",
+      "clash": "\\b(dress|gown|jumpsuit|romper|playsuit|swimsuit|one-piece|bodysuit|leotard|unitard|robe|kimono|onesie|slip)\\b",
+      "frames": [
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ]
+     },
+     {
+      "key": "tonal_layers",
+      "ko": "한 색 짙고 옅게 겹치기",
+      "en": "lighter and deeper shades of it layered together"
+     },
+     {
+      "key": "accent_repeat",
+      "ko": "신발 · 가방에 한 번 더",
+      "en": "the colour picked up again in her shoes and bag",
+      "frames": [
+       "full_body",
+       "environmental"
       ]
      }
     ]

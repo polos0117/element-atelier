@@ -760,7 +760,8 @@
      "ko": "정착지 공작실 도예",
      "en": "a colony craft bay — a white potter's wheel with a low stool, a clay-dusted worktable, tall shelves of drying bowls and a wide viewport of soft daylight"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "piano_room",
@@ -791,7 +792,8 @@
      "ko": "함선 음악실",
      "en": "a quiet music cabin on a starship — a white upright piano with a padded bench, a music stand by a curved viewport, a soft rug on the deck and a shelf of scores"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "candle_workshop",
@@ -822,7 +824,8 @@
      "ko": "정착지 향 공방",
      "en": "a cosy aroma workshop in a colony craft bay — a long white worktable with jars of scented wax, wicks and dried flowers, tall shelves of finished wax lights, stools and a viewport"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "water_pool",
@@ -2349,7 +2352,8 @@
      "ko": "정착지 옥상 영화관",
      "en": "an open-deck cinema on a colony roof at night — rows of white loungers and floor cushions, a large blank screen glowing with soft light, small indicator lights and a low curved parapet"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "stage_open_air",
@@ -2384,6 +2388,38 @@
     "party",
     "gothic"
    ]
+  },
+  {
+   "key": "conductor_podium",
+   "group": "stage",
+   "ko": "지휘대",
+   "en": "a concert hall stage seen from the conductor's podium — a low railed podium with a score stand, the semicircle of empty orchestra chairs and music stands, warm stage lights and rows of red seats beyond",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "evening",
+    "office",
+    "everyday",
+    "retro",
+    "party",
+    "editorial"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "엘프 음악당 지휘대",
+     "en": "a high-fantasy music hall seen from the conductor's podium — a carved railed podium with a score stand, a semicircle of empty chairs and harps, warm lantern light and tiered galleries beyond"
+    },
+    "steampunk": {
+     "ko": "황동 오페라 지휘대",
+     "en": "a Victorian opera hall seen from the conductor's podium — a brass-railed podium with a score stand, a semicircle of empty chairs and stands, warm gaslight footlights and gilded boxes beyond"
+    },
+    "mecha": {
+     "ko": "함선 연주홀 지휘대",
+     "en": "a starship concert deck seen from the conductor's podium — a white railed podium with a score panel, a semicircle of empty chairs and stands, soft stage light and a curved viewport beyond"
+    }
+   },
+   "start_median": true
   },
   {
    "key": "sports_range",
@@ -3195,7 +3231,8 @@
      "ko": "정착지 항구 잔교",
      "en": "a long docking jetty in a colony harbour — white mooring bollards to sit on, a waist-high rail with indicator lights, a ladder down to the water and small shuttle boats alongside"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "rock_pools",
@@ -3226,7 +3263,40 @@
      "ko": "정착지 해안 갯바위",
      "en": "a rocky colony shoreline at low tide — flat sun-warmed rocks to sit and lie on, clear shallow rock pools with pale alien shells, a white survey buoy beyond the gentle waves"
     }
-   }
+   },
+   "start_median": true
+  },
+  {
+   "key": "sea_cave_skylight",
+   "group": "water",
+   "ko": "천장 뚫린 해식동굴",
+   "en": "a sea cave with a round opening in its rock ceiling — a shaft of sunlight falling onto a clear turquoise pool, flat wet rocks around the edge and the sea glinting through the cave mouth",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "swimwear",
+    "resort",
+    "everyday",
+    "adventure",
+    "outdoor",
+    "active"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "정령빛 해식동굴",
+     "en": "a high-fantasy sea cave with a round opening in its rock ceiling — a shaft of sunlight onto a clear turquoise pool, flat mossy rocks around the edge and tiny water-spirit lights drifting over the surface"
+    },
+    "steampunk": {
+     "ko": "잠수종 해식동굴",
+     "en": "a sea cave with a round opening in its rock ceiling — a shaft of sunlight onto a clear turquoise pool, flat wet rocks, an old brass diving bell resting at the edge and the sea through the cave mouth"
+    },
+    "mecha": {
+     "ko": "외계 바다 해식동굴",
+     "en": "a sea cave on a colony world with a round opening in its rock ceiling — a shaft of pale sunlight onto a clear pool of alien turquoise water, flat wet rocks and a small survey marker at the edge"
+    }
+   },
+   "start_median": true
   },
   {
    "key": "hotspring_pool",
@@ -3351,7 +3421,8 @@
      "ko": "정착지 돔 라벤더 들판",
      "en": "a colony garden dome planted with rolling lavender and tall sunflowers — a white composite bench, a low curved hull-panel wall and a narrow path between the purple rows under the bright dome"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "blossom_lane",
@@ -3382,7 +3453,8 @@
      "ko": "정착지 운하 벚꽃길",
      "en": "a long colony canal path under arching cherry blossom trees — petals drifting onto a white composite bench, a low curved railing with soft indicator lights and a short flight of steps down to the water"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "ginkgo_avenue",
@@ -3414,7 +3486,8 @@
      "ko": "정착지 은행나무 대로",
      "en": "a wide colony boulevard lined with golden ginkgo trees in autumn — fallen yellow leaves across clean white paving, a composite bench, a low curved wall and a slim indicator-light post"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "orchard_pick",
@@ -3445,7 +3518,8 @@
      "ko": "정착지 과수원 데크",
      "en": "a colony orchard deck at harvest — low branches heavy with fruit, a white composite picking ladder, stacked cargo crates to sit on and a mesh basket, hull panels curving overhead"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "vineyard_rows",
@@ -3476,7 +3550,8 @@
      "ko": "정착지 돔 포도밭",
      "en": "a colony vineyard terrace under a bright dome — long trellised rows heavy with grapes, a white composite rail at waist height, a cask-shaped seat and a clean walkway"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "lighthouse_cliff",
@@ -3508,7 +3583,41 @@
      "ko": "정착지 항로 표지 곶",
      "en": "a colony headland beside a white navigation beacon above an alien sea — a low curved wall at the edge, a composite bench facing the water and steps up to the beacon hatch"
     }
-   }
+   },
+   "start_median": true
+  },
+  {
+   "key": "lighthouse_stair",
+   "group": "travel",
+   "ko": "등대 나선 계단",
+   "en": "inside a tall lighthouse tower — a white-painted iron spiral staircase winding up the round stone wall, a brass handrail, small deep-set windows letting in slanting sea light and a landing with a narrow bench",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "outdoor",
+    "adventure",
+    "streetwear",
+    "winter_knit",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "마법등 탑 나선 계단",
+     "en": "inside a tall high-fantasy beacon tower — a pale-stone spiral staircase winding up the round wall, a carved wooden handrail, deep-set arched windows with sea light and a glowing crystal lamp far above"
+    },
+    "steampunk": {
+     "ko": "황동 등대 나선 계단",
+     "en": "inside a tall Victorian lighthouse — a wrought-iron spiral staircase winding up the round brick wall, a polished brass handrail, riveted porthole windows with sea light and the great lens machinery far above"
+    },
+    "mecha": {
+     "ko": "정착지 비컨탑 나선 계단",
+     "en": "inside a white colony navigation beacon — a composite spiral staircase winding up the round hull wall, a smooth rail, small round viewports with alien sea light and a soft beacon glow far above"
+    }
+   },
+   "start_median": true
   },
   {
    "key": "suite_balcony",
@@ -3558,7 +3667,8 @@
      "ko": "함선 관측 돔",
      "en": "a starship observation dome with the real starfield across the curved ceiling — rows of reclining padded seats, a soft aisle with low indicator lights and a central navigation console"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "wine_cellar",
@@ -3590,7 +3700,8 @@
      "ko": "함선 와인 저장실",
      "en": "a climate-sealed wine store on a colony ship — racks of bottles up the white bulkheads, composite casks, a tasting table with tall stools and soft indicator light on the curved arches"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "window_seat",
@@ -3608,6 +3719,38 @@
     "office",
     "winter_knit"
    ],
+   "start_median": true
+  },
+  {
+   "key": "skylight_attic",
+   "group": "home",
+   "ko": "천창 다락 침실",
+   "en": "a cosy attic bedroom under a sloped ceiling — a large skylight window above a low bed piled with quilts, wooden beams, a floor cushion and a small bookshelf under the eaves",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "homewear",
+    "everyday",
+    "lingerie",
+    "retro",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "탑 꼭대기 다락 침실",
+     "en": "a cosy high-fantasy tower attic bedroom under a sloped timber ceiling — a round skylight above a low bed piled with quilts, carved beams, a floor cushion and a shelf of spellbooks under the eaves"
+    },
+    "steampunk": {
+     "ko": "황동 천창 다락방",
+     "en": "a cosy Victorian attic bedroom under a sloped ceiling — a brass-framed skylight above a low iron bed piled with quilts, timber beams, a floor cushion and a small shelf of books and gauges"
+    },
+    "mecha": {
+     "ko": "함선 상층 다락 침실",
+     "en": "a cosy upper-deck crew loft under a sloped hull ceiling — a large skylight viewport with stars above a low bunk piled with quilts, ribbed beams, a floor cushion and a small shelf"
+    }
+   },
    "start_median": true
   },
   {
@@ -5274,7 +5417,8 @@
      "ko": "정착지 음반 가게",
      "en": "a small music shop on a colony concourse — white crates of records in plain colour-block sleeves, a listening counter with a turntable and a stool, and shelves up the bulkhead"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "vintage_shop",
@@ -5306,7 +5450,8 @@
      "ko": "정착지 빈티지 가게",
      "en": "a cosy vintage clothing shop on a colony concourse — packed rails of old coats and dresses, a tall mirror, a velvet armchair, a white counter and a curtained fitting nook"
     }
-   }
+   },
+   "start_median": true
   },
   {
    "key": "dojang",
@@ -5895,7 +6040,8 @@
     "blossom_lane",
     "ginkgo_avenue",
     "lighthouse_cliff",
-    "harbour_jetty"
+    "harbour_jetty",
+    "lighthouse_stair"
    ],
    "en": "looking out at the view, one hand resting on the nearest ledge"
   },
@@ -6210,7 +6356,8 @@
     "ryokan_room",
     "campus_lawn",
     "boardgame_cafe",
-    "piano_room"
+    "piano_room",
+    "skylight_attic"
    ],
    "en": "reading an unlettered book, one page about to turn"
   },
@@ -6268,7 +6415,8 @@
    "places": [
     "home_bedroom",
     "evening_hotel",
-    "glamping_tent"
+    "glamping_tent",
+    "skylight_attic"
    ],
    "en": "sitting up in bed with a breakfast tray across her lap",
    "outfits": [
@@ -6442,7 +6590,8 @@
     "site_observatory",
     "fx_cloudpavilion",
     "nation_bridge",
-    "glamping_deck"
+    "glamping_deck",
+    "skylight_attic"
    ],
    "en": "adjusting a small telescope to look at the stars"
   },
@@ -6567,7 +6716,8 @@
     "surf_beach",
     "wave_pool_surf",
     "sup_cove",
-    "jetski_jetty"
+    "jetski_jetty",
+    "sea_cave_skylight"
    ],
    "en": "swimming breaststroke, her head and shoulders above the water",
    "outfits": [
@@ -6616,7 +6766,8 @@
     "travel_lake",
     "beach_club",
     "surf_beach",
-    "rock_pools"
+    "rock_pools",
+    "sea_cave_skylight"
    ],
    "en": "walking along the water's edge, shallow water at her ankles",
    "hands": "free"
@@ -7210,7 +7361,8 @@
     "stage_dance",
     "fx_starstage",
     "fx_circus",
-    "night_livehouse"
+    "night_livehouse",
+    "conductor_podium"
    ],
    "en": "mid-step of a stage dance, fabric flaring",
    "prefer": [
@@ -7434,7 +7586,8 @@
     "travel_lake",
     "travel_trail",
     "travel_coast",
-    "rock_pools"
+    "rock_pools",
+    "sea_cave_skylight"
    ],
    "en": "taking a water break on a flat rock",
    "seat": [
@@ -7771,7 +7924,8 @@
     "home_entry",
     "street_station",
     "evening_opera",
-    "travel_airport"
+    "travel_airport",
+    "lighthouse_stair"
    ],
    "en": "pausing on a stair landing, one hand on the railing"
   },
@@ -7880,7 +8034,8 @@
     "home_bedroom",
     "studio_sound",
     "street_park",
-    "piano_room"
+    "piano_room",
+    "conductor_podium"
    ],
    "en": "practising a small acoustic instrument"
   },
@@ -9582,34 +9737,54 @@
     {
      "key": "dy_hooded_rain",
      "ko": "후드 레인재킷 + 니트 미니",
-     "en": "a hooded rain jacket over a fitted knit mini dress, with glossy rain boots"
+     "en": "a hooded rain jacket over a fitted knit mini dress, with glossy rain boots",
+     "start_median": true
     },
     {
      "key": "dy_clear_hood_trench",
      "ko": "투명 후드 트렌치",
-     "en": "a clear-hooded trench coat belted over a short shirt dress, with ankle rain boots"
+     "en": "a clear-hooded trench coat belted over a short shirt dress, with ankle rain boots",
+     "start_median": true
     },
     {
      "key": "dy_spring_blouse",
      "ko": "봄 — 퍼프 블라우스 + 플리츠 스커트",
      "en": "a spring look — a puff-sleeve blouse tucked into a pleated midi skirt, a cropped cardigan over the shoulders and ballet flats",
-     "low": true
+     "low": true,
+     "start_median": true
     },
     {
      "key": "dy_summer_linen_set",
      "ko": "여름 — 린넨 캐미 + 린넨 쇼츠",
      "en": "a summer look — a cropped linen camisole top with matching high-waisted linen shorts and woven sandals",
-     "low": true
+     "low": true,
+     "start_median": true
     },
     {
      "key": "dy_autumn_suede",
      "ko": "가을 — 스웨이드 재킷 + 니트 원피스",
-     "en": "an autumn look — a cropped suede jacket over a fitted ribbed knit dress with knee-high boots"
+     "en": "an autumn look — a cropped suede jacket over a fitted ribbed knit dress with knee-high boots",
+     "start_median": true
     },
     {
      "key": "dy_winter_puffer",
      "ko": "겨울 — 크롭 패딩 + 울 스커트",
-     "en": "a winter look — a cropped puffer jacket over a snug turtleneck sweater, a short wool skirt, thick tights and shearling boots"
+     "en": "a winter look — a cropped puffer jacket over a snug turtleneck sweater, a short wool skirt, thick tights and shearling boots",
+     "start_median": true
+    },
+    {
+     "key": "dy_bubble_skirt_jacket",
+     "ko": "벌룬 미니스커트 + 짧은 재킷",
+     "en": "a puffed bubble-hem mini skirt with a cropped boxy short jacket over a fitted ribbed knit top",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "dy_culotte_vest",
+     "ko": "퀼로트 + 조끼",
+     "en": "wide cropped culottes with a fitted buttoned waistcoat worn on its own over bare arms, a thin belt at the waist",
+     "low": true,
+     "start_median": true
     }
    ],
    "en": "everyday clothes that suit the place and activity"
@@ -9758,35 +9933,41 @@
      "key": "hw_gingham_pj",
      "ko": "깅엄 파자마 셋",
      "en": "a short gingham pyjama set of a cropped button top and frilled shorts",
-     "low": true
+     "low": true,
+     "start_median": true
     },
     {
      "key": "hw_cable_lounge",
      "ko": "케이블 니트 라운지 셋",
      "en": "a soft cable-knit lounge set of a cropped cardigan and matching knit shorts, with knee socks",
-     "low": true
+     "low": true,
+     "start_median": true
     },
     {
      "key": "hw_short_waffle_robe",
      "ko": "짧은 와플 로브 + 캐미솔",
      "en": "a short waffle-cotton robe tied at the waist over a ribbed camisole",
-     "low": true
+     "low": true,
+     "start_median": true
     },
     {
      "key": "hw_satin_long_pj",
      "ko": "긴 새틴 파자마",
-     "en": "long satin pyjamas of a button shirt and wide trousers, piped in a contrast colour"
+     "en": "long satin pyjamas of a button shirt and wide trousers, piped in a contrast colour",
+     "start_median": true
     },
     {
      "key": "hw_slouch_sweater_dress",
      "ko": "슬라우치 니트 원피스 + 수면 양말",
      "en": "an oversized slouchy knit sweater dress slipping off one shoulder, with fluffy bed socks",
-     "low": true
+     "low": true,
+     "start_median": true
     },
     {
      "key": "hw_jersey_wrap_lounge",
      "ko": "저지 랩 라운지 셋",
-     "en": "a fitted jersey lounge set of a long-sleeve wrap top and matching flared lounge trousers"
+     "en": "a fitted jersey lounge set of a long-sleeve wrap top and matching flared lounge trousers",
+     "start_median": true
     }
    ],
    "en": "soft homewear or loungewear"
@@ -10220,6 +10401,12 @@
      "en": "a satin teddy layered with a delicate jewelled body chain at the neck and waist",
      "low": false,
      "cls": "jewel"
+    },
+    {
+     "key": "lg_bralette_bloomers",
+     "ko": "브라렛 + 벌룬 블루머",
+     "en": "a lace-trimmed soft bralette with gathered balloon bloomer shorts tied with ribbons above the knees",
+     "start_median": true
     }
    ],
    "en": "tasteful lingerie-inspired fashion, fully opaque and securely fitted, with full intimate coverage",
@@ -10716,6 +10903,24 @@
      "en": "a narrow triangle bikini top set toward the centre so the side curve of her bust shows, with tie-side bottoms",
      "cls": "bikini",
      "start_median": true
+    },
+    {
+     "key": "sw_puff_balconette",
+     "ko": "퍼프소매 발코넷 비키니",
+     "en": "a balconette bikini with little puffed off-shoulder sleeves and ruffled high-cut briefs",
+     "start_median": true
+    },
+    {
+     "key": "sw_flare_tankini",
+     "ko": "플레어 탱키니",
+     "en": "a flared babydoll tankini top that swings loose above high-waisted bikini briefs",
+     "start_median": true
+    },
+    {
+     "key": "sw_one_sleeve_surf",
+     "ko": "한쪽 긴소매 서핑 비키니",
+     "en": "a one-shoulder surf bikini top with a single long fitted sleeve and a short front zip, paired with high-cut briefs",
+     "start_median": true
     }
    ],
    "en": "modern swimwear, fully lined and secure during movement",
@@ -11083,6 +11288,12 @@
      "ko": "리듬체조 레오타드",
      "en": "a sleeveless rhythmic gymnastics leotard with a short attached chiffon skirt, crystal-studded, and half-toe shoes",
      "start_median": true
+    },
+    {
+     "key": "ac_kneeskin_race",
+     "ko": "무릎길이 경영 수영복",
+     "en": "a sleek knee-length racing swimsuit with a high open back and narrow racer straps, a silicone swim cap tucked at her hip",
+     "start_median": true
     }
    ],
    "en": "activewear made for the activity"
@@ -11195,6 +11406,12 @@
      "key": "ev_corset_gown",
      "ko": "스트랩리스 코르셋 가운",
      "en": "a strapless corset gown with a full tulle skirt",
+     "start_median": true
+    },
+    {
+     "key": "ev_bell_bolero_longline",
+     "ko": "벨소매 볼레로 + 롱라인 브라 톱",
+     "en": "a cropped bell-sleeve chiffon bolero over a longline satin bra top and a high-waisted fluid maxi skirt",
      "start_median": true
     }
    ],
@@ -13485,6 +13702,13 @@
      "ko": "60년대 시프트",
      "en": "a 1960s shift dress with a rounded collar and low-heeled boots",
      "start_median": true
+    },
+    {
+     "key": "rt_pannier_corset",
+     "ko": "파니에 코르셋 드레스",
+     "en": "a laced boned corset bodice over a short skirt puffed wide at the hips by side panniers, lace-edged stockings",
+     "low": true,
+     "start_median": true
     }
    ],
    "en": "a period look from a past decade"
@@ -13888,42 +14112,57 @@
     {
      "key": "ww_potter_apron",
      "ko": "도예 앞치마 + 크롭 니트",
-     "en": "a clay-streaked canvas potter's apron over a cropped ribbed knit top and high-waisted wide trousers, sleeves pushed up"
+     "en": "a clay-streaked canvas potter's apron over a cropped ribbed knit top and high-waisted wide trousers, sleeves pushed up",
+     "start_median": true
     },
     {
      "key": "ww_denim_jumpsuit",
      "ko": "벨트 데님 작업 점프수트",
-     "en": "a fitted short-sleeve denim work jumpsuit, unzipped a little at the collar, with a wide canvas belt and work boots"
+     "en": "a fitted short-sleeve denim work jumpsuit, unzipped a little at the collar, with a wide canvas belt and work boots",
+     "start_median": true
     },
     {
      "key": "ww_barista_apron",
      "ko": "바리스타 앞치마",
-     "en": "a fitted black tee tucked into high-waisted jeans under a short denim barista apron with leather straps, sleeves rolled and white sneakers"
+     "en": "a fitted black tee tucked into high-waisted jeans under a short denim barista apron with leather straps, sleeves rolled and white sneakers",
+     "start_median": true
     },
     {
      "key": "ww_chef_whites",
      "ko": "몸에 맞는 셰프 화이트",
-     "en": "fitted chef whites — a double-breasted chef jacket cinched by a short bistro apron over slim black trousers, sleeves rolled"
+     "en": "fitted chef whites — a double-breasted chef jacket cinched by a short bistro apron over slim black trousers, sleeves rolled",
+     "start_median": true
     },
     {
      "key": "ww_florist_apron",
      "ko": "플로리스트 앞치마",
-     "en": "a long waxed-canvas florist apron over a fitted knit top and a slim midi skirt, pruning shears tucked in the pocket"
+     "en": "a long waxed-canvas florist apron over a fitted knit top and a slim midi skirt, pruning shears tucked in the pocket",
+     "start_median": true
     },
     {
      "key": "ww_fitted_scrubs",
      "ko": "몸에 맞는 스크럽",
-     "en": "fitted scrubs — a v-neck scrub top tucked into slim jogger scrub trousers, a short cardigan over it and clean white trainers"
+     "en": "fitted scrubs — a v-neck scrub top tucked into slim jogger scrub trousers, a short cardigan over it and clean white trainers",
+     "start_median": true
     },
     {
      "key": "ww_harvest_set",
      "ko": "과수원 작업복",
-     "en": "an orchard harvest look — a cropped gingham shirt knotted at the waist, high-waisted work shorts, a canvas picking apron and rubber boots"
+     "en": "an orchard harvest look — a cropped gingham shirt knotted at the waist, high-waisted work shorts, a canvas picking apron and rubber boots",
+     "start_median": true
     },
     {
      "key": "ww_cellar_vest",
      "ko": "셀러 조끼 + 롱 앞치마",
-     "en": "a cellar hand's look — a fitted waistcoat over a crisp shirt with rolled sleeves, a long black waist apron and slim trousers"
+     "en": "a cellar hand's look — a fitted waistcoat over a crisp shirt with rolled sleeves, a long black waist apron and slim trousers",
+     "start_median": true
+    },
+    {
+     "key": "ww_balloon_suspenders",
+     "ko": "멜빵 벌룬 작업 바지",
+     "en": "balloon-leg canvas work trousers held up by suspenders over a cropped ribbed tank top, the cuffs gathered at the ankles",
+     "low": true,
+     "start_median": true
     }
    ]
   },
@@ -14041,6 +14280,13 @@
      "key": "sw_underboob_tee",
      "ko": "언더붑 크롭 티 + 카고",
      "en": "a cropped tee cut short at the underbust so the lower curve of her bust shows beneath the raw hem, with low-slung cargo trousers and chunky sneakers",
+     "start_median": true
+    },
+    {
+     "key": "st_asym_half_skirt",
+     "ko": "비대칭 반치마 바지",
+     "en": "slim cargo trousers with a detachable asymmetric half-skirt wrapped over one hip, a cropped zip-up top",
+     "low": true,
      "start_median": true
     }
    ],
