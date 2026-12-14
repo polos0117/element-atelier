@@ -1237,7 +1237,7 @@
    "ko": "원피스",
    "en": "One Piece (post-timeskip looks)",
    "many": true,
-   "roster": 13,
+   "roster": 37,
    "characters": [
     {
      "name": "Nami",
@@ -1321,6 +1321,126 @@
      "aka": [
       "Ace"
      ]
+    },
+    {
+     "name": "Hina",
+     "ko": "히나",
+     "female": true
+    },
+    {
+     "name": "Charlotte Smoothie",
+     "ko": "샬롯 스무디",
+     "female": true
+    },
+    {
+     "name": "Dracule Mihawk",
+     "ko": "미호크",
+     "female": false
+    },
+    {
+     "name": "Kalifa",
+     "ko": "칼리파",
+     "female": true
+    },
+    {
+     "name": "Monet",
+     "ko": "모네",
+     "female": true
+    },
+    {
+     "name": "Charlotte Brûlée",
+     "ko": "샬롯 브륄레",
+     "female": true
+    },
+    {
+     "name": "Shakuyaku",
+     "ko": "샤키",
+     "female": true
+    },
+    {
+     "name": "Black Maria",
+     "ko": "블랙마리아",
+     "female": true
+    },
+    {
+     "name": "Viola",
+     "ko": "비올라",
+     "female": true
+    },
+    {
+     "name": "Koala",
+     "ko": "코알라",
+     "female": true
+    },
+    {
+     "name": "Alvida",
+     "ko": "알비다",
+     "female": true
+    },
+    {
+     "name": "Bell-mère",
+     "ko": "벨메일",
+     "female": true
+    },
+    {
+     "name": "Shanks",
+     "ko": "샹크스",
+     "female": false
+    },
+    {
+     "name": "Sir Crocodile",
+     "ko": "크로커다일",
+     "female": false
+    },
+    {
+     "name": "Donquixote Doflamingo",
+     "ko": "돈키호테 도플라밍고",
+     "female": false
+    },
+    {
+     "name": "Sabo",
+     "ko": "사보",
+     "female": false
+    },
+    {
+     "name": "Charlotte Katakuri",
+     "ko": "샬롯 카타쿠리",
+     "female": false
+    },
+    {
+     "name": "Rob Lucci",
+     "ko": "로브 루치",
+     "female": false
+    },
+    {
+     "name": "Buggy",
+     "ko": "버기",
+     "female": false
+    },
+    {
+     "name": "Silvers Rayleigh",
+     "ko": "실버즈 레일리",
+     "female": false
+    },
+    {
+     "name": "Smoker",
+     "ko": "스모커",
+     "female": false
+    },
+    {
+     "name": "Brook",
+     "ko": "브룩",
+     "female": false
+    },
+    {
+     "name": "Franky",
+     "ko": "프랑키",
+     "female": false
+    },
+    {
+     "name": "Jinbe",
+     "ko": "징베",
+     "female": false
     }
    ]
   },
@@ -1329,7 +1449,7 @@
    "ko": "나루토(보루토 시대 어른)",
    "en": "Naruto (Boruto-era adult looks)",
    "many": true,
-   "roster": 18,
+   "roster": 28,
    "characters": [
     {
      "name": "Tsunade",
@@ -1455,6 +1575,56 @@
      "aka": [
       "Shikamaru"
      ]
+    },
+    {
+     "name": "Shizune",
+     "ko": "시즈네",
+     "female": true
+    },
+    {
+     "name": "Tenten (adult)",
+     "ko": "텐텐(어른)",
+     "female": true
+    },
+    {
+     "name": "Mito Uzumaki",
+     "ko": "우즈마키 미토",
+     "female": true
+    },
+    {
+     "name": "Orochimaru",
+     "ko": "오로치마루",
+     "female": false
+    },
+    {
+     "name": "Madara Uchiha",
+     "ko": "우치하 마다라",
+     "female": false
+    },
+    {
+     "name": "Pain (Deva Path)",
+     "ko": "페인(천도)",
+     "female": false
+    },
+    {
+     "name": "Sasori",
+     "ko": "사소리",
+     "female": false
+    },
+    {
+     "name": "Hashirama Senju",
+     "ko": "센쥬 하시라마",
+     "female": false
+    },
+    {
+     "name": "Tobirama Senju",
+     "ko": "센쥬 토비라마",
+     "female": false
+    },
+    {
+     "name": "Might Guy",
+     "ko": "마이트 가이",
+     "female": false
     }
    ]
   },
@@ -1463,7 +1633,7 @@
    "ko": "블리치",
    "en": "Bleach",
    "many": true,
-   "roster": 10,
+   "roster": 23,
    "characters": [
     {
      "name": "Rangiku Matsumoto",
@@ -1529,6 +1699,71 @@
      "aka": [
       "Ulquiorra"
      ]
+    },
+    {
+     "name": "Senjumaru Shutara",
+     "ko": "슈타라 센쥬마루",
+     "female": true
+    },
+    {
+     "name": "Kūkaku Shiba",
+     "ko": "시바 쿠우카쿠",
+     "female": true
+    },
+    {
+     "name": "Shunsui Kyōraku",
+     "ko": "쿄라쿠 슌스이",
+     "female": false
+    },
+    {
+     "name": "Kirio Hikifune",
+     "ko": "히키후네 키리오",
+     "female": true
+    },
+    {
+     "name": "Nanao Ise",
+     "ko": "이세 나나오",
+     "female": true
+    },
+    {
+     "name": "Nemu Kurotsuchi",
+     "ko": "쿠로츠치 네무",
+     "female": true
+    },
+    {
+     "name": "Rukia Kuchiki (captain, epilogue)",
+     "ko": "쿠치키 루키아(대장)",
+     "female": true
+    },
+    {
+     "name": "Sosuke Aizen",
+     "ko": "아이젠 소스케",
+     "female": false
+    },
+    {
+     "name": "Kenpachi Zaraki",
+     "ko": "자라키 켄파치",
+     "female": false
+    },
+    {
+     "name": "Mayuri Kurotsuchi",
+     "ko": "쿠로츠치 마유리",
+     "female": false
+    },
+    {
+     "name": "Gin Ichimaru",
+     "ko": "이치마루 긴",
+     "female": false
+    },
+    {
+     "name": "Renji Abarai",
+     "ko": "아바라이 렌지",
+     "female": false
+    },
+    {
+     "name": "Ichigo Kurosaki (adult, epilogue)",
+     "ko": "쿠로사키 이치고(성인)",
+     "female": false
     }
    ]
   },
@@ -1537,7 +1772,7 @@
    "ko": "귀멸의 칼날",
    "en": "Demon Slayer",
    "many": true,
-   "roster": 12,
+   "roster": 20,
    "characters": [
     {
      "name": "Shinobu Kocho",
@@ -1598,6 +1833,46 @@
      "name": "Zenitsu Agatsuma",
      "ko": "아가츠마 젠이츠",
      "female": false
+    },
+    {
+     "name": "Nakime",
+     "ko": "나키메",
+     "female": true
+    },
+    {
+     "name": "Amane Ubuyashiki",
+     "ko": "아마네",
+     "female": true
+    },
+    {
+     "name": "Kokushibo",
+     "ko": "코쿠시보",
+     "female": false
+    },
+    {
+     "name": "Doma",
+     "ko": "도우마",
+     "female": false
+    },
+    {
+     "name": "Akaza",
+     "ko": "아카자",
+     "female": false
+    },
+    {
+     "name": "Sanemi Shinazugawa",
+     "ko": "시나즈가와 사네미",
+     "female": false
+    },
+    {
+     "name": "Obanai Iguro",
+     "ko": "이구로 오바나이",
+     "female": false
+    },
+    {
+     "name": "Gyomei Himejima",
+     "ko": "히메지마 교메이",
+     "female": false
     }
    ]
   },
@@ -1606,7 +1881,7 @@
    "ko": "강철의 연금술사",
    "en": "Fullmetal Alchemist",
    "many": true,
-   "roster": 7,
+   "roster": 16,
    "characters": [
     {
      "name": "Riza Hawkeye",
@@ -1642,6 +1917,51 @@
      "name": "Alphonse Elric (the armor)",
      "ko": "알폰스 엘릭(갑옷)",
      "female": false
+    },
+    {
+     "name": "Maria Ross",
+     "ko": "마리아 로스",
+     "female": true
+    },
+    {
+     "name": "Greed",
+     "ko": "그리드",
+     "female": false
+    },
+    {
+     "name": "Alex Louis Armstrong",
+     "ko": "알렉스 루이 암스트롱",
+     "female": false
+    },
+    {
+     "name": "Rebecca Catalina",
+     "ko": "레베카 카탈리나",
+     "female": true
+    },
+    {
+     "name": "Jean Havoc",
+     "ko": "장 하보크",
+     "female": false
+    },
+    {
+     "name": "Maes Hughes",
+     "ko": "매스 휴즈",
+     "female": false
+    },
+    {
+     "name": "King Bradley",
+     "ko": "킹 브래들리",
+     "female": false
+    },
+    {
+     "name": "Scar",
+     "ko": "스카",
+     "female": false
+    },
+    {
+     "name": "Van Hohenheim",
+     "ko": "반 호엔하임",
+     "female": false
     }
    ]
   },
@@ -1650,7 +1970,7 @@
    "ko": "드래곤볼",
    "en": "Dragon Ball",
    "many": true,
-   "roster": 7,
+   "roster": 14,
    "characters": [
     {
      "name": "Bulma",
@@ -1693,6 +2013,41 @@
      "name": "Piccolo",
      "ko": "피콜로",
      "female": false
+    },
+    {
+     "name": "Videl (adult)",
+     "ko": "비델(어른)",
+     "female": true
+    },
+    {
+     "name": "Future Mai (adult)",
+     "ko": "미래 마이",
+     "female": true
+    },
+    {
+     "name": "Future Trunks (adult)",
+     "ko": "미래 트랭크스",
+     "female": false
+    },
+    {
+     "name": "Beerus",
+     "ko": "비루스",
+     "female": false
+    },
+    {
+     "name": "Whis",
+     "ko": "우이스",
+     "female": false
+    },
+    {
+     "name": "Gohan (adult)",
+     "ko": "손오반(어른)",
+     "female": false
+    },
+    {
+     "name": "Android 17 (adult)",
+     "ko": "인조인간 17호",
+     "female": false
     }
    ]
   },
@@ -1701,7 +2056,7 @@
    "ko": "진격의 거인",
    "en": "Attack on Titan (final-arc adult looks)",
    "many": true,
-   "roster": 6,
+   "roster": 13,
    "characters": [
     {
      "name": "Mikasa Ackerman",
@@ -1742,6 +2097,41 @@
      "aka": [
       "Levi"
      ]
+    },
+    {
+     "name": "Yelena",
+     "ko": "옐레나",
+     "female": true
+    },
+    {
+     "name": "Lara Tybur",
+     "ko": "라라 타이버",
+     "female": true
+    },
+    {
+     "name": "Petra Ral",
+     "ko": "페트라 랄",
+     "female": true
+    },
+    {
+     "name": "Zeke Yeager",
+     "ko": "지크 예거",
+     "female": false
+    },
+    {
+     "name": "Erwin Smith",
+     "ko": "엘빈 스미스",
+     "female": false
+    },
+    {
+     "name": "Eren Yeager (adult)",
+     "ko": "에렌 예거(성인)",
+     "female": false
+    },
+    {
+     "name": "Reiner Braun",
+     "ko": "라이너 브라운",
+     "female": false
     }
    ]
   },
@@ -1796,7 +2186,7 @@
    "ko": "페어리 테일",
    "en": "Fairy Tail",
    "many": true,
-   "roster": 4,
+   "roster": 10,
    "characters": [
     {
      "name": "Erza Scarlet",
@@ -1817,6 +2207,36 @@
      "name": "Ultear Milkovich",
      "ko": "울티어 밀코비치",
      "female": true
+    },
+    {
+     "name": "Irene Belserion",
+     "ko": "아이린 베르세리온",
+     "female": true
+    },
+    {
+     "name": "Kagura Mikazuchi",
+     "ko": "카구라 미카즈치",
+     "female": true
+    },
+    {
+     "name": "Minerva Orland",
+     "ko": "미네르바 올랜드",
+     "female": true
+    },
+    {
+     "name": "Jellal Fernandes",
+     "ko": "제랄 페르난데스",
+     "female": false
+    },
+    {
+     "name": "Laxus Dreyar",
+     "ko": "렉서스 드레아",
+     "female": false
+    },
+    {
+     "name": "Gildarts Clive",
+     "ko": "길다트 클라이브",
+     "female": false
     }
    ]
   },
@@ -1825,7 +2245,7 @@
    "ko": "주술회전",
    "en": "Jujutsu Kaisen",
    "many": true,
-   "roster": 6,
+   "roster": 9,
    "characters": [
     {
      "name": "Satoru Gojo",
@@ -1855,6 +2275,21 @@
     {
      "name": "Suguru Geto",
      "ko": "게토 스구루",
+     "female": false
+    },
+    {
+     "name": "Yuki Tsukumo",
+     "ko": "츠쿠모 유키",
+     "female": true
+    },
+    {
+     "name": "Toji Fushiguro",
+     "ko": "후시구로 토우지",
+     "female": false
+    },
+    {
+     "name": "Ryomen Sukuna (Heian era)",
+     "ko": "료멘스쿠나",
      "female": false
     }
    ]
@@ -1898,7 +2333,7 @@
    "ko": "스파이 패밀리",
    "en": "Spy×Family",
    "many": true,
-   "roster": 3,
+   "roster": 6,
    "characters": [
     {
      "name": "Yor Forger (Thorn Princess dress)",
@@ -1918,6 +2353,21 @@
      "name": "Fiona Frost",
      "ko": "피오나 프로스트",
      "female": true
+    },
+    {
+     "name": "Sylvia Sherwood",
+     "ko": "실비아 셔우드",
+     "female": true
+    },
+    {
+     "name": "Yuri Briar",
+     "ko": "유리 브라이어",
+     "female": false
+    },
+    {
+     "name": "Franky Franklin",
+     "ko": "프랭키 프랭클린",
+     "female": false
     }
    ]
   },
@@ -2262,7 +2712,7 @@
    "ko": "던전밥",
    "en": "Delicious in Dungeon",
    "many": true,
-   "roster": 4,
+   "roster": 7,
    "characters": [
     {
      "name": "Marcille Donato",
@@ -2292,6 +2742,21 @@
      "aka": [
       "Laios"
      ]
+    },
+    {
+     "name": "Senshi",
+     "ko": "센시",
+     "female": false
+    },
+    {
+     "name": "Kabru",
+     "ko": "카블루",
+     "female": false
+    },
+    {
+     "name": "Mithrun",
+     "ko": "미스룬",
+     "female": false
     }
    ]
   },
@@ -2300,7 +2765,7 @@
    "ko": "오버로드",
    "en": "Overlord",
    "many": true,
-   "roster": 3,
+   "roster": 9,
    "characters": [
     {
      "name": "Albedo",
@@ -2319,6 +2784,36 @@
      "aka": [
       "Ainz"
      ]
+    },
+    {
+     "name": "Yuri Alpha",
+     "ko": "유리 알파",
+     "female": true
+    },
+    {
+     "name": "Lupusregina Beta",
+     "ko": "루푸스레기나 베타",
+     "female": true
+    },
+    {
+     "name": "Solution Epsilon",
+     "ko": "솔루션 입실론",
+     "female": true
+    },
+    {
+     "name": "Demiurge",
+     "ko": "데미우르고스",
+     "female": false
+    },
+    {
+     "name": "Sebas Tian",
+     "ko": "세바스 찬",
+     "female": false
+    },
+    {
+     "name": "Cocytus",
+     "ko": "코퀴토스",
+     "female": false
     }
    ]
   },
@@ -2327,7 +2822,7 @@
    "ko": "나 혼자만 레벨업",
    "en": "Solo Leveling",
    "many": true,
-   "roster": 2,
+   "roster": 5,
    "characters": [
     {
      "name": "Cha Hae-in",
@@ -2337,6 +2832,21 @@
     {
      "name": "Sung Jin-woo",
      "ko": "성진우",
+     "female": false
+    },
+    {
+     "name": "Lee Joohee",
+     "ko": "이주희",
+     "female": true
+    },
+    {
+     "name": "Choi Jong-In",
+     "ko": "최종인",
+     "female": false
+    },
+    {
+     "name": "Baek Yoonho",
+     "ko": "백윤호",
      "female": false
     }
    ]
@@ -2508,7 +3018,7 @@
    "ko": "장송의 프리렌",
    "en": "Frieren: Beyond Journey's End",
    "many": true,
-   "roster": 7,
+   "roster": 17,
    "characters": [
     {
      "name": "Frieren",
@@ -2547,6 +3057,56 @@
      "name": "Sein",
      "ko": "자인",
      "female": false
+    },
+    {
+     "name": "Serie",
+     "ko": "제리에",
+     "female": true
+    },
+    {
+     "name": "Aura the Guillotine",
+     "ko": "아우라",
+     "female": true
+    },
+    {
+     "name": "Heiter",
+     "ko": "하이터",
+     "female": false
+    },
+    {
+     "name": "Methode",
+     "ko": "메토데",
+     "female": true
+    },
+    {
+     "name": "Denken",
+     "ko": "덴켄",
+     "female": false
+    },
+    {
+     "name": "Wirbel",
+     "ko": "비어벨",
+     "female": false
+    },
+    {
+     "name": "Genau",
+     "ko": "게나우",
+     "female": false
+    },
+    {
+     "name": "Eisen",
+     "ko": "아이젠",
+     "female": false
+    },
+    {
+     "name": "Kraft",
+     "ko": "크라프트",
+     "female": false
+    },
+    {
+     "name": "Lügner",
+     "ko": "뤼그너",
+     "female": false
     }
    ]
   },
@@ -2582,10 +3142,10 @@
   },
   {
    "key": "marvel_endgame",
-   "ko": "어벤져스: 엔드게임",
-   "en": "Avengers: Endgame",
+   "ko": "마블",
+   "en": "Marvel Comics",
    "many": true,
-   "roster": 17,
+   "roster": 102,
    "characters": [
     {
      "name": "Black Widow",
@@ -2703,15 +3263,449 @@
       "Spider-Man",
       "Peter Parker"
      ]
+    },
+    {
+     "name": "Hela",
+     "ko": "헬라",
+     "female": true
+    },
+    {
+     "name": "Storm (Ororo Munroe)",
+     "ko": "스톰",
+     "female": true
+    },
+    {
+     "name": "Rogue (X-Men)",
+     "ko": "로그",
+     "female": true
+    },
+    {
+     "name": "Jean Grey (Phoenix)",
+     "ko": "진 그레이",
+     "female": true
+    },
+    {
+     "name": "Psylocke (Kwannon)",
+     "ko": "사일록",
+     "female": true
+    },
+    {
+     "name": "Emma Frost",
+     "ko": "엠마 프로스트",
+     "female": true
+    },
+    {
+     "name": "Mystique",
+     "ko": "미스틱",
+     "female": true
+    },
+    {
+     "name": "Domino",
+     "ko": "도미노",
+     "female": true
+    },
+    {
+     "name": "Polaris",
+     "ko": "폴라리스",
+     "female": true
+    },
+    {
+     "name": "Magik (adult Illyana Rasputin)",
+     "ko": "매직(성인)",
+     "female": true
+    },
+    {
+     "name": "Jubilee (adult X-Men)",
+     "ko": "주빌리(성인)",
+     "female": true
+    },
+    {
+     "name": "X-23 (adult Laura Kinney)",
+     "ko": "엑스-23(성인)",
+     "female": true
+    },
+    {
+     "name": "Shadowcat (adult Kitty Pryde)",
+     "ko": "키티 프라이드(성인)",
+     "female": true
+    },
+    {
+     "name": "Dazzler",
+     "ko": "대즐러",
+     "female": true
+    },
+    {
+     "name": "Lady Deathstrike",
+     "ko": "레이디 데스스트라이크",
+     "female": true
+    },
+    {
+     "name": "Elektra Natchios",
+     "ko": "일렉트라",
+     "female": true
+    },
+    {
+     "name": "Black Cat (Felicia Hardy)",
+     "ko": "블랙 캣",
+     "female": true
+    },
+    {
+     "name": "Spider-Woman (Jessica Drew)",
+     "ko": "스파이더우먼",
+     "female": true
+    },
+    {
+     "name": "Silk (Cindy Moon)",
+     "ko": "실크",
+     "female": true
+    },
+    {
+     "name": "She-Hulk (Jennifer Walters)",
+     "ko": "쉬헐크",
+     "female": true
+    },
+    {
+     "name": "Invisible Woman (Sue Storm)",
+     "ko": "인비저블 우먼",
+     "female": true
+    },
+    {
+     "name": "Lady Sif",
+     "ko": "시프",
+     "female": true
+    },
+    {
+     "name": "Mighty Thor (Jane Foster)",
+     "ko": "마이티 토르",
+     "female": true
+    },
+    {
+     "name": "Enchantress (Amora)",
+     "ko": "인챈트리스",
+     "female": true
+    },
+    {
+     "name": "Captain Carter (Peggy Carter)",
+     "ko": "페기 카터",
+     "female": true
+    },
+    {
+     "name": "Yelena Belova",
+     "ko": "옐레나 벨로바",
+     "female": true
+    },
+    {
+     "name": "Hawkeye (Kate Bishop)",
+     "ko": "케이트 비숍",
+     "female": true
+    },
+    {
+     "name": "Agatha Harkness",
+     "ko": "아가사 하크니스",
+     "female": true
+    },
+    {
+     "name": "The Ancient One (MCU)",
+     "ko": "에인션트 원",
+     "female": true
+    },
+    {
+     "name": "Monica Rambeau",
+     "ko": "모니카 램보",
+     "female": true
+    },
+    {
+     "name": "Jessica Jones",
+     "ko": "제시카 존스",
+     "female": true
+    },
+    {
+     "name": "Misty Knight",
+     "ko": "미스티 나이트",
+     "female": true
+    },
+    {
+     "name": "Sersi",
+     "ko": "세르시",
+     "female": true
+    },
+    {
+     "name": "Thena",
+     "ko": "테나",
+     "female": true
+    },
+    {
+     "name": "Ajak",
+     "ko": "에이잭",
+     "female": true
+    },
+    {
+     "name": "Medusa (Inhumans)",
+     "ko": "메두사",
+     "female": true
+    },
+    {
+     "name": "Deadpool",
+     "ko": "데드풀",
+     "female": false,
+     "aka": [
+      "Wade Wilson"
+     ]
+    },
+    {
+     "name": "Wolverine",
+     "ko": "울버린",
+     "female": false,
+     "aka": [
+      "Logan"
+     ]
+    },
+    {
+     "name": "Venom",
+     "ko": "베놈",
+     "female": false,
+     "aka": [
+      "Eddie Brock"
+     ]
+    },
+    {
+     "name": "Carnage (Cletus Kasady)",
+     "ko": "카니지",
+     "female": false
+    },
+    {
+     "name": "Magneto",
+     "ko": "매그니토",
+     "female": false
+    },
+    {
+     "name": "Cyclops (Scott Summers)",
+     "ko": "사이클롭스",
+     "female": false
+    },
+    {
+     "name": "Gambit",
+     "ko": "갬빗",
+     "female": false
+    },
+    {
+     "name": "Nightcrawler",
+     "ko": "나이트크롤러",
+     "female": false
+    },
+    {
+     "name": "Beast (Hank McCoy)",
+     "ko": "비스트",
+     "female": false
+    },
+    {
+     "name": "Professor X",
+     "ko": "프로페서 X",
+     "female": false
+    },
+    {
+     "name": "Cable",
+     "ko": "케이블",
+     "female": false
+    },
+    {
+     "name": "Colossus",
+     "ko": "콜로서스",
+     "female": false
+    },
+    {
+     "name": "Sabretooth",
+     "ko": "세이버투스",
+     "female": false
+    },
+    {
+     "name": "Juggernaut",
+     "ko": "저거너트",
+     "female": false
+    },
+    {
+     "name": "Apocalypse",
+     "ko": "아포칼립스",
+     "female": false
+    },
+    {
+     "name": "Daredevil",
+     "ko": "데어데블",
+     "female": false
+    },
+    {
+     "name": "The Punisher",
+     "ko": "퍼니셔",
+     "female": false
+    },
+    {
+     "name": "Moon Knight",
+     "ko": "문 나이트",
+     "female": false
+    },
+    {
+     "name": "Ghost Rider (Johnny Blaze)",
+     "ko": "고스트 라이더",
+     "female": false
+    },
+    {
+     "name": "Blade",
+     "ko": "블레이드",
+     "female": false
+    },
+    {
+     "name": "Iron Fist",
+     "ko": "아이언 피스트",
+     "female": false
+    },
+    {
+     "name": "Luke Cage",
+     "ko": "루크 케이지",
+     "female": false
+    },
+    {
+     "name": "Mister Fantastic",
+     "ko": "미스터 판타스틱",
+     "female": false
+    },
+    {
+     "name": "Human Torch (Johnny Storm)",
+     "ko": "휴먼 토치",
+     "female": false
+    },
+    {
+     "name": "The Thing (Ben Grimm)",
+     "ko": "씽",
+     "female": false
+    },
+    {
+     "name": "Doctor Doom",
+     "ko": "닥터 둠",
+     "female": false
+    },
+    {
+     "name": "Silver Surfer",
+     "ko": "실버 서퍼",
+     "female": false
+    },
+    {
+     "name": "Green Goblin",
+     "ko": "그린 고블린",
+     "female": false
+    },
+    {
+     "name": "Doctor Octopus",
+     "ko": "닥터 옥토퍼스",
+     "female": false
+    },
+    {
+     "name": "Mysterio",
+     "ko": "미스테리오",
+     "female": false
+    },
+    {
+     "name": "Kraven the Hunter",
+     "ko": "크레이븐",
+     "female": false
+    },
+    {
+     "name": "Kingpin",
+     "ko": "킹핀",
+     "female": false
+    },
+    {
+     "name": "Hawkeye (Clint Barton)",
+     "ko": "호크아이",
+     "female": false
+    },
+    {
+     "name": "Winter Soldier (Bucky Barnes)",
+     "ko": "윈터 솔져",
+     "female": false
+    },
+    {
+     "name": "Falcon (Sam Wilson)",
+     "ko": "팔콘",
+     "female": false
+    },
+    {
+     "name": "Hulk (Bruce Banner)",
+     "ko": "헐크",
+     "female": false
+    },
+    {
+     "name": "War Machine",
+     "ko": "워 머신",
+     "female": false
+    },
+    {
+     "name": "Ant-Man (Scott Lang)",
+     "ko": "앤트맨",
+     "female": false
+    },
+    {
+     "name": "Star-Lord",
+     "ko": "스타로드",
+     "female": false
+    },
+    {
+     "name": "Drax the Destroyer",
+     "ko": "드랙스",
+     "female": false
+    },
+    {
+     "name": "Yondu Udonta",
+     "ko": "욘두",
+     "female": false
+    },
+    {
+     "name": "Nick Fury",
+     "ko": "닉 퓨리",
+     "female": false
+    },
+    {
+     "name": "Shang-Chi",
+     "ko": "샹치",
+     "female": false
+    },
+    {
+     "name": "Namor",
+     "ko": "네이머",
+     "female": false
+    },
+    {
+     "name": "Erik Killmonger",
+     "ko": "킬몽거",
+     "female": false
+    },
+    {
+     "name": "Heimdall",
+     "ko": "하임달",
+     "female": false
+    },
+    {
+     "name": "Thanos",
+     "ko": "타노스",
+     "female": false
+    },
+    {
+     "name": "Vision",
+     "ko": "비전",
+     "female": false
+    },
+    {
+     "name": "Ultron",
+     "ko": "울트론",
+     "female": false
     }
    ]
   },
   {
    "key": "dc_justice_league",
-   "ko": "저스티스 리그",
-   "en": "Justice League (film looks)",
+   "ko": "DC",
+   "en": "DC Comics",
    "many": true,
-   "roster": 8,
+   "roster": 63,
    "characters": [
     {
      "name": "Wonder Woman",
@@ -2771,6 +3765,1001 @@
      "aka": [
       "Victor Stone"
      ]
+    },
+    {
+     "name": "Catwoman",
+     "ko": "캣우먼",
+     "female": true,
+     "aka": [
+      "Selina Kyle"
+     ]
+    },
+    {
+     "name": "Harley Quinn",
+     "ko": "할리 퀸",
+     "female": true,
+     "aka": [
+      "Harleen Quinzel"
+     ]
+    },
+    {
+     "name": "Poison Ivy",
+     "ko": "포이즌 아이비",
+     "female": true,
+     "aka": [
+      "Pamela Isley"
+     ]
+    },
+    {
+     "name": "Zatanna Zatara",
+     "ko": "자타나",
+     "female": true
+    },
+    {
+     "name": "Black Canary (Dinah Lance)",
+     "ko": "블랙 카나리",
+     "female": true
+    },
+    {
+     "name": "Huntress (Helena Bertinelli)",
+     "ko": "헌트리스",
+     "female": true
+    },
+    {
+     "name": "Batwoman (Kate Kane)",
+     "ko": "배트우먼",
+     "female": true
+    },
+    {
+     "name": "Batgirl (adult Barbara Gordon)",
+     "ko": "배트걸(바버라 고든)",
+     "female": true
+    },
+    {
+     "name": "Supergirl (adult Kara Zor-El)",
+     "ko": "슈퍼걸(성인)",
+     "female": true
+    },
+    {
+     "name": "Power Girl",
+     "ko": "파워 걸",
+     "female": true
+    },
+    {
+     "name": "Big Barda",
+     "ko": "빅 바르다",
+     "female": true
+    },
+    {
+     "name": "Cat Grant",
+     "ko": "캣 그랜트",
+     "female": true
+    },
+    {
+     "name": "Starfire (adult Koriand'r)",
+     "ko": "스타파이어(성인)",
+     "female": true
+    },
+    {
+     "name": "Raven (adult Rachel Roth)",
+     "ko": "레이븐(성인)",
+     "female": true
+    },
+    {
+     "name": "Vixen (Mari McCabe)",
+     "ko": "빅슨",
+     "female": true
+    },
+    {
+     "name": "Hawkgirl (Shayera Hol)",
+     "ko": "호크걸",
+     "female": true
+    },
+    {
+     "name": "Katana (Tatsu Yamashiro)",
+     "ko": "카타나",
+     "female": true
+    },
+    {
+     "name": "Talia al Ghul",
+     "ko": "탈리아 알 굴",
+     "female": true
+    },
+    {
+     "name": "Cheetah (Barbara Ann Minerva)",
+     "ko": "치타",
+     "female": true
+    },
+    {
+     "name": "Killer Frost (Caitlin Snow)",
+     "ko": "킬러 프로스트",
+     "female": true
+    },
+    {
+     "name": "Silver Banshee",
+     "ko": "실버 밴시",
+     "female": true
+    },
+    {
+     "name": "Amanda Waller",
+     "ko": "아만다 월러",
+     "female": true
+    },
+    {
+     "name": "Lois Lane",
+     "ko": "로이스 레인",
+     "female": true
+    },
+    {
+     "name": "Star Sapphire (Carol Ferris)",
+     "ko": "스타 사파이어",
+     "female": true
+    },
+    {
+     "name": "Green Lantern (Jessica Cruz)",
+     "ko": "제시카 크루즈",
+     "female": true
+    },
+    {
+     "name": "Punchline",
+     "ko": "펀치라인",
+     "female": true
+    },
+    {
+     "name": "Enchantress (June Moone)",
+     "ko": "인챈트리스",
+     "female": true
+    },
+    {
+     "name": "Death of the Endless",
+     "ko": "데스(샌드맨)",
+     "female": true
+    },
+    {
+     "name": "The Joker",
+     "ko": "조커",
+     "female": false,
+     "aka": [
+      "Joker"
+     ]
+    },
+    {
+     "name": "Nightwing (Dick Grayson)",
+     "ko": "나이트윙",
+     "female": false
+    },
+    {
+     "name": "Red Hood (Jason Todd)",
+     "ko": "레드 후드",
+     "female": false
+    },
+    {
+     "name": "Green Lantern (Hal Jordan)",
+     "ko": "그린 랜턴(할 조던)",
+     "female": false
+    },
+    {
+     "name": "Green Arrow (Oliver Queen)",
+     "ko": "그린 애로우",
+     "female": false
+    },
+    {
+     "name": "John Constantine",
+     "ko": "존 콘스탄틴",
+     "female": false
+    },
+    {
+     "name": "Doctor Fate (Kent Nelson)",
+     "ko": "닥터 페이트",
+     "female": false
+    },
+    {
+     "name": "Martian Manhunter",
+     "ko": "마샨 맨헌터",
+     "female": false
+    },
+    {
+     "name": "Hawkman",
+     "ko": "호크맨",
+     "female": false
+    },
+    {
+     "name": "Black Adam",
+     "ko": "블랙 아담",
+     "female": false
+    },
+    {
+     "name": "Peacemaker",
+     "ko": "피스메이커",
+     "female": false
+    },
+    {
+     "name": "Deathstroke",
+     "ko": "데스스트록",
+     "female": false
+    },
+    {
+     "name": "Deadshot",
+     "ko": "데드샷",
+     "female": false
+    },
+    {
+     "name": "The Riddler",
+     "ko": "리들러",
+     "female": false
+    },
+    {
+     "name": "The Penguin",
+     "ko": "펭귄",
+     "female": false
+    },
+    {
+     "name": "Two-Face",
+     "ko": "투페이스",
+     "female": false
+    },
+    {
+     "name": "Bane",
+     "ko": "베인",
+     "female": false
+    },
+    {
+     "name": "Scarecrow",
+     "ko": "스케어크로우",
+     "female": false
+    },
+    {
+     "name": "Mr. Freeze",
+     "ko": "미스터 프리즈",
+     "female": false
+    },
+    {
+     "name": "Ra's al Ghul",
+     "ko": "라스 알 굴",
+     "female": false
+    },
+    {
+     "name": "Lex Luthor",
+     "ko": "렉스 루터",
+     "female": false
+    },
+    {
+     "name": "General Zod",
+     "ko": "조드 장군",
+     "female": false
+    },
+    {
+     "name": "Darkseid",
+     "ko": "다크사이드",
+     "female": false
+    },
+    {
+     "name": "Black Manta",
+     "ko": "블랙 만타",
+     "female": false
+    },
+    {
+     "name": "Sinestro",
+     "ko": "시네스트로",
+     "female": false
+    },
+    {
+     "name": "Lobo",
+     "ko": "로보",
+     "female": false
+    },
+    {
+     "name": "Dream of the Endless",
+     "ko": "모르페우스(샌드맨)",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "the_apothecary_diaries",
+   "ko": "약사의 혼잣말",
+   "en": "The Apothecary Diaries",
+   "many": true,
+   "roster": 3,
+   "characters": [
+    {
+     "name": "Gyokuyou",
+     "ko": "옥엽비",
+     "female": true
+    },
+    {
+     "name": "Lihua",
+     "ko": "이화비",
+     "female": true
+    },
+    {
+     "name": "Ah-Duo",
+     "ko": "아둬비",
+     "female": true
+    }
+   ]
+  },
+  {
+   "key": "the_rose_of_versailles",
+   "ko": "베르사유의 장미",
+   "en": "The Rose of Versailles",
+   "many": true,
+   "roster": 3,
+   "characters": [
+    {
+     "name": "Oscar François de Jarjayes",
+     "ko": "오스칼",
+     "female": true
+    },
+    {
+     "name": "Marie Antoinette (adult queen)",
+     "ko": "마리 앙투아네트",
+     "female": true
+    },
+    {
+     "name": "André Grandier",
+     "ko": "앙드레",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "inuyasha",
+   "ko": "이누야샤",
+   "en": "Inuyasha",
+   "many": true,
+   "roster": 3,
+   "characters": [
+    {
+     "name": "Sesshōmaru",
+     "ko": "셋쇼마루",
+     "female": false
+    },
+    {
+     "name": "Kagura",
+     "ko": "카구라",
+     "female": true
+    },
+    {
+     "name": "Naraku",
+     "ko": "나락",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "cyberpunk_edgerunners",
+   "ko": "사이버펑크: 엣지러너",
+   "en": "Cyberpunk: Edgerunners",
+   "many": true,
+   "roster": 6,
+   "characters": [
+    {
+     "name": "Lucy Kushinada",
+     "ko": "루시",
+     "female": true
+    },
+    {
+     "name": "Kiwi",
+     "ko": "키위",
+     "female": true
+    },
+    {
+     "name": "Dorio",
+     "ko": "도리오",
+     "female": true
+    },
+    {
+     "name": "Maine",
+     "ko": "메인",
+     "female": false
+    },
+    {
+     "name": "Falco",
+     "ko": "팔코",
+     "female": false
+    },
+    {
+     "name": "Adam Smasher",
+     "ko": "아담 스매셔",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "code_geass",
+   "ko": "코드 기아스 반역의 를르슈",
+   "en": "Code Geass: Lelouch of the Rebellion",
+   "many": true,
+   "roster": 3,
+   "characters": [
+    {
+     "name": "C.C.",
+     "ko": "C.C.",
+     "female": true
+    },
+    {
+     "name": "Cornelia li Britannia",
+     "ko": "코넬리아",
+     "female": true
+    },
+    {
+     "name": "Jeremiah Gottwald",
+     "ko": "제레미아",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "trigun",
+   "ko": "트라이건",
+   "en": "Trigun (1998)",
+   "many": true,
+   "roster": 3,
+   "characters": [
+    {
+     "name": "Vash the Stampede",
+     "ko": "밧슈 더 스탬피드",
+     "female": false
+    },
+    {
+     "name": "Meryl Stryfe",
+     "ko": "메릴 스트라이프",
+     "female": true
+    },
+    {
+     "name": "Nicholas D. Wolfwood",
+     "ko": "니콜라스 D. 울프우드",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "the_remarried_empress",
+   "ko": "재혼 황후",
+   "en": "The Remarried Empress",
+   "many": true,
+   "roster": 3,
+   "characters": [
+    {
+     "name": "Navier Ellie Trovi",
+     "ko": "나비에",
+     "female": true
+    },
+    {
+     "name": "Rashta",
+     "ko": "라스타",
+     "female": true
+    },
+    {
+     "name": "Heinrey Alles Lazlo",
+     "ko": "하인리",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "omniscient_reader",
+   "ko": "전지적 독자 시점",
+   "en": "Omniscient Reader's Viewpoint",
+   "many": true,
+   "roster": 6,
+   "characters": [
+    {
+     "name": "Han Sooyoung",
+     "ko": "한수영",
+     "female": true
+    },
+    {
+     "name": "Jung Heewon",
+     "ko": "정희원",
+     "female": true
+    },
+    {
+     "name": "Yoo Joonghyuk",
+     "ko": "유중혁",
+     "female": false
+    },
+    {
+     "name": "Yoo Sangah",
+     "ko": "유상아",
+     "female": true
+    },
+    {
+     "name": "Kim Dokja",
+     "ko": "김독자",
+     "female": false
+    },
+    {
+     "name": "Lee Hyunsung",
+     "ko": "이현성",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "claymore",
+   "ko": "클레이모어",
+   "en": "Claymore",
+   "many": true,
+   "roster": 8,
+   "characters": [
+    {
+     "name": "Clare",
+     "ko": "클레어",
+     "female": true
+    },
+    {
+     "name": "Teresa",
+     "ko": "테레사",
+     "female": true
+    },
+    {
+     "name": "Miria",
+     "ko": "미리아",
+     "female": true
+    },
+    {
+     "name": "Galatea",
+     "ko": "갈라테아",
+     "female": true
+    },
+    {
+     "name": "Deneve",
+     "ko": "데네브",
+     "female": true
+    },
+    {
+     "name": "Helen",
+     "ko": "헬렌",
+     "female": true
+    },
+    {
+     "name": "Irene",
+     "ko": "이레네",
+     "female": true
+    },
+    {
+     "name": "Ophelia",
+     "ko": "오필리아",
+     "female": true
+    }
+   ]
+  },
+  {
+   "key": "detective_conan",
+   "ko": "명탐정 코난",
+   "en": "Detective Conan",
+   "many": true,
+   "roster": 11,
+   "characters": [
+    {
+     "name": "Vermouth",
+     "ko": "베르무트",
+     "female": true
+    },
+    {
+     "name": "Eri Kisaki",
+     "ko": "키사키 에리",
+     "female": true
+    },
+    {
+     "name": "Yukiko Kudo",
+     "ko": "쿠도 유키코",
+     "female": true
+    },
+    {
+     "name": "Miwako Sato",
+     "ko": "사토 미와코",
+     "female": true
+    },
+    {
+     "name": "Yumi Miyamoto",
+     "ko": "미야모토 유미",
+     "female": true
+    },
+    {
+     "name": "Rena Mizunashi",
+     "ko": "미즈나시 레나",
+     "female": true
+    },
+    {
+     "name": "Toru Amuro",
+     "ko": "아무로 토오루",
+     "female": false
+    },
+    {
+     "name": "Shuichi Akai",
+     "ko": "아카이 슈이치",
+     "female": false
+    },
+    {
+     "name": "Kogoro Mouri",
+     "ko": "모리 코고로",
+     "female": false
+    },
+    {
+     "name": "Gin (Black Organization)",
+     "ko": "진",
+     "female": false
+    },
+    {
+     "name": "Yusaku Kudo",
+     "ko": "쿠도 유사쿠",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "black_clover",
+   "ko": "블랙 클로버",
+   "en": "Black Clover",
+   "many": true,
+   "roster": 9,
+   "characters": [
+    {
+     "name": "Vanessa Enoteca",
+     "ko": "바네사 에노테카",
+     "female": true
+    },
+    {
+     "name": "Charlotte Roselei",
+     "ko": "샬롯 로즈레이",
+     "female": true
+    },
+    {
+     "name": "Mereoleona Vermillion",
+     "ko": "메레오레오나 버밀리온",
+     "female": true
+    },
+    {
+     "name": "Dorothy Unsworth",
+     "ko": "도로시 앤즈워스",
+     "female": true
+    },
+    {
+     "name": "Yami Sukehiro",
+     "ko": "야미 스케히로",
+     "female": false
+    },
+    {
+     "name": "William Vangeance",
+     "ko": "윌리엄 벤전스",
+     "female": false
+    },
+    {
+     "name": "Fuegoleon Vermillion",
+     "ko": "푸에고레온 버밀리온",
+     "female": false
+    },
+    {
+     "name": "Nozel Silva",
+     "ko": "노젤 실버",
+     "female": false
+    },
+    {
+     "name": "Julius Novachrono (adult)",
+     "ko": "율리우스 노바크로노(성인)",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "record_of_ragnarok",
+   "ko": "종말의 발키리",
+   "en": "Record of Ragnarok",
+   "many": true,
+   "roster": 12,
+   "characters": [
+    {
+     "name": "Brunhilde",
+     "ko": "브륀힐데",
+     "female": true
+    },
+    {
+     "name": "Aphrodite",
+     "ko": "아프로디테",
+     "female": true
+    },
+    {
+     "name": "Thrud",
+     "ko": "스루드",
+     "female": true
+    },
+    {
+     "name": "Hrist",
+     "ko": "흐리스트",
+     "female": true
+    },
+    {
+     "name": "Lu Bu",
+     "ko": "여포 봉선",
+     "female": false
+    },
+    {
+     "name": "Thor",
+     "ko": "토르",
+     "female": false
+    },
+    {
+     "name": "Poseidon",
+     "ko": "포세이돈",
+     "female": false
+    },
+    {
+     "name": "Jack the Ripper",
+     "ko": "잭 더 리퍼",
+     "female": false
+    },
+    {
+     "name": "Heracles",
+     "ko": "헤라클레스",
+     "female": false
+    },
+    {
+     "name": "Buddha",
+     "ko": "석가",
+     "female": false
+    },
+    {
+     "name": "Qin Shi Huang",
+     "ko": "진시황",
+     "female": false
+    },
+    {
+     "name": "Hades",
+     "ko": "하데스",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "legend_of_galactic_heroes",
+   "ko": "은하영웅전설",
+   "en": "Legend of the Galactic Heroes",
+   "many": true,
+   "roster": 8,
+   "characters": [
+    {
+     "name": "Hildegard von Mariendorf",
+     "ko": "힐데가르트 폰 마린도르프",
+     "female": true
+    },
+    {
+     "name": "Frederica Greenhill",
+     "ko": "프레데리카 그린힐",
+     "female": true
+    },
+    {
+     "name": "Annerose von Grünewald",
+     "ko": "안네로제 폰 그뤼네발트",
+     "female": true
+    },
+    {
+     "name": "Reinhard von Lohengramm",
+     "ko": "라인하르트 폰 로엔그람",
+     "female": false
+    },
+    {
+     "name": "Yang Wen-li",
+     "ko": "양 웬리",
+     "female": false
+    },
+    {
+     "name": "Siegfried Kircheis",
+     "ko": "지크프리트 키르히아이스",
+     "female": false
+    },
+    {
+     "name": "Oskar von Reuenthal",
+     "ko": "로이엔탈",
+     "female": false
+    },
+    {
+     "name": "Wolfgang Mittermeyer",
+     "ko": "미터마이어",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "xxxholic",
+   "ko": "xxxHOLiC",
+   "en": "xxxHOLiC",
+   "many": true,
+   "roster": 2,
+   "characters": [
+    {
+     "name": "Yuko Ichihara",
+     "ko": "이치하라 유코",
+     "female": true
+    },
+    {
+     "name": "Ame-Warashi",
+     "ko": "아메와라시",
+     "female": true
+    }
+   ]
+  },
+  {
+   "key": "mononoke",
+   "ko": "모노노케",
+   "en": "Mononoke (TV anime)",
+   "many": true,
+   "roster": 1,
+   "characters": [
+    {
+     "name": "The Medicine Seller",
+     "ko": "약장수",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "spice_and_wolf",
+   "ko": "늑대와 향신료",
+   "en": "Spice and Wolf",
+   "many": true,
+   "roster": 3,
+   "characters": [
+    {
+     "name": "Holo",
+     "ko": "호로",
+     "female": true
+    },
+    {
+     "name": "Eve Boland",
+     "ko": "에이브 볼란",
+     "female": true
+    },
+    {
+     "name": "Kraft Lawrence",
+     "ko": "크래프트 로렌스",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "tower_of_god",
+   "ko": "신의 탑",
+   "en": "Tower of God",
+   "many": true,
+   "roster": 10,
+   "characters": [
+    {
+     "name": "Ha Yuri Zahard",
+     "ko": "하 유리 자하드",
+     "female": true
+    },
+    {
+     "name": "Garam Zahard",
+     "ko": "가람 자하드",
+     "female": true
+    },
+    {
+     "name": "Hwaryun",
+     "ko": "화련",
+     "female": true
+    },
+    {
+     "name": "Yeon Yihwa",
+     "ko": "연 이화",
+     "female": true
+    },
+    {
+     "name": "Ha Cheonhee",
+     "ko": "하 천희",
+     "female": true
+    },
+    {
+     "name": "Urek Mazino",
+     "ko": "우렉 마지노",
+     "female": false
+    },
+    {
+     "name": "Ha Jinsung",
+     "ko": "하진성",
+     "female": false
+    },
+    {
+     "name": "Khun Eduan",
+     "ko": "쿤 에드안",
+     "female": false
+    },
+    {
+     "name": "Po Bidau Gustang",
+     "ko": "포 비더 구스트앙",
+     "female": false
+    },
+    {
+     "name": "Kallavan",
+     "ko": "칼라반",
+     "female": false
+    }
+   ]
+  },
+  {
+   "key": "konosuba",
+   "ko": "이 멋진 세계에 축복을! (코노스바)",
+   "en": "KonoSuba: God's Blessing on This Wonderful World!",
+   "many": true,
+   "roster": 14,
+   "characters": [
+    {
+     "name": "Aqua",
+     "ko": "아쿠아",
+     "female": true
+    },
+    {
+     "name": "Darkness",
+     "ko": "다크니스",
+     "female": true,
+     "aka": [
+      "Dustiness Ford Lalatina"
+     ]
+    },
+    {
+     "name": "Megumin",
+     "ko": "메구밍",
+     "female": true
+    },
+    {
+     "name": "Wiz",
+     "ko": "위즈",
+     "female": true
+    },
+    {
+     "name": "Luna (Adventurers' Guild receptionist)",
+     "ko": "루나",
+     "female": true
+    },
+    {
+     "name": "Sena (prosecutor)",
+     "ko": "세나",
+     "female": true
+    },
+    {
+     "name": "Eris (goddess)",
+     "ko": "에리스",
+     "female": true
+    },
+    {
+     "name": "Sylvia",
+     "ko": "실비아",
+     "female": true
+    },
+    {
+     "name": "Wolbach",
+     "ko": "월버그",
+     "female": true
+    },
+    {
+     "name": "Yuiyui",
+     "ko": "유이유이",
+     "female": true
+    },
+    {
+     "name": "Vanir",
+     "ko": "바닐",
+     "female": false
+    },
+    {
+     "name": "Beldia",
+     "ko": "베르디아",
+     "female": false,
+     "aka": [
+      "Verdia"
+     ]
+    },
+    {
+     "name": "Hans",
+     "ko": "한스",
+     "female": false
+    },
+    {
+     "name": "Hyoizaburo",
+     "ko": "효이자부로",
+     "female": false
     }
    ]
   }
