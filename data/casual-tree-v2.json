@@ -22162,6 +22162,44 @@
     "cleavage",
     "legwear",
     "allure"
+   ],
+   "ev_leopard_fur_coat": [
+    "heels"
+   ],
+   "pt_leopard_leather_dress": [
+    "legwear",
+    "cleavage"
+   ],
+   "st_leopard_leather_biker": [
+    "collar"
+   ],
+   "lg_leopard_satin_set": [
+    "strap"
+   ],
+   "dt_leopard_bodycon": [
+    "heels"
+   ],
+   "rt_leopard_swing_coat": [
+    "heels"
+   ],
+   "ed_zebra_pencil": [
+    "heels"
+   ],
+   "ev_python_slit_gown": [
+    "cleavage"
+   ],
+   "pt_snake_leather_mini": [
+    "heels"
+   ],
+   "st_croc_trench": [
+    "collar",
+    "pocket"
+   ],
+   "sc_cow_fur_y2k": [
+    "cleavage"
+   ],
+   "pt_white_fox_shrug": [
+    "heels"
    ]
   },
   "remove": {
