@@ -10,6 +10,15 @@
 
 
 
+## 2026-12-14 · claude · 그림 저장소 다섯째 element-atelier-img-5 연결 — 새 그림은 다섯째, 넷째는 교체만
+- 사용자 「원소, 신수, 삼국지 공방의 그림 저장소 윗 버전으로 올려줘. pages랑 secret  작업은 다 해놨어.」 — 새 그림은 다섯째 element-atelier-img-5(4 번)에, 넷째는 이제 닫힘(이미 있는 이름의 교체만). 기록 · 잠금은 그대로 첫 저장소. 다섯째 저장소엔 README · .nojekyll · 썸네일 워크플로(img-4 와 같은 꼴) · img/thumb 뼈대를 올렸다(30e91b5). 넷째 연결(2026-12-03)과 같은 꼴
+- lib/img.js — BASES 끝에 element-atelier-img-5(4 번), html 넷의 img.js ?v=14
+- tools/register-images.py — SHARDS · EXTRA_DIRS 에 element-atelier-img-5 · img-5(열린 저장소는 번호가 가장 큰 것 — 이제 다섯째)
+- .github/workflows/register-images.yml — 다섯째 저장소를 img-repo-5 로 받아 img-5 로 잇는다(못 받아도 등록은 돈다)
+- .gitignore — /img-5
+- tests/vista-screen.cjs — 그림 찾는 저장소에 다섯째
+- IMAGE_RULES.md 3 · 4절(표에 4 번 줄) · AGENTS.md · README.md · docs/IMAGE_AUTOMATION.md — 새 그림은 element-atelier-img-5
+
 ## 2026-12-13 · claude · 공방 공통 일상컷 장소 16 · 옷 20 넣기
 - data/casual-tree.json — 공통 장소 16(라벤더 들판 · 벚꽃 길 · 은행나무 길 · 과수원 · 포도밭 · 등대 절벽 · 항구 잔교 · 갯바위 · 도예 공방 · 피아노 연습실 · 레코드 가게 · 빈티지 옷가게 · 옥상 영화관 · 천문관 · 와인 셀러 · 향초 공방)을 같은 묶음 뒤에, 하는 일 places 에 그 장소, 옷 갈래 끝에 공통 옷(작업복 · 실내복 · 평상복 — 비옷 둘 · 계절 넷). 사용자 「공통 배경이랑 의상도 다른 공방에 넣어줘」. 원본은 화풍공방 shared/data/casual-common.json, node shared/sync-casual.cjs 가 쓴다 — 손으로 고치지 않는다
 - data/casual-tree-v2.json — 그 장소의 장소 특징(places), 옷의 손 · 활동 특징(outfit_features.add)
