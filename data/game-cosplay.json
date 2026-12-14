@@ -1239,6 +1239,7 @@
    "many": false,
    "character": "Mario",
    "character_ko": "마리오",
+   "female": false,
    "outfit": "Mario's outfit — a red cap with a plain white circle badge, a red top, blue overalls with big yellow buttons, white gloves and brown boots"
   },
   {
@@ -1248,6 +1249,7 @@
    "many": false,
    "character": "Link",
    "character_ko": "링크",
+   "female": false,
    "outfit": "Link's outfit — a green belted tunic, a long pointed green cap, brown leather belts and bracers, pale tights and brown boots"
   },
   {
@@ -1257,6 +1259,7 @@
    "many": false,
    "character": "the Chosen Undead in Elite Knight armour",
    "character_ko": "선택받은 불사자(상급 기사)",
+   "female": false,
    "outfit": "the Elite Knight armour — a fitted steel breastplate, a short faded rust-red tabard, steel pauldrons, gauntlets and greaves, with a frayed cloth scarf"
   },
   {
@@ -1266,6 +1269,7 @@
    "many": false,
    "character": "Geralt of Rivia",
    "character_ko": "게롤트(위처)",
+   "female": false,
    "outfit": "the witcher's look — dark studded leather armour, crossed sword-belt straps for two swords, a silver wolf-head medallion and tall riding boots"
   },
   {
@@ -1275,6 +1279,7 @@
    "many": false,
    "character": "Dave",
    "character_ko": "데이브(잠수부)",
+   "female": false,
    "outfit": "Dave's diving look — a blue-and-yellow wetsuit, an orange air tank harness, a round dive mask pushed up on the head and short fins"
   },
   {
@@ -1284,6 +1289,7 @@
    "many": false,
    "character": "Claire Redfield",
    "character_ko": "클레어 레드필드",
+   "female": true,
    "outfit": "Claire Redfield's look — a red leather biker vest over a black top, cut-off bike shorts and fingerless gloves"
   },
   {
@@ -1293,6 +1299,7 @@
    "many": false,
    "character": "Solid Snake",
    "character_ko": "솔리드 스네이크",
+   "female": false,
    "outfit": "Solid Snake's sneaking-suit look — a fitted dark blue-grey tactical bodysuit, a load-bearing harness and a long black bandana tied at the forehead"
   },
   {
@@ -1302,6 +1309,7 @@
    "many": false,
    "character": "Alucard",
    "character_ko": "알루카드",
+   "female": false,
    "outfit": "Alucard's look — a long black cape lined in deep crimson with a high stand-up collar, a dark tailored coat with silver filigree and a white cravat"
   },
   {
@@ -1311,6 +1319,7 @@
    "many": false,
    "character": "Lara Croft",
    "character_ko": "라라 크로프트",
+   "female": true,
    "outfit": "Lara Croft's classic look — a teal tank top, brown cargo shorts, fingerless gloves, a small brown leather backpack and twin empty thigh holsters"
   },
   {
@@ -1320,6 +1329,7 @@
    "many": false,
    "character": "2B",
    "character_ko": "2B",
+   "female": true,
    "outfit": "2B's look — a black gothic combat dress with feather-trimmed puffed sleeves and a split skirt, black thigh-high boots, white gloves and a black blindfold pushed up onto the forehead"
   },
   {
@@ -1329,6 +1339,7 @@
    "many": false,
    "character": "the Slime",
    "character_ko": "슬라임(마스코트)",
+   "female": false,
    "outfit": "the blue Slime mascot's look — glossy translucent sky-blue in a rounded teardrop shape with a little curled tip as a headpiece, without its face"
   },
   {
@@ -1338,6 +1349,7 @@
    "many": false,
    "character": "Bayonetta",
    "character_ko": "베요네타",
+   "female": true,
    "outfit": "Bayonetta's look — a skin-tight black catsuit with gold chain and brooch accents, long white gloves, red ribbons at the arms and hair, slim glasses and high heels with small pistols set into the heels"
   },
   {

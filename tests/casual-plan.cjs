@@ -137,9 +137,12 @@ assert(dn.fit >= 5 && dn.set / dn.fit > 0.3 && dn.set / dn.fit < 0.9, '데니어
   const fill = keep => G.filter(g => g.key !== keep).flatMap(full);
   const r0 = () => 0.42, zelda = G.find(g => g.key === 'legend_of_zelda'), sf = G.find(g => g.key === 'street_fighter_2'), SFN = sf.characters.map(x => x.name);
   assert(G.filter(g => g.many).every(g => g.characters.length === g.roster && g.characters.every(x => x.name && typeof x.female === 'boolean')), '등장인물 많은 게임의 목록 — roster = characters 수');
-  /* 1. 무게 고르기 — 남은 인원의 제곱근. 빈 기록에서 LoL 이 주인공 하나 게임보다 훨씬 자주, 그래도 주인공 하나 게임도 나온다 */
-  { let x = 123; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280, cnt = {}; for (let i = 0; i < 4000; i++) { const k = C.pickCosplay([], rnd).game; cnt[k] = (cnt[k] || 0) + 1; }
-    assert((cnt.league_of_legends || 0) > 5 * (cnt.legend_of_zelda || 0) && (cnt.legend_of_zelda || 0) > 0 && (cnt.league_of_legends || 0) > (cnt.street_fighter_2 || 0), '무게 고르기 ' + JSON.stringify(cnt)); }
+  /* 1. 캐릭터 위주(2026-12-14 사용자 「케릭터 위주로 변경해줘」) — 빈 기록에서 게임이 나오는 비율은 그 게임 캐릭터 무게의 합(여자 2 · 남자 1) 비율.
+     LoL 은 주인공 하나 게임(링크 — 남자 1)보다 캐릭터 무게 합만큼 자주, 여자 주인공(라라)은 링크의 두 배쯤 */
+  { let x = 123; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280, cnt = {}, N = 20000; for (let i = 0; i < N; i++) { const k = C.pickCosplay([], rnd).game; cnt[k] = (cnt[k] || 0) + 1; }
+    const wOf = g => g.many ? g.characters.reduce((s, c) => s + (c.female ? 2 : 1), 0) : (g.female ? 2 : 1), W = G.reduce((s, g) => s + wOf(g), 0);
+    for (const k of ['league_of_legends', 'street_fighter_2', 'tomb_raider']) { const want = wOf(G.find(g => g.key === k)) / W, got = (cnt[k] || 0) / N; assert(Math.abs(got - want) < Math.max(0.01, want * 0.25), `캐릭터 위주 ${k} ${(got * 100).toFixed(2)}% · 기대 ${(want * 100).toFixed(2)}%`); }
+    assert(G.every(g => g.many || typeof g.female === 'boolean'), '주인공 하나 게임에 female'); }
   assert.equal(C.pickCosplay(fill('legend_of_zelda'), r0).game, 'legend_of_zelda', '다른 게임이 다 차면 남은 게임');
   /* 2. 주인공 하나 — 안 입은 재단만(하나 빼고 다 입었으면 남은 하나) · 다 입으면 빠진다(재단 스물넷 — 2026-12-01).
      새 선택은 활성 재단만(2026-12-07 재단 → 실제 의상 후보 — 옛 수영복 재단 bikini · one_piece · micro_bikini 는 기록용, 셀 때는 swim 하나로) */
@@ -179,7 +182,8 @@ assert(dn.fit >= 5 && dn.set / dn.fit > 0.3 && dn.set / dn.fit < 0.9, '데니어
   assert(cut.cosplay.cut === 'faithful' ? !co && cut.item === 'gc_faithful' : co && cut.item === co.key && cut.item.startsWith('gc_' + cut.cosplay.cut + '__'), '1회차 칸의 옷 = 고른 의상 후보 ' + cut.item);
   assert(pp.includes('\nOutfit: ' + fillT(co ? C.COSPLAY.text.variant : C.COSPLAY.text.assigned)) && !pp.includes('of your choice'), '1회차 assigned 지시문(의상 후보면 variant)');
   /* 옛 계획의 pick 칸(캐릭터 빈 칸) — 지시문 · 2회차 몫은 그대로. 옛 계획이라 옷은 옛 재단 옷 gc_<재단>(의상 후보 없음) */
-  const oldPick = { ...cut, item: 'gc_' + cut.cosplay.cut, cosplay: { game: 'street_fighter_2', character: '', cut: cut.cosplay.cut, round: 1, used: ['Cammy', 'Chun-Li'] } };
+  const { event: _ev, ...cut0 } = cut;   /* 옛 칸은 사건 없이(2026-12-14 — 캐릭터 위주로 씨앗이 바뀌니 이 칸에 무대 인이어 사건이 얹혀, 옛 재단 옷과 사건 옷 조건이 어긋났다) */
+  const oldPick = { ...cut0, item: 'gc_' + cut.cosplay.cut, cosplay: { game: 'street_fighter_2', character: '', cut: cut.cosplay.cut, round: 1, used: ['Cammy', 'Chun-Li'] } };
   const a1 = { ...oldPick, cosplay: C.withAgain(oldPick.cosplay, sfUsed, cut.place, r0) };
   assert(a1.cosplay.again && ['chun-li', 'Cammy'].includes(a1.cosplay.again.character), '옛 pick 칸의 2회차 몫');
   assert(C.record(cd, 'fantasy', oldPick).prompt.includes('Outfit: … (a daring adult cosplay of one character of your choice from Street Fighter II — not any of these already used: Cammy, Chun-Li;') && C.againPrompt(cd, 'fantasy', a1).includes('a daring adult cosplay of ' + a1.cosplay.again.character + ' from Street Fighter II'), '옛 pick 칸 지시문 그대로 · 2회차 몫 지시문');
