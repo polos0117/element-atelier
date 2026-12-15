@@ -1,0 +1,6 @@
+{
+ "note": "검사 고르개(tools/check.cjs) 설정 — heavy: 무거운 검사와 걸리는 시간(초, 어림 — 2026-12-15 잰 값). 바뀐 파일의 짝일 때만 돌고 나머지는 「미룸」 으로 알린다 · pair: 이 꼴의 파일이 바뀌면 이 꼴의 무거운 검사도 · needs: 그 환경 변수가 없으면 건너뜀 · skip: 혼자 안 도는 도우미 · more: 글자로 안 잡히는 걸린 파일(폴더를 통째로 읽는 검사). 새 검사가 10초를 넘기면 heavy 에 적는다",
+ "heavy": {"alchemy.cjs": 30, "casual-events.cjs": 62, "casual-plan.cjs": 148, "casual-shade.cjs": 11, "dex-holo.cjs": 21, "fill-view.cjs": 10, "list-screen.cjs": 14, "map-screen.cjs": 49, "pose-scan.cjs": 12, "prompt-element.cjs": 12, "prompt-pack-screen.cjs": 21, "prompt-snapshot.cjs": 71, "walk-card.cjs": 12, "walk-list.cjs": 12, "walk-particles.cjs": 20, "walk-shell.cjs": 12, "walk-tools.cjs": 30, "walk-world.cjs": 22, "element-design.py": 84},
+ "pair": {"lib/prompt-*.js": ["prompt-*"], "data/casual-own.json": ["pose-scan.cjs", "own-check.cjs"], "data/temper.json": ["pose-scan.cjs", "own-check.cjs"], "lib/list*": ["list-screen.cjs"], "lib/holo.js": ["dex-holo.cjs"], "lib/alchemy*": ["alchemy.cjs"]},
+ "more": {"words.cjs": ["*.html", "lib/*.js"]}
+}

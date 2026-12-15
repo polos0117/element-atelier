@@ -10,6 +10,12 @@
 
 
 
+## 2026-12-15 · claude · 검사 고르개 — 바꾼 파일에 걸린 검사만(사용자 「검사 비율 줄여줘」)
+- tools/check.cjs — 새 도구(화풍공방 `shared/tools/` 사본). `node tools/check.cjs` 한 줄이 바꾼 파일(origin/main 과 견줘 커밋한 것 + 아직 안 한 것)에 걸린 검사만 골라 돌린다. 걸린 파일은 검사 글에 적힌 파일 이름을 따라가 찾고(실제로 읽는 파일과 견줘 놓친 것 없음), 같은 입력으로 이미 통과한 검사는 건너뛰고(`.git/atelier-check.json` — 커밋 안 됨), 무거운 검사는 바뀐 파일의 짝일 때만 돌고 나머지는 「미룸」 으로 이름만 알린다(`--heavy` · `--all` · `--list` · `--why`). 전체 55개 757초 — 트리 표 하나를 바꾸면 48개 751초 → 29개 90초, 직업컷 표 13개 354초 → 7개 27초
+- tests/check.json — 이 공방 설정: 무거운 검사(10초 넘는 것) 19개와 잰 시간 · 짝(pair) — lib/prompt-*.js → prompt-* · data/casual-own.json → pose-scan.cjs/own-check.cjs · data/temper.json → pose-scan.cjs/own-check.cjs · lib/list* → list-screen.cjs · lib/holo.js → dex-holo.cjs · lib/alchemy* → alchemy.cjs · 폴더를 통째로 읽는 검사 — words.cjs(*.html lib/*.js)
+- AGENTS.md — 「검사」 절 머리에 규칙: 검사는 이 한 줄로 일 한 묶음 끝에 한 번, 고치는 중간마다 돌리지 않고 아래 목록을 줄줄이 돌리지 않는다(「바꾼 만큼만」 이 CLAUDE.md 에만 있어 GPT 세션이 읽는 이 문서에는 검사 목록만 있었다)
+- CLAUDE.md — 같은 규칙 한 줄
+
 ## 2026-12-15 · claude · 세계컷 낱말 상한 올림(사용자 「원소는 상한 올려주고」)
 - tests/prompt-sections.cjs — 몸 글 몫 1000 → 1050 낱말(화풍 단락 몫은 그대로 더한다 — 지금 상한 1130). 지시문 검토 · 자세 모순 고치기로 구도 · 손 줄이 길어져 pa 메카가 꼭 1080(상한과 같음)으로 깨져 있었다. 글은 줄이지 않았다 — 가장 긴 것 1080
 
