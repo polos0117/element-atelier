@@ -10,6 +10,12 @@
 
 
 
+## 2026-12-15 · claude · 자세 모순 고치기 1 — 기질 반응 방향 · 뒤쪽 몸 손(A · B) · 직업컷 반응 몸만(C-6) · 직업컷 글 맞추기(C-1 · C-2)(사용자 작업 지시문 「자세-모순-고치기」)
+- lib/temper.js · data/temper.json — 공용 원본(화풍공방 shared) 동기화, 7판: (A-1) 뒤 3/4 컷에서 반응은 카메라 쪽 팔만 쓴다(nearArm — 공용 rearNear 와 같은 셈, 먼 팔은 몸 뒤로 숨는다) · (A-2 · B) 컷 꼬리표 square · headfront · angled · rear · lookback 과 표 tags.dir_square · dir_look_back · dir_turn 으로 반응 글의 몸 · 고개 방향이 구도 줄과 부딪히는 행을 거른다(뒤 3/4 컷엔 얼굴 행도 안) · (C-6) 직업컷은 반응이 몸 · 얼굴 행만, 덧손 없이. 표본(삼국 1008 · 도시 738장): A-1 22 · 10 → 0, A-2 16 · 9 → 0, B 26 · 18 → 0, 반응 붙는 컷 수 그대로
+- lib/prompt-element.js — dropSides 에 t.v2
+- tests/prompt-temper.cjs — dropSides 에 표를 넘긴다
+- prompt.html · index.html — ?v=pose1
+
 ## 2026-12-15 · claude · 새 다리 자세 열 — 공통 v2 자세 · 장소 특징 · 추천(사용자 「새 다리 자세 진행」)
 - data/casual-tree-v2.json — 공통 원본(shared/sync-casual.cjs) 동기화: 자세 열 — 한쪽 다리 뒤로 접어 서기 · 징검다리 건너기 · 웅덩이 뛰어넘기 · 해먹에 누워 흔들리기 · 벤치에 누워 한쪽 무릎 세우기 · 빙글 돌기 · 신나서 뛰어오르기 · 달리기 · 얕은 물에서 물 차기 · 앉아 구두 신기(다리가 보이는 무릎 위 · 전신 · 배경 구도만, 해먹 · 벤치는 전신 · 배경만), 장소 특징 stones · hammock · bench · wade(그 공방에 있는 장소에만), 두 팔 균형 손 · 하이힐 신기 손이 새 자세를 받고, 추천 열(달리다 뒤돌아보기 포함). 시험 계획(도시 810 · 삼국 540 · 원소 540 · 신수 1620컷)에서 새 자세 31 · 12 · 10 · 59컷
 

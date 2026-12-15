@@ -107,7 +107,7 @@ for (let i = 0; i < 200; i++) {
   assert.equal((sb.match(/^REACTION: .+\. Her face shape and features stay exactly as in the attached image\.$/mg) || []).length, 1, where + ' REACTION 줄 하나\n' + sb);
   assert(!/^GAZE: /m.test(sb) && !/^EXPRESSION: /m.test(sb) && !after.includes('\nTemperament: '), where + ' 시선 · 표정 줄(과 표정 꼬리)은 반응이 대신');
   assert(!/\{hand\}|\{other\}|\{held\}/.test(after), where + ' 손 자리');
-  const R = TM.forScene(cut, key), Dd = TM.dropSides(R, sc, false), sc2 = C2.repair(t, Object.assign({}, sc), g);
+  const R = TM.forScene(cut, key), Dd = TM.dropSides(R, sc, false, t.v2), sc2 = C2.repair(t, Object.assign({}, sc), g);
   for (const side of Dd.drop) assert(!sb.includes(side.toUpperCase() + ' HAND: '), where + ' 대신한 손 줄 ' + side);
   for (const side of ['right', 'left']) if (!Dd.drop.includes(side) && C2.hand(t, sc2[side]) && sc2.right !== sc2.left) assert(sb.includes(side.toUpperCase() + ' HAND: '), where + ' 남은 손 줄 ' + side);
   if (Dd.drop.length && !Dd.close) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(sb), where + ' 팔 한 줄');
