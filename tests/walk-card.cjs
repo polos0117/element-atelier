@@ -93,10 +93,20 @@ const threeWorlds = (() => { for (const [k, e] of Object.entries(IMGJ.img)) for 
     }
     // 긴 길 표시(B9) — 덮개에서 길이 넘치면 끝(지금 자리)이 보이게 민다
     {
-      /* 덮개 344 에선 글꼴에 따라 몇 px 넘친다 — 넘침이 확실하게 300 폭에서 본다 */
-      const { page: p, ctx } = await open(br, base, '/index.html?n=c&f=diamond&card=c-diamond-drill&w=steampunk', { viewport: { width: 300, height: 882 } }); await p.waitForSelector('.lb-stage img');
+      /* 한 장(900px 아래)에선 길 표시 줄을 숨긴다(2026-12-15 크게 보기 키움) — 긴 길은 가문 층에서, 넘침이 확실하게 220 폭에서 본다 */
+      const { page: p, ctx } = await open(br, base, '/index.html?n=c&f=diamond&w=steampunk', { viewport: { width: 220, height: 882 } }); await p.waitForSelector('.w-crumbs [aria-current]');
       const c = await p.locator('.w-crumbs').evaluate(n => { const a = n.querySelector('[aria-current]').getBoundingClientRect(), r = n.getBoundingClientRect(); return { l: a.left - r.left, r: r.right - a.right, sw: n.scrollWidth, cw: n.clientWidth }; });
       assert(c.sw > c.cw + 20, '길이 넘친다 ' + JSON.stringify(c)); assert(c.l >= -1 && c.r >= -1, '지금 자리가 다 보인다 ' + JSON.stringify(c)); await ctx.close();
+    }
+    // 한 장 크게(2026-12-15) — 900px 아래 한 장에선 길 표시 줄이 숨고 그림이 폭 가득(덮개 344), 넓은 화면은 길 표시 그대로
+    {
+      const { page: p, ctx } = await open(br, base, '/index.html?n=c&f=diamond&card=c-diamond-drill&w=steampunk', { viewport: { width: 344, height: 882 } }); await p.waitForSelector('.lb-stage img');
+      await p.waitForFunction(() => { const i = document.querySelector('.lb-stage img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 15000 });
+      assert.equal(await p.locator('.w-crumbs').evaluate(n => getComputedStyle(n).display), 'none', '덮개 한 장 — 길 표시 숨김');
+      assert(await p.locator('.lb-stage img').evaluate(i => i.getBoundingClientRect().width >= innerWidth - 1), '덮개 한 장 — 그림이 폭 가득');
+      await ctx.close();
+      const w = await open(br, base, '/index.html?n=c&f=diamond&card=c-diamond-drill&w=steampunk', { viewport: { width: 1280, height: 800 } }); await w.page.waitForSelector('.lb-stage img');
+      assert.notEqual(await w.page.locator('.w-crumbs').evaluate(n => getComputedStyle(n).display), 'none', '넓은 화면 한 장 — 길 표시 그대로'); await w.ctx.close();
     }
     // 키로 열고 닫기(B3) — 열면 초점이 한 장 안으로, 닫으면 연 자리로
     {
