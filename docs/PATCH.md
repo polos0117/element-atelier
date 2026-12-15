@@ -17,6 +17,7 @@
 - tests/casual-tree.py — 세계 안 장소 「꼭 같다」 → 「다 있다」(nation_games 가 들어오며 깨져 있었다)
 - tests/casual-tree-v2.py — 게임 패드 · 휴대용 게임기 「없어야 한다」 뺌(2026-11-25 사용자 말로 넣은 소품) · 「그 물건」 동작 수 4 → 넷이 다 있나(sig_work)
 - tests/casual-plan.cjs · tests/casual-cosplay.cjs — 코스프레 상징 줄 단언이 뒤쪽 몸 컷의 꼬리(farSignTail, 자세 모순 고치기 4)를 알게. 그 꼬리가 생긴 뒤 둘 다 깨져 있었다
+- tests/casual-shade.cjs — 색 글 바로 뒤가 「; 」 인지만 보던 대조를, 꾸밈 자리(「 with … 」 · 「 and … 」)도 받게. 옷 꾸밈 축이 색 줄에 엮인 뒤로 깨져 있었다
 
 ## 2026-12-15 · claude · 자세 모순 고치기 5 — 남은 직업컷 줄 · 시선(C-7)(사용자 「남은것 작업해줘」)
 - tests/own-check.cjs — 공용 원본(화풍공방 shared/tests) 맞춤: C-7 시선 규칙을 더했다. 자세 추천 시선이 카메라인데 글이 「watching · surveying · looking over …」, 든 것인데 「watching the …」, 위인데 「looking down」 이면 틀림(하이픈 낱말 「bird-watching」 은 뺀다)

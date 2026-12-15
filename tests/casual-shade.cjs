@@ -203,7 +203,8 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'steampunk'), '', '못 읽으면 빈 칸
     assert(r0.scene.shade === cs[0].shade && r0.storage.scenes.he.shade === cs[0].shade, '묶음 — 계획 shade');
     const other = CL.colors.map(g => g.key).find(k => k !== cs[0].color); set.casual[s0.slot].color = other;
     const r1 = PK.recordOf(card, set, s0), want = P.shadeFor(he, 'fantasy', { color: other }, cs[0].n);
-    assert(!r1.scene.shade && r1.scene.color === other && (r1.prompt.match(/^Outfit: .*$/m) || [''])[0].includes(' — in ' + want.en + '; '), '묶음 — 갈래를 바꾸면 조립부가 정한 shade');
+    { const ol1 = (r1.prompt.match(/^Outfit: .*$/m) || [''])[0], at = ol1.indexOf(' — in ' + want.en);   /* 색 글 바로 뒤는 「; 」 이거나 무늬 · 꾸밈 자리(「 with … 」 · 「 and … 」 — 옷 꾸밈 축이 색 줄에 엮인다). 「; 」 만 받다가 꾸밈 축이 생긴 뒤 깨져 있었다(2026-12-15) */
+      assert(!r1.scene.shade && r1.scene.color === other && at >= 0 && /^(?:; | with | and )/.test(ol1.slice(at + (' — in ' + want.en).length)), '묶음 — 갈래를 바꾸면 조립부가 정한 shade'); }
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); } }
 
 console.log('PASS 옷 색 shade: 표 열여섯 묶음(여러 색 다섯 — line · hues) · 여러 색 line · hues 머리 갈래 피함 · 색 고정 옷 · 한 묶음 반반 · 말 겹침 없음 · 머리 hue 읽기 · 계획(묶음 안 · 겹침 없음 · 분홍 머리에 분홍 없음 · 기록 · 지시문) · 덜 쓴 shade 먼저(1000 번) · 같은 hue 되도록 · check · 옛 장면 결정적 · 긴 꼴 · 구조판 · 쓴 수 읽기 · CLI · 지시문 묶음');
