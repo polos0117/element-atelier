@@ -75,7 +75,7 @@ for (const key of pickKeys) {
       if (C.isCosplay(c)) {   /* 코스프레 Outfit 줄 — 목록 글(게임 이름), 원소 옷 줄 없음 */
         const g = C.cosGame(c.cosplay.game), sig = TS.CASUAL.cosplay.signature.replace('{character}', c.cosplay.character);
         assert(ol.includes(' from ' + g.en) && ol.includes(c.cosplay.character) && !ol.startsWith('Outfit: … (') && !rec.prompt.includes('always shows in one small detail') && !/^World (?:colours|detail): /m.test(rec.prompt) && !/-denier yarn|reads clearly at first glance/.test(ol) && /; right now — /.test(ol) === !!c.situ, key + ' 코스프레 Outfit 줄 ' + ol.slice(0, 120));
-        assert(rec.prompt.includes(ol + '\n' + sig + '\n'), key + ' 상징 소품 줄 — Outfit 줄 바로 뒤(2026-12-01)');
+        assert(rec.prompt.includes(ol + '\n' + sig + C2W.farSignTail(T2W, c) + '\n'), key + ' 상징 소품 줄 — Outfit 줄 바로 뒤(2026-12-01)');   /* 뒤쪽 몸 컷은 줄 끝에 「뒤에서 보이는 것으로만」 꼬리(farSignTail, 2026-12-15 자세 모순 고치기 4) — 그 꼬리를 모르고 깨져 있었다 */
         continue;
       }
       if (c.sfree) {   /* 자유 설계 덩어리 — 장면 줄 없이, 얼굴 · 화풍 · 몸 줄은 그대로 */

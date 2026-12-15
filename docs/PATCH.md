@@ -10,6 +10,14 @@
 
 
 
+## 2026-12-15 · claude · 검사 손질 — 느린 곳 둘 · 낡은 단언(사용자 「검사 수정 실제로 진행해줘」)
+- lib/casual-tree-v2.js — 공용 원본(화풍공방 shared/) 맞춤: `by()` 가 표 배열을 처음 볼 때 열쇠 색인을 지어 둔다(줄 하나 찾을 때마다 배열을 훑던 것 — 계획 · 지시문은 고치기 전과 글자 그대로, 계획 시간은 절반쯤). `freeCheck` 의 틀린 것 글은 영어로 — 화면이 싣는 모듈에 한글 문장이 들어가 tests/words.cjs 가 깨져 있었다
+- tools/casual-tree-v2.py — `preset_places` 가 소품 · 동작의 장소 목록을 추천마다 한 번만 편다(장소마다 다시 펴고 있었다). `places-all` 출력은 그대로, tests/casual-tree-v2.py 12초 → 5초 · `check` 2초 → 0.3초
+- tests/casual-expand.cjs — 새 갈래 옷 수의 위쪽 한도(20벌)를 뺐다. 옷을 더 넣으며(스트리트 21 · 클럽 22) 깨져 있었다 — 모자라지 않은지만 본다
+- tests/casual-tree.py — 세계 안 장소 「꼭 같다」 → 「다 있다」(nation_games 가 들어오며 깨져 있었다)
+- tests/casual-tree-v2.py — 게임 패드 · 휴대용 게임기 「없어야 한다」 뺌(2026-11-25 사용자 말로 넣은 소품) · 「그 물건」 동작 수 4 → 넷이 다 있나(sig_work)
+- tests/casual-plan.cjs · tests/casual-cosplay.cjs — 코스프레 상징 줄 단언이 뒤쪽 몸 컷의 꼬리(farSignTail, 자세 모순 고치기 4)를 알게. 그 꼬리가 생긴 뒤 둘 다 깨져 있었다
+
 ## 2026-12-15 · claude · 자세 모순 고치기 5 — 남은 직업컷 줄 · 시선(C-7)(사용자 「남은것 작업해줘」)
 - tests/own-check.cjs — 공용 원본(화풍공방 shared/tests) 맞춤: C-7 시선 규칙을 더했다. 자세 추천 시선이 카메라인데 글이 「watching · surveying · looking over …」, 든 것인데 「watching the …」, 위인데 「looking down」 이면 틀림(하이픈 낱말 「bird-watching」 은 뺀다)
 - data/casual-own.json — 작업지시문 5절 남은 줄(sc · ru · fr 둘 · sg · ds · ts 메카/스팀펑크 손 · 소품 글) + C-7 시선 11줄(hip_contra 8 · hf · tm · cn — 「watching the street」 → 카메라)

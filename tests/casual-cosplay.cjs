@@ -6,6 +6,8 @@ require('./cosplay-catalog.cjs');
 'use strict';
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const R = path.join(__dirname, '..');
+/* 뒤쪽 몸 코스프레 컷은 상징 줄 끝에 「뒤에서 보이는 것으로만」 꼬리가 붙는다(공용 모듈 farSignTail, 2026-12-15 자세 모순 고치기 4 — 그 꼬리를 모르고 깨져 있었다) */
+require('../lib/casual-tree-v2.js'); const farTail = c => globalThis.AtelierCasualTreeV2.farSignTail(null, c);
 const C = require('../tools/casual-plan.cjs');
 const ctx = { window: {}, console }; vm.createContext(ctx);
 for (const f of ['lib/prompt-spec.js']) vm.runInContext(fs.readFileSync(path.join(R, f), 'utf8'), ctx);
@@ -67,7 +69,7 @@ for (const [src, list, gk, name] of MOD) {
       if (c.cosplay.cut === 'swim') assert(/^water_|^waterpark_|^pool_/.test(c.place), '수영복 버전은 물가 ' + c.place);
       const p = C.record(cd, w, c).prompt, ol = p.match(/^Outfit: .*$/m)[0];
       assert(!ol.includes(list.modest_text) && ol.includes('a daring adult cosplay of ' + name), key + ' 제한 없는 Outfit');
-      assert(p.includes(ol + '\n' + SIG.replace('{character}', name) + '\n'), '상징 소품 줄'); } }
+      assert(p.includes(ol + '\n' + SIG.replace('{character}', name) + farTail(c) + '\n'), '상징 소품 줄'); } }
 
   /* 규칙이 잡는다 — 상황 · 도발 표정 · 노출 재단 · 성인 판 옷 */
   const cd = C.cardOf('fe'); cd.world = cd.worlds[0];
@@ -100,7 +102,7 @@ for (const [src, list, gk, name] of MOD) {
       if (C.cosModest(c.cosplay)) continue;
       adults++; if (c.situ) situ++;
       const p = C.record(cd, w, c).prompt;
-      assert(p.includes('\n' + SIG.replace('{character}', c.cosplay.character) + '\n'), key + ' 상징 소품 줄'); } }
+      assert(p.includes('\n' + SIG.replace('{character}', c.cosplay.character) + farTail(c) + '\n'), key + ' 상징 소품 줄'); } }
   assert(situ >= 1, '성인 코스프레 컷도 상황 노출을 받는다 ' + situ + '/' + adults); }
 { const cd = C.cardOf('fe'); cd.world = cd.worlds[0];
   const base = C.plan(cd, EIGHT, [], { seed: 4 }).cuts.find(C.isCosplay);

@@ -148,6 +148,20 @@ def preset_places(doc, v1, pre):
     uses = [u for u in doc["prop_uses"] if use_fits(doc, u, pre)] if pre.get("prop_kind") else []
     props = by_key(doc["props"])
     comp, not_frames = companion_places(v1), set(doc.get("companion", {}).get("not_frames", []))
+    # 소품 · 동작마다 되는 장소는 이 추천 한 번에 한 번만 편다(2026-12-15 검사 속도 — 장소마다 다시 펴서 tests/casual-tree-v2.py 가 삼국에서 160초 걸렸다)
+    pp, up = {}, {}
+
+    def prop_ok(u, place):
+        if u["prop"] not in pp:
+            pp[u["prop"]] = prop_places(doc, v1, props[u["prop"]])
+        return place in pp[u["prop"]]
+
+    def use_ok(u, place):
+        if not u.get("places"):
+            return True
+        if u["key"] not in up:
+            up[u["key"]] = set(expand(v1, u["places"]))
+        return place in up[u["key"]]
     out = []
     for place, has in doc["places"].items():
         has = set(has)
@@ -160,8 +174,8 @@ def preset_places(doc, v1, pre):
             continue
         if place not in comp and any(r.get("companion") for r in rows):
             continue
-        if pre.get("prop_kind") and not any(place in prop_places(doc, v1, props[u["prop"]]) and place_ok(u, has) and not set(u.get("not_has", [])) & has and (place in comp or not u.get("companion"))
-                                            and (not u.get("places") or place in expand(v1, u["places"]))
+        if pre.get("prop_kind") and not any(prop_ok(u, place) and place_ok(u, has) and not set(u.get("not_has", [])) & has and (place in comp or not u.get("companion"))
+                                            and use_ok(u, place)
                                             for u in uses if u["prop"] in props):
             continue
         out.append(place)
