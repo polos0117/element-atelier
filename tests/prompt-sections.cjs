@@ -13,8 +13,10 @@ const style = P.shortStyle(S, S['default']), styleNo = P.splitNo(style);
 assert(styleNo.avoid.length && !/(^|\. )No /.test(styleNo.text), '화풍 글의 「No …」 는 Avoid 로');
 /* 낱말 상한 1000 은 화풍 단락 82 낱말(jp_paint_anime, 2026-11-14) 때 잡았다. 2026-12-01 기본 셋째 판 anime_25d_paint 는 사용자가 고른 글 그대로 162 낱말(+80) —
    그 판에서 549 장 중 37 장이 1000 을 넘고(가장 긴 ge 스팀펑크 1054), 2판 글로 지으면 가장 긴 것 974 로 하나도 안 넘는다. 넘침은 카드 설계가 아니라 화풍 단락 몫이라
-   몸 글 몫(1000 − 82)은 그대로 두고 늘어난 화풍 낱말만 더한다(2026-12-06) */
-const capW = 1000 + Math.max(0, styleNo.text.split(/\s+/).length - 82);
+   몸 글 몫(1000 − 82)은 그대로 두고 늘어난 화풍 낱말만 더한다(2026-12-06).
+   2026-12-15 몸 글 몫 1000 → 1050(사용자 「원소는 상한 올려주고」) — 지시문 검토 · 자세 모순 고치기로 구도 · 손 줄이 길어져 pa 메카가 꼭 1080(상한과 같음),
+   yb 스팀펑크 · 메카 1074. 글은 줄이지 않고 상한을 올린다. 지금 가장 긴 것 1080 / 상한 1130 */
+const capW = 1050 + Math.max(0, styleNo.text.split(/\s+/).length - 82);
 let n = 0, maxW = 0;
 for (const key of P.cards(D)) for (const w of P.worldsOf(D, key)) {
   const t = P.build(D, S, key, w, {}), B = t.split('\n\n'), id = key + ' ' + w, lines = t.split('\n');
