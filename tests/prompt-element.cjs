@@ -282,7 +282,7 @@ if (ownTables) {
   for (const key of ['fe', 'fe-rust', 'h-water-bottle']) {
     const sig = { ...base(wOf(key) && eras[0]), posture: 'stand', support: 'none', frame: 'waist_up', body: 'front_3q', head: 'with_body', camera: 'eye', right: 'prop', left: 'natural', use: 'sig_hold', gaze: 'camera' };
     const st = P.buildCasual(D, S, key, sig, optsFor(key));
-    assert(st.includes('PROP: with her own right hand she holds ' + P.holdOf(P.card(D, key)) + ' at chest height; it is all she holds.'), key + ' 손에 드는 물건 ' + (st.split('PROP: ')[1] || '').slice(0, 120));
+    assert(st.includes('PROP: with her own right hand she ' + C2.propAction('holds {prop} at chest height', P.holdOf(P.card(D, key))) + '; it is all she holds.'),   /* 소품 글의 꾸밈( — · 쉼표 뒤)은 문장 끝으로(2026-12-15 검토 C433) */ key + ' 손에 드는 물건 ' + (st.split('PROP: ')[1] || '').slice(0, 120));
     assert(C2.useFits(t2, sig, C2.use(t2, 'sig_hold'), 1, { key, signature: [P.holdOf(P.card(D, key))], signature_hold: [0] }), key + ' 트리가 그 물건 동작을 허락한다');
   }
   assert(!C2.useFits(t2, { ...base(eras[0]), posture: 'stand', frame: 'waist_up', right: 'prop', left: 'natural' }, C2.use(t2, 'sig_hold'), 1, { key: 'x', signature: [], signature_hold: [] }), '물건이 없는 카드는 못 든다');
