@@ -110,7 +110,7 @@ for (let i = 0; i < 200; i++) {
   const R = TM.forScene(cut, key), Dd = TM.dropSides(R, sc, false), sc2 = C2.repair(t, Object.assign({}, sc), g);
   for (const side of Dd.drop) assert(!sb.includes(side.toUpperCase() + ' HAND: '), where + ' 대신한 손 줄 ' + side);
   for (const side of ['right', 'left']) if (!Dd.drop.includes(side) && C2.hand(t, sc2[side]) && sc2.right !== sc2.left) assert(sb.includes(side.toUpperCase() + ' HAND: '), where + ' 남은 손 줄 ' + side);
-  if (Dd.drop.length) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(sb), where + ' 팔 한 줄');
+  if (Dd.drop.length && !Dd.close) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(sb), where + ' 팔 한 줄');
   /* 덧붙이지 않는다 — 반응 줄을 빼면 손 · 시선 · 표정 줄이 빠진 옛 글과 같은 줄들 */
   const left = after.split('\n').filter(l => !/^REACTION: /.test(l));
   assert(left.every(l => before.split('\n').includes(l)), where + ' 반응 말고 새 줄이 없다');

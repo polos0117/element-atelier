@@ -214,7 +214,7 @@ assert(fams.size >= 25, '사건이 퍼진다 — ' + fams.size);
     const run = () => cp.spawnSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), 'fe', '--world', 'fantasy', '--check', tmp], { encoding: 'utf8' });
     put(cuts); let o = run(); assert.equal(o.status, 0, '--check 통과 ' + o.stdout);
     assert(o.stdout.includes('◆ 사건 '), '--check 목록에 사건 ' + o.stdout);
-    const e0 = cuts.find(c => c.event), narrow = cuts.find(c => !c.sfree && !C.EVENT_FRAMES.includes(c.frame) && !c.event && !c.situ && !C.isCosplay(c));
+    const e0 = cuts.find(c => c.event), narrow = cuts.find(c => !c.sfree && !C.EVENT_FRAMES.includes(c.frame) && c.frame !== 'face_close' && !c.event && !c.situ && !C.isCosplay(c)) || (x => x && { ...x, frame: 'chest_up' })(cuts.find(c => !c.sfree && !c.event && !c.situ && !C.isCosplay(c) && !c.own));   /* 얼굴 클로즈업(입술 내밀기 자세)은 기록에 사건이 안 남는다 — 허리 위 · 가슴 위 먼저, 없으면(2026-12-15 구도 몫 — 넓은 컷이 늘었다) 넓은 컷 사본을 가슴 위로 */
     put([{ ...narrow, event: 'downpour_dash' }]); o = run(); assert(o.status === 1 && /사건/.test(o.stdout), '--check 가 좁은 컷의 넓은 사건을 잡는다 ' + o.stdout);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); } }
 
@@ -272,10 +272,10 @@ assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWor
     for (const w of card.worlds) { card.world = w;
       for (const c of C.plan(card, SEVEN, [], { seed: 21 }).cuts) for (const [style, long] of [[SHORT_OLD, false], [LONG, true], [STRUCT, false]]) {
         const bare = { ...c }; delete bare.event; delete bare.evkind;
-        if (OLD) { if (bare.ostyle) { bare.ostyle = { ...bare.ostyle }; delete bare.ostyle.pattern; } if (NEW_COLORS.includes(bare.color)) { delete bare.color; delete bare.shade; } delete bare.wcol; delete bare.wdet; }   /* 세계컷 색 · 디테일(2026-12-11)도 사건 전 조립기에 없다 */   /* 무늬 · 새 색 묶음(2026-11-29)은 사건 전 조립기에 없다 — 빼고 견준다 */
+        if (OLD) { if (bare.ostyle) { bare.ostyle = { ...bare.ostyle }; delete bare.ostyle.pattern; delete bare.ostyle.placement; if (/^w_/.test(bare.ostyle.material || '')) delete bare.ostyle.material; }   /* + 배색 위치 · 세계 원단(2026-12-14)도 옛 조립기에 없다 */ if (NEW_COLORS.includes(bare.color)) { delete bare.color; delete bare.shade; } delete bare.wcol; delete bare.wdet; }   /* 세계컷 색 · 디테일(2026-12-11)도 사건 전 조립기에 없다 */   /* 무늬 · 새 색 묶음(2026-11-29)은 사건 전 조립기에 없다 — 빼고 견준다 */
         const now = build(W, key, w, bare, style, long);
         assert(!/^EVENT — |^ACTION: she is caught|her eyes are on whatever the event|Show it clearly|^Event \(required/m.test(now), key + ' ' + w + ' ' + c.n + '번 사건 없는 컷에 사건 줄');
-        if (OLD && !C.isCosplay(c) && !/^Coverage: /m.test(now)) { assert.equal(since1203(now), since1203(build(OLD, key, w, bare, style, long)),   /* 코스프레 컷은 2026-12-01 에 바뀌었다(상징 소품 줄 · 작품 · 수위 낮춤 · 성인 상황) — tests/casual-cosplay.cjs 가 본다 */ key + ' ' + w + ' ' + c.n + '번 ' + style + ' 사건 없는 컷은 사건 전과 같다'); n++; }
+        if (OLD && !C.isCosplay(c) && !/^Coverage: /m.test(now) && ['full_body', 'environmental'].includes(c.frame)) {   /* 발이 안 보이는 컷은 2026-12-15 글이 바뀌었다(짧은 꼴 CROP 줄 · 신발 조각 · 팔꿈치) */ assert.equal(since1203(now), since1203(build(OLD, key, w, bare, style, long)),   /* 코스프레 컷은 2026-12-01 에 바뀌었다(상징 소품 줄 · 작품 · 수위 낮춤 · 성인 상황) — tests/casual-cosplay.cjs 가 본다 */ key + ' ' + w + ' ' + c.n + '번 ' + style + ' 사건 없는 컷은 사건 전과 같다'); n++; }
       } } }
   console.log(OLD ? '  사건 없는 컷 ' + n + '개 — 사건 전 조립기(' + BASE + ')와 같다' : '  (git 이 없어 사건 전 조립기 대조는 건너뜀)'); }
 
@@ -438,7 +438,7 @@ const must = {};
 /* 7. 거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간(2026-11-30 사용자 「액션이라고 해서 몸 전체가 나오는 구도만 쓰는것도 좀 심심할거 같기한게」 → 「코스프레컷도 다른 필수컷처럼
    전신 장면까지같이 포함시켜주고, 1~3번 추천대로 해줘.」 · 「응 자유칸 주문에도 넣어줘」 · 「상황 노출 컷에도 작은 사건 넣어줘」) */
 const d7 = {};
-{ const WIDE = ['three_quarter', 'full_body', 'environmental'], LISTS = [['face_close', 'chest_up', 'waist_up', ...WIDE], ['chest_up', 'waist_up', ...WIDE], ['waist_up', ...WIDE]];
+{ const WIDE = ['three_quarter', 'full_body', 'environmental'], LISTS = [['face_close', 'chest_up', 'waist_up', ...WIDE], ['chest_up', 'waist_up', ...WIDE], ['waist_up', ...WIDE], WIDE];   /* + 넓은 컷 셋만(2026-12-15 — 부위가 안 보이는 가까운 컷을 뺀 사건) */
   const treeFrames = Object.keys(tree2.frames).filter(k => k !== 'note'), SITUS = TS.CASUAL.situations.map(x => x.key);
   /* 표 — 줄마다 frames 는 없거나(넓은 컷만) 가까운 세 꼴 하나(얼굴 클로즈업부터 · 가슴 위부터 · 허리 위부터, 넓은 컷은 다), detail 없음 · 가까운 줄 30 ~ 50 % */
   const rows = [...TP, ...EV];
