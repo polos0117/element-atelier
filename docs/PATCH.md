@@ -10,6 +10,13 @@
 
 
 
+## 2026-12-15 · claude · 지시문 검토 4묶음 — 자유 설계 제출본 분리 · 비율 · 구도 규칙(사용자 「4번 묶음 진행」)
+- lib/casual-tree-v2.js — 공용 원본 동기화: freeSubmit(채운 자유 설계 지시문에서 설계 주문 줄 — 머리 · 피할 최근 장면 · 자주 쓴 소품 · 사건 종류 · 사건 거리 · 기질 · 옷 갈래 · 같은 묶음 옷 말고 · 열린 상황 목록 — 을 뺀 제출본), freeCheck(안 채운 줄, Framing 이 Output · FRAME 줄과 다른 비율 · 방향 — 검토 I118)
+- lib/prompt-spec.js — FREE_DESIGN.head 자유 설계 머리말 끝에 네 문장 — 한 순간만(검토 C059), 출력 비율로 Framing(I118), 활동 물건이 다 보이는 구도(S216), 그림 모델엔 채운 줄만 간다
+- tools/prompt-pack.cjs — submit 명령(채운 지시문 → <파일>-submit.txt, 비율 틀리면 1) · INDEX 자유 설계 절에 「제출본으로 그리고 기록 submitted_prompt」
+- docs/IMAGE_AUTOMATION.md — 자유 설계 칸은 prompt-pack submit 제출본으로 그리고 기록 submitted_prompt
+- prompt.html · index.html — ?v=audit4
+
 ## 2026-12-15 · claude · 지시문 검토 3묶음 — 구도 범위 + 구도 비율(사용자 「3번 묶음 진행」 · 구도 제안 · 「전신 하나를 줄이고 허리 위를 하나 늘려줘」)
 - lib/casual-tree-v2.js — 공용 원본 동기화: 구도 몫 frameQuota · frameAlloc · frameCap(가까이 13 · 허리 22 · 무릎 25 · 전신 25 · 배경 15 — 여덟 장 1 · 2 · 2 · 2 · 1, 열한 장 1 · 2 · 3 · 3 · 2), 발이 안 보이는 구도면 옷 글에서 신발 조각 빼기(fitOutfit), 얼굴 클로즈업엔 팔 한 줄(armText) 없음, 다리가 특징인 옷(미니 · 반바지 · 높은 트임 · 스타킹)은 가까운 컷에 안 고름(코스프레 빼고)
 - lib/temper.js — 공용 원본 동기화: 얼굴 클로즈업이면 기질 반응의 팔 줄 없음
