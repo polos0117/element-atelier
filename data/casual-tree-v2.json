@@ -25663,7 +25663,7 @@
   },
   {
    "key": "jog_env",
-   "ko": "조깅 — 풍경 속 옆모습",
+   "ko": "조깅 — 풍경 속 뒷모습, 어깨 너머 돌아보기",
    "posture": "jog",
    "support": "none",
    "frame": "environmental",
@@ -25675,7 +25675,8 @@
    "legs": "",
    "gaze": "horizon",
    "act": "sport",
-   "start_median": true
+   "start_median": true,
+   "note": "한글 이름이 「풍경 속 옆모습」 이었는데 값은 뒤 3/4 + 어깨 너머 돌아보기 — 이름을 값에 맞췄다(2026-12-15 사용자 「추천대로 진행」)"
   },
   {
    "key": "swing_full",
