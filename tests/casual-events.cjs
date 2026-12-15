@@ -262,7 +262,8 @@ assert(seenWorld >= 3 && seenWide >= 3, '표본 — 주변의 반응 ' + seenWor
     .split(' — always shows in one small detail: a motif, print or trim on the outfit, or one small accessory.').join(" — may show in the outfit's details, motifs or small accessories.").split('always shows in exactly one small accessory').join('may inform at most one small accessory')
     /* 2026-12-09 입술 내밀기 표정(pout · pout_kiss)의 칸 꼴 한글 풀이 — 사건 전 조립기엔 없어 영어 풀이가 나온다: 한글을 영어로 되돌려 견준다 */
     .split(TS.STRUCT.ko.expr.pout).join(TS.EXPRESSION_DETAIL.pout).split(TS.STRUCT.ko.expr.pout_kiss).join(TS.EXPRESSION_DETAIL.pout_kiss);
-  const since1203 = t => since1211(t).split(', any background people adults').join('').split('a few adult background people').join('a few background people').replace(/ · 다리: [^\]\n·]*/g, '').split('\n').filter(l => !/^(LEGS|People): /.test(l)).join('\n');
+  const since1203 = t => since1211(t).split('her own Face line below').join('her own Face line')   /* 2026-12-15 일상컷 짧은 꼴은 FACE 방향 말을 뺐다 */
+    .split(', any background people adults').join('').split('a few adult background people').join('a few background people').replace(/ · 다리: [^\]\n·]*/g, '').split('\n').filter(l => !/^(LEGS|People): /.test(l)).join('\n');
   /* 2026-12-01 기본 화풍 셋째 판 anime_25d_paint 는 shortMax(사건 전 조립기에 없다)를 쓴다 — 짧은 꼴 대조는 그 앞 판(jp_paint_anime_r2)으로 */
   const SHORT_OLD = +(((SJ.styles[SHORT] || {}).versions || [])[0] || {}).shortMax ? 'jp_paint_anime_r2' : SHORT;
   let OLD = null; try { OLD = load(LIBS.map(f => [f, /prompt-(spec|element)\.js$/.test(f) ? cp.execFileSync('git', ['-C', R, 'show', BASE + ':' + f], { stdio: ['ignore', 'pipe', 'ignore'] }).toString() : read(f)])); } catch (e) { OLD = null; }
@@ -390,6 +391,11 @@ const must = {};
       const h = C.hookOf(row(ch[0].event), sub); hooks[h.includes(':') ? h.split(':')[0] : CATS.includes(h) ? 'category' : h === 'synthetic' ? 'synthetic' : 'element'] = (hooks[h.includes(':') ? h.split(':')[0] : CATS.includes(h) ? 'category' : h === 'synthetic' ? 'synthetic' : 'element'] || 0) + 1;
       sets++; others.push(...cuts); } }
   assert(pick.length >= 8 && sets >= 18, '표본 ' + pick.length + ' 카드 · ' + sets + ' 묶음');
+  /* 걸쇠 갈래가 하나뿐이면 같은 표본의 주민 카드를 씨앗 몇 개 더 — 주민 물건 걸쇠(obj)는 그 사람 몫 사건의 다섯에 하나쯤이라 씨앗 하나로는 흔들린다(2026-12-15, 카드가 늘면 표본이 바뀐다) */
+  for (let seed = 6; Object.keys(hooks).length < 2 && seed < 16; seed++) for (const key of pick.filter(k => P.card(D, k).tier === 'citizen')) {
+    const card = C.cardOf(key), sub = C.subjectOf(card);
+    for (const w of card.worlds) { card.world = w; const ch = C.plan(card, EIGHT, [], { seed }).cuts.filter(C.isCharEvent)[0]; if (!ch) continue;
+      const h = C.hookOf(row(ch.event), sub), k = h.includes(':') ? h.split(':')[0] : CATS.includes(h) ? 'category' : h === 'synthetic' ? 'synthetic' : 'element'; hooks[k] = (hooks[k] || 0) + 1; } }
   /* 2026-12-03 OWN_FIRST — 그 사람 몫 사건(원소 · 주민 물건 · 가문 걸쇠)을 먼저 고른다: 표본은 모두 그 몫이고 그 안에서 걸쇠가 여럿(나라 갈래 · 상태 · 합성은 몫이 없을 때만) */
   assert(Object.keys(hooks).length >= 2 && Object.keys(hooks).every(k => ['element', 'obj', 'fam'].includes(k)), '걸쇠 — 그 사람 몫 사건 먼저 · 여럿 ' + JSON.stringify(hooks));
   /* 그 사람 몫 걸쇠(2026-11-30 evOwn — 원소 열쇠 0.2 · 주민 물건 0.25(2026-12-03) · 가문 0.1, 돌림 벌점 0.3 보다 작게): 개인 사건(나라 갈래 밖 걸쇠)이 이 표본 묶음의 반은 넘는다 */

@@ -47,7 +47,7 @@ for (const key of cards) {
     const cit = c.tier === 'citizen';
     if (cit && w !== 'mecha') assert(t.includes('COSTUME (citizen, ' + w + '): her object leads') && t.includes(P.chestCut(T.CITIZEN_EXPOSURE_BOLD, P.chestOf(c, w))) && !t.includes('pauldron') && !t.includes('high-necked blouse') && !/corset-like/.test(t), key + ' ' + w + ' 주민 옷·과감');
     else if (w === 'fantasy') assert(t.includes('between pauldron and bracer') && t.includes('COSTUME (fantasy)') && t.includes('No corset, no bustle') && !/corset-like/.test(t), key + ' 판타지 옷·과감');
-    else if (w === 'steampunk') assert(t.includes('bare forearms, and bare legs above the boots or through a high slit where the silhouette allows') && !/riding trousers|muted palette|hazy gaslight/.test(t) && t.includes('COSTUME (steampunk)') && t.includes('high-necked blouse') && !/corset-like/.test(t), key + ' 스팀펑크 옷·과감');
+    else if (w === 'steampunk') assert(t.includes('bare forearms, and bare legs above the boots or through a high slit where the silhouette allows') && !/riding trousers|muted palette|hazy gaslight/.test(t) && t.includes('COSTUME (steampunk)') && t.includes('an open-front stand-collar blouse') && !t.includes('high-necked blouse') && !/corset-like/.test(t), key + ' 스팀펑크 옷·과감');   /* 과감 노출이면 높은 깃 대신 앞트임 스탠드 깃(2026-12-15 지시문 검토 E001) */
     else assert(t.includes('her mecha frame is cut open by design in only these places') && !t.includes('her outer layer (coat, cloak, robe or armor)') && t.includes(T.CITIZEN_MECHA) === cit, key + ' 메카 과감은 메카 전용 문장(주민도 — 2026-11-11 감사 E6) · 주민은 물건이 설계를 이끈다');
     if (w !== 'mecha') assert(/LIGHT: .*unless TIME & WEATHER says otherwise/.test(t), key + ' ' + w + ' 기본 빛');
     assert(t.includes(c.element.en), key + ' 원소 이름');

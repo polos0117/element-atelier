@@ -10,6 +10,15 @@
 
 
 
+## 2026-12-15 · claude · 지시문 검토 1묶음 — 작은 확실한 수정(사용자 「1번부터 시작」)
+- tools/casual-plan.cjs — 직업컷(ownCut) 표정에서 입술 내밀기(EXPR_PRESET_ONLY)를 뺀다 — 자세의 시선 줄과 「눈 감고 입술」 이 부딪혔다(검토 S202 · E024)
+- data/casual-tree-v2.json — 손 hip 글 「rests on her hip」 → 「rests at her waist, elbow out」(허리 위 컷의 「골반은 화면 밖」 과 부딪혔다)
+- lib/prompt-spec.js — 상황 knot · waist_tied 는 허리 위 이상 구도만(frames), waist_tied 의 옷 조건에서 coat · parka · trench 빼기(검토 S008 — 코트 입은 채 허리에도 묶음)
+- lib/prompt-element.js — 일상컷 짧은 꼴 화풍 글의 「Face line below」 에서 방향을 뺀다(Face 줄이 위 — 검토 719건), 스팀펑크 과감 노출이면 high-necked blouse → open-front stand-collar blouse · 실루엣 덧말이 깃 · 겉옷 겹까지 덮게(검토 E001)
+- tests/prompt-element.cjs — 스팀펑크 옷 검사를 새 깃 글로
+- tests/casual-events.cjs — 옛 조립기 대조에 FACE 방향 말 정리 한 단, 걸쇠 갈래가 하나뿐이면 주민 카드 씨앗을 더(obj 걸쇠가 다섯에 하나라 씨앗 하나로 흔들렸다 — HEAD 에서도 실패)
+- index.html · prompt.html — prompt-spec.js · prompt-element.js ?v=audit1
+
 ## 2026-12-15 · claude · 한 장 크게 보기 키움 — 900px 아래 길 표시 숨김 · 그림 폭 가득 · 떼는 높이 150 → 96px
 - lib/walk.css — 사용자 「원소공방은 이미지 크게 보기가 다른 공방에 비해 좀 작은 감이 있는데」 → 시안 「시안대로」. 한 장이 위 막대 아래에서 열리고 그림 몫에서 150px 를 떼어 폴드 펼침(690×830)에서 그림이 377×565(화면의 37%, 신수 공방 63%)였다. 900px 아래에서 한 장이 열리면 길 표시 줄을 숨겨 막대를 세계 칸 한 줄로, 그림 옆 여백 0 · max-height 100dvh−막대−96px, 단추 줄 한 줄(글 12px, 누르는 자리 44px 그대로), 이름 줄 · 글 판에만 옆 여백 12px. 덮개 344×882 320×480 → 344×516, 펼침 377×565 → 442×663. 휴대폰 가로 · 900px 이상은 그대로.
 - index.html — walk.css v26.

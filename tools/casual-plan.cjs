@@ -1125,7 +1125,7 @@ function ownCut(card, world, level = OWN_LEVELS[0], rr = Math.random) {
   for (const k of AMBIENT) if (!sc[k]) delete sc[k];
   const body = by(tree2.body, sc.body), head = by(tree2.head, sc.head);
   return { ...sc, n: OWN_N, own: world, ...(row.prop ? { prop: '0', ownProp: row.prop } : {}), placeText: row.place, scene: row.activity, outfit: row.outfit[level] || row.outfit[OWN_LEVELS[0]], preset: row.preset,
-    expr: body && body.face_hidden && !(head && head.look_back) ? '' : (l => l[Math.floor(rr() * l.length)])(EXPRS.filter(e => !EXPR_ALLURE.includes(e))), axes: { ...FIXED_AXES, skin_exposure: level }, aspect: aspectOf(sc), unlocked: [] };
+    expr: body && body.face_hidden && !(head && head.look_back) ? '' : (l => l[Math.floor(rr() * l.length)])(EXPRS.filter(e => !EXPR_ALLURE.includes(e) && !EXPR_PRESET_ONLY.includes(e))), axes: { ...FIXED_AXES, skin_exposure: level }, aspect: aspectOf(sc), unlocked: [] };   /* 입술 내밀기 표정(EXPR_PRESET_ONLY)은 자세 추천 몫 — 직업컷 자세의 시선 줄과 「눈 감고 입술」 이 부딪혔다(2026-12-15 지시문 검토 S202 · E024) */
 }
 /* 기질(2026-12-03 — 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」, 포켓몬 공방 temperCuts 를 옮김) — 묶음을 다 짠 뒤(plan 밖 — 장면 · 씨앗은 그대로)
    data/temper-cast.json 에 그 카드(카드 열쇠)가 있으면 컷마다 기질(temper)과 반응(reaction — id · 자리 · 이끄는 쪽 · 기분 반전 · 한글 · 영어)을 적는다. 얼굴이 보이는 컷의 표정은 반응의 표정으로

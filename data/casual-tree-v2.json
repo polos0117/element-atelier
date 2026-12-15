@@ -2372,7 +2372,7 @@
    "key": "hip",
    "ko": "허리에 손",
    "zone": "waist",
-   "en": "her own {side} hand rests on her hip",
+   "en": "her own {side} hand rests at her waist, elbow out",
    "postures": [
     "stand",
     "lean_wall",
