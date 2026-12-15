@@ -11,6 +11,7 @@
 - core 낱말 — 화풍공방 `node tests/core.cjs` 하나(몇 초).
 - 지시문 조립 코드(칸 순서 · 줄 옮기기 등) — 그 공방 지시문 검사(`tests/prompt-*`)만.
 - 화면 · 도구 코드 — 그 화면 · 도구 검사만.
+- 기질 표 · 상황 노출 · 소품 동작 · 자세 추천 · 직업컷 글 — `node tests/own-check.cjs` · `node tests/pose-scan.cjs`(2026-12-15 자세 모순 고치기 H-2).
 - 여러 공방의 구조를 크게 바꿀 때만 전체 검사(`tests/*.cjs`).
 
 

@@ -20384,6 +20384,49 @@
     "ride_side"
    ],
    "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+  },
+  {
+   "key": "sig_work",
+   "prop": "signature",
+   "kind": "both",
+   "hands": "both",
+   "zone": "chest",
+   "ko": "두 손으로 직업 도구 쓰기(장면 메모대로)",
+   "en": "works with {prop}",
+   "grip": {
+    "right": "does the work exactly as the scene note describes",
+    "left": "helps or steadies exactly as the scene note describes"
+   },
+   "frames": [
+    "face_close",
+    "detail",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "postures": [
+    "stand",
+    "lean_wall",
+    "lean_rail",
+    "walk",
+    "sit_chair",
+    "sit_edge",
+    "sit_floor",
+    "kneel",
+    "squat",
+    "recline",
+    "lie_side",
+    "lie_front",
+    "lean_counter",
+    "sit_lean",
+    "sit_sideways",
+    "half_kneel",
+    "step_up"
+   ],
+   "note": "2026-12-15 사용자 작업 지시문 「자세-모순-고치기」 C-4 · C-5 — sig_both 의 「오른손 한쪽 · 왼손 다른 쪽」 은 두 손으로 일하는(연주 · 깎기 · 새기기 · 크랭크) 직업컷 글과 부딪혔다. 손 자리는 직업컷 장면 메모(activity)가 정한다",
+   "own_only": true
   }
  ],
  "outfit_features": {
@@ -23644,7 +23687,8 @@
    "left": "natural",
    "legs": "knees_together",
    "gaze": "camera",
-   "act": "pose"
+   "act": "pose",
+   "note": "열쇠 이름 clasp 는 처음 뜻(두 손 모으기, 2026-11-13)이 남은 것 — 2026-11-23 「기도로 읽혔다」 로 한 손 무릎(lap · natural)으로 바꿨다. 기록 · 등록이 이 열쇠를 써서 이름은 그대로(2026-12-15 자세 모순 고치기 H-3)"
   },
   {
    "key": "wall_foot",
@@ -26128,7 +26172,7 @@
   },
   {
    "key": "mg_isle",
-   "ko": "섬 가장자리에서 구름바다",
+   "ko": "섬 가장자리에서 구름바다 (뒷모습)",
    "posture": "sit_edge",
    "support": "hip_edge",
    "frame": "three_quarter",
@@ -26237,7 +26281,7 @@
   },
   {
    "key": "sp_balloon",
-   "ko": "열기구 난간에서 구름 보기",
+   "ko": "열기구 난간에서 구름 보기 (어깨 너머 돌아보기)",
    "posture": "lean_rail",
    "support": "none",
    "frame": "three_quarter",
@@ -27185,7 +27229,7 @@
   },
   {
    "key": "uw_glass_side",
-   "ko": "물속을 옆으로 떠가며 — 관찰창 너머로",
+   "ko": "물속을 옆으로 떠가며 — 관찰창 너머로 (어깨 너머 돌아보기)",
    "posture": "underwater_float",
    "support": "underwater",
    "frame": "environmental",
@@ -28476,7 +28520,7 @@
   },
   {
    "key": "curtain_open_waist",
-   "ko": "창가 커튼 걷기",
+   "ko": "창가 커튼 걷기 (어깨 너머 돌아보기)",
    "posture": "stand",
    "support": "none",
    "frame": "waist_up",
@@ -28508,7 +28552,7 @@
   },
   {
    "key": "conduct_beat_three",
-   "ko": "지휘봉 첫 박",
+   "ko": "지휘봉 첫 박 (어깨 너머 돌아보기)",
    "posture": "conduct",
    "support": "none",
    "frame": "three_quarter",

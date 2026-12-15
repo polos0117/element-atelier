@@ -195,12 +195,13 @@
      "place": "a tattoo studio of her element's kingdom — a reclining client chair, a tray of black inks, flash designs on the wall and a neon sign",
      "activity": "she is a tattoo artist setting up her machine",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a tattoo artist look fitted to her body — a cropped black tank top, low-rise leather shorts, black gloves and inked sleeves of line art on her arms",
       "moderate": "a tattoo artist look — a fitted black tank top, slim black jeans and black gloves",
       "low": "a tattoo artist look — a black shirt with rolled sleeves, slim black jeans and black gloves"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -411,12 +412,13 @@
      "place": "a rune-cutter's workshop of her element's kingdom — slabs of pale stone, a workbench of chisels and faintly glowing carved lines",
      "activity": "she is a rune mason cutting a thinking-stone",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a rune mason look fitted to her body — a dusty leather apron over a bandeau and a short work kilt, arm wraps and sandals",
       "moderate": "a rune mason look — a dusty leather apron over a sleeveless tunic to the knee, arm wraps and sandals",
       "low": "a rune mason look — a dusty leather apron over a long-sleeved tunic and trousers"
-     }
+     },
+     "prop": "the piece in front of her"
     },
     "steampunk": {
      "job_ko": "천공카드 계산기 프로그래머",
@@ -1454,7 +1456,7 @@
      "place": "a paint shop for steam motorcars in her element's kingdom — a half-masked car panel on the workbench, tins of bright enamel and a tall window",
      "activity": "she is a motorcar painter checking a freshly lacquered panel against the light",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "outfit": {
       "bold": "a painter look fitted to her body — paint-flecked dungarees with one strap down over a cropped tee, sleeves rolled",
       "moderate": "a painter look — paint-flecked dungarees over a short-sleeved fitted tee",
@@ -1945,7 +1947,7 @@
      "place": "a soap shop of her element's kingdom — stacked bars of soap, glass jars of scented oils and a brass counter scale",
      "activity": "she is a soap-shop keeper wrapping a bar",
      "preset": "wrap_close",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a paper-wrapped bar of soap",
      "outfit": {
       "bold": "a soap seller look fitted to her body — a frilled apron over a lace-trimmed camisole and a short skirt, stockings and a hair ribbon",
@@ -2090,7 +2092,7 @@
      "place": "a watchmaker's shop of her element's kingdom — a bench of tiny tools, walls of ticking clocks and a green-shaded lamp",
      "activity": "she is a watch repairer at her bench",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "an open pocket watch",
      "outfit": {
       "bold": "a watchmaker look fitted to her body — a watchmaker's apron over a lace camisole and short bloomers, sleeve garters on bare arms and a loupe on her brow",
@@ -2586,12 +2588,13 @@
      "place": "a restorer's workshop of her element's kingdom — an old rusted breastplate on a stand, jars of oil and fine brushes on the bench",
      "activity": "she is an armour restorer cleaning a small rusted piece",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a restorer look fitted to her body — a conservator's apron over a lace camisole and short shorts, thin gloves and a loupe on her brow",
       "moderate": "a restorer look — a conservator's apron over a sleeveless blouse and slim trousers, thin gloves",
       "low": "a restorer look — a conservator's apron over a long-sleeved blouse and slim trousers, thin gloves"
-     }
+     },
+     "prop": "the piece in front of her"
     },
     "steampunk": {
      "job_ko": "무구 복원가",
@@ -3169,7 +3172,8 @@
       "moderate": "an aerial surveyor look — a survey jacket over a sleeveless blouse, breeches, tall boots and goggles pushed up",
       "low": "an aerial surveyor look — a buttoned survey jacket, breeches, tall boots and goggles pushed up"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -3766,7 +3770,7 @@
       "moderate": "a tea-house hostess look — a short-sleeved silk wrap dress slit to the knee, a wide sash",
       "low": "a tea-house hostess look — a long-sleeved silk wrap dress, a wide sash"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a clay teapot"
     }
    }
@@ -3889,7 +3893,7 @@
      "place": "a long plaster wall of her element's kingdom — a half-painted mural in red earth colours, a low scaffold and pots of pigment",
      "activity": "she is a mural painter laying in the red",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a wide brush and a pot of red paint",
      "outfit": {
       "bold": "a mural painter look fitted to her body — a paint-streaked crop top, cut-off shorts, a kerchief and bare feet",
@@ -4094,7 +4098,7 @@
      "place": "a letter-writer's booth of her element's kingdom — a small desk, ribbons and sealing wax, and a red heart locket hanging by the window",
      "activity": "she is a writer of love letters finding the next line",
      "preset": "table_lean_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a love letter and a pen",
      "outfit": {
       "bold": "a letter writer look fitted to her body — a lace-trimmed blouse slipping off both shoulders, a corset belt and a short skirt, stockings",
@@ -4629,7 +4633,8 @@
       "moderate": "an architect look — a white short-sleeved shirt, a knee-length pencil skirt and glasses",
       "low": "an architect look — a white shirt under a waistcoat, trousers and glasses"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -4714,7 +4719,7 @@
       "moderate": "a bladesmith look — a leather apron over a sleeveless tunic and work breeches, arm wraps and boots",
       "low": "a bladesmith look — a leather apron over a rolled-sleeve tunic and work breeches, boots"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a freshly tempered blade"
     },
     "mecha": {
@@ -4781,7 +4786,7 @@
      "place": "a cookhouse kitchen of her element's kingdom — a great black iron pot steaming on the range, stacked bowls and hanging herbs",
      "activity": "she is the cook of a stew house stirring the big pot",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a long wooden ladle",
      "outfit": {
       "bold": "a stew-house cook look fitted to her body — a kitchen apron over an off-shoulder top and a short skirt, a headscarf",
@@ -4980,12 +4985,13 @@
      "place": "a motor garage of her element's kingdom — an engine on a stand, an oil can, a wall of spanners and a stained bench",
      "activity": "she is a mechanic working on a small engine part",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a mechanic look fitted to her body — oil-stained coveralls peeled to the waist with the sleeves tied over a cropped tank top, a rag in her pocket",
       "moderate": "a mechanic look — oil-stained coveralls unzipped to the chest over a fitted tank top",
       "low": "a mechanic look — zipped oil-stained coveralls with rolled sleeves"
-     }
+     },
+     "prop": "the piece in front of her"
     },
     "steampunk": {
      "job_ko": "정비사",
@@ -5491,12 +5497,13 @@
      "place": "a goldsmith's bench of her element's kingdom — a small flame, fine pliers, gold wire and a tray of unfinished rings",
      "activity": "she is a goldsmith finishing a small gold piece",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a goldsmith look fitted to her body — a jeweller's apron over a lace bralette and short shorts, gold bangles and a loupe on her brow",
       "moderate": "a goldsmith look — a jeweller's apron over a sleeveless blouse and slim trousers, a loupe on her brow",
       "low": "a goldsmith look — a jeweller's apron over a long-sleeved blouse and slim trousers, a loupe on her brow"
-     }
+     },
+     "prop": "the piece in front of her"
     },
     "steampunk": {
      "job_ko": "금세공사",
@@ -6135,7 +6142,7 @@
      "place": "a weaving shed of her element's kingdom — a wooden hand loom strung with a crimson and green plaid, skeins of wool on pegs and a window over the hills",
      "activity": "she is a weaver standing at the loom, throwing the shuttle across a crimson plaid",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a wooden weaving shuttle",
      "outfit": {
       "bold": "a weaver look fitted to her body — a linen chemise slipped off the shoulders, a laced corset bodice, a short wool skirt and an apron",
@@ -6331,7 +6338,7 @@
      "place": "a globe maker's workshop of her element's kingdom — printed map strips without lettering drying on a line, plaster globe balls on stands and a brass meridian ring",
      "activity": "she is a globe maker smoothing a strip of map onto a new globe",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small terrestrial globe on a brass stand",
      "outfit": {
       "bold": "a globe maker look fitted to her body — a canvas apron over a lace camisole and short bloomers, sleeve garters on bare arms and a pencil in her hair",
@@ -6382,7 +6389,7 @@
      "place": "a masquerade mask workshop of her element's kingdom — feathered half-masks on a wall of hooks, pots of black and silver paint and a gas lamp",
      "activity": "she is a mask maker painting the dark line around a mask's eyes",
      "preset": "bench_fix",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a silver half-mask",
      "outfit": {
       "bold": "a mask maker look fitted to her body — a paint-smudged apron over a black lace corset top and a short bustle skirt, sheer stockings and fingerless lace gloves",
@@ -6484,12 +6491,13 @@
      "place": "a banknote engraver's atelier of her element's kingdom — a brass rose-engine lathe, a bench of copper plates under a magnifier lamp and drawers of fine burins",
      "activity": "she is an engraver cutting the finest lines of a banknote plate under a magnifier",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "an engraver look fitted to her body — a velvet waistcoat worn over a lace camisole, a short skirt, sleeve garters on bare arms and a jeweller's loupe on her brow",
       "moderate": "an engraver look — a velvet waistcoat over a sleeveless blouse, a knee-length skirt and a jeweller's loupe on her brow",
       "low": "an engraver look — a velvet waistcoat over a long-sleeved blouse, a long skirt and a jeweller's loupe on her brow"
-     }
+     },
+     "prop": "the piece in front of her"
     },
     "mecha": {
      "job_ko": "미술관 명화 복원가",
@@ -6520,7 +6528,7 @@
      "place": "a frozen town square of her element's kingdom — towering ice sculptures, braziers kept well away and fresh snow on the cobbles",
      "activity": "she is an ice carver shaping a sculpture that keeps its form only in the cold",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "an ice chisel",
      "outfit": {
       "bold": "an ice carver look fitted to her body — a cropped fur-trimmed jacket open over a knit bandeau, short wool shorts over thick tights and fur boots",
@@ -7022,7 +7030,7 @@
      "place": "a monastery scriptorium of her element's kingdom — a slanted writing desk, ink horns, gold leaf and a narrow sunlit window",
      "activity": "she is the illuminating scribe painting a gold vine border around a page",
      "preset": "table_lean_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a quill pen and a small pot of gold",
      "outfit": {
       "bold": "a scribe look fitted to her body — a short sleeveless tunic with a low neckline, a short wrap skirt, ink-stained cuffs and sandals",
@@ -7101,7 +7109,7 @@
      "place": "a rosé wine bar of her element's kingdom — softly pink-lit shelves of bottles, a marble counter and a window on the evening city",
      "activity": "she is the bar owner pouring a glass of pale pink rosé for a regular",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a bottle of rosé wine and a glass",
      "outfit": {
       "bold": "a wine bar owner look fitted to her body — a satin camisole, a short slit skirt, a fine chain necklace and heels",
@@ -7290,13 +7298,14 @@
      "base": "nation_workshop",
      "place": "the sorting hall of her element's kingdom's central post office — walls of wooden pigeonholes, canvas mail sacks and a long sorting table",
      "activity": "she is the mail sorter flicking each letter into its right pigeonhole at a glance",
-     "preset": "reach_shelf",
+     "preset": "stand_use",
      "prop": "a bundle of letters tied with string",
      "outfit": {
       "bold": "a mail sorter look fitted to her body — a short sleeveless waistcoat over a bandeau, a short pleated skirt, sleeve garters and a little cap",
       "moderate": "a mail sorter look — a fitted waistcoat over a short-sleeved blouse, a knee-length skirt, sleeve garters and a little cap",
       "low": "a mail sorter look — a waistcoat over a long-sleeved blouse, a long skirt, sleeve garters and a little cap"
-     }
+     },
+     "use": "sig_both"
     },
     "mecha": {
      "job_ko": "생두 선별사",
@@ -7304,7 +7313,7 @@
      "place": "a specialty coffee roastery of her element's kingdom — burlap sacks of green beans, a sorting table under bright light and a drum roaster",
      "activity": "she is the green-coffee sorter picking out every flawed bean by hand before the roast",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a shallow tray of green coffee beans",
      "outfit": {
       "bold": "a roastery look fitted to her body — a cropped tee, a short canvas apron over denim shorts and sneakers",
@@ -7545,7 +7554,7 @@
      "place": "the wireless room of an ocean liner of her element's kingdom — a telegraph key, crackling headphones and a porthole on the sea",
      "activity": "she is the liner's wireless operator tapping out messages to pass on to the next ship",
      "preset": "table_lean_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a brass telegraph key",
      "outfit": {
       "bold": "a wireless operator look fitted to her body — a short fitted uniform jacket, a short pleated skirt and deck shoes",
@@ -7609,13 +7618,14 @@
      "base": "nation_market",
      "place": "a polar outfitter's shop of her element's kingdom — racks of down parkas, ice axes and a wall map of the far north",
      "activity": "she is the outfitter fitting out the last explorer heading north",
-     "preset": "reach_shelf",
+     "preset": "counter_cup",
      "prop": "an ice axe",
      "outfit": {
       "bold": "an outfitter look fitted to her body — a cropped fleece top, a short quilted skirt and hiking boots",
       "moderate": "an outfitter look — a fitted fleece top, a knee-length quilted skirt and hiking boots",
       "low": "an outfitter look — a zipped down vest over a fleece, hiking trousers and boots"
-     }
+     },
+     "use": "sig_hold"
     }
    }
   },
@@ -7734,7 +7744,7 @@
      "place": "a palace music room of her element's kingdom — a tall harp by a glass window, a cushioned bench and soft late-afternoon light",
      "activity": "she is the court harpist tuning the strings with her fingertips before she plays",
      "preset": "side_chair_read",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small lap harp",
      "outfit": {
       "bold": "a court harpist look fitted to her body — an off-shoulder silk top, a short flowing skirt, a thin indigo sash and soft slippers",
@@ -7762,7 +7772,7 @@
      "place": "a tiny phone repair shop of her element's kingdom — a glass counter of spare screens, a magnifier lamp and a wall of cables",
      "activity": "she is the phone repair shop owner fitting a new glass screen under the lamp",
      "preset": "bench_fix",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a phone with its glass screen lifted off",
      "outfit": {
       "bold": "a repair shop look fitted to her body — a cropped tee, a short denim skirt, a canvas tool apron and sneakers",
@@ -7899,7 +7909,7 @@
      "job_ko": "카페 웨이터(가르송)",
      "base": "nation_inn",
      "place": "a pavement café of her element's kingdom — round marble tables, wicker chairs and a striped awning on a busy corner",
-     "activity": "she is the café waiter dashing between the tables with a full tray held high",
+     "activity": "she is the café waiter pausing between the tables with a full tray held high, glancing back at the next order",
      "preset": "lookback_raise",
      "use": "sig_raise",
      "prop": "a round silver tray of coffee cups",
@@ -7952,7 +7962,7 @@
      "place": "a projection booth in her element's kingdom's picture house — a hand-cranked projector, film reels on shelves and a small window onto the screen",
      "activity": "she is the projectionist threading the film as the beam lights up the screen",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a reel of film",
      "outfit": {
       "bold": "a projectionist look fitted to her body — a short-sleeved blouse tied at the waist, a short skirt, braces and ankle boots",
@@ -7989,7 +7999,7 @@
      "place": "a midwife's cottage room of her element's kingdom — a wooden cradle by the hearth, bundles of dried herbs and clean linen stacked on a chest",
      "activity": "she is the village midwife folding warm linen beside an empty cradle",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a folded warm linen swaddle",
      "outfit": {
       "bold": "a midwife look fitted to her body — a low-cut laced bodice over a chemise, a short skirt under a white apron and a kerchief",
@@ -8054,7 +8064,7 @@
      "place": "a porcelain doll workshop of her element's kingdom — shelves of unpainted bisque heads, a small kiln glowing in the corner and jars of fine brushes",
      "activity": "she is the doll maker painting a face on a freshly fired porcelain head, shaping people out of clay as the old fire-thief did",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "an unpainted porcelain doll head and a fine brush",
      "outfit": {
       "bold": "a doll maker look fitted to her body — a short sleeveless smock over a lace camisole, a short skirt, sleeve garters on bare arms and ankle boots",
@@ -8068,7 +8078,7 @@
      "place": "a plaza of her element's kingdom at dusk — dark paving, a camera on a low tripod and glowing ribbons of light hanging in the air",
      "activity": "she is the light-painting photographer drawing a ribbon of light through the air for a long exposure",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a compact camera with a glowing light wand clipped to it",
      "outfit": {
       "bold": "a light-painting photographer look fitted to her body — a cropped black hoodie over a sports bra, high-waisted cargo shorts, a camera strap across the body and sneakers",
@@ -8166,7 +8176,7 @@
      "job_ko": "캠퍼스 투어 가이드",
      "base": "nation_square",
      "place": "a campus plaza of her element's kingdom — a tall white bell tower, green lawns and glass lecture halls under a bright sky",
-     "activity": "she is the campus tour guide walking backwards and pointing new students toward the bell tower",
+     "activity": "she is the campus tour guide pausing on the path and glancing back to point new students toward the bell tower",
      "preset": "lookback_raise",
      "use": "sig_raise",
      "prop": "a small plain gold pennant on a short stick",
@@ -8256,7 +8266,7 @@
      "place": "a clock-tower square of her element's kingdom — an arcade of stone arches, a tram passing and an open violin case on the cobbles",
      "activity": "she is the street violinist playing beneath the clock tower as the tram rolls past",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a violin and bow",
      "outfit": {
       "bold": "a street violinist look fitted to her body — a cropped tailored jacket over a low-cut blouse, a short skirt, sheer stockings and button boots",
@@ -8344,7 +8354,7 @@
      "place": "a trunk maker's workshop of her element's kingdom — half-built travel chests, rolls of leather, brass corners and buckles on a long bench",
      "activity": "she is the trunk maker stitching the leather strap of a sturdy travelling chest",
      "preset": "bench_fix",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a leather strap and an awl",
      "outfit": {
       "bold": "a trunk maker look fitted to her body — a short leather apron over a laced bandeau, short breeches, leather bracers and boots",
@@ -8393,7 +8403,7 @@
      "place": "a laurel garden of her element's kingdom — clipped laurel trees, a stone table heaped with fresh leaves and finished wreaths hung on pegs",
      "activity": "she is the wreath maker weaving a laurel crown for a champion not yet named",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a half-woven laurel wreath",
      "outfit": {
       "bold": "a wreath maker look fitted to her body — a draped one-shoulder short chiton, a gold cord belt and laced sandals",
@@ -8444,7 +8454,7 @@
      "place": "a spinner's cottage workshop of her element's kingdom — a big wooden spinning wheel by the window, baskets of fleece and skeins of dyed yarn hanging from the beams",
      "activity": "she is the spinner sitting sideways at the whirring spinning wheel, drawing out a fine thread with both hands",
      "preset": "bench_fix",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a tuft of soft fleece twisting into fresh thread",
      "outfit": {
       "bold": "a spinner look fitted to her body — a low-cut laced bodice over a short chemise, a short wool skirt and a knotted headscarf",
@@ -8472,7 +8482,7 @@
      "place": "a conveyor-belt sushi bar of her element's kingdom — a loop of little plates gliding round the counter, a glass case of fresh fish and warm paper lanterns",
      "activity": "she is the sushi chef pressing rice and fish just before setting a plate onto the turning belt",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small plate of fresh sushi",
      "outfit": {
       "bold": "a sushi chef look fitted to her body — a cropped white chef's wrap top, a short dark apron skirt and a folded headband",
@@ -8560,7 +8570,7 @@
      "place": "a cooper's workshop of her element's kingdom — oak staves stacked by the wall, iron hoops on hooks and a small fire for bending the wood",
      "activity": "she is the cooper fitting an iron hoop over a new oak barrel",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "prop": "a cooper's mallet and an iron hoop",
      "outfit": {
       "bold": "a cooper look fitted to her body — a cropped work shirt knotted at the waist, a short leather apron over short breeches and boots",
@@ -8693,7 +8703,7 @@
      "place": "a forest bakery kitchen of her element's kingdom — a little gingerbread cottage taking shape on the table, trays of spiced biscuits and a warm brick oven",
      "activity": "she is the gingerbread maker pressing a candied window onto a little gingerbread house",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small gingerbread house",
      "outfit": {
       "bold": "a forest baker look fitted to her body — a low-cut laced bodice over a short chemise, a short skirt under a white apron and a headscarf",
@@ -8756,7 +8766,7 @@
      "place": "a slate quarry workshop of her element's kingdom — stacks of thin grey roof slates, a splitting block and a rack of broad chisels",
      "activity": "she is the slate splitter tapping a chisel to split a block of slate into two thin sheets",
      "preset": "bench_fix",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a slate block and a broad chisel",
      "outfit": {
       "bold": "a slate splitter look fitted to her body — a cropped work shirt with rolled sleeves, a short leather apron over short breeches and boots",
@@ -9097,7 +9107,7 @@
      "place": "a harvest market of her element's kingdom — stacks of woven vine baskets, bundles of dried vine cuttings and a stall under a striped awning",
      "activity": "she is the basket weaver bending a long vine cutting into the rim of a new harvest basket at her stall",
      "preset": "bench_fix",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a half-woven basket of grapevine cuttings",
      "outfit": {
       "bold": "a basket weaver look fitted to her body — a cropped linen top tied at the front, a short wrap skirt, a woven belt and laced sandals",
@@ -9125,7 +9135,7 @@
      "place": "a laser engraving studio of her element's kingdom — a glass-lidded engraving machine with a thin red beam, racks of wood and metal blanks and a wall of finished boards with leaf patterns",
      "activity": "she is the studio owner laying a fresh wooden board under the engraver's thin red beam",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small wooden board engraved with a vine leaf",
      "outfit": {
       "bold": "a maker look fitted to her body — a cropped tank top, a short canvas apron, high-waisted shorts, sneakers and tinted safety glasses pushed up in her hair",
@@ -9148,7 +9158,7 @@
      "place": "a village green in a mountain hollow of her element's kingdom — a log stage, hay bales, strings of lanterns and blue ridges beyond",
      "activity": "she is the hollow musician standing at a hammered dulcimer on its wooden stand, striking a quick tune with two little hammers",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a pair of small dulcimer hammers over a wooden hammered dulcimer",
      "outfit": {
       "bold": "a mountain musician look fitted to her body — a cropped laced top, a short tiered skirt, a fringed leather vest and ankle boots",

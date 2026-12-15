@@ -168,7 +168,7 @@ assert.notEqual(C.repair(t, Object.assign({}, dress, { right: 'pocket' })).right
 // 소품 동작과 손 자세는 같은 공간을 쓰지 않는다 — 카드(game 자리)는 없이, 랜덤 수백 번
 /* 손에 드는 그 원소의 물건(signature) — 2026-10-30 사용자 「일상컷에서 손에 드는 소품까지」. 카드가 signature_hold 를 주면 들고, 없으면(검사기 견주기) 된다고 본다 */
 assert.equal(t.v2.props.filter(p => p.signature).length, 1, '그 원소의 물건 소품 하나');
-assert.equal(t.v2.prop_uses.filter(u => u.prop === 'signature').length, 4, '들기 · 얼굴 옆 · 두 손 · 옆에 내려 들기(뒤쪽 몸 방향용, 2026-11-13)');
+assert.equal(t.v2.prop_uses.filter(u => u.prop === 'signature').length, 5, '들기 · 얼굴 옆 · 두 손 · 옆에 내려 들기(뒤쪽 몸 방향용, 2026-11-13) · 두 손으로 일하기(직업컷만 — sig_work, 2026-12-15)');
 assert(C.signatureHold(null, { prop: '' }), '카드 없이 부르면 된다고 본다(검사기 견주기)');
 assert(C.signatureHold({ signature: ['x'], signature_hold: [0] }, { prop: '' }) && !C.signatureHold({ signature: [], signature_hold: [] }, { prop: '' }), '카드의 signature_hold 가 정한다');
 for (let i = 0; i < 300; i++) {
