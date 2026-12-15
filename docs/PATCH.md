@@ -10,6 +10,10 @@
 
 
 
+## 2026-12-15 · claude · 자세 모순 고치기 5 — 남은 직업컷 줄 · 시선(C-7)(사용자 「남은것 작업해줘」)
+- tests/own-check.cjs — 공용 원본(화풍공방 shared/tests) 맞춤: C-7 시선 규칙을 더했다. 자세 추천 시선이 카메라인데 글이 「watching · surveying · looking over …」, 든 것인데 「watching the …」, 위인데 「looking down」 이면 틀림(하이픈 낱말 「bird-watching」 은 뺀다)
+- data/casual-own.json — 작업지시문 5절 남은 줄(sc · ru · fr 둘 · sg · ds · ts 메카/스팀펑크 손 · 소품 글) + C-7 시선 11줄(hip_contra 8 · hf · tm · cn — 「watching the street」 → 카메라)
+
 ## 2026-12-15 · claude · 자세 모순 고치기 4 — 쥐는 법(G) · 뒷모습 코스프레 상징 줄 · jog_env 이름(사용자 「추천대로 진행」)
 - data/temper.json · lib/temper.js — 공용 원본 동기화: (G) held.placed 에 「over the shoulder · held tightly · clutched tight/close · held close」 — 든 것 글이 손 자리를 정하면 세계컷 기질 쥐는 법을 안 붙인다(삼국 주창 「a heavy guandao carried over the shoulder」 · 원술 「the imperial jade seal held tightly」 — 다른 공방 설계표엔 해당 없음). 원술은 지금 화풍 1안을 그렸고 1안 지시문의 쥐는 법 말이 빠진다 — 사용자 결정, 새로 그릴 때만
 - lib/casual-tree-v2.js — 공용 원본 동기화: farSignTail — 뒤쪽 몸(뒤 3/4 · 등) 코스프레 컷의 상징 줄 끝에 「뒤에서 보이는 것으로만(머리 장식 · 등 문장 · 망토 · 메거나 든 것), 앞을 렌즈로 비틀지 않는다」
