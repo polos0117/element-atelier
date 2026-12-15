@@ -229,6 +229,7 @@
   "why": "2026-12-03 사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」 — 자리마다 따로(by_situation)는 쓰지 않는다"
  },
  "tags": {
+  "own_things": "\\bher own things?\\b",
   "families": {
    "stand": [
     "stand",
@@ -552,7 +553,7 @@
   {"trait": "mischievous", "sit": "camera", "en": "she ducks low into the corner of the frame and pops {hand} up over the edge in a V sign, two fingers clearly up, one eye squeezed shut in a wink", "ko": "프레임 구석에서 브이 쏙 · 윙크", "expr": "wink", "hands": 1, "id": "mischievous.camera.2", "replaces": ["hand", "gaze", "expr"], "keepV": true, "needs": ["v"]},
   {"trait": "mischievous", "sit": "stranger", "en": "she has turned half away from the people around her, one shoulder hunched up as if hiding a secret, her head cocked", "ko": "등 반쯤 돌려 어깨로 숨김", "expr": "mischievous", "hands": 0, "id": "mischievous.stranger.1", "replaces": ["gaze", "expr"], "needs": ["crowd"], "forbid": ["busy", "close", "back", "profile"]},
   {"trait": "mischievous", "sit": "stranger", "en": "she is sneaking a look back at someone just out of frame, {hand} raised with the fingers curled like a claw, her shoulders hunched", "ko": "몰래 돌아보며 손 발톱처럼", "expr": "playful", "hands": 1, "id": "mischievous.stranger.2", "replaces": ["hand", "gaze", "expr"], "needs": ["crowd"]},
-  {"trait": "mischievous", "sit": "familiar", "en": "she balances her own thing upside down on top of her head, her neck held stiff and her shoulders hunched up gleefully", "ko": "물건을 머리에 얹고 목 꼿꼿", "expr": "playful", "hands": 0, "id": "mischievous.familiar.1", "replaces": ["gaze", "expr"], "forbid": ["close", "busy"]},
+  {"trait": "mischievous", "sit": "familiar", "en": "she balances her own thing upside down on top of her head, her neck held stiff and her shoulders hunched up gleefully", "ko": "물건을 머리에 얹고 목 꼿꼿", "expr": "playful", "hands": 0, "id": "mischievous.familiar.1", "replaces": ["gaze", "expr"], "forbid": ["close", "busy", "both"]},
   {"trait": "mischievous", "sit": "familiar", "en": "she pokes at her task with one finger of {hand}, shoulders hunched and head cocked, about to set it off on purpose", "ko": "손가락으로 쿡 · 일부러 일 낼 참", "expr": "mischievous", "hands": 1, "id": "mischievous.familiar.2", "replaces": ["hand", "gaze", "expr"], "needs": ["work"]},
   {"trait": "mischievous", "sit": "ev.mishap", "en": "she has hunched her shoulders up innocently and turned her upper body half away, as if it had nothing to do with her", "ko": "어깨 으쓱 · 시치미", "expr": "half_smile", "hands": 0, "id": "mischievous.ev.mishap", "replaces": ["gaze", "expr"]},
   {"trait": "mischievous", "sit": "ev.encounter", "en": "she has swung her upper body toward them with her shoulders cocked and the tip of her tongue poking out", "ko": "몸 휙 · 어깨 삐딱 · 혀", "expr": "wink", "hands": 0, "id": "mischievous.ev.encounter", "replaces": ["gaze", "expr"], "needs": ["person"], "forbid": ["busy", "close", "back", "profile", "mouth"]},

@@ -8189,7 +8189,7 @@
      "job_ko": "건포도 말리는 농부",
      "base": "nation_field",
      "place": "a sun-baked vineyard terrace of her element's kingdom — rows of vines, golden hills and wooden trays of grapes drying in the sun",
-     "activity": "she is turning the grapes on the drying trays so the sun can turn them to gold",
+     "activity": "she checks the grapes on the tray she holds, waiting for the sun to turn them to gold",
      "preset": "squat_prop",
      "use": "sig_hold",
      "prop": "a wooden tray of sun-drying grapes",
