@@ -9,6 +9,13 @@
 
 
 
+## 2026-12-17 · claude · 일상컷 반복 줄이기 4단계(신수 공방에서 옮김) — 방향형 컷(손 · 다리 · 기대는 곳은 모델에, 몸 방향 · 머리 · 카메라 · 시선은 계획기가 다시 뽑기)
+- tools/casual-plan.cjs — 사용자 「캐릭터 외형과 화풍은 엄격하게 고정하고, 장면 연출은 생성 모델에 좀 더 자유를 주는 방향」 → 신수에서 같은 장면 두 판을 그려 본 뒤 「응 4단계도 진행해줘」(「4단계에 시키지 않은 소품 방지는 빼줘봐」) → 「원소공방에도 5단계까지 적용해줘」. 판 2(casual-variety version) 새 장면 컷 가운데 고정형(사건 · 90번 · 자유 설계 · 운동 · 두 손 소품 동작 · 표 갈래)이 아닌 컷에 staging 'free'(stagize — 따로 된 난수, momentize 앞): 몸 방향 · 머리 · 카메라 · 시선을 엔진 검사가 받고 손 · 다리가 그대로 남는 조합 가운데 묶음 규칙(몸 방향 두 장 · 어깨 너머 하나 · 같은 자세 꼴 · 등 하나)과 쏠림 상한(눈높이 · 카메라 보기 · 머리 = 몸 방향 — 찬 값은 후보에서 뺀다)을 지키고 묶음 · 공방에서 덜 쓴 짝(usage pose)부터 한 번에 뽑는다. 뒷모습 · 돌아보기 추천은 몸 · 머리 그대로, 카메라용 몸짓은 시선 그대로(신수와 같이 막지 않는다). 자세 꼴 열쇠 · 짝 집계는 다시 뽑은 값으로. 묶음 검사가 고정형 · 판 1 컷의 staging 을 잡는다
+- lib/prompt-element.js · lib/prompt-spec.js — 방향형 컷은 SUPPORT · 두 손 · LEGS 줄 대신 MOMENT(손동작이 뜻인 추천 — 어느 손인지 말하지 않는 글, stagingMoment · CASUAL.stagingNoMoment · stagingMomentEn) · STAGING 한 줄, PROP 은 「무엇을 든다」 만(어느 손 · 「it is all she holds」 없음 — propStage). 기질 반응은 손 좌우 · 팔 줄 없이(one hand · her other hand — 반응이 맡은 손은 순간 글에서 빼고, 공용 lib/temper.js 는 그대로). 구조판은 MOMENT · STAGING 을 손 칸에, 소지품 칸에 「없음」 을 안 싣는다. 장면 칸 staging. staging 없는 옛 계획 · 옛 기록은 글자까지 그대로(기록 500 장 · 판 1 계획 192 컷을 HEAD · 작업 트리로 견줘 같음)
+- data/casual-variety.json — version 2 · staging(fixed_acts 운동 · fixed_view 유리 너머 · fixed_situ 트임 · 역광 · front_situ · keep_pose_gaze · keep_rear · cap_keys · not_bodies · most 등 하나 · weights 바닥 · 벌레 눈 · 정수리 카메라 · 등 — 원소 표 311 추천 · 상황 16 을 세어 정했다)
+- tests/casual-plan.cjs — 방향형 컷의 STAGING 하나 · 손 · 다리 · 받침 줄과 그 줄을 가리키는 글 · 손 좌우(기질 반응 포함) · 「그것만 든다」 없음, 고정형엔 STAGING · MOMENT 없음 · staging 만 지우면 고정형 글 · 순간 글 · 상한 거르기 · 사건 · 판 1 컷의 staging 잡기
+- AGENTS.md · IMAGE_RULES.md — 방향형 규칙
+
 ## 2026-12-17 · claude · 일상컷 반복 줄이기 1 · 2 · 3단계(신수 공방에서 옮김) — 기록 읽기 구멍 막기, 비슷한 장소 · 자세 꼴 묶기, 보조 축 늘 고르기 · 쏠림 상한
 - data/casual-variety.json — 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「원소공방에도 5단계까지 적용해줘」. 이 공방 몫 새 표(casual-tree*.json 은 화풍공방 공통 원본이 열쇠 단위로 합쳐지는 표라 따로): similar_places(그려 놓으면 같은 곳 53 묶음 — 장소 354 곳의 en · 묶음 · 이름을 읽고 손으로, 나라 안 장소도 꼴이 같으면 — 침실 ~ 나라의 방 · 비행선 갑판 셋 · 강변 자전거 길 둘 …) · similar_presets(자세 꼴 열쇠 — 신수와 같은 셈, 311 → 272 꼴) · caps(쏠림 상한 — 기록 404 묶음 평균 언저리: 서기 3 · 받침 없음 4 · 눈높이 3 · 카메라 보기 2 · 머리 = 몸 3, 무게 0.1) · aux(날씨 · 빛 · 깊이 · 시점 · 화면 자리 · 순간, 부딪히는 조합 avoid) · version 1
 - tools/casual-plan.cjs — 새로 짜는 장면 컷에 판(vary): 한 묶음에 비슷한 장소 · 같은 자세 꼴 두 번 없음(후보에서 먼저 거름 · reframe 도 · 검사도), 쓴 횟수 무게에 묶음 · 꼴의 다른 식구 횟수, 쏠림 상한은 무게(막지 않는다 — 신수에서 막기는 두 배 반 느렸다), 보조 축을 되는 컷엔 늘 덜 쓴 값(묶음 → 장소 → 자세 꼴 → 공방)부터(auxize — 따로 된 난수, 순간은 묶음 두 장 한도 그대로), 둘째 판까지 막히면 셋째 판이 새 묶음 규칙만 풀고(varyLoose). sceneUsage 가 화면 자리 · 깊이 · 시점 · 자세 꼴 · 보조 축(장소@ · 꼴#)을 센다. 판 없는 옛 계획 · 옛 기록은 그대로(기록 404 묶음 --check · 계획 파일 997 개 check — 고치기 전 코드와 글자까지 같음)

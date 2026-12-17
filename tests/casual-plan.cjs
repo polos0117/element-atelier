@@ -439,7 +439,7 @@ try {
     const a = sc[3], b = sc[4];
     const twin = cuts.map(c => c === a ? { ...c, place: 'bike_riverside' } : c === b ? { ...c, place: 'street_bike_path' } : c);
     assert(C.check(twin, card, []).some(e => /similar_places/.test(e)), at + ': 비슷한 장소를 넣으면 잡는다');
-    assert(!C.check(twin.map(c => { const { vary, ...x } = c; return x; }), card, []).some(e => /casual-variety/.test(e)), at + ': 판 없는 옛 컷엔 안 걸린다');
+    assert(!C.check(twin.map(c => { const { vary, staging, ...x } = c; return x; }), card, []).some(e => /casual-variety/.test(e)), at + ': 판 없는 옛 컷엔 안 걸린다');
   }
   assert(filled === can && can > 30, '되는 빛 · 깊이 · 화면 자리는 늘 고른다 ' + filled + '/' + can);
   assert(looseN < VARY_SEEN.length, '풀어 짠 묶음만 있지 않다');
@@ -467,4 +467,53 @@ try {
       const r2 = run('--usage', recs, '--cosplay-usage', 'none', '--shade-usage', 'none'); assert(r2.status === 2 && /하나도 못 셌다/.test(r2.stderr), '그 카드 기록뿐이면 멈춘다 ' + r2.stderr);
     } finally { fs.rmSync(tmpV, { recursive: true, force: true }); } }
   console.log(`PASS 일상컷 반복 줄이기: 비슷한 장소 묶음 ${Object.keys(C.SIMILAR).length} · 자세 꼴 ${C.SHAPE_MEMBERS.size} · 새 묶음 ${VARY_SEEN.length}(풀어 짠 것 ${looseN}) · 되는 보조 축 ${filled}/${can} · 순간 ${mo} · 부딪힘 · 쏠림 무게 · 기록 읽기 구멍`); }
+/* 방향형 컷(staging 'free', 2026-12-17 4단계 — 신수 공방에서 옮김, 사용자 「캐릭터 외형과 화풍은 엄격하게 고정하고, 장면 연출은 생성 모델에 좀 더 자유를 주는 방향」 → 「원소공방에도 5단계까지 적용해줘」):
+   위 새 묶음 — 고정형 갈래(사건 · 운동 · 두 손 소품 동작 · 표 casual-variety staging)엔 없고, 방향형 컷의 지시문은 STAGING 하나 · 손 · 다리 · 받침 줄 없음 · 「그것만 든다」 없음,
+   같은 장면에서 staging 만 지우면 옛 글(손 줄) 그대로 · 고정형 한 손 소품 컷엔 「그것만 든다」 가 남는다 · 순간 글은 어느 손인지 말하지 않는다 · 쏠림 상한이 찬 값은 다시 뽑지 않는다 ·
+   기질 반응이 붙은 방향형 컷도 손 좌우 · 팔 줄이 없다 */
+{ assert(C.STG && C.VARY >= 2, '표 casual-variety staging · 판 2');
+  let stg = 0, all = 0, oneProp = 0, moment = 0, rx = 0;
+  for (const { card, world, cuts } of VARY_SEEN) {
+    card.world = world;
+    const tc = cuts.map(c => JSON.parse(JSON.stringify(c))); C.temperCuts(card, tc, ['t', card.key, world].join('|'), []);
+    for (const c of tc.filter(x => !x.sfree)) {
+      all++; const at = card.key + ' ' + world + ' ' + c.n, u = C2W.use(T2W, c.use);
+      if (c.staging) assert(C.stageable(c), at + ': 방향형은 고정형 갈래가 아닌 컷');
+      if (c.event || c.sport || (u && u.hands === 'both')) assert(!c.staging, at + ': 사건 · 운동 · 두 손 소품 동작은 고정형');
+      const p = C.record(card, world, c).prompt;
+      if (c.staging) {
+        stg++; if (/^REACTION:/m.test(p)) rx++;
+        assert.equal((p.match(/^STAGING:/gm) || []).length, 1, at + ': STAGING 줄 하나');
+        assert(!/^(?:RIGHT HAND|LEFT HAND|BOTH HANDS|LEGS|SUPPORT):/m.test(p), at + ': 손 · 다리 · 받침 줄 없음');
+        assert(!/\bin PROP\b|\bnear arm\b|\bfar arm\b|it is all she holds|her own (?:right|left) hand|\bher (?:right|left) (?:hand|arm)\b/.test(p), at + ': 빠진 줄을 가리키는 글 · 「그것만 든다」 · 손 좌우 없음');
+        if (/^MOMENT:/m.test(p)) { moment++; assert(!/^MOMENT:.*\b(?:right|left)\b/m.test(p), at + ': 순간 글에 좌우 없음'); }
+        const { staging, ...fixed } = c, q = C.record(card, world, fixed).prompt;   /* 같은 장면 고정형 — 옛 글 그대로(손 줄) */
+        assert(!/^STAGING:/m.test(q) && (/^(?:RIGHT HAND|LEFT HAND|BOTH HANDS):/m.test(q) || /^PROP:/m.test(q) || /^REACTION:/m.test(q)), at + ': staging 을 지우면 고정형 글');
+      } else {
+        assert(!/^STAGING:|^MOMENT:/m.test(p), at + ': 고정형엔 STAGING · MOMENT 없음');
+        if (u && u.hands === 'one' && !c.event) { oneProp++; assert(/^PROP: with her own (?:right|left) hand .*it is all she holds/m.test(p), at + ': 고정형 한 손 소품은 「그것만 든다」 그대로'); }
+      }
+    }
+  }
+  assert(stg >= 4 && stg < all, '방향형 컷이 있다 ' + stg + '/' + all);
+  /* 순간 글 — 한 손 값은 「one …」 · 둘째는 「her other …」 · 두 손 값은 글 그대로 · 좌우가 박힌 두 손 값은 표 · 뜻 없는 손 · 소품 손 · 반응이 맡은 손은 없다 */
+  { const mo = (right, left, skip) => [...P.stagingMoment(T2W, { right, left }, skip)];   /* vm 안 배열 — 밖 배열로 */
+    assert.deepEqual(mo('hair_tuck', 'natural'), ['one hand tucks hair behind her ear']);
+    assert.deepEqual(mo('cheek', 'chin_table'), ['the fingertips of one hand rest lightly on her cheek', 'her other hand cups her chin, that elbow resting on the table']);
+    assert.deepEqual(mo('cheek', 'chin_table', ['right']), ['one hand cups her chin, that elbow resting on the table'], '반응이 맡은 손은 빼고');
+    assert.deepEqual(mo('arms_crossed', 'arms_crossed'), ['her arms are folded loosely across her chest']);
+    assert(/^she lifts a slim conductor's baton/.test(mo('baton_beat', 'baton_beat')[0]), '좌우가 박힌 두 손 값은 표 stagingMomentEn');
+    assert.deepEqual(mo('natural', 'down'), []); assert.deepEqual(mo('prop', 'rail'), []);
+    for (const h of JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8')).hands) for (const x of mo(h.key, 'natural').concat(mo('natural', h.key))) assert(!/\{side\}|\b(?:right|left)\b|^one fingertips\b/.test(x), '순간 글 ' + h.key + ': ' + x); }
+  /* 쏠림 상한 — 눈높이 · 카메라 보기 · 머리 = 몸 방향이 이미 찬 묶음에서 다시 뽑는 컷은 그 값을 안 고른다(후보가 있으면) */
+  { const hit = VARY_SEEN.flatMap(x => x.cuts.filter(c => c.staging).map(c => ({ card: x.card, c }))).find(({ card, c }) => C.stageCombos(c, card.g).some(y => y.camera !== 'eye' && y.gaze !== 'camera' && y.head !== 'with_body'));
+    assert(hit, '상한 시험 컷');
+    const full = Array.from({ length: 4 }, (_, i) => ({ n: 20 + i, posture: 'sit_floor', support: 'none', body: ['front', 'front_3q', 'side', 'rear_3q'][i], head: 'with_body', camera: 'eye', gaze: 'camera', place: 'x' + i, preset: '' }));
+    for (let s = 1; s <= 8; s++) { const one = { ...hit.c, staging: undefined }; C.stagize([one], full, (() => { let a = s * 7919; return () => ((a = (a * 1103515245 + 12345) % 2147483648) / 2147483648); })(), null, hit.card.g);
+      assert(one.staging === 'free' && one.camera !== 'eye' && one.gaze !== 'camera' && one.head !== 'with_body', '상한이 찬 값은 다시 뽑지 않는다 ' + [one.camera, one.gaze, one.head]); } }
+  /* 사건 컷 · 판 1 컷에 staging 을 붙이면 묶음 검사가 잡는다 */
+  { const { card, world, cuts } = VARY_SEEN.find(x => x.cuts.some(c => c.event)); card.world = world; const ev = cuts.find(c => c.event), pl = cuts.find(c => C.stageable(c));
+    assert(C.check(cuts.map(c => c === ev ? { ...c, staging: 'free' } : c), card, []).some(e => /방향형/.test(e)), '사건 컷에 staging — 잡는다');
+    if (pl) assert(C.check(cuts.map(c => c === pl ? { ...c, vary: 1 } : c), card, []).some(e => /방향형/.test(e)), '판 1 컷에 staging — 잡는다'); }
+  console.log(`PASS 방향형 컷: ${stg}/${all} 장(순간 글 ${moment} · 기질 반응 ${rx} · 고정형 한 손 소품 ${oneProp}) — STAGING 하나 · 손 · 다리 · 받침 줄 없음 · 「그것만 든다」 없음 · 순간 글 · 쏠림 상한 거르기 · 고정형 갈래`); }
 console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(카드 ${pickKeys.length} × 세계 × 씨앗 하나)이 여덟 장(장면 여섯 + 자유 설계 둘 · 인물 사건 한 장) · 옛 일곱 장 통과 · 묶음 규칙 · 정해 둔 세 갈래(노출 · 나라 안 · 게임 코스프레 — 옛 묶음은 상황 노출) · 자유 설계 칸 둘(옷 자유 · 갈래 자유) · 옛 여섯 장 + 일곱째 · 새 계열 · 네 시대 · 옷 색 · 데니어 · 상황 줄 · 짧은 일상컷 · 기록 꼴, 있는 두 장 위에 세 장 · 같은 씨앗 같은 답`);
