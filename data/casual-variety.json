@@ -1,6 +1,6 @@
 {
- "note": "일상컷 반복 줄이기(2026-12-17 — 신수 공방에서 옮긴 다섯 단계 가운데 2 · 3단계, 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「원소공방에도 5단계까지 적용해줘」). 이 표는 원소 공방 몫 — data/casual-tree.json · casual-tree-v2.json 은 화풍공방 공통 원본이 열쇠 단위로 합쳐지는 표라 새 칸을 따로 둔다. version — 새로 짜는 장면 컷의 판(장면 칸 vary). 판이 적힌 컷에만 아래 규칙이 걸리고 옛 계획 · 옛 기록(vary 없음)은 그대로 통과한다. 0 이나 없으면 꺼진다. 판 2(같은 날 4단계) — 방향형 컷(staging)",
- "version": 2,
+ "note": "일상컷 반복 줄이기(2026-12-17 — 신수 공방에서 옮긴 다섯 단계 가운데 2 · 3단계, 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「원소공방에도 5단계까지 적용해줘」). 이 표는 원소 공방 몫 — data/casual-tree.json · casual-tree-v2.json 은 화풍공방 공통 원본이 열쇠 단위로 합쳐지는 표라 새 칸을 따로 둔다. version — 새로 짜는 장면 컷의 판(장면 칸 vary). 판이 적힌 컷에만 아래 규칙이 걸리고 옛 계획 · 옛 기록(vary 없음)은 그대로 통과한다. 0 이나 없으면 꺼진다. 판 2(같은 날 4단계) — 방향형 컷(staging) · 판 3(같은 날 5단계) — 장소 세부 조각(place_parts)",
+ "version": 3,
  "staging": {
   "note": "방향형 컷(2026-12-17 4단계 — 신수 공방에서 옮김. 사용자 「캐릭터 외형과 화풍은 엄격하게 고정하고, 장면 연출은 생성 모델에 좀 더 자유를 주는 방향」 → 신수 갓파 스팀펑크 다섯 장면을 두 판으로 그려 본 뒤 「응 4단계도 진행해줘」 · 「4단계에 시키지 않은 소품 방지는 빼줘봐」 · 「원소공방에도 5단계까지 적용해줘」). 판 2 부터 새로 짜는 장면 컷 가운데 고정형이 아닌 컷에 scene.staging 'free' — 지시문은 두 손 · 다리 · 받침 세부 줄 대신 MOMENT(손동작이 뜻인 추천 — 어느 손인지 말하지 않는다) · STAGING 한 줄, 계획기는 몸 방향 · 머리 · 카메라 높이 · 시선을 다시 뽑는다. 고정형: 사건 · 90번(직업컷) · 자유 설계 · 두 손 소품 동작(코드 — 소품 동작 333 가운데 두 손 151) + 아래 갈래(원소 표 311 추천 · 상황 16 을 세어 정했다)",
   "fixed_acts": [
@@ -560,5 +560,916 @@
     "why": "낮빛(역광 · 얼룩 그림자 · 두 색 빛)에 눈 오는 밤"
    }
   ]
+ },
+ "place_parts": {
+  "note": "장소 세부 조각(2026-12-17 5단계 — 신수 공방에서 옮김, 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「원소공방에도 5단계까지 적용해줘」). 같은 장소가 뽑히면 Place 줄이 늘 같은 한 문장이던 것(재기: 같은 장소 컷끼리 Place 줄 1.00 가지)을 필수(core — 그 공간이 무엇인지, 늘) + 공간 구조(layouts — 하나) + 선택 요소(details — 둘이나 셋)로. 조각은 places.<장소>.<세계|*> — * 는 모든 세계(원소의 장소 글은 세계마다 같다), from 은 조각을 나눈 그 장소 글(트리 글 — data/casual-tree*.json 은 화풍공방 공통 원본이 합쳐지는 표라 글이 바뀌면 조각은 안 쓰이고 지금 글 그대로). implied — core 가 이름은 안 대도 품은 장소 특징(방의 벽 · 숲의 나무). 판 from 이상이 적힌 새 장면 컷만(계획기 partize — 따로 된 난수, 덜 쓴 조각부터, 묶음 안 같은 곳 · 그려 놓으면 같은 곳은 같은 조각 · 같은 이름 낱말을 피함). 꼭 싣는 것: 그 컷의 자세 · 받침 · 손 · 다리 · 소품 동작 · 추천 · 순간 · 깊이 · 시점 · 빛이 기대는 장소 특징(needs)이 core 에 없으면 그 특징 낱말(feature_words)이 든 조각, 사건 · 순간 · 소품 · 상황 · 자세 · 손 · 시선 글에 이름이 나오는 선택 요소(stop_words 는 이름으로 안 센다). 길이 — 조립한 줄이 지금 문장 낱말 수의 len 몫 안(위는 slack 낱말까지는 늘 된다 — 여섯 · 일곱 낱말 문장). 조립 「core, layout — d1, d2 and d3」(마침표 없이 — 원소 Place 줄 꼴). 범위(2026-12-17) — 그림 저장소 기록 일상컷 8,245 장 가운데 트리 장소를 쓴 장면 컷 5,698 장의 장소 쓰임 절반(50.4%)을 덮는 33 곳(무대 · 환상 15 · 쓰임의 현장 11 · 나라 안 7). 원소의 장소 글은 세계 · 카드마다 같아 장소 하나가 세 세계 몫",
+  "from": 3,
+  "details": [
+   2,
+   3
+  ],
+  "len": [
+   0.75,
+   1.25
+  ],
+  "slack": 3,
+  "feature_words": {
+   "wall": "walls?|pillars?|columns?|panelling|bulkheads?|lockers|hedges?",
+   "chair": "chairs?|armchairs?|sofas?|settees?|couch|benches|bench|seats?|stools?|chaise|loungers?|banquettes?|booths?|pews?|thrones?",
+   "lie": "beds?|berths?|bunks?|loungers?|hammocks?|sofas?|couch|daybeds?|chaise|futons?|cushions|mattress|lawns?|moss|bedrolls?",
+   "edge": "ledges?|edge|steps?|rim|kerb|curb|parapet|sills?|stairs|benches|bench|logs?",
+   "rail_waist": "rails?|railings?|balustrades?|counters?|sills?|bar|parapet|ledges?|handrails?",
+   "table": "tables?|desks?",
+   "worktable": "worktables?|workbench(?:es)?|bench|counters?|tables?|desks?",
+   "water": "water|pools?|ponds?|lakes?|sea|river|canal|surf|lagoon|bay|spring|tubs?|bath|fountains?|stream|brook",
+   "deep_water": "water|pools?|ponds?|lakes?|sea|river|canal|surf|lagoon|bay",
+   "shallow_water": "water|pools?|ponds?|shallows|shallow|brine|tubs?|basins?|channel|stream|spring|fountains?|runnels?",
+   "window": "windows?|portholes?|viewports?|panes?",
+   "glass_wall": "glass|windows?",
+   "stairs": "stairs?|staircases?|steps|stairways?",
+   "doorway": "doors?|doorways?|arch(?:es)?|archways?|gates?|hatch(?:way)?",
+   "shelf_high": "shel(?:f|ves)|bookshel(?:f|ves)|racks?|hooks?|line|beams",
+   "stool": "stools?|bench(?:es)?",
+   "bench": "bench(?:es)?",
+   "fire": "fire|hearth|brazier|stove|oven|fireplace|campfire",
+   "hammock": "hammocks?"
+  },
+  "stop_words": [
+   "with",
+   "from",
+   "into",
+   "onto",
+   "over",
+   "under",
+   "above",
+   "below",
+   "along",
+   "behind",
+   "beside",
+   "around",
+   "between",
+   "across",
+   "through",
+   "their",
+   "there",
+   "where",
+   "which",
+   "while",
+   "small",
+   "little",
+   "great",
+   "large",
+   "tall",
+   "long",
+   "wide",
+   "huge",
+   "tiny",
+   "soft",
+   "softly",
+   "warm",
+   "cold",
+   "cool",
+   "white",
+   "black",
+   "green",
+   "blue",
+   "red",
+   "pink",
+   "gold",
+   "golden",
+   "amber",
+   "pale",
+   "dark",
+   "bright",
+   "brass",
+   "wooden",
+   "wood",
+   "timber",
+   "glass",
+   "stone",
+   "iron",
+   "steel",
+   "copper",
+   "silver",
+   "glowing",
+   "light",
+   "lights",
+   "half",
+   "full",
+   "other",
+   "each",
+   "every",
+   "some",
+   "near",
+   "beyond",
+   "inside",
+   "outside",
+   "overhead",
+   "slowly",
+   "gently",
+   "faintly",
+   "them",
+   "they",
+   "that",
+   "this",
+   "more",
+   "just",
+   "like",
+   "only",
+   "still",
+   "open",
+   "back",
+   "side",
+   "front",
+   "down",
+   "away",
+   "toward",
+   "towards",
+   "against",
+   "hand",
+   "hands",
+   "head",
+   "hair",
+   "face",
+   "eyes",
+   "body",
+   "arm",
+   "arms",
+   "foot",
+   "feet",
+   "camera",
+   "frame",
+   "image",
+   "scene",
+   "place",
+   "world",
+   "herself",
+   "around",
+   "almost",
+   "already",
+   "beside",
+   "something",
+   "someone",
+   "nothing",
+   "another"
+  ],
+  "places": {
+   "fx_starstage": {
+    "*": {
+     "from": "a stage under a painted night sky of crystal stars",
+     "core": "a stage under a painted night sky",
+     "layouts": [
+      "at the very center",
+      "on the front steps",
+      "near the wings"
+     ],
+     "details": [
+      "crystal stars",
+      "velvet curtains",
+      "a tin crescent moon",
+      "a row of footlights",
+      "the footlit rim",
+      "cotton clouds",
+      "a silver ladder"
+     ]
+    }
+   },
+   "fx_studio": {
+    "*": {
+     "from": "an editorial photo studio with a seamless backdrop and dramatic lights",
+     "core": "an editorial photo studio",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "out on the white sweep",
+      "between two light stands",
+      "by the open set wall"
+     ],
+     "details": [
+      "a seamless backdrop",
+      "dramatic lights",
+      "a tall softbox",
+      "a posing stool",
+      "a low daybed",
+      "a wind machine",
+      "a rolling clothes rack",
+      "a few low steps"
+     ]
+    }
+   },
+   "nation_bath": {
+    "*": {
+     "from": "an outdoor bath, stream or fountain built in the style of her element's kingdom",
+     "core": "an outdoor bath in the style of her element's kingdom",
+     "layouts": [
+      "fed by a stream",
+      "around a tiered fountain",
+      "on a terraced pool deck"
+     ],
+     "details": [
+      "a smooth stone rim",
+      "floating petals",
+      "a carved spout",
+      "a stack of towels",
+      "lanterns on posts",
+      "a wooden bucket",
+      "a wooden partition",
+      "rising steam"
+     ]
+    }
+   },
+   "nation_room": {
+    "*": {
+     "from": "her own room in a house of her element's kingdom, its walls and furniture built from the element's materials and colours, a mirror and a window",
+     "core": "her own room in a house of her element's kingdom, its walls and furniture built from the element's materials and colours",
+     "layouts": [
+      "by the window seat",
+      "beside the bed",
+      "near the dressing table"
+     ],
+     "details": [
+      "a mirror",
+      "a tall window",
+      "a low bed",
+      "a cushioned chair",
+      "a small table",
+      "a soft rug",
+      "shelves of keepsakes",
+      "a wardrobe"
+     ]
+    }
+   },
+   "nation_kitchen": {
+    "*": {
+     "from": "a kitchen or galley in her element's kingdom",
+     "core": "a kitchen in her element's kingdom",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the worktable",
+      "by the hearth",
+      "in the galley"
+     ],
+     "details": [
+      "copper pans",
+      "a scrubbed table",
+      "high shelves",
+      "a stool",
+      "a counter",
+      "hanging herbs",
+      "a kettle",
+      "a long worktable"
+     ]
+    }
+   },
+   "site_lab": {
+    "*": {
+     "from": "a chemistry laboratory with a long worktable of glass flasks, a fume hood and shelves of labelled reagent bottles",
+     "core": "a chemistry laboratory",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "along a long worktable",
+      "by the fume hood",
+      "at the window bench"
+     ],
+     "details": [
+      "glass flasks",
+      "a fume hood",
+      "shelves of reagent bottles",
+      "a lab stool",
+      "racks of test tubes",
+      "a steel counter",
+      "a tall window",
+      "a cluttered desk"
+     ]
+    }
+   },
+   "nation_roof": {
+    "*": {
+     "from": "a rooftop or terrace above the town of her element's kingdom",
+     "core": "a rooftop in her element's kingdom",
+     "layouts": [
+      "above the town",
+      "by the parapet",
+      "on a planted terrace"
+     ],
+     "details": [
+      "flower boxes",
+      "a low parapet",
+      "a sun lounger",
+      "an iron railing",
+      "drying laundry",
+      "distant towers",
+      "floor cushions",
+      "a weather vane"
+     ]
+    }
+   },
+   "nation_camp": {
+    "*": {
+     "from": "a military camp tent or ready room in her element's kingdom",
+     "core": "a military camp in her element's kingdom",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "inside a command tent",
+      "in a ready room",
+      "beside the cook fire"
+     ],
+     "details": [
+      "a field table",
+      "folding stools",
+      "a weapon rack",
+      "a brazier",
+      "bedrolls",
+      "a blank map board",
+      "stacked supply crates",
+      "a hanging lantern"
+     ]
+    }
+   },
+   "nation_garden": {
+    "*": {
+     "from": "a garden with a pond in her element's kingdom",
+     "core": "a garden in her element's kingdom",
+     "layouts": [
+      "by the pond",
+      "on a gravel path",
+      "under a pergola"
+     ],
+     "details": [
+      "a lily pond",
+      "a stone bench",
+      "a mossy wall",
+      "flowering borders",
+      "a soft lawn",
+      "stepping stones",
+      "a small arched bridge",
+      "topiary shapes"
+     ]
+    }
+   },
+   "nation_forest": {
+    "*": {
+     "from": "a forest path in her element's kingdom",
+     "core": "a forest in her element's kingdom",
+     "implied": [
+      "wall",
+      "lie"
+     ],
+     "layouts": [
+      "along the path",
+      "by a brook",
+      "at a clearing"
+     ],
+     "details": [
+      "ferns",
+      "mossy roots",
+      "a fallen log",
+      "wildflowers",
+      "mushrooms",
+      "thick undergrowth",
+      "a lichen-covered boulder",
+      "drifting leaves"
+     ]
+    }
+   },
+   "site_mine": {
+    "*": {
+     "from": "a mine gallery of rough rock walls, timber props, an ore cart on its track and a line of hanging lamps",
+     "core": "a mine gallery of rough rock walls",
+     "layouts": [
+      "at a junction of tunnels",
+      "by a narrow side shaft",
+      "along the cart track"
+     ],
+     "details": [
+      "timber props",
+      "an ore cart",
+      "a line of hanging lamps",
+      "a low ledge",
+      "pickaxes on hooks",
+      "a glittering seam",
+      "a wooden ladder",
+      "stacked crates"
+     ]
+    }
+   },
+   "nation_study": {
+    "*": {
+     "from": "a study or library in her element's kingdom",
+     "core": "a study in her element's kingdom",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the window",
+      "at the desk",
+      "among bookshelves"
+     ],
+     "details": [
+      "bookshelves",
+      "a writing desk",
+      "an armchair",
+      "a globe",
+      "a reading lamp",
+      "a tall window",
+      "a rolling ladder",
+      "candles"
+     ]
+    }
+   },
+   "site_mint": {
+    "*": {
+     "from": "a mint vault of stacked gold bars, trays of fresh coins and a heavy steel door, warm lamplight on the metal",
+     "core": "a mint vault",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the heavy steel door",
+      "along the sorting counter",
+      "at the weighing table"
+     ],
+     "details": [
+      "stacked gold bars",
+      "trays of fresh coins",
+      "warm lamplight on the metal",
+      "a stamping press",
+      "a steel stool",
+      "a counting table",
+      "a round door",
+      "a long counter"
+     ]
+    }
+   },
+   "site_control": {
+    "*": {
+     "from": "a power-plant control room with a curved console of dials, switches and indicator lamps, a waist-high rail along the glass",
+     "core": "a power-plant control room",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the curved console",
+      "along the glass wall",
+      "on the raised gallery"
+     ],
+     "details": [
+      "banks of dials",
+      "indicator lamps",
+      "a waist-high rail",
+      "a swivel chair",
+      "a duty desk",
+      "rows of gauges",
+      "a red alarm button",
+      "a headset on a hook"
+     ]
+    }
+   },
+   "site_observatory": {
+    "*": {
+     "from": "a hilltop observatory with its dome open to a clear night sky, a brass-railed platform around the great telescope",
+     "core": "a hilltop observatory under a clear night sky",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "beneath the open dome",
+      "on the viewing platform",
+      "at the eyepiece"
+     ],
+     "details": [
+      "the great telescope",
+      "a swivel stool",
+      "a brass railing",
+      "a slit window",
+      "a cluttered table",
+      "a step ladder",
+      "a crank wheel",
+      "an open hatch"
+     ]
+    }
+   },
+   "site_furnace": {
+    "*": {
+     "from": "a steelworks floor beside a glowing blast furnace, sparks and molten metal pouring under a high iron roof",
+     "core": "a steelworks floor beside a glowing blast furnace",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "on a raised catwalk",
+      "by the pouring ladle",
+      "under the high iron roof"
+     ],
+     "details": [
+      "showers of sparks",
+      "molten metal pouring",
+      "a safety railing",
+      "a heavy workbench",
+      "stacked steel ingots",
+      "a crane hook",
+      "a row of tongs",
+      "a concrete ledge"
+     ]
+    }
+   },
+   "site_darkroom": {
+    "*": {
+     "from": "a photographic darkroom under red safelight, trays of solution on a wet bench and prints clipped to a line overhead",
+     "core": "a photographic darkroom under red safelight",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the wet bench",
+      "by the enlarger",
+      "near the light-tight door"
+     ],
+     "details": [
+      "trays of solution",
+      "prints clipped to a line overhead",
+      "a stool",
+      "a wet bench",
+      "a sorting table",
+      "brown chemical bottles",
+      "a deep sink",
+      "shelves of paper boxes"
+     ]
+    }
+   },
+   "site_dam": {
+    "*": {
+     "from": "the crest walkway of a hydroelectric dam, a steel railing, spillway gates and a wide reservoir below",
+     "core": "the crest walkway of a hydroelectric dam",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "beside the spillway gates",
+      "at the parapet lookout",
+      "by the valve tower"
+     ],
+     "details": [
+      "a steel railing",
+      "spillway gates",
+      "a wide reservoir below",
+      "squat bollards",
+      "a maintenance ladder",
+      "the green valley",
+      "a concrete ledge",
+      "lamp posts"
+     ]
+    }
+   },
+   "fx_runway": {
+    "*": {
+     "from": "a fashion runway under white spotlights",
+     "core": "a fashion runway",
+     "layouts": [
+      "at the turn",
+      "midway down",
+      "by the stage steps"
+     ],
+     "details": [
+      "white spotlights",
+      "a glossy floor",
+      "rows of seats",
+      "camera flashes",
+      "a mirror wall",
+      "confetti",
+      "a light haze",
+      "velvet ropes"
+     ]
+    }
+   },
+   "fx_ballroom": {
+    "*": {
+     "from": "a chandelier ballroom at a masquerade",
+     "core": "a masquerade ballroom",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "on the dance floor",
+      "by the balustrade",
+      "beneath the gallery"
+     ],
+     "details": [
+      "crystal chandeliers",
+      "gilded chairs",
+      "marble balustrades",
+      "masked dancers",
+      "tall mirrors",
+      "musicians",
+      "silk drapes",
+      "candelabra"
+     ]
+    }
+   },
+   "fx_circus": {
+    "*": {
+     "from": "a circus tent ring under a striped canopy",
+     "core": "a circus tent ring",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the curtain",
+      "at the center pole",
+      "beside the low rim"
+     ],
+     "details": [
+      "a striped canopy",
+      "sawdust",
+      "a trapeze",
+      "a star-painted pedestal",
+      "hoops",
+      "a rope ladder",
+      "a spotlight beam",
+      "a padded curb"
+     ]
+    }
+   },
+   "fx_castle": {
+    "*": {
+     "from": "the grand staircase of an old castle",
+     "core": "a grand castle staircase",
+     "implied": [
+      "edge"
+     ],
+     "layouts": [
+      "on the landing",
+      "at the foot",
+      "halfway up"
+     ],
+     "details": [
+      "a carved balustrade",
+      "tapestries",
+      "suits of armour",
+      "a red runner",
+      "stone walls",
+      "torch sconces",
+      "tall windows",
+      "a newel post"
+     ]
+    }
+   },
+   "fx_retro_home": {
+    "*": {
+     "from": "a retro-futurist home of rounded chrome appliances and soft panels",
+     "core": "a retro-futurist home",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the porthole window",
+      "in the sunken lounge",
+      "at the kitchen counter"
+     ],
+     "details": [
+      "rounded chrome appliances",
+      "soft panels",
+      "an egg chair",
+      "a curved sofa",
+      "a tulip table",
+      "a bubble lamp",
+      "a breakfast bar",
+      "a round window"
+     ]
+    }
+   },
+   "fx_chapel": {
+    "*": {
+     "from": "an old stone chapel lit by candles",
+     "core": "an old stone chapel",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the altar steps",
+      "along the pews",
+      "under a rose window"
+     ],
+     "details": [
+      "flickering candles",
+      "wooden pews",
+      "a stained-glass window",
+      "an arched doorway",
+      "worn steps",
+      "flower garlands",
+      "stone pillars",
+      "a small organ"
+     ]
+    }
+   },
+   "fx_mirror": {
+    "*": {
+     "from": "a mirrored labyrinth of endless reflections and soft coloured light",
+     "core": "a mirrored labyrinth",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at a bend in the corridors",
+      "in a round chamber",
+      "at a dead end"
+     ],
+     "details": [
+      "endless reflections",
+      "soft coloured light",
+      "a velvet bench",
+      "a brass handrail",
+      "glass panels",
+      "rainbow glints",
+      "a hidden door",
+      "a hanging prism"
+     ]
+    }
+   },
+   "fx_spa": {
+    "*": {
+     "from": "a futuristic spa of white curves and soft light",
+     "core": "a futuristic spa",
+     "layouts": [
+      "beside the plunge pool",
+      "in a curved alcove",
+      "on the lounging deck"
+     ],
+     "details": [
+      "white curves",
+      "soft light",
+      "a heated lounger",
+      "a pool rim",
+      "folded towels",
+      "floating orbs",
+      "a waterfall wall",
+      "a steam vent"
+     ]
+    }
+   },
+   "site_jeweler": {
+    "*": {
+     "from": "a jeweller's bench with a loupe lamp, trays of cut stones and fine tools, a shop window behind",
+     "core": "a jeweller's workshop",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the bench",
+      "by the shop window",
+      "behind the display counter"
+     ],
+     "details": [
+      "a loupe lamp",
+      "trays of cut stones",
+      "fine tools",
+      "a padded stool",
+      "a small anvil",
+      "a polishing wheel",
+      "a shop window",
+      "a side table"
+     ]
+    }
+   },
+   "fx_skygarden": {
+    "*": {
+     "from": "a floating sky garden of hanging vines and flowering terraces above the clouds",
+     "core": "a floating sky garden above the clouds",
+     "layouts": [
+      "on a flowering terrace",
+      "at the island's edge",
+      "on a mossy stair"
+     ],
+     "details": [
+      "hanging vines",
+      "flowering terraces",
+      "a soft lawn",
+      "stone steps",
+      "a pergola of beams",
+      "a low wall",
+      "wind chimes",
+      "a cascading waterfall"
+     ]
+    }
+   },
+   "fx_observatory": {
+    "*": {
+     "from": "a night observatory under an open dome",
+     "core": "a night observatory",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "beneath the open dome",
+      "on the gallery ring",
+      "at the eyepiece"
+     ],
+     "details": [
+      "a brass telescope",
+      "a star globe",
+      "a curved railing",
+      "a swivel chair",
+      "a slot window",
+      "an orrery",
+      "drifting stardust",
+      "a spiral stair"
+     ]
+    }
+   },
+   "site_saltpan": {
+    "*": {
+     "from": "a wide salt pan at low tide, shallow brine mirroring the sky, wooden rakes and heaps of white salt",
+     "core": "a wide salt pan at low tide",
+     "layouts": [
+      "on a raised dyke path",
+      "between evaporation pools",
+      "by a wooden sluice"
+     ],
+     "details": [
+      "shallow brine mirroring the sky",
+      "wooden rakes",
+      "glittering white mounds",
+      "a wheelbarrow",
+      "straw baskets",
+      "a plank walkway",
+      "a timber kerb",
+      "wading birds"
+     ]
+    }
+   },
+   "fx_ice": {
+    "*": {
+     "from": "an ice palace hall of carved crystal pillars, frosted light and a grand frozen staircase",
+     "core": "an ice palace hall",
+     "layouts": [
+      "on a grand frozen staircase",
+      "between crystal pillars",
+      "on a frosted balcony"
+     ],
+     "details": [
+      "carved crystal pillars",
+      "shimmering light",
+      "a frozen staircase",
+      "an icicle chandelier",
+      "a clear balustrade",
+      "glassy steps",
+      "a glittering throne",
+      "glowing lanterns"
+     ]
+    }
+   },
+   "fx_forest": {
+    "*": {
+     "from": "a misty enchanted garden of moss, ivy and lanterns",
+     "core": "a misty enchanted garden",
+     "layouts": [
+      "on a mossy path",
+      "beside an old stone arch",
+      "in a fern hollow"
+     ],
+     "details": [
+      "soft moss",
+      "trailing ivy",
+      "hanging lanterns",
+      "a fallen log",
+      "a crumbling wall",
+      "glowing toadstools",
+      "a stone bench",
+      "fireflies"
+     ]
+    }
+   },
+   "site_shipyard": {
+    "*": {
+     "from": "a shipyard slipway beside a half-built steel hull, scaffolding, cranes and coiled cables under an open sky",
+     "core": "a shipyard slipway beside a half-built steel hull",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "on a steel stairway",
+      "under the crane gantry",
+      "at the water's edge"
+     ],
+     "details": [
+      "scaffolding",
+      "towering cranes",
+      "coiled cables",
+      "a guard rail",
+      "a gangway stair",
+      "welding sparks",
+      "a concrete ledge",
+      "a heavy anchor chain"
+     ]
+    }
+   }
+  }
  }
 }

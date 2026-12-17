@@ -494,7 +494,7 @@ function lean(r, list, count, key = x => x, factor = () => 1) {
 /* 소품 동작 무게(2026-11-18 행동 단계 — 사용자 「F부터 진행해줘」) — 덜 쓴 소품(제곱) × 덜 쓴 동작. 준비 · 하는 중 · 마무리 단계 동작(stage)은 조금 더,
    단계 없이 그냥 들고 있는 동작(hold)은 조금 덜 — 소품이 달라도 늘 「들고 서 있기」 로 보였다 */
 function useWeight(k, n, U) { const u = C2.use(T2, k); return 1 / Math.pow(1 + n(u.prop), 2) / (1 + ((((U && U.use) || {})[k]) || 0)) * (u.stage ? 1.3 : u.kind === 'hold' ? 0.8 : 1); }
-const EMPTY_USAGE = () => ({ prop: {}, use: {}, place: {}, item: {}, preset: {}, posture: {}, expr: {}, ofam: {}, path: {}, time: {}, light: {}, weather: {}, combo: {}, moment: {}, event: {}, evkind: {}, eventRecent: [], spot: {}, depth: {}, view: {}, shape: {}, aux: {}, pose: {} });   /* pose — 방향형 컷의 자세 짝(2026-12-17 4단계) */   /* event · evkind · eventRecent — 사건(2026-11-29) · 화면 자리 · 깊이 · 시점 · 자세 꼴 · 보조 축(장소@ · 꼴# — 2026-12-17) */
+const EMPTY_USAGE = () => ({ prop: {}, use: {}, place: {}, item: {}, preset: {}, posture: {}, expr: {}, ofam: {}, path: {}, time: {}, light: {}, weather: {}, combo: {}, moment: {}, event: {}, evkind: {}, eventRecent: [], spot: {}, depth: {}, view: {}, shape: {}, aux: {}, pose: {}, parts: {} });   /* parts — 장소|조각 글(2026-12-17 5단계) */   /* pose — 방향형 컷의 자세 짝(2026-12-17 4단계) */   /* event · evkind · eventRecent — 사건(2026-11-29) · 화면 자리 · 깊이 · 시점 · 자세 꼴 · 보조 축(장소@ · 꼴# — 2026-12-17) */
 const usageOf0 = u => (u && (u.place || u.prop || u.preset)) ? { ...EMPTY_USAGE(), ...u } : { ...EMPTY_USAGE(), prop: u || {} };
 /* 새로 더한 옷 계열(쓴 횟수 0)은 다른 계열의 가운데 값에서 시작한다 — 안 그러면 「안 쓴 쪽 먼저」 무게로 모든 묶음에 들어갔다(2026-11-03 동탄룩 72묶음 중 72) */
 const FAMS = (tree.outfits || []).map(o => o.key);
@@ -800,6 +800,14 @@ function check(cuts, card, base = [], others = []) {
     }
   }
   /* 방향형(staging, 2026-12-17 4단계) — 판 2 가 적힌 장면 컷 가운데 고정형 갈래가 아닌 컷만 */
+  /* 장소 세부 조각(placeParts, 2026-12-17 5단계) — 판 PARTS_FROM 이 적힌 장면 컷의 트리 장소만, core · details 가 있고 같은 이름 낱말을 두 번 대지 않는다 */
+  for (const c of cuts) if (c.placeParts) {
+    const pp = c.placeParts, echo = partsEcho(pp);
+    if (!(Number(c.vary) >= PARTS_FROM) || c.sfree || (c.placeText || '').trim()) errs.push(`칸 ${c.n || '?'}: 장소 조각(placeParts)은 판 ${PARTS_FROM} 이 적힌 장면 컷의 트리 장소만`);
+    else if (!(pp.core || '').trim() || !(pp.details || []).length) errs.push(`칸 ${c.n || '?'}: 장소 조각(placeParts)에 core · details 가 없다`);
+    else if ([pp.layout || '', ...pp.details].some(t => /[,.;—]/.test(t))) errs.push(`칸 ${c.n || '?'}: 장소 조각의 공간 구조 · 선택 요소에 쉼표 · 마침표 · 대시(목록 안의 목록이 된다)`);
+    else if (echo) errs.push(`칸 ${c.n || '?'}: 장소 조각이 같은 이름 「${echo}」 을 두 번 댄다(메아리)`);
+  }
   for (const c of cuts) if (c.staging && (c.staging !== STAGING || !stageable(c))) errs.push(`칸 ${c.n || '?'}: 방향형(staging ${c.staging}) 은 판 2 가 적힌 장면 컷 가운데 고정형(사건 · 90번 · 자유 설계 · 운동 · 두 손 소품 동작 · 표 casual-variety staging 의 갈래)이 아닌 컷만`);
   return errs;
 }
@@ -1048,6 +1056,101 @@ function stagize(cuts, old = [], ra = Math.random, usage = null, g = null) {
   /* 시선이 화면 왼쪽 · 오른쪽이면 고개 좌우도 그쪽(코는 왼쪽, 눈은 오른쪽으로 엇갈리지 않게 — 다시 뽑은 시선이 추천 글과 달라져 생겼다) */
   for (const c of stage) { const side = c.gaze === 'screen_left' ? 'left' : c.gaze === 'screen_right' ? 'right' : ''; if (side && c.turn && c.turn !== side && C2.turns(T2, c).includes(side)) c.turn = side; }
   return cuts;
+}
+/* ══ 장소 세부 조각(2026-12-17 일상컷 반복 줄이기 5단계 — 신수 공방에서 옮김, 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「원소공방에도 5단계까지 적용해줘」).
+   같은 장소가 뽑히면 Place 줄이 늘 같은 한 문장이라 그 장소의 물건이 매번 한 화면에 다 나왔다(재기: 같은 장소 컷끼리 Place 줄 1.00 가지). 조각이 있는 장소(표 data/casual-variety.json
+   place_parts.places — from 이 지금 장소 글과 같을 때만)는 필수(core) + 공간 구조 하나(layouts) + 선택 요소 둘이나 셋(details)으로 Place 줄을 짓는다. 판 PARTS_FROM 이상이 적힌 새 장면 컷만,
+   따로 된 난수(옛 씨앗의 장면 — 장소 · 옷 · 자세 · 보조 축 — 은 그대로). 자유 설계 · 90번(placeText) · 「그 세계의 자리」 장소엔 없다.
+   - 꼭 싣는 것: 그 컷의 자세 · 받침 · 손 · 다리 · 소품 동작 · 추천 · 순간 · 깊이 · 시점 · 빛이 기대는 장소 특징(needs — 난간 · 카운터 · 탁자 · 창 · 문간 …)이 core 에 없고 core 가 품지도(implied) 않으면
+     그 특징 낱말(표 feature_words)이 든 공간 구조 · 선택 요소를, 사건 · 순간 · 소품 동작 · 상황 · 자세 · 손 · 시선 글에 이름이 나오는 선택 요소도(공간 구조가 이미 그 이름을 대면 빼고).
+   - 나머지는 덜 쓴 것부터 — 이 묶음(같은 장소 · 그려 놓으면 같은 곳 similar_places 은 같은 이름 낱말도 피함) × 4 + 공방 기록(usage parts — 장소|조각 글). 공간 구조와 같은 이름의 선택 요소는 안 고른다(메아리).
+   - 글 길이 — 조립한 줄이 지금 문장 낱말 수의 len 몫 안(위는 slack 낱말까지 늘 된다)에 들게 선택 요소 수 · 공간 구조를 맞춘다. 고른 조각은 장면 칸 placeParts { core, layout, details } 에 글 그대로 */
+const PARTS = VAR.place_parts || null, PARTS_FROM = Number((PARTS || {}).from) || Infinity;
+const PART_STOP = new Set(((PARTS || {}).stop_words) || []);
+const partStem = w => { w = w.toLowerCase(); return w.length > 4 ? w.replace(/(?:es|s)$/, '') : w; };
+const partWords = text => [...new Set((String(text || '').toLowerCase().match(/[a-z][a-z-]{3,}/g) || []).filter(w => !PART_STOP.has(w)).map(partStem))];
+const FEAT_RE = Object.fromEntries(Object.entries(((PARTS || {}).feature_words) || {}).map(([k, re]) => [k, new RegExp('\\b(?:' + re + ')\\b', 'i')]));
+const wordCount = s => (String(s || '').match(/[A-Za-z0-9'’-]+/g) || []).length;
+/* 그 장소 · 세계의 조각 — 장소 글이 조각을 나눈 그 글(from)일 때만 */
+function partsOf(place, world) {
+  const p = C2.place(T2, place), ws = p && !p.world_place && PARTS ? (PARTS.places || {})[place] : null, x = ws && (ws[world] || ws['*']);
+  return x && (x.core || '').trim() && (x.details || []).length && x.from === P.placeEn(p, world) ? x : null;
+}
+/* 그 컷이 기대는 장소 특징 — { all: 모두 있어야 하는 것, any: [하나면 되는 것 …] } */
+function partNeeds(c) {
+  const all = [], any = [];
+  const take = r => { if (!r) return; (r.needs || []).forEach(x => all.push(x)); if ((r.needs_any || []).length) any.push(r.needs_any); };
+  take(by(tree2.postures, c.posture)); take(by(tree2.supports, c.support)); take(by(tree2.legs, c.legs)); take(by(tree2.presets, c.preset));
+  for (const sd of ['right', 'left']) if (c[sd] && c[sd] !== 'prop') take(by(tree2.hands, c[sd]));
+  take(C2.use(T2, c.use)); take(by(tree2.moments, c.moment)); take(by(tree2.depth, c.depth)); take(by(tree2.view, c.view)); take(by(tree2.light, c.light));
+  return { all: [...new Set(all)].filter(k => FEAT_RE[k]), any: any.map(a => a.filter(k => FEAT_RE[k])).filter(a => a.length) };
+}
+/* 그 컷의 글(사건 · 순간 · 소품 동작 · 상황 · 자세 · 받침 · 손 · 다리 · 시선) — 여기 이름이 나오는 선택 요소는 싣는다 */
+function partBag(c) {
+  const ev = eventRow(c.event), u = C2.use(T2, c.use), pr = u && C2.prop(T2, u.prop), si = c.situ ? by(T.CASUAL.situations, c.situ) : null;
+  const x = [ev && ev.en, ev && ev.world, (by(tree2.moments, c.moment) || {}).en, u && u.en, pr && pr.en, si && si.en, (by(tree2.postures, c.posture) || {}).en, (by(tree2.supports, c.support) || {}).en,
+    (by(tree2.legs, c.legs) || {}).en, (by(tree2.gaze, c.gaze) || {}).en, ...['right', 'left'].map(sd => (by(tree2.hands, c[sd]) || {}).en)];
+  return new Set(partWords(x.filter(Boolean).join(' ')));
+}
+function partize(cuts, old = [], ra = Math.random, usage = null, card = { world: '' }) {
+  if (!PARTS) return cuts;
+  const world = card.world || '', U = (usage ? usageMemo(usage) : {}).parts || {}, band = PARTS.len || [0.75, 1.25], nd = PARTS.details || [2, 3], slack = Number(PARTS.slack) || 0;
+  const done = [...old, ...cuts].filter(c => c.placeParts && !c.sfree);
+  for (const c of cuts) {
+    if (!(Number(c.vary) >= PARTS_FROM) || c.sfree || (c.placeText || '').trim()) continue;
+    delete c.placeParts;
+    const pp = partsOf(c.place, world);
+    if (!pp) continue;
+    const layouts = [...(pp.layouts || [])], details = [...pp.details], implied = pp.implied || [];
+    /* 이 묶음에서 같은 곳 · 그려 놓으면 같은 곳이 쓴 조각(글 · 이름 낱말) */
+    const near = done.filter(o => o !== c && (o.place === c.place || looksSame(c.place, o.place, world)));
+    const nearText = new Set(near.flatMap(o => [o.placeParts.layout, ...(o.placeParts.details || [])])), nearWords = new Set(near.flatMap(o => (o.placeParts.details || []).flatMap(partWords)));
+    const score = t => 4 * (nearText.has(t) ? 1 : 0) + 2 * (partWords(t).some(w => nearWords.has(w)) ? 1 : 0) + (U[c.place + '|' + t] || 0);
+    const lowest = list => { if (!list.length) return null; const lo = Math.min(...list.map(score)), pool = list.filter(t => score(t) - lo < 0.5); return pool[Math.floor(ra() * pool.length)]; };
+    /* 꼭 싣는 것 — 특징 낱말 · 컷 글 낱말 */
+    const need = partNeeds(c), bag = partBag(c), has = (t, k) => !!t && FEAT_RE[k].test(t);
+    const coreHas = k => has(pp.core, k) || implied.includes(k);
+    const wantFeat = [...need.all.filter(k => !coreHas(k)).map(k => [k]), ...need.any.filter(a => !a.some(coreHas))];
+    let layout = '';
+    if (layouts.length) {
+      const fit = layouts.filter(t => wantFeat.some(a => a.some(k => has(t, k))) || partWords(t).some(w => bag.has(w)));
+      layout = lowest(fit.length ? fit : layouts);
+    }
+    const layWords = () => new Set(partWords(layout)), echo = t => { const lw = layWords(); return partWords(t).some(w => lw.has(w)); };   /* 공간 구조와 같은 이름(「by the window — … a tall window」)은 싣지 않는다 */
+    const covered = a => a.some(k => coreHas(k) || has(layout, k));
+    const forced = [];
+    for (const a of wantFeat) { if (covered(a) || forced.some(t => a.some(k => has(t, k)))) continue; const d = lowest(details.filter(t => a.some(k => has(t, k)) && !forced.includes(t) && !echo(t))); if (d) forced.push(d); }
+    for (const t of details) if (!forced.includes(t) && !echo(t) && partWords(t).some(w => bag.has(w))) forced.push(t);
+    /* 선택 요소 수 — nd 가운데 하나(따로 된 난수), 지금 문장 낱말 수의 band 몫(위는 slack 낱말까지) 안으로 */
+    const orig = wordCount(P.placeEn(C2.place(T2, c.place), world)), hi = Math.max(orig * band[1], orig + slack), lo = orig * band[0];
+    const lenOf = ds => wordCount(P.partsText({ core: pp.core, layout, details: ds }));
+    const want = nd[Math.floor(ra() * nd.length)];
+    const chosen = forced.slice();
+    while (chosen.length < want) { const d = lowest(details.filter(t => !chosen.includes(t) && !echo(t))); if (!d) break; chosen.push(d); }
+    /* 길면 — 선택 요소를 nd 의 가장 작은 수까지 → 공간 구조를 빼거나(반은) 선택 요소를 하나 더 빼기 → 선택 요소 하나까지 → 공간 구조 빼기. 짧으면 더한다 */
+    const layNeeded = () => !!layout && (wantFeat.some(a => !a.some(coreHas) && a.some(k => has(layout, k))) || partWords(layout).some(w => bag.has(w)));   /* 특징을 덮거나 컷 글이 이름을 댄 공간 구조는 남긴다 */
+    const drop = floor => { while (chosen.length > Math.max(floor, forced.length) && lenOf(chosen) > hi) { const free = chosen.filter(t => !forced.includes(t)), worst = free.reduce((a, t) => score(t) >= score(a) ? t : a); chosen.splice(chosen.lastIndexOf(worst), 1); } };   /* 가장 많이 쓴 것부터(같으면 나중에 더한 것) */
+    drop(Math.min(...nd));
+    if (layout && lenOf(chosen) > hi && !layNeeded() && !(chosen.length > Math.max(1, forced.length) && ra() < 0.5)) layout = '';
+    drop(1);
+    if (layout && lenOf(chosen) > hi && !layNeeded()) layout = '';
+    for (let i = 0; i < chosen.length && lenOf(chosen) > hi; i++) {   /* 그래도 길면(꼭 싣는 공간 구조) — 골라 넣은 선택 요소를 더 짧은 것으로 */
+      if (forced.includes(chosen[i])) continue;
+      const alt = details.filter(t => !chosen.includes(t) && !echo(t) && wordCount(t) < wordCount(chosen[i])).sort((x, y) => wordCount(x) - wordCount(y) || score(x) - score(y))[0];
+      if (alt) chosen[i] = alt;
+    }
+    while (lenOf(chosen) < lo) { const d = lowest(details.filter(t => !chosen.includes(t) && !echo(t))); if (!d) break; chosen.push(d); }
+    c.placeParts = { core: pp.core, ...(layout ? { layout } : {}), details: details.filter(t => chosen.includes(t)) };   /* 표 차례로 */
+    done.push(c);
+  }
+  return cuts;
+}
+/* 장소 조각 글의 메아리 — 공간 구조 · 선택 요소 · core 가 같은 이름 낱말을 두 번 대면(「by the window — … a tall window」) 그 낱말 */
+function partsEcho(pp) {
+  if (!pp) return '';
+  const seen = new Map();
+  for (const t of [pp.core, pp.layout, ...(pp.details || [])].filter(Boolean)) for (const w of partWords(t)) { if (seen.has(w) && seen.get(w) !== t) return w; seen.set(w, t); }
+  return '';
 }
 /* ══ 사건(2026-11-29 — 포켓몬공방에서 옮김: 사용자 「일상컷 구분을 엄청 많이 해놨는데도 겹치는 느낌이 많은 원인이 무엇일까 … 특별한 상황에 대한 설정이 없는것 같아」 →
    「5가지 다 넣어도 좋을 거 같은 아이디어네」 → 「다른 공방에도 적용해줘」). 장소 · 옷 · 자세는 잘게 나뉘었는데 「무슨 일이 일어나고 있나」 가 비어 있었다(늘 「장소 앞에서 포즈 잡은 여자」).
@@ -1499,6 +1602,7 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
         if (VARY) stagize(cuts, old, rng((seed ^ mix ^ 0x0d1b2c3f) >>> 0), usage, card.g);   /* 방향형 컷 — 몸 · 머리 · 카메라 · 시선을 다시 뽑는다(2026-12-17 4단계, 따로 된 난수 · 판 2 가 적힌 컷만) */
         momentize(cuts, old, rng((seed ^ mix ^ 0x2545f491) >>> 0), usage);
         if (VARY) auxize(cuts, old, rng((seed ^ mix ^ 0x2c1b3c6d) >>> 0), usage);   /* 보조 축 늘 고르기(2026-12-17 — 따로 된 난수, 판이 적힌 컷만) */
+        if (VARY >= PARTS_FROM) partize(cuts, old, rng((seed ^ mix ^ 0x6a09e667) >>> 0), usage, card);   /* 장소 세부 조각(2026-12-17 5단계 — 따로 된 난수, 판 PARTS_FROM 이상이 적힌 컷만) */
         return got; };
       let evPicked = tail(events);
       /* 인물 사건을 못 얹었다(맞는 사건이 되는 장소 · 넓은 컷이 이 묶음에 없다) — 다른 묶음(장소 · 프레이밍이 바뀐다)으로 다시 */
@@ -1600,6 +1704,7 @@ function sceneUsage(dir, skip) {
       add(out.place, sc.place); add(out.item, sc.item); add(out.preset, sc.preset); add(out.posture, sc.posture); add(out.expr, sc.expr); add(out.ofam, sc.ofam);
       if (sc.preset && sc.place) add(out.path, pathKey(sc.preset, sc.place));
       /* 보조 축(2026-12-17) — 축마다 값 · 그 장소에서 · 그 자세 꼴에서. 판이 적힌 컷의 none 축 「없음」 도 센다 */
+      if (sc.placeParts && sc.place && !sc.sfree) { if (sc.placeParts.layout) add(out.parts, sc.place + '|' + sc.placeParts.layout); (sc.placeParts.details || []).forEach(d => add(out.parts, sc.place + '|' + d)); }   /* 장소 세부 조각(2026-12-17 5단계) — 장소|조각 글 */
       add(out.spot, sc.spot); add(out.depth, sc.depth); add(out.view, sc.view); const shape = shapeOfCut(sc); add(out.shape, shape);
       if (!sc.sfree) for (const [ax, rule] of Object.entries(AUX_AXES)) { const v = sc[ax] || (sc.vary && rule.none ? AUX_NONE : ''); if (!v) continue; add(out.aux, ax + '@' + sc.place + '=' + v); if (shape) add(out.aux, ax + '#' + shape + '=' + v); }
     }
@@ -1621,7 +1726,7 @@ function line(c) {
   const p = C2.place(T2, c.place) || {}, f = CT.family(tree, c.ofam) || {}, it = CT.item(tree, c.ofam, c.item), u = C2.use(T2, c.use), pr = by(tree2.presets, c.preset);
   const ko = (list, k) => (by(list, k) || {}).ko || k || '—', hand = k => k === 'prop' ? '소품' : ko(tree2.hands, k);
   return `${c.old ? '  (있음)' : '  '} ${c.n} ${requiredType(c) || isCosplay(c) ? '★' : ' '}${C2.awkward(T2, c.ofam, c.place).length ? '⚠' : ' '} ${(CT.era(tree, c.era) || {}).ko} · ${p.ko} · ${f.ko}${it ? '(' + it.ko + ')' : ''} │ ${pr ? pr.ko : '—'} │ ` +
-    `${ko(tree2.postures, c.posture)} · ${c.frame} ${c.aspect || '2:3'} · ${ko(tree2.body, c.body)} · ${ko(tree2.head, c.head)} · 오른손 ${hand(c.right)} · 왼손 ${hand(c.left)}${u ? ' · ' + ko(tree2.props, u.prop) + ' ' + u.ko : ''}${c.legs ? ' · ' + ko(tree2.legs, c.legs) : ''}${c.gaze ? ' · 시선 ' + ko(tree2.gaze, c.gaze) : ''}${c.shade ? ' · 색 ' + (shadeRow(c) || {}).ko : ''}${c.wcol ? ' · 세계컷 색' : ''}${c.wdet ? ' · 세계컷 디테일' : ''}${c.situ ? ' · 상황 ' + ko(T.CASUAL.situations, c.situ) : ''}${c.ofree ? ' · 옷 자유(노출 의상을 GPT · Claude 가)' : ''}${isCosplay(c) ? ' · 코스프레 ' + cosplayKo(c.cosplay) + (c.cosplay && c.cosplay.again ? ' · 더 없으면 ' + c.cosplay.again.character + '(2회차)' : '') : ''}${c.event ? ' · ◆ 사건 ' + ((eventRow(c.event) || {}).ko || c.event) + ((eventRow(c.event) || {}).types ? '(인물)' : '') + ' · 표정 ' + (c.expr || '—') : ''}${c.vary ? auxText(c) : ''}${c.staging ? ' · 방향형(손 · 다리는 모델)' : ''}${temperText(c)}`;
+    `${ko(tree2.postures, c.posture)} · ${c.frame} ${c.aspect || '2:3'} · ${ko(tree2.body, c.body)} · ${ko(tree2.head, c.head)} · 오른손 ${hand(c.right)} · 왼손 ${hand(c.left)}${u ? ' · ' + ko(tree2.props, u.prop) + ' ' + u.ko : ''}${c.legs ? ' · ' + ko(tree2.legs, c.legs) : ''}${c.gaze ? ' · 시선 ' + ko(tree2.gaze, c.gaze) : ''}${c.shade ? ' · 색 ' + (shadeRow(c) || {}).ko : ''}${c.wcol ? ' · 세계컷 색' : ''}${c.wdet ? ' · 세계컷 디테일' : ''}${c.situ ? ' · 상황 ' + ko(T.CASUAL.situations, c.situ) : ''}${c.ofree ? ' · 옷 자유(노출 의상을 GPT · Claude 가)' : ''}${isCosplay(c) ? ' · 코스프레 ' + cosplayKo(c.cosplay) + (c.cosplay && c.cosplay.again ? ' · 더 없으면 ' + c.cosplay.again.character + '(2회차)' : '') : ''}${c.event ? ' · ◆ 사건 ' + ((eventRow(c.event) || {}).ko || c.event) + ((eventRow(c.event) || {}).types ? '(인물)' : '') + ' · 표정 ' + (c.expr || '—') : ''}${c.vary ? auxText(c) : ''}${c.staging ? ' · 방향형(손 · 다리는 모델)' : ''}${c.placeParts ? ' · 장소 조각 ' + [c.placeParts.layout, ...(c.placeParts.details || [])].filter(Boolean).length : ''}${temperText(c)}`;
 }
 
 /* ══ 옛 계획의 코스프레 다시 정하기(2026-11-16 — 등장인물 많은 게임도 계획기가 캐릭터를 정한다. 그 전에 짜 둔 계획의 pick 칸 「…」 을 새 규칙으로).
@@ -1856,5 +1961,5 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { STG, STAGING, stageable, stageCombos, stagize, poseKey, VARY, VAR, SIMILAR, placeSibs, looksSame, shapeKey, shapeOfCut, SHAPE_OF, SHAPE_MEMBERS, BIAS, CAPS, varyRoom, sibPlaceW, sibShapeW, auxize, auxClash, auxClashFree, auxCands, auxKept, AUX_AXES, AUX_AVOID, AUX_NONE, readGaps, recordFiles, sceneFiles, ownWorld, worldize, worldPick, worldColor, worldOk, wcolOk, worldKind, WCOL_N, WDET_N, reposeEvents, temperCuts, temperExprOk, TM, OWN_FIRST, OUTFIT_EVENT_RATE, OUTFIT_FAM_RATE, isWearEvent, isFamWearEvent, wearFits, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, reqLike, evOwn, momentize, momentSituOk, MOMENT_RATE, MOMENT_MAX, SITU_MOMENT_RATE, eventize, kindize, eventAmbience, reframe, eventRow, eventKindOf, evFamily, subjectOf, hookOf, isCharEvent, charRows, CHAR_FROM, GFREE_FROM, eventSkip, EVENT_MIN, EVENT_N, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT, RECENT_EVENTS, aspectOf, shadeUsage, shadeize, shadeRow, cosplayReposOk, ANIME, COS_SOURCES, cosSourceFor, cosSourceOf, cosGame, cosChar, cutsFor, cosModest, pickCut, COS_COVER, COS_ADULT, COS_WATER_ONLY, cosItemOf, cosCutOk, cosSituOk, cosplayKo, cosplayOpen, recosplayList, pendingCosplay, recosplayCut, planFilesOf, COSPLAY, COS_FAM, cosPlace, cosplayPaths, COS_SWIM, COSPLAY_ROOTS, isCosplay, cosItem, cutOfItem, cosplayRow, cosplayUsage, cosplayTally, cosplayFull, pickCosplay, cosplayAgain, withAgain, againScene, againPrompt, SITU_RATE, refFree, refDesign, refVariant, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX };
+module.exports = { PARTS, PARTS_FROM, partsOf, partize, partNeeds, partBag, partWords, partsEcho, FEAT_RE, wordCount, STG, STAGING, stageable, stageCombos, stagize, poseKey, VARY, VAR, SIMILAR, placeSibs, looksSame, shapeKey, shapeOfCut, SHAPE_OF, SHAPE_MEMBERS, BIAS, CAPS, varyRoom, sibPlaceW, sibShapeW, auxize, auxClash, auxClashFree, auxCands, auxKept, AUX_AXES, AUX_AVOID, AUX_NONE, readGaps, recordFiles, sceneFiles, ownWorld, worldize, worldPick, worldColor, worldOk, wcolOk, worldKind, WCOL_N, WDET_N, reposeEvents, temperCuts, temperExprOk, TM, OWN_FIRST, OUTFIT_EVENT_RATE, OUTFIT_FAM_RATE, isWearEvent, isFamWearEvent, wearFits, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, reqLike, evOwn, momentize, momentSituOk, MOMENT_RATE, MOMENT_MAX, SITU_MOMENT_RATE, eventize, kindize, eventAmbience, reframe, eventRow, eventKindOf, evFamily, subjectOf, hookOf, isCharEvent, charRows, CHAR_FROM, GFREE_FROM, eventSkip, EVENT_MIN, EVENT_N, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT, RECENT_EVENTS, aspectOf, shadeUsage, shadeize, shadeRow, cosplayReposOk, ANIME, COS_SOURCES, cosSourceFor, cosSourceOf, cosGame, cosChar, cutsFor, cosModest, pickCut, COS_COVER, COS_ADULT, COS_WATER_ONLY, cosItemOf, cosCutOk, cosSituOk, cosplayKo, cosplayOpen, recosplayList, pendingCosplay, recosplayCut, planFilesOf, COSPLAY, COS_FAM, cosPlace, cosplayPaths, COS_SWIM, COSPLAY_ROOTS, isCosplay, cosItem, cutOfItem, cosplayRow, cosplayUsage, cosplayTally, cosplayFull, pickCosplay, cosplayAgain, withAgain, againScene, againPrompt, SITU_RATE, refFree, refDesign, refVariant, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

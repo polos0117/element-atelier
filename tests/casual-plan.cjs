@@ -516,4 +516,87 @@ try {
     assert(C.check(cuts.map(c => c === ev ? { ...c, staging: 'free' } : c), card, []).some(e => /방향형/.test(e)), '사건 컷에 staging — 잡는다');
     if (pl) assert(C.check(cuts.map(c => c === pl ? { ...c, vary: 1 } : c), card, []).some(e => /방향형/.test(e)), '판 1 컷에 staging — 잡는다'); }
   console.log(`PASS 방향형 컷: ${stg}/${all} 장(순간 글 ${moment} · 기질 반응 ${rx} · 고정형 한 손 소품 ${oneProp}) — STAGING 하나 · 손 · 다리 · 받침 줄 없음 · 「그것만 든다」 없음 · 순간 글 · 쏠림 상한 거르기 · 고정형 갈래`); }
+/* 장소 세부 조각(2026-12-17 5단계 — 신수 공방에서 옮김, 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「원소공방에도 5단계까지 적용해줘」):
+   표 casual-variety place_parts — 꼴(core · layouts 둘~셋 · details 여섯~여덟), 쉼표 · 마침표 · 대시 없는 조각, core 와 같은 이름 · 선택 요소끼리 같은 이름(메아리) 없음, from 이 지금 장소 글,
+   본 글에 없는 때 · 날씨 낱말 없음, 읽히는 글자가 될 물건은 no readable · blank · plain 과 함께, 그 장소 특징(난간 · 의자 · 창 …)은 core · implied · 조각 가운데 하나에, 조립한 줄이 낱말 몫 안에 들 수 있다.
+   위 새 묶음 — 조각이 있는 장소의 판 3 컷엔 placeParts(표 그대로 · 표 차례), Place 줄은 조립한 글(조각을 지우면 본 문장 그대로) · 낱말 수가 몫 안 · 메아리 없음, 자세가 기대는 특징(난간 · 가장자리)은
+   그 특징 낱말이 든 조각을 늘 싣는다, 사건 글이 이름을 댄 선택 요소는 싣는다, 덜 쓴 조각부터, 판 2 컷 · 자유 설계 · 직업컷엔 없다 */
+{ const PP = C.PARTS, band = PP.len, wc = C.wordCount;
+  assert(C.VARY >= C.PARTS_FROM && C.PARTS_FROM === 3 && PP.feature_words && PP.stop_words && PP.details, '판 3 · place_parts.from · feature_words · stop_words');
+  const T1J = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')), T2J = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8'));
+  const WEATHER = /\b(?:rain|rainy|snow|snowy|mist|misty|fog|foggy|frost|frosty|storm|stormy|drizzle|sunny|cloudy|overcast|puddles?)\b/gi, TIME = /\b(?:night|dusk|dawn|sunset|sunrise|evening|morning|noon|midnight|twilight|moonlit|moonlight)\b/gi;
+  const TEXTY = /\b(?:signs?|signage|posters?|menus?|chalkboards?|newspapers?|labels?|labelled|maps?|charts?|banners?|scrolls?|parchments?)\b/i, NOTEXT = /no readable|without writing|blank|plain/i;
+  const errs = [], ok = (c, m) => { if (!c) errs.push(m); };
+  let sets = 0;
+  for (const [k, ws] of Object.entries(PP.places)) for (const [w, x] of Object.entries(ws)) {
+    sets++; const at = 'place_parts.' + k + '.' + w, p = C2W.place(T2W, k), { core, layouts = [], details = [], implied = [] } = x, pieces = [...layouts, ...details];
+    ok(p && !p.world_place, at + ': 트리 장소가 아니다');
+    ok(w === '*' || ['fantasy', 'steampunk', 'mecha'].includes(w), at + ': 세계 열쇠');
+    for (const v of w === '*' ? ['fantasy', 'steampunk', 'mecha'] : [w]) { ok(p && P.placeEn(p, v) === x.from, at + ': from 이 지금 장소 글과 다르다(' + v + ')'); ok(C.partsOf(k, v) === x, at + ': 계획기가 ' + v + ' 에서 이 조각을 안 쓴다'); }
+    ok(String(core || '').trim() && !/[.;—]/.test(core), at + ': core(마침표 · 대시 없이)');
+    ok(layouts.length >= 2 && layouts.length <= 3, at + ': layouts 둘~셋 — ' + layouts.length);
+    ok(details.length >= 6 && details.length <= 8, at + ': details 여섯~여덟 — ' + details.length);
+    ok(new Set([core, ...pieces]).size === pieces.length + 1, at + ': 같은 조각이 둘');
+    ok(pieces.every(t => typeof t === 'string' && t.trim() && !/[,.;—]/.test(t) && !/\band$/.test(t)), at + ': 공간 구조 · 선택 요소는 쉼표 · 마침표 · 대시 없는 구절(목록 안의 목록이 된다)');
+    const cw = new Set(C.partWords(core));
+    for (const t of pieces) { const e = C.partWords(t).filter(z => cw.has(z)); ok(!e.length, at + ': core 와 같은 이름 「' + e + '」 — ' + t); }
+    for (let i = 0; i < details.length; i++) for (let j = i + 1; j < details.length; j++) { const a = new Set(C.partWords(details[i])), e = C.partWords(details[j]).filter(z => a.has(z)); ok(!e.length, at + ': 선택 요소끼리 같은 이름 「' + e + '」 — ' + details[i] + ' / ' + details[j]); }
+    for (const t of [core, ...pieces]) {
+      for (const m of t.match(WEATHER) || []) ok(new RegExp('\\b' + m, 'i').test(x.from), `${at}: 본 글에 없는 날씨 낱말 「${m}」 — ${t}`);
+      for (const m of t.match(TIME) || []) ok(new RegExp('\\b' + m, 'i').test(x.from), `${at}: 본 글에 없는 때 낱말 「${m}」 — ${t}`);
+      ok(!TEXTY.test(t) || NOTEXT.test(t), `${at}: 읽히는 글자가 될 물건엔 no readable writing — ${t}`);
+    }
+    for (const f of implied) ok(C.FEAT_RE[f] && (T2J.places[k] || []).includes(f), at + ': implied ' + f + ' 는 그 장소 특징 · 표 feature_words 에 있는 것');
+    for (const f of (T2J.places[k] || []).filter(f => C.FEAT_RE[f])) ok(C.FEAT_RE[f].test(core) || implied.includes(f) || pieces.some(t => C.FEAT_RE[f].test(t)), at + ': 장소 특징 ' + f + ' 를 대는 조각이 없다');
+    const O = wc(x.from), hi = Math.max(O * band[1], O + (PP.slack || 0)), minD = Math.min(...details.map(wc)), maxD = Math.max(...details.map(wc));
+    ok(wc(core) + minD <= hi, `${at}: core + 가장 짧은 선택 요소가 ${wc(core) + minD} 낱말 — 위 ${hi.toFixed(1)}`);
+    ok(wc(core) + Math.max(...layouts.map(wc)) + [...details].map(wc).sort((a, b) => b - a).slice(0, 4).reduce((a, b) => a + b, 0) >= O * band[0], `${at}: 다 실어도 아래 몫 ${(O * band[0]).toFixed(1)} 에 못 미친다`);
+  }
+  assert(!errs.length, '장소 세부 조각 ' + errs.length + ' 곳 — \n' + errs.slice(0, 40).join('\n'));
+  assert(sets >= 30, '장소 세부 조각 30 곳 이상 — ' + sets);
+  assert.equal(P.partsText({ core: 'a hall', layout: 'under a dome', details: ['a clock', 'benches', 'a stair'] }), 'a hall, under a dome — a clock, benches and a stair', '조립 꼴');
+  assert.equal(C.partsEcho({ core: 'a room', layout: 'by the window', details: ['a tall window'] }), 'window', '메아리 잡기');
+  /* 위 새 묶음 */
+  let parted = 0, can = 0;
+  for (const { card, world, cuts } of VARY_SEEN) for (const c of cuts) {
+    const at = card.key + ' ' + world + ' ' + c.n, pp = c.sfree || (c.placeText || '').trim() ? null : C.partsOf(c.place, world);
+    if (!pp) { assert(!c.placeParts, at + ': 조각 없는 장소 · 자유 설계 · 직업컷엔 placeParts 없음'); continue; }
+    can++; assert(c.placeParts, at + ': 조각이 있는 장소 ' + c.place + ' 인데 placeParts 가 없다'); parted++;
+    const x = c.placeParts, cd = { ...card, world }, p = C.record(cd, world, c).prompt, orig = pp.from;
+    assert.equal(x.core, pp.core, at + ': core 는 표 그대로');
+    assert(!x.layout || pp.layouts.includes(x.layout), at + ': 공간 구조는 표에서');
+    assert(x.details.length >= 1 && x.details.every(d => pp.details.includes(d)) && new Set(x.details).size === x.details.length, at + ': 선택 요소는 표에서 · 겹치지 않게');
+    assert.deepEqual(x.details, pp.details.filter(d => x.details.includes(d)), at + ': 선택 요소는 표 차례');
+    assert.equal(C.partsEcho(x), '', at + ': 메아리 ' + JSON.stringify(x));
+    const line = (/^Place: (.+)$/m.exec(p) || [])[1] || '';
+    assert.equal(line, P.partsText(x), at + ': Place 줄은 조립한 글');
+    if (x.details.length <= 3) assert(wc(line) <= Math.ceil(Math.max(wc(orig) * band[1], wc(orig) + (PP.slack || 0))) + 1, at + ': 낱말 수 ' + wc(line) + ' — 본 문장 ' + wc(orig));
+    const { placeParts, ...bare } = c; assert.equal(((/^Place: (.+)$/m.exec(C.record(cd, world, bare).prompt) || [])[1]), orig, at + ': 조각을 지우면 본 문장 그대로');
+  }
+  assert(parted === can && parted >= 8, '조각이 있는 장소의 새 컷은 다 조각 ' + parted + '/' + can);
+  /* 꼭 싣는 것 — 난간에 기대면(lean_rail) 난간 · 카운터 · 난간이 든 조각, 가장자리에 걸터앉으면(sit_edge) 가장자리 조각, 사건 글이 이름을 댄 선택 요소 */
+  const card = { ...C.cardOf('fe'), world: 'fantasy' }, Rn = s => { let a = s * 7919 + 1; return () => ((a = (a * 1103515245 + 12345) % 2147483648) / 2147483648); };
+  for (let s = 1; s <= 12; s++) {
+    const lean = { n: 1, vary: 3, place: 'nation_roof', posture: 'lean_rail', support: 'none' };
+    C.partize([lean], [], Rn(s), null, card);
+    assert(lean.placeParts && [lean.placeParts.layout || '', ...lean.placeParts.details].some(d => C.FEAT_RE.rail_waist.test(d)), '난간에 기대면 난간 조각 ' + JSON.stringify(lean.placeParts));
+    const edge = { n: 2, vary: 3, place: 'nation_bath', posture: 'sit_edge', support: 'hip_edge' };
+    C.partize([edge], [], Rn(s), null, card);
+    assert([edge.placeParts.layout || '', ...edge.placeParts.details].some(d => C.FEAT_RE.edge.test(d)), '걸터앉으면 가장자리 조각 ' + JSON.stringify(edge.placeParts));
+  }
+  { const ev = T2J.events.find(e => e.key === 'window_rush'); assert(ev && /\bwindow\b/.test(ev.en), '창으로 달려가는 사건');
+    for (let s = 1; s <= 6; s++) { const c = { n: 1, vary: 3, place: 'nation_study', posture: 'stand', support: 'none', event: ev.key }; C.partize([c], [], Rn(s), null, card);
+      assert([c.placeParts.layout || '', ...c.placeParts.details].some(d => /\bwindow\b/.test(d)) && C.partsEcho(c.placeParts) === '', '사건 글이 댄 물건(창)은 싣는다 · 메아리 없이 ' + JSON.stringify(c.placeParts)); } }
+  /* 덜 쓴 것부터 — 기록에서 둘만 안 쓴 선택 요소면 그 둘 */
+  { const pp = C.partsOf('site_lab', 'fantasy'), keep = pp.details.slice(2, 4);
+    const usage = { place: {}, parts: Object.fromEntries(pp.details.filter(d => !keep.includes(d)).map(d => ['site_lab|' + d, 9])) };
+    for (let s = 1; s <= 6; s++) { const c = { n: 1, vary: 3, place: 'site_lab', posture: 'stand', support: 'none' }; C.partize([c], [], Rn(s), usage, card);
+      assert(keep.every(d => c.placeParts.details.includes(d)), '덜 쓴 선택 요소부터 ' + c.placeParts.details); } }
+  /* 판 2 컷(4단계에 짠 계획) · 직접 쓴 장소 글엔 안 붙는다, 판 2 컷에 붙이면 묶음 검사가 잡는다 */
+  { const a = { n: 1, vary: 2, place: 'site_lab', posture: 'stand' }, b = { n: 2, vary: 3, place: 'site_lab', posture: 'stand', placeText: 'x' };
+    C.partize([a, b], [], Rn(1), null, card); assert(!a.placeParts && !b.placeParts, '판 2 · placeText 컷엔 조각 없음');
+    const { card: cc, world, cuts } = VARY_SEEN.find(x => x.cuts.some(c => c.placeParts)), pc = cuts.find(c => c.placeParts); cc.world = world;
+    assert(C.check(cuts.map(c => c === pc ? { ...c, vary: 2 } : c), cc, []).some(e => /장소 조각/.test(e)), '판 2 컷의 조각 — 잡는다');
+    assert(C.check(cuts.map(c => c === pc ? { ...c, placeParts: { ...pc.placeParts, details: [...pc.placeParts.details, 'a, b'] } } : c), cc, []).some(e => /쉼표/.test(e)), '쉼표 든 조각 — 잡는다'); }
+  console.log(`PASS 장소 세부 조각: 표 ${sets} 곳 · 새 묶음 조각 컷 ${parted}/${can} — 꼴 · 메아리 · 특징 · 길이 · 꼭 싣는 것 · 덜 쓴 것부터 · 옛 컷 그대로`); }
 console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(카드 ${pickKeys.length} × 세계 × 씨앗 하나)이 여덟 장(장면 여섯 + 자유 설계 둘 · 인물 사건 한 장) · 옛 일곱 장 통과 · 묶음 규칙 · 정해 둔 세 갈래(노출 · 나라 안 · 게임 코스프레 — 옛 묶음은 상황 노출) · 자유 설계 칸 둘(옷 자유 · 갈래 자유) · 옛 여섯 장 + 일곱째 · 새 계열 · 네 시대 · 옷 색 · 데니어 · 상황 줄 · 짧은 일상컷 · 기록 꼴, 있는 두 장 위에 세 장 · 같은 씨앗 같은 답`);
