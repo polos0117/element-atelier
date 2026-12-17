@@ -1,0 +1,511 @@
+{
+ "note": "일상컷 반복 줄이기(2026-12-17 — 신수 공방에서 옮긴 다섯 단계 가운데 2 · 3단계, 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「원소공방에도 5단계까지 적용해줘」). 이 표는 원소 공방 몫 — data/casual-tree.json · casual-tree-v2.json 은 화풍공방 공통 원본이 열쇠 단위로 합쳐지는 표라 새 칸을 따로 둔다. version — 새로 짜는 장면 컷의 판(장면 칸 vary). 판이 적힌 컷에만 아래 규칙이 걸리고 옛 계획 · 옛 기록(vary 없음)은 그대로 통과한다. 0 이나 없으면 꺼진다",
+ "version": 1,
+ "similar_places": {
+  "note": "그려 놓으면 같은 곳 — 열쇠는 다른데 그림이 사실상 같은 장소 묶음(장소 글 en · 장소 묶음 · 한글 이름을 읽고 손으로 묶었다, 2026-12-17). 한 묶음(세계 하나) 장면 컷에 같은 묶음의 장소가 둘 오지 않고, 쓴 횟수 무게는 묶음 다른 식구가 쓴 횟수도 본다. 나라 안(nation_*) 장소는 세계마다 WORLD 줄이 달라도 장소 글의 꼴이 같으면 같이 묶었다(나라의 방 ~ 침실). worlds 가 있으면 그 세계 묶음에서만",
+  "groups": {
+   "carousel": {
+    "places": [
+     "amuse_carousel",
+     "ride_carousel"
+    ],
+    "why": "회전목마 — 놀이공원 회전목마 · 회전목마 타기, 놋쇠 기둥 목마와 둥근 전구 지붕이 같은 그림"
+   },
+   "fair_night": {
+    "places": [
+     "amuse_night",
+     "nation_fair"
+    ],
+    "why": "불 켠 놀이기구가 늘어선 밤 놀이공원 · 나라의 놀이 장터(회전목마 · 대관람차 · 불 켠 노점)"
+   },
+   "swing_ride": {
+    "places": [
+     "ride_pirate",
+     "nation_fair_ride"
+    ],
+    "why": "높이 흔들린 놀이기구 벤치 — 바이킹 · 세계의 장터 놀이기구"
+   },
+   "aquarium_hall": {
+    "places": [
+     "aquarium_tank",
+     "nation_aquarium"
+    ],
+    "why": "큰 수조 앞 어두운 홀 — 은빛 물고기 떼와 가오리, 물빛 일렁임"
+   },
+   "wave_pool": {
+    "places": [
+     "waterpark_wave",
+     "wave_pool_surf"
+    ],
+    "why": "워터파크 파도풀 · 서핑 풀 — 타일 물가에 밀려오는 기계 파도"
+   },
+   "river_cycle": {
+    "places": [
+     "bike_riverside",
+     "street_bike_path"
+    ],
+    "why": "강변 자전거 길 둘 — 한글 이름까지 같고 갈대 · 낮은 돌담 · 물가 자전거 글이 같다"
+   },
+   "ski_run": {
+    "places": [
+     "ski_slope",
+     "snowboard_slope"
+    ],
+    "why": "눈 덮인 슬로프와 소나무 — 스키 · 스노보드 차이는 장비뿐"
+   },
+   "sled_hill": {
+    "places": [
+     "sled_hill",
+     "nation_snowfield"
+    ],
+    "why": "썰매 타는 눈 언덕과 소나무 줄 — 나라의 눈 언덕은 눈 색만 다르다"
+   },
+   "airship_deck": {
+    "places": [
+     "airship_deck",
+     "nation_airship_deck",
+     "nation_skyship"
+    ],
+    "why": "구름 위 비행선 · 하늘배 갑판 — 난간과 사방의 하늘"
+   },
+   "balloon": {
+    "places": [
+     "balloon_basket",
+     "nation_balloon",
+     "nation_steam_balloon"
+    ],
+    "why": "열기구 고리버들 바구니 — 위로 풍선, 아래로 구름 · 골짜기"
+   },
+   "glider": {
+    "places": [
+     "glider_launch",
+     "nation_glider"
+    ],
+    "why": "언덕 · 벼랑 위 글라이더 이륙장, 머리 위 날개"
+   },
+   "horse_trail": {
+    "places": [
+     "horse_trail",
+     "nation_horse_ride"
+    ],
+    "why": "제 말 안장에 앉아 걷는 길"
+   },
+   "stable_yard": {
+    "places": [
+     "pet_horse",
+     "nation_stable"
+    ],
+    "why": "열린 마구간 문 앞 마당, 곁에 선 제 말"
+   },
+   "lake_boat": {
+    "places": [
+     "swan_boat",
+     "nation_boat_ride"
+    ],
+    "why": "잔잔한 호수 위 놀잇배"
+   },
+   "cove_board": {
+    "places": [
+     "sup_cove",
+     "nation_waveboard"
+    ],
+    "why": "맑은 만에서 물 위 보드를 탄다"
+   },
+   "car_boot": {
+    "places": [
+     "car_trunk",
+     "nation_carriage"
+    ],
+    "why": "곁에 세운 탈것의 짐칸이 열려 있다"
+   },
+   "flower_market": {
+    "places": [
+     "flower_market",
+     "nation_flower"
+    ],
+    "why": "차양 아래 꽃 노점이 늘어선 꽃 시장"
+   },
+   "greenhouse": {
+    "places": [
+     "greenhouse",
+     "nation_greenhouse"
+    ],
+    "why": "식물이 가득한 유리 온실과 화분 작업대"
+   },
+   "magic_library": {
+    "places": [
+     "fx_library",
+     "nation_magic_library"
+    ],
+    "why": "까마득한 서가 · 떠 있는 촛불의 마법 서고"
+   },
+   "reading_room": {
+    "places": [
+     "library_reading",
+     "nation_study"
+    ],
+    "why": "책장이 둘러선 서재 · 도서관 열람실"
+   },
+   "book_shelves": {
+    "places": [
+     "street_shop",
+     "record_shop",
+     "bookstore_aisle"
+    ],
+    "why": "빽빽한 선반 사이 작은 가게(서점 · 레코드 · 책 서가)"
+   },
+   "observatory": {
+    "places": [
+     "site_observatory",
+     "fx_observatory"
+    ],
+    "why": "밤하늘로 열린 돔 천문대"
+   },
+   "photo_backdrop": {
+    "places": [
+     "fx_studio",
+     "photo_studio"
+    ],
+    "why": "이음매 없는 배경지와 조명 스탠드의 촬영 스튜디오"
+   },
+   "runway": {
+    "places": [
+     "fx_runway",
+     "stage_show"
+    ],
+    "why": "흰 조명 아래 패션쇼 런웨이"
+   },
+   "grand_stair": {
+    "places": [
+     "fx_castle",
+     "evening_opera"
+    ],
+    "why": "웅장한 대계단 — 옛 성 · 오페라 극장 로비"
+   },
+   "event_photo": {
+    "places": [
+     "stage_event",
+     "stage_convention"
+    ],
+    "why": "코스튬 행사장 포토존 — 소품 · 포토월 · 링 조명"
+   },
+   "city_rooftop": {
+    "places": [
+     "street_rooftop",
+     "night_rooftop"
+    ],
+    "why": "줄 전구와 도시 스카이라인의 옥상"
+   },
+   "rooftop_pool": {
+    "places": [
+     "water_infinity",
+     "pool_party"
+    ],
+    "why": "도시 옥상 수영장 — 인피니티 풀 · 풀 파티"
+   },
+   "subway": {
+    "places": [
+     "street_station",
+     "subway_platform",
+     "subway_car"
+    ],
+    "why": "전철 승강장 · 객차 안 — 「역 · 전철」 이 둘 다 덮는다"
+   },
+   "hot_spring": {
+    "places": [
+     "spa_onsen",
+     "hotspring_pool"
+    ],
+    "why": "김 오르는 바위 가 노천 온천 · 온천 리조트 야외 풀"
+   },
+   "hotel_view": {
+    "places": [
+     "evening_hotel",
+     "evening_penthouse"
+    ],
+    "why": "도시 야경이 보이는 호텔 스위트 · 펜트하우스 창"
+   },
+   "car_wash": {
+    "places": [
+     "car_wash_home",
+     "car_wash"
+    ],
+    "why": "거품 묻은 작은 차 · 양동이 · 감긴 호스 · 젖은 콘크리트"
+   },
+   "mecha_hangar": {
+    "places": [
+     "nation_mech_palm",
+     "nation_mech_catwalk"
+    ],
+    "why": "격납고 안 거대 메카 곁(손바닥 위 · 머리 옆 캣워크)",
+    "worlds": [
+     "mecha"
+    ]
+   },
+   "planet_window": {
+    "places": [
+     "nation_orbit_cupola",
+     "nation_orbit_elevator_top"
+    ],
+    "why": "둥근 창 너머 행성의 곡선과 별 — 궤도 관측창 · 우주 엘리베이터 꼭대기 객차"
+   },
+   "launch_lounge": {
+    "places": [
+     "travel_airport",
+     "nation_spaceport_lounge"
+    ],
+    "why": "활주로 · 발사대가 보이는 높은 창 앞 좌석 줄과 라운지"
+   },
+   "workbench": {
+    "places": [
+     "maintenance_shed",
+     "repair_kiosk",
+     "nation_workshop"
+    ],
+    "why": "긴 작업대 · 벽에 건 공구 · 열린 문의 작업실"
+   },
+   "brass_workshop": {
+    "places": [
+     "nation_inventor_lab",
+     "nation_clockwork_shop"
+    ],
+    "why": "반쯤 짠 태엽 기계 · 놋쇠 공구가 널린 스팀펑크 작업실"
+   },
+   "kitchen": {
+    "places": [
+     "home_kitchen",
+     "nation_kitchen"
+    ],
+    "why": "부엌 조리대와 선반"
+   },
+   "bedroom": {
+    "places": [
+     "home_bedroom",
+     "nation_room"
+    ],
+    "why": "제 방 — 침대 · 거울 · 창"
+   },
+   "balcony": {
+    "places": [
+     "home_balcony",
+     "nation_balcony"
+    ],
+    "why": "제 집 발코니 난간 너머 거리"
+   },
+   "market_street": {
+    "places": [
+     "street_market",
+     "nation_market",
+     "stage_festival"
+    ],
+    "why": "노점 · 차양 · 걸린 등불이 늘어선 시장 · 축제 거리"
+   },
+   "tavern_counter": {
+    "places": [
+     "nation_inn",
+     "nation_steam_tavern"
+    ],
+    "why": "카운터와 스툴의 여관 · 선술집"
+   },
+   "small_station": {
+    "places": [
+     "nation_platform",
+     "travel_rural_station"
+    ],
+    "why": "벤치 하나 놓인 작은 역 승강장"
+   },
+   "tide_pools": {
+    "places": [
+     "travel_coast",
+     "rock_pools"
+    ],
+    "why": "갯바위와 물웅덩이의 바닷가"
+   },
+   "garden_pond": {
+    "places": [
+     "park_pond",
+     "nation_garden"
+    ],
+    "why": "연못이 있는 공원 · 정원"
+   },
+   "forest_path": {
+    "places": [
+     "travel_trail",
+     "nation_forest"
+    ],
+    "why": "숲 오솔길"
+   },
+   "sand_beach": {
+    "places": [
+     "water_beach",
+     "surf_beach"
+    ],
+    "why": "젖은 모래와 밀려오는 파도의 해변"
+   },
+   "yacht": {
+    "places": [
+     "water_yacht",
+     "yacht_helm"
+    ],
+    "why": "흰 요트 갑판 — 앞갑판 · 조타석"
+   },
+   "timber_jetty": {
+    "places": [
+     "water_river",
+     "harbour_jetty"
+    ],
+    "why": "잔잔한 물 위로 뻗은 나무 선착장 · 잔교"
+   },
+   "pottery": {
+    "places": [
+     "studio_art",
+     "pottery_studio",
+     "site_kiln"
+    ],
+    "why": "점토 · 작업대 · 구운 그릇 선반의 도예 공방"
+   },
+   "park_path": {
+    "places": [
+     "street_park",
+     "pet_dog_walk"
+    ],
+    "why": "벤치와 나무가 있는 공원 길"
+   },
+   "living_room": {
+    "places": [
+     "home_living",
+     "pet_cat_home"
+    ],
+    "why": "푹신한 소파와 깔개의 거실"
+   },
+   "cloud_isle": {
+    "places": [
+     "fx_skygarden",
+     "nation_isle_edge",
+     "fx_cloudpavilion"
+    ],
+    "why": "구름 바다 위에 뜬 땅 — 공중 정원 · 떠 있는 섬 가장자리 · 구름 위 정자"
+   }
+  }
+ },
+ "similar_presets": {
+  "note": "자세 추천의 보이는 꼴 열쇠 — 이름만 다르고 지시문 줄이 사실상 같은 추천을 한 꼴로(손으로 묶지 않고 셈으로, 신수 공방과 같은 잣대). 자세 · 받침은 그대로(앉기 · 기대기 · 눕기가 꼴을 가른다), 몸 방향은 앞(front · front_3q) · 옆 · 뒤(rear_3q · back) 셋, 카메라는 눈높이 · 위(high · top) · 아래(low · worm · floor) 셋, 두 손은 손의 자리(zone — 얼굴 · 가슴 · 허리 · 머리 위 …, 소품은 prop) 짝(좌우 무관), 시선은 카메라 · 딴 데 둘. 구도(frame) · 머리 기울기 · 다리는 뺐다(같은 자세를 무릎 위 · 전신으로 자른 것은 같은 꼴). 계획기가 한 묶음에 같은 꼴 둘을 안 두고, 쓴 횟수 무게도 꼴의 다른 추천 횟수를 본다 이렇게 311 → 272 꼴(둘 이상 묶인 꼴 28 — 난간 뒷모습 rail_rear · rail_rear_3q, 서서 풍경 보는 뒷태 둘, 얼굴 옆 손 클로즈업 일곱 …, 2026-12-17)",
+  "fields": [
+   "posture",
+   "support",
+   "body",
+   "camera",
+   "hands",
+   "gaze"
+  ],
+  "body": {
+   "front": "front",
+   "front_3q": "front",
+   "side": "side",
+   "rear_3q": "rear",
+   "back": "rear"
+  },
+  "camera": {
+   "eye": "eye",
+   "high": "high",
+   "top": "high",
+   "low": "low",
+   "worm": "low",
+   "floor": "low"
+  },
+  "gaze": {
+   "camera": "camera",
+   "*": "away"
+  }
+ },
+ "caps": {
+  "note": "쏠림 상한 — 한 묶음 장면 컷(여덟 장 가운데 자유 설계 둘 빼고 여섯)에서 그 꼴이 이 장 수에 차면 그 뒤 컷이 그 꼴을 고를 무게에 weight 를 곱한다(찬 꼴마다, 필수 칸은 그 제곱근). 막지 않는다 — 신수 공방에서 처음엔 막았더니 계획이 두 배 반 느려졌다 — 2026-12-17 그림 저장소 기록(기본 화풍 404 묶음 2,424 장면 컷)을 세어 정했다: 서기 55.7%(묶음 평균 3.3장) · 받침 없음 79.1%(4.7) · 눈높이 카메라 46.0%(2.8) · 카메라 보기 37.7%(2.3) · 머리 = 몸 방향 54.8%(3.3) → 평균 언저리 아래로. 필수 칸(노출 · 나라 안 · 코스프레)은 반만 깎는다",
+  "stand": 3,
+  "support_none": 4,
+  "camera_eye": 3,
+  "gaze_camera": 2,
+  "head_with_body": 3,
+  "weight": 0.1
+ },
+ "aux": {
+  "note": "보조 축 늘 고르기 — 판이 적힌 새 장면 컷은 axes 차례로 그 컷에서 되는 값(트리 표 light · spot · depth · view 의 조건, 날씨는 ambience 의 하늘 · 창 · 시간대 · 어색한 옷, 순간은 moments 조건 — 조건은 그대로) 가운데 덜 쓴 것(묶음 → 그 장소 → 그 자세 꼴 → 공방 전체)을 늘 고르고, 되는 값이 없으면 비운다. none: 「없음」 도 돌아가며 고르는 한 값 — 날씨는 비 · 눈 · 안개 같은 사건이 섞였고 시점은 유리 · 문틀 너머라 늘 붙이면 그 구도가 되레 반복이 된다. 사건 컷의 날씨 · 순간은 사건이 정하고, 순간은 코스프레 · 자유 설계 · 옷 자유 컷엔 없다. avoid — 한 컷에 같이 두지 않는 조합(칸 값 목록, '*' 는 비지 않은 아무 값)",
+  "axes": {
+   "weather": {
+    "none": true
+   },
+   "light": {},
+   "depth": {},
+   "view": {
+    "none": true
+   },
+   "spot": {},
+   "moment": {}
+  },
+  "avoid": [
+   {
+    "light": [
+     "back"
+    ],
+    "body": [
+     "rear_3q",
+     "back"
+    ],
+    "why": "뒤 3/4 · 등 돌린 몸에 역광 — 얼굴 · 몸 앞이 그림자로 묻힌다"
+   },
+   {
+    "view": [
+     "glass",
+     "glass_water",
+     "glass_space",
+     "door_frame"
+    ],
+    "depth": [
+     "flat",
+     "layered"
+    ],
+    "why": "유리 · 문틀 너머로 보는 구도에 「바로 뒤 벽」 · 「문 너머 한 겹 더」 — 틀이 둘 겹친다"
+   },
+   {
+    "spot": [
+     "low_small"
+    ],
+    "depth": [
+     "flat"
+    ],
+    "why": "화면 아래 작게 둔 사람 바로 뒤에 벽 — 「장소가 위로 솟는」 구도와 안 맞는다"
+   },
+   {
+    "spot": [
+     "low_small"
+    ],
+    "event": [
+     "*"
+    ],
+    "why": "사건 컷은 몸짓이 읽혀야 한다 — 화면 아래 작게 두지 않는다"
+   },
+   {
+    "light": [
+     "dappled"
+    ],
+    "weather": [
+     "rain",
+     "snow",
+     "fog",
+     "night_snow"
+    ],
+    "why": "햇빛 얼룩 그림자에 비 · 눈 · 안개"
+   },
+   {
+    "light": [
+     "back",
+     "dappled",
+     "two_tone"
+    ],
+    "weather": [
+     "night_snow"
+    ],
+    "why": "낮빛(역광 · 얼룩 그림자 · 두 색 빛)에 눈 오는 밤"
+   }
+  ]
+ }
+}

@@ -23,6 +23,9 @@ const CO = require('../lib/cosplay-outfits.js');
    이미 그림이 있는 번호는 짜지 않고, 그 세계의 기록(--records)은 겹침 검사에만 쓴다 — 여섯 장을 다 그린 옛 묶음은 그대로 통과하고 다음 계획 때 일곱째(갈래 자유) 칸만 짜진다.
    --check 는 자유 설계 칸 기록에 채운 설계(generation.free_prompt)가, 게임 코스프레 칸 기록에 그린 코스프레(generation.cosplay)가 있는지도 본다.
 
+     2026-12-17(일상컷 반복 줄이기 — 신수 공방에서 옮김): --usage · --cosplay-usage · --shade-usage 에 사본 · 요약 · 색인 폴더를 주지 않는다 — 그림 저장소 element-atelier-img 를 옆에 받아 기본값으로.
+     없는 폴더 · 일상컷 기록 꼴이 하나도 없는 폴더 · 다른 카드 컷을 하나도 못 센 쓴 횟수는 멈춘다(readGaps). 일부러 비우는 길은 none 하나. 읽은 수는 plan.json read.usage · read.cosplay · 기록 read.
+     새로 짜는 장면 컷엔 판 vary(표 data/casual-variety.json) — 묶음 안 그려 놓으면 같은 곳 · 같은 자세 꼴 두 번 없음, 쏠림 상한 감점, 보조 축(날씨 · 빛 · 깊이 · 시점 · 화면 자리 · 순간) 늘 고르기. 옛 계획 · 기록(vary 없음)은 그대로 통과
      node tools/casual-plan.cjs <카드> --world <세계>|all [--fresh] [--slots 1,2,3] [--records <그림 저장소>/records/<카드>] [--seed N] [--out <폴더>] [--usage <폴더>|none] [--cosplay-usage <저장소,…>|none] [--shade-usage <저장소,…>|none]
      node tools/casual-plan.cjs <카드> --world <세계> --check <기록 폴더> [--from N]   # 올리기 전
      node tools/casual-plan.cjs <카드> --world <세계>|all --recosplay [--records <폴더>] [--out <폴더>] [--seed N]   # 옛 계획의 안 그린 코스프레 칸만 새 규칙으로(2026-11-16)
@@ -45,6 +48,52 @@ const T2 = C2.make(tree2, tree), STYLE = S['default'], CASUAL_N = 8;
 /* 상황 노출 · 옷 자유는 여섯 장 묶음부터(옛 다섯 장 묶음은 그 전), 갈래 자유는 일곱 장 묶음부터(옛 여섯 장 묶음은 그대로 통과 — 다음 계획 때 일곱째 칸만 짠다),
    인물 사건 필수는 여덟 장 묶음부터(CHAR_FROM — 2026-11-30 새 계획. 옛 일곱 장 이하 묶음은 없어도 통과) */
 const SITU_FROM = 6, OFREE_FROM = 6, GFREE_FROM = 7, CHAR_FROM = 8, RECENT_N = 8;
+/* ══ 보이는 꼴 · 보조 축 · 쏠림 상한(2026-12-17 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「원소공방에도 5단계까지 적용해줘」 — 신수 공방에서 옮긴 다섯 단계 가운데 2 · 3단계).
+   표 data/casual-variety.json(이 공방 몫 — casual-tree*.json 은 화풍공방 공통 원본이 열쇠 단위로 합쳐지는 표라 따로 둔다): similar_places(그려 놓으면 같은 곳인 장소 묶음) · similar_presets(자세 꼴 열쇠) · caps(쏠림 상한) · aux(보조 축).
+   새로 짜는 장면 컷에 판(vary)을 적고, 묶음 규칙(check)은 판이 적힌 컷에만 새 규칙을 본다 — 옛 계획 · 옛 기록은 그대로 통과한다.
+   - 한 묶음 안에서 같은 장소 묶음 · 같은 자세 꼴은 두 번 없다(같은 장소 · 같은 추천 두 번 없음을 넓힌 것 — 후보에서 먼저 거른다). 쓴 횟수 무게도 열쇠와 함께 묶음 · 꼴의 다른 식구가 쓴 횟수를 본다.
+   - 쏠림 상한 — 묶음 장면 컷에서 서기 · 받침 없음 · 눈높이 카메라 · 카메라 보기 · 머리 = 몸 방향이 상한에 차면 그 뒤 컷이 그 꼴을 고를 무게를 깎는다(caps.weight — 막지 않는다). 필수 칸(노출 · 나라 안 · 코스프레)은 반만.
+   - 보조 축(날씨 · 빛 방향 · 깊이 · 시점 · 화면 자리 · 작은 순간) — 되는 컷엔 늘 고른다(auxize). 막히면(둘째 판까지 다 버림) 셋째 판(loose)이 새 묶음 규칙만 풀고 짠다(varyLoose) */
+const VAR = (() => { try { return JSON.parse(read('data/casual-variety.json')); } catch (e) { return {}; } })(), VARY = Number(VAR.version) || 0;
+const SIMILAR = ((VAR.similar_places || {}).groups) || {};
+const SIBS = new Map();
+/* 그 세계에서 그 장소와 그려 놓으면 같은 곳(묶음 worlds 가 있으면 그 세계에서만) */
+function placeSibs(place, world) {
+  const k = world + '|' + place;
+  if (!SIBS.has(k)) { const s = new Set(); for (const g of Object.values(SIMILAR)) { if (!g || !Array.isArray(g.places) || (g.worlds && !g.worlds.includes(world)) || !g.places.includes(place)) continue; g.places.forEach(x => { if (x !== place) s.add(x); }); } SIBS.set(k, s); }
+  return SIBS.get(k);
+}
+const looksSame = (a, b, world) => !!a && !!b && a !== b && placeSibs(a, world).has(b);
+/* 자세 꼴 열쇠 — 표 similar_presets: fields 차례로, hands 는 두 손의 자리(zone — 소품은 prop) 짝(좌우 무관), 나머지는 표의 값 묶기(없으면 값 그대로, '*' 는 그 밖 모두) */
+const SHAPE_RULE = VAR.similar_presets || null;
+const handZone = k => k === 'prop' ? 'prop' : (((tree2.hands || []).find(h => h.key === k) || {}).zone || k || '');
+function shapeKey(p) {
+  if (!SHAPE_RULE || !p) return '';
+  return (SHAPE_RULE.fields || []).map(f => {
+    if (f === 'hands') return [handZone(p.right), handZone(p.left)].sort().join('/');
+    const v = p[f] || '', m = SHAPE_RULE[f];
+    return m && typeof m === 'object' ? (v in m ? m[v] : '*' in m ? (v ? m['*'] : '') : v) : v;
+  }).join('|');
+}
+const SHAPE_OF = new Map(), SHAPE_MEMBERS = new Map();
+for (const p of tree2.presets || []) { const s = shapeKey(p); SHAPE_OF.set(p.key, s); if (s) SHAPE_MEMBERS.set(s, [...(SHAPE_MEMBERS.get(s) || []), p.key]); }
+const shapeOfCut = c => (c && c.preset && SHAPE_OF.get(c.preset)) || '';
+/* 쏠림 — 표 caps 의 열쇠마다 그 컷이 그 꼴인가 */
+const postureFam = k => ((tree2.postures || []).find(x => x.key === k) || {}).family || '';
+const BIAS = { stand: c => postureFam(c.posture) === 'stand', support_none: c => c.support === 'none', camera_eye: c => c.camera === 'eye', gaze_camera: c => c.gaze === 'camera', head_with_body: c => c.head === 'with_body' };
+const CAPS = Object.entries(VAR.caps || {}).filter(([k, n]) => BIAS[k] && Number.isFinite(n)), CAP_W = Number((VAR.caps || {}).weight) || 0.2;
+/* 그 묶음 · 그 칸에서 아직 쓸 수 있는 장소 · 자세 추천(판이 있는 새 묶음만) — 비슷한 장소 · 같은 꼴은 후보에서 먼저 거르고, 쏠림 상한은 무게로(상한이 찬 꼴마다 CAP_W 를 곱한다).
+   exempt 는 필수 칸 — 무게를 반만(제곱근) 깎는다 */
+function varyRoom(card, done, exempt) {
+  const world = card.world || '', sc = done.filter(c => c && !c.sfree), taken = sc.map(c => c.place).filter(Boolean);
+  const shapes = new Set(sc.map(shapeOfCut).filter(Boolean)), presets = new Set(sc.map(c => c.preset).filter(Boolean));
+  const full = CAPS.filter(([k, most]) => sc.filter(BIAS[k]).length >= most).map(([k]) => BIAS[k]), cw = exempt ? Math.sqrt(CAP_W) : CAP_W;
+  return { place: p => !taken.some(q => looksSame(p, q, world)), preset: p => presets.has(p.key) || !shapes.has(SHAPE_OF.get(p.key)),
+    weight: p => full.reduce((w, f) => f(p) ? w * cw : w, 1) };
+}
+/* 쓴 횟수 무게 — 묶음 · 꼴의 다른 식구가 쓴 횟수(열쇠 자기 횟수는 원래 무게가 본다). 식구가 안 썼으면 1, 썼으면 작아진다 */
+const sibPlaceW = (U, p, world) => { let n = 0; placeSibs(p, world).forEach(q => { n += (U.place || {})[q] || 0; }); return n ? Math.sqrt(wOf(n) / WEIGHT_UNUSED) : 1; };
+const sibShapeW = (U, k) => { let n = 0; for (const q of SHAPE_MEMBERS.get(SHAPE_OF.get(k)) || []) if (q !== k) n += (U.preset || {})[q] || 0; return n ? Math.sqrt(wOf(n) / WEIGHT_UNUSED) : 1; };
 
 const EXPOSE_TYPES = ['lingerie', 'swimwear', 'roleplay'];   /* 노출 갈래 — 카드마다 돌려 가며 */
 const FAR = ['full_body', 'environmental'], NEAR = ['waist_up', 'chest_up', 'face_close'];   /* 2026-11-23 허리 위도 가까운 컷(사용자 「클로즈업을 가슴 위 아니면 허리 위까지해서 같이 묶는」) — 얼굴 클로즈업 여섯에 몰려 쉿 · 브이가 자주 나왔다 */
@@ -131,11 +180,43 @@ const cosPlace = place => ((C2.place(T2, place) || {}).outfits || []).includes(C
 /* 쓴 기록을 읽는 그림 저장소 — 이 공방 것만(2026-11-16 사용자 「공방별로 따로 두는건?」 → 「응 그렇게 진행해줘」 — 전엔 세 공방 합쳐 읽었는데 없는 저장소를 조용히 건너뛰었다.
    다른 공방과는 같은 캐릭터가 나올 수 있다). 없으면 계획기가 멈춘다 — cosplayReposOk */
 const COSPLAY_ROOTS = ['element-atelier-img'].map(d => path.join(ROOT, '..', d));
-function cosplayReposOk(opt = {}) {
-  if (opt['cosplay-usage']) return true;
-  const miss = COSPLAY_ROOTS.filter(d => !fs.existsSync(path.join(d, 'records')));
-  if (miss.length) throw new Error('게임 코스프레 — 이 공방 그림 저장소가 없다: ' + miss.map(d => path.basename(d)).join(' · ') + ' — 옆 폴더에 받은 뒤 다시(쓴 캐릭터를 몰라 겹친다). 일부러 비우려면 --cosplay-usage none');
+/* 2026-12-17(일상컷 반복 줄이기 1단계 — 기록 참조 검증, 삼국 · 신수 readGaps 꼴): 전엔 --cosplay-usage 를 주면 이 검사를 건너뛰어 사본 · 요약 · 색인 폴더를 주고도 0컷 읽고 짰다.
+   이제 준 폴더도 readGaps 로 본다 — 없는 폴더 · 일상컷 기록 꼴이 하나도 없는 폴더는 멈춘다. 일부러 비우는 길은 none 하나. --shade-usage 도 같은 폴더 꼴이라 같이 본다(flag) */
+function cosplayReposOk(opt = {}, flag = 'cosplay-usage') {
+  const spec = opt[flag];
+  if (spec === 'none') return true;
+  if (!spec) {
+    const miss = COSPLAY_ROOTS.filter(d => !fs.existsSync(path.join(d, 'records')));
+    if (miss.length) throw new Error('게임 코스프레 — 이 공방 그림 저장소가 없다: ' + miss.map(d => path.basename(d)).join(' · ') + ` — 옆 폴더에 받은 뒤 다시(쓴 캐릭터를 몰라 겹친다). 일부러 비우려면 --${flag} none`);
+  }
+  const errs = readGaps(spec ? String(spec).split(',').filter(Boolean) : COSPLAY_ROOTS, recordFiles, flag === 'shade-usage' ? '옷 색 기록(--shade-usage)' : '게임 코스프레 기록(--cosplay-usage)', '--' + flag);
+  if (errs.length) throw new Error(errs.join('\n'));
   return true;
+}
+/* 받은 기록 폴더 목록이 온전한가(2026-12-17) → 걸림 글 목록(비면 통과). count(폴더) — 그 폴더의 일상컷 기록 파일 수.
+   ① 목록이 비었다 ② 없는 폴더 ③ 폴더는 있는데 일상컷 기록 꼴이 하나도 없다(사본 · 요약 · 색인 폴더 — 쓴 횟수를 못 센다). 기록을 받는 그림 저장소가 하나(element-atelier-img)라 저장소 이름 일부만은 안 본다(삼국은 다섯) */
+function readGaps(dirs, count, label, flag) {
+  const list = [].concat(dirs || []).filter(Boolean), fix = `그림 저장소 element-atelier-img 를 코드 저장소 옆에 받고 git pull 한 뒤 ${flag} 없이 기본값으로 다시. 일부러 비우려면 ${flag} none`;
+  if (!list.length) return [`${label} — 읽을 폴더가 없다 — ${fix}`];
+  const errs = [], miss = list.filter(d => !fs.existsSync(d));
+  if (miss.length) errs.push(`${label} — 없는 폴더: ${miss.join(' · ')} — ${fix}`);
+  const empty = list.filter(d => fs.existsSync(d) && !count(d));
+  if (empty.length) errs.push(`${label} — 이 폴더에는 일상컷 기록(<카드>/<세계>-casualN.<화풍>-ui.json)이 없다: ${empty.join(' · ')} — 사본 · 요약 · 색인 폴더는 쓴 횟수를 못 센다. ${fix}`);
+  return errs;
+}
+/* 코스프레 · 옷 색이 읽는 꼴(cosplayUsage — 저장소면 records/ 아래, 아니면 그 폴더 아래 깊이 넷)의 일상컷 기록 파일 수 */
+const SCENE_FILE = /-casual\d+\.[a-z0-9_]+-ui\.json$/;
+function recordFiles(dir) {
+  let n = 0;
+  const walk = (d, depth) => { let es; try { es = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { return; } for (const e of es) { if (e.isDirectory()) { if (depth < 3 && e.name !== 'history' && e.name !== '.git') walk(path.join(d, e.name), depth + 1); } else if (SCENE_FILE.test(e.name)) n++; } };
+  walk(fs.existsSync(path.join(dir, 'records')) ? path.join(dir, 'records') : dir, 0);
+  return n;
+}
+/* sceneUsage 가 세는 꼴(<폴더>/<카드>/<세계>-casualN.<화풍>-ui.json) 파일 수 — 폴더가 기록 폴더인지 보려고 */
+function sceneFiles(dir) {
+  let n = 0;
+  try { for (const k of fs.readdirSync(dir, { withFileTypes: true })) if (k.isDirectory()) n += fs.readdirSync(path.join(dir, k.name)).filter(x => SCENE_FILE.test(x)).length; } catch (e) { /* 없음 */ }
+  return n;
 }
 /* 한 기록의 코스프레 — generation.cosplay(그린 것), 없으면 scene.cosplay 의 character 가 찬 것 */
 function cosplayRow(r) {
@@ -412,7 +493,7 @@ function lean(r, list, count, key = x => x, factor = () => 1) {
 /* 소품 동작 무게(2026-11-18 행동 단계 — 사용자 「F부터 진행해줘」) — 덜 쓴 소품(제곱) × 덜 쓴 동작. 준비 · 하는 중 · 마무리 단계 동작(stage)은 조금 더,
    단계 없이 그냥 들고 있는 동작(hold)은 조금 덜 — 소품이 달라도 늘 「들고 서 있기」 로 보였다 */
 function useWeight(k, n, U) { const u = C2.use(T2, k); return 1 / Math.pow(1 + n(u.prop), 2) / (1 + ((((U && U.use) || {})[k]) || 0)) * (u.stage ? 1.3 : u.kind === 'hold' ? 0.8 : 1); }
-const EMPTY_USAGE = () => ({ prop: {}, use: {}, place: {}, item: {}, preset: {}, posture: {}, expr: {}, ofam: {}, path: {}, time: {}, light: {}, weather: {}, combo: {}, moment: {}, event: {}, evkind: {}, eventRecent: [] });   /* event · evkind · eventRecent — 사건(2026-11-29) */
+const EMPTY_USAGE = () => ({ prop: {}, use: {}, place: {}, item: {}, preset: {}, posture: {}, expr: {}, ofam: {}, path: {}, time: {}, light: {}, weather: {}, combo: {}, moment: {}, event: {}, evkind: {}, eventRecent: [], spot: {}, depth: {}, view: {}, shape: {}, aux: {} });   /* event · evkind · eventRecent — 사건(2026-11-29) · 화면 자리 · 깊이 · 시점 · 자세 꼴 · 보조 축(장소@ · 꼴# — 2026-12-17) */
 const usageOf0 = u => (u && (u.place || u.prop || u.preset)) ? { ...EMPTY_USAGE(), ...u } : { ...EMPTY_USAGE(), prop: u || {} };
 /* 새로 더한 옷 계열(쓴 횟수 0)은 다른 계열의 가운데 값에서 시작한다 — 안 그러면 「안 쓴 쪽 먼저」 무게로 모든 묶음에 들어갔다(2026-11-03 동탄룩 72묶음 중 72) */
 const FAMS = (tree.outfits || []).map(o => o.key);
@@ -483,14 +564,15 @@ function sportItemsAt(place, g) {
 const sportVenue = (place, g) => (sportItemsAt(place, g), SPORT_VENUE.get(place));
 /* 운동 컷 칸은 미리 나눈 프레이밍이 운동 추천의 프레이밍인 칸(묶음마다 프레이밍 한 장씩이라 칸 프레이밍을 그대로 따른다) */
 const SPORT_FRAMES = new Set(SPORT_PRESETS.filter(actPosture).map(p => p.frame));
-function slot(r, card, reqType, { frame = '', wantSig = false, era: wantEra = '', usage = {}, rUse = r, cut = '', citem = '', once = false, prune = null, onceUsed = new Set() , zgOnly = false, sport = false } = {}) {
-  const g = card.g, U = usageMemo(usage);
+function slot(r, card, reqType, { frame = '', wantSig = false, era: wantEra = '', usage = {}, rUse = r, cut = '', citem = '', once = false, prune = null, onceUsed = new Set() , zgOnly = false, sport = false, vr = null } = {}) {   /* vr — 새 묶음의 비슷한 장소 · 같은 자세 꼴 · 쏠림 상한(varyRoom, 2026-12-17) */
+  const g = card.g, U = usageMemo(usage), world = card.world || '';
   const venue = sport && r() < SPORT_VENUE_RATE;
+  const vPlace = pl => !vr || vr.place(pl), vW = pl => vr ? sibPlaceW(U, pl, world) : 1;   /* 새 묶음 — 그려 놓으면 같은 곳은 빼고, 같은 장소 묶음의 다른 곳을 쓴 횟수도(2026-12-17) */
   let sc;
-  if (reqType === 'cosplay') { const paths = cosplayPaths(cut).filter(x => (!wantEra || x.era === wantEra) && !(prune && !prune.placeOk(x.place, COS_FAM))); if (!paths.length) return null; sc = { ...lean(r, paths, U.place, x => x.place) }; }
-  else if (reqType) { const paths = requiredPaths(reqType).filter(x => (!wantEra || x.era === wantEra) && !(prune && !prune.placeOk(x.place, x.ofam))); if (!paths.length) return null; sc = { ...lean(r, paths, U.place, x => x.place, x => famW(x) * awkW(x)) }; }
+  if (reqType === 'cosplay') { const paths = cosplayPaths(cut).filter(x => (!wantEra || x.era === wantEra) && !(prune && !prune.placeOk(x.place, COS_FAM)) && vPlace(x.place)); if (!paths.length) return null; sc = { ...lean(r, paths, U.place, x => x.place, x => vW(x.place)) }; }
+  else if (reqType) { const paths = requiredPaths(reqType).filter(x => (!wantEra || x.era === wantEra) && !(prune && !prune.placeOk(x.place, x.ofam)) && vPlace(x.place)); if (!paths.length) return null; sc = { ...lean(r, paths, U.place, x => x.place, x => famW(x) * awkW(x) * vW(x.place)) }; }
   else {
-    const era = wantEra || weighted(r, ERA_WEIGHT), pls0 = C2.choices(T2, { era }, 'place', g).filter(pl => !(prune && !prune.placeOk(pl, '')) && (!sport || (venue ? sportVenue(pl, g) : sportItemsAt(pl, g)).length > 0)), zgs = zgOnly ? pls0.filter(pl => ZG_PLACES.has(pl)) : [], place = lean(r, zgs.length ? zgs : pls0, U.place, x => x, pl => ZG_PLACES.has(pl) ? ZG_BOOST : 1);   /* 세계 특징 칸(zgOnly)은 먼저 정거장에서만 */
+    const era = wantEra || weighted(r, ERA_WEIGHT), pls0 = C2.choices(T2, { era }, 'place', g).filter(pl => !(prune && !prune.placeOk(pl, '')) && vPlace(pl) && (!sport || (venue ? sportVenue(pl, g) : sportItemsAt(pl, g)).length > 0)), zgs = zgOnly ? pls0.filter(pl => ZG_PLACES.has(pl)) : [], place = lean(r, zgs.length ? zgs : pls0, U.place, x => x, pl => (ZG_PLACES.has(pl) ? ZG_BOOST : 1) * vW(pl));   /* 세계 특징 칸(zgOnly)은 먼저 정거장에서만 */
     if (!place) return null;
     /* 게임 코스프레는 그 칸에서만(2026-11-15) — 다른 칸은 그 계열을 고르지 않는다 */
     sc = { era, place, ofam: lean(r, C2.choices(T2, { era, place }, 'ofam', null).filter(f => f !== COS_FAM && !(prune && !prune.placeOk(place, f))), U.ofam, x => x, f => famW(f) * (C2.awkward(T2, f, place).length ? AWKWARD_WEIGHT : 1)) };
@@ -502,11 +584,11 @@ function slot(r, card, reqType, { frame = '', wantSig = false, era: wantEra = ''
     }
   }
   sc.treeV = 2; sc.prop = wantSig ? '0' : '';
-  const presets = presetsAt(sc, g).filter(p => (!sport || (p.act === 'sport' && (!venue || actPosture(p)))) && !onceOf(p).some(x => onceUsed.has(x)) && (!frame || p.frame === frame) && (!wantSig || p.prop_kind) && !(once && C2.presetOnce && C2.presetOnce(T2, p.key)) && !(prune && (prune.presets.has(p.key) || !prune.fits(p))));   /* 한 장까지 추천(표 preset_once)은 이미 쓴 캐릭터면 뺀다 — 2026-11-23 */
+  const presets = presetsAt(sc, g).filter(p => (!sport || (p.act === 'sport' && (!venue || actPosture(p)))) && !onceOf(p).some(x => onceUsed.has(x)) && (!frame || p.frame === frame) && (!wantSig || p.prop_kind) && !(once && C2.presetOnce && C2.presetOnce(T2, p.key)) && !(prune && (prune.presets.has(p.key) || !prune.fits(p))) && (!vr || vr.preset(p)));   /* 한 장까지 추천(표 preset_once)은 이미 쓴 캐릭터면 뺀다 — 2026-11-23 */
   if (!presets.length) return null;
   const rp = list => pick(r, list);
   /* 자세 추천 — 그 추천과 그 자세의 횟수를 함께(선 자세가 절반이 넘었다 — 2026-11-01 기록 434장) */
-  const pw = presets.map(p => (p.body === 'back' ? BACK_WEIGHT : 1) * Math.pow(2, -(C2.presetBias ? C2.presetBias(T2, p.key) : 0)) * wOf(U.preset[p.key] || 0) * Math.sqrt(wOf(U.posture[p.posture] || 0)) * wOf(U.path[pathKey(p.key, sc.place)] || 0) * (p.pose ? POSE_WEIGHT : 1) * Math.sqrt(wOf((U.combo || {})[comboKey(p)] || 0)) * (standFrontEye(p) ? 0.5 : 1));
+  const pw = presets.map(p => (p.body === 'back' ? BACK_WEIGHT : 1) * Math.pow(2, -(C2.presetBias ? C2.presetBias(T2, p.key) : 0)) * wOf(U.preset[p.key] || 0) * Math.sqrt(wOf(U.posture[p.posture] || 0)) * wOf(U.path[pathKey(p.key, sc.place)] || 0) * (p.pose ? POSE_WEIGHT : 1) * Math.sqrt(wOf((U.combo || {})[comboKey(p)] || 0)) * (standFrontEye(p) ? 0.5 : 1) * (vr ? sibShapeW(U, p.key) * vr.weight(p) : 1));   /* 새 묶음 — 같은 자세 꼴의 다른 추천을 쓴 횟수 · 쏠림 상한(2026-12-17) */
   let px = r() * pw.reduce((a, b) => a + b, 0), chosen = presets[presets.length - 1];
   for (let i = 0; i < presets.length; i++) { px -= pw[i]; if (px < 0) { chosen = presets[i]; break; } }
   sc = C2.repair(T2, C2.applyPreset(T2, sc, chosen.key), g, rp);
@@ -621,7 +703,7 @@ function check(cuts, card, base = [], others = []) {
   for (const c of cuts) if (c.situ && !P.situFits(c.situ, outfitEn(c))) errs.push(`칸 ${c.n || '?'}: 상황 ${c.situ} 는 이 옷에 안 맞는다`);
   for (const c of cuts) if (c.situ && SITU_NO_FRAME.includes(c.frame)) errs.push(`칸 ${c.n || '?'}: 상황 노출은 얼굴 클로즈업에 두지 않는다`);
   for (const c of cuts) if (c.moment && !momentSituOk(c, c.moment)) errs.push(`칸 ${c.n || '?'}: 순간 ${c.moment} 은 상황 노출 ${c.situ} 와 부딪친다(표 moments not_situ)`);   /* 상황 노출 컷의 순간(2026-11-30) */
-  over('순간', c => c.moment && 'moment', MOMENT_MAX);   /* 묶음 순간 두 장까지(momentize 와 같이) */
+  over('순간', c => c.moment && 'moment', MOMENT_MAX);   /* 묶음 순간 두 장까지(momentize 와 같이 — 판이 적힌 새 컷의 보조 축 늘 고르기 auxize 도 이 한도 안에서) */
   if (all.length >= SITU_FROM && !sAll.some(c => isCosplay(c) || (c.situ && !requiredType(c)))) errs.push('게임 코스프레 컷이 없다 — 필수 셋째(옛 묶음은 노출 · 세계 안 갈래와 다른 상황 노출 컷)');
   for (const c of cuts) {
     if (!isCosplay(c)) continue;
@@ -702,6 +784,20 @@ function check(cuts, card, base = [], others = []) {
   /* 화면비 — 새 컷은 계획대로(aspectFor). 이미 그린 컷은 2:3 이라 2:3 도 받는다. 자유 설계 칸은 칸을 정한 뒤 2:3 으로 맞춘다 */
   for (const c of cuts) if (c.aspect && c.aspect !== '2:3' && !c.ofree && !c.sfree && c.aspect !== aspectOf(c)) errs.push(`칸 ${c.n || '?'}: 화면비 ${c.aspect} 가 계획(${aspectOf(c)})과 다르다`);
   for (const c of cuts) if (c.cosplay && c.cosplay.outfit && (!CO.valid(COSPLAY, c.cosplay) || c.item !== c.cosplay.outfit.key)) errs.push('코스튬 의상 후보가 재단·의상과 다릅니다: ' + c.item);
+  /* 판(vary)이 적힌 새 컷(2026-12-17) — 비슷한 장소 · 같은 자세 꼴 두 번 없음 · 보조 축 부딪힘(쏠림 상한은 고를 때 무게라 검사하지 않는다). 셋째 판(varyLoose)이 짠 묶음은 앞 둘을 안 본다 */
+  if (sCuts.some(c => c.vary)) {
+    const loose = all.some(c => c.varyLoose), world = card.world || '';
+    for (const c of sCuts) {
+      if (!c.vary) continue;
+      if (!loose) {
+        const x = sAll.find(o => o !== c && looksSame(c.place, o.place, world));
+        if (x) errs.push(`칸 ${c.n || '?'}: 장소 ${c.place} 는 칸 ${x.n || '?'} 의 ${x.place} 와 그려 놓으면 같은 곳(casual-variety similar_places)`);
+        const s = shapeOfCut(c), y = s && sAll.find(o => o !== c && o.preset !== c.preset && shapeOfCut(o) === s);
+        if (y) errs.push(`칸 ${c.n || '?'}: 자세 추천 ${c.preset} 는 칸 ${y.n || '?'} 의 ${y.preset} 와 보이는 꼴이 같다(casual-variety similar_presets)`);
+      }
+      const bad = auxClashFree(c); if (bad) errs.push(`칸 ${c.n || '?'}: 보조 축이 부딪힌다 — ${bad}(casual-variety aux.avoid)`);
+    }
+  }
   return errs;
 }
 /* 옷 색 갈래(2026-11-08 「일상컷 생성 옵션에 의상색 관련 다양성은 없었나?」 → 「응 넣어줘」) — 색이 박히지 않은 옷마다 서로 다른 갈래를 준다.
@@ -806,6 +902,64 @@ function momentize(cuts, old = [], ra = Math.random, usage = null) {
   }
   return cuts;
 }
+/* ══ 보조 축 늘 고르기(2026-12-17 — 신수 공방 3단계를 옮김). 전엔 빛 60% · 깊이 50% · 화면 자리 35% · 시점 20% · 날씨 35%(하늘 · 창) · 순간 40%(묶음 둘까지) 확률로만 붙어
+   기록(기본 화풍 2,424 장면 컷)에 빛 60% · 깊이 44% · 화면 자리 25% · 시점 16% · 날씨 18% · 순간 14% 였다 — 「포즈 컷」 이 같아 보였다.
+   판(vary)이 적힌 새 컷마다 축(표 aux.axes 차례)을 그 컷에서 되는 값(표 light · spot · depth · view 의 조건 — C2.aux, 날씨는 ambience 의 하늘 · 창 · 시간대 · 어색한 옷, 순간은 C2.moments) 가운데
+   덜 쓴 것부터 늘 고른다: 이 묶음에서 쓴 수(넷 곱) → 그 장소에서 쓴 수 → 그 자세 꼴에서 쓴 수 → 공방 전체 비율. none 축(시점 · 날씨)은 「없음」 도 한 값으로 돈다.
+   부딪히는 조합(표 aux.avoid)은 안 고른다. 사건 컷은 날씨 · 순간을 안 바꾸고(사건이 정했다 — eventAmbience), 순간은 코스프레 · 자유 설계 · 옷 자유 컷엔 없다(momentize 그대로). 따로 된 난수라 장면(장소 · 옷 · 자세)은 그대로 */
+const AUX = VAR.aux || {}, AUX_AXES = AUX.axes || {}, AUX_AVOID = AUX.avoid || [];
+/* 부딪히는 조합 — 줄의 칸(why · note 말고)이 모두 그 컷 값과 맞으면 그 줄의 why. 칸 값은 목록(그 가운데 하나, '*' 는 비지 않은 아무 값). ax 를 주면 그 칸이 든 줄만 */
+function auxClash(c, ax = '') {
+  for (const r of AUX_AVOID) {
+    const ks = Object.keys(r).filter(k => k !== 'why' && k !== 'note');
+    if (ks.length && (!ax || ks.includes(ax)) && ks.every(k => { const l = [].concat(r[k]); return l.includes(c[k] || '') || (l.includes('*') && !!c[k]); })) return r.why || ks.map(k => k + '=' + c[k]).join(' · ');
+  }
+  return '';
+}
+/* 그대로 두는 축 — 사건이 정한 날씨 · 순간, 역광 실루엣 상황의 빛, 구도를 못박은 추천(유리 너머)의 시점. 부딪힘 검사도 이 축은 안 본다(상황 · 추천이 정한 값) */
+const auxKept = (c, ax) => ((ax === 'weather' || ax === 'moment') && !!c.event) || (ax === 'light' && c.situ === 'sheer_light') || (ax === 'view' && !!(by(tree2.presets, c.preset) || {}).view);
+const auxClashFree = c => { for (const ax of Object.keys(AUX_AXES)) { if (auxKept(c, ax) || !c[ax]) continue; const w = auxClash(c, ax); if (w) return w; } return ''; };   /* 계획기가 고른 축에서만 */
+const AUX_NONE = '-';   /* 「없음」 을 고른 것(none 축) — 쓴 횟수 칸 이름 */
+const AMB = tree2.ambience || {}, NIGHT_TIMES = AMB.night_times || [];
+function auxCands(c, axis) {
+  const hs = C2.placeHas(T2, c.place);
+  if (axis === 'light') { const night = hs.includes('night') || NIGHT_TIMES.includes(c.time); return C2.aux(T2, c, 'light').filter(k => { const r = by(tree2.light, k); return !(night && r.day) && !(!night && c.time && r.night_only); }); }
+  if (axis === 'spot' || axis === 'depth' || axis === 'view') return C2.aux(T2, c, axis);
+  if (axis === 'weather') {   /* C2.ambience 의 날씨 조건 그대로 — 시간대가 정해진 곳(timed) 없음 · 하늘이나 창 · 그 시간대의 날씨 · 어색한 옷 없음 */
+    const wn = AMB.weather_needs_any || [], wt = AMB.weather_times || {}, dark = hs.includes('night');
+    if (hs.includes('timed') || (wn.length && !wn.some(x => hs.includes(x)))) return [];
+    return (tree2.weather || []).map(r => r.key).filter(k => (c.time ? (wt[k] || []).includes(c.time) : !dark || (wt[k] || []).includes('night')) && !C2.weatherAwkward(T2, k, c.ofam, c.item).length);
+  }
+  if (axis === 'moment') return C2.moments(T2, c).filter(k => momentSituOk(c, k));
+  return [];
+}
+function auxize(cuts, old = [], ra = Math.random, usage = null) {
+  const U0 = usage ? usageMemo(usage) : null, here = {}, A = U0 ? (U0.aux || {}) : {};
+  const global = {}; for (const ax of Object.keys(AUX_AXES)) { const m = (U0 && U0[ax]) || {}, top = Math.max(1, ...Object.values(m)); global[ax] = k => (m[k] || 0) / top; }
+  const note = c => { for (const ax of Object.keys(AUX_AXES)) { const v = c[ax] || (c.vary && AUX_AXES[ax].none ? AUX_NONE : ''); if (v) { here[ax] = here[ax] || {}; here[ax][v] = (here[ax][v] || 0) + 1; } } };
+  old.filter(c => !c.sfree).forEach(note);
+  /* 순간은 묶음 MOMENT_MAX 장까지(check 그대로 — 2026-11-30 「묶음 순간 두 장까지」). 판 없는 컷 · 사건 컷이 쥔 것도 센다 */
+  let moments = [...old.filter(c => !c.sfree), ...cuts.filter(c => !c.vary || c.sfree || auxKept(c, 'moment'))].filter(c => c.moment).length;
+  for (const c of cuts) {
+    if (!c.vary || c.sfree) continue;
+    const pv = by(tree2.presets, c.preset), shape = shapeOfCut(c), keep = ax => auxKept(c, ax);
+    for (const ax of Object.keys(AUX_AXES)) if (!keep(ax)) delete c[ax];   /* 앞(ambient · momentize)이 확률로 고른 값은 비우고 다시 — 남은 값이 새 값과 부딪히지 않게 */
+    for (const [ax, rule] of Object.entries(AUX_AXES)) {
+      if (keep(ax)) continue;
+      if (ax === 'moment' && (c.ofree || isCosplay(c) || moments >= MOMENT_MAX)) continue;
+      if (ax === 'depth' && pv && pv.view_depth === false) continue;
+      const vals = auxCands(c, ax).concat(rule.none ? [''] : []).filter(v => !auxClash({ ...c, [ax]: v }, ax));
+      if (!vals.length) { delete c[ax]; continue; }
+      const key = v => v || AUX_NONE, h = here[ax] || {};
+      const sc = v => 4 * (h[key(v)] || 0) + (A[ax + '@' + c.place + '=' + key(v)] || 0) + (shape ? (A[ax + '#' + shape + '=' + key(v)] || 0) : 0) + global[ax](key(v));
+      const lo = Math.min(...vals.map(sc)), pool = vals.filter(v => sc(v) - lo < 0.5), v = pool[Math.floor(ra() * pool.length)];
+      if (v) c[ax] = v; else delete c[ax];
+      if (ax === 'moment' && v) moments++;
+    }
+    note(c);
+  }
+  return cuts;
+}
 /* ══ 사건(2026-11-29 — 포켓몬공방에서 옮김: 사용자 「일상컷 구분을 엄청 많이 해놨는데도 겹치는 느낌이 많은 원인이 무엇일까 … 특별한 상황에 대한 설정이 없는것 같아」 →
    「5가지 다 넣어도 좋을 거 같은 아이디어네」 → 「다른 공방에도 적용해줘」). 장소 · 옷 · 자세는 잘게 나뉘었는데 「무슨 일이 일어나고 있나」 가 비어 있었다(늘 「장소 앞에서 포즈 잡은 여자」).
    세계마다 일곱 장 — 장면 컷 EVENT_MIN ~ EVENT_N 장(씨앗으로)에 사건 하나(표 events · 틀 event_templates × 소품 — 공용 모듈 eventCands), 자유 설계 칸 둘(sfree)엔 사건 종류 하나(event_kinds —
@@ -874,7 +1028,8 @@ function reframe(c, f, card, cuts, old, others, r) {
   const used = new Set(rest.map(x => x.preset).filter(Boolean)), onceUsed = new Set([...old, ...cuts].filter(x => x && x !== c).flatMap(onceOf));
   const onceTaken = rest.some(x => C2.presetOnce && C2.presetOnce(T2, x.preset));
   const base = { treeV: 2, era: c.era, place: c.place, ofam: c.ofam, prop: '' }, rp = list => pick(r, list);
-  const ps = presetsAt(base, card.g).filter(p => p.frame === f && !used.has(p.key) && !onceOf(p).some(x => onceUsed.has(x)) && !(onceTaken && C2.presetOnce && C2.presetOnce(T2, p.key)))
+  const shapes = c.vary && !c.varyLoose ? new Set([...old, ...cuts].filter(x => x && x !== c && !x.sfree).map(shapeOfCut).filter(Boolean)) : null;   /* 새 묶음(2026-12-17) — 묶음의 다른 컷과 같은 자세 꼴은 안 고른다 */
+  const ps = presetsAt(base, card.g).filter(p => p.frame === f && !used.has(p.key) && !onceOf(p).some(x => onceUsed.has(x)) && !(onceTaken && C2.presetOnce && C2.presetOnce(T2, p.key)) && !(shapes && shapes.has(SHAPE_OF.get(p.key))))
     .map(p => ({ p, k: r() })).sort((a, b) => a.k - b.k).map(x => x.p);
   for (const p of ps) {
     let sc = C2.repair(T2, C2.applyPreset(T2, base, p.key), card.g, rp);
@@ -1182,8 +1337,11 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
   /* 막히는 씨앗(2026-11-24 — 도시 계획기와 같이) — 한 카드에 묶음이 쌓이면 다른 세계 · 묶음이 쓴 자세 추천 · 옷이 늘어, 덜 쓴 실루엣 갈래의 옷이 「다른 세계가 입은 옷」 만 남거나
      미리 나눈 프레이밍에 남은 추천이 없어 400 번을 다 버렸다. 그러면 둘째 판(prune)에서 그 규칙(check)이 어차피 막을 고를 거리(쓴 자세 추천 · 입은 옷 · 쓴 곳 · 한도를 넘길 추천 ·
      남은 추천이 없는 프레이밍)를 처음부터 빼고, 미리 나눈 프레이밍이 스무 번 안 되면 한도가 남은 아무 프레이밍으로, 따로 된 난수로 다시 400 번. 규칙은 그대로, 첫 판은 옛 씨앗 그대로 */
-  for (let phase = 0; phase < 2; phase++) {
-  const prune = phase === 1, r = prune ? rng((seed ^ mix ^ 0x0b4f3a1d) >>> 0) : r0, rUse = prune ? rng((seed ^ mix ^ 0x7c1e9d55) >>> 0) : rUse0;
+  /* 셋째 판(loose, 2026-12-17 — 표 casual-variety 가 있을 때만): 둘째 판까지 다 버리면 둘째 판 그대로 짜되 새 묶음 규칙(비슷한 장소 · 같은 자세 꼴 · 쏠림 상한)만 푼다 — 컷에 varyLoose.
+     보조 축은 그대로 고른다. 새 규칙이 묶음을 못 짜게 막지는 않는다(필수 칸이 이긴다) */
+  for (let phase = 0; phase < (VARY ? 3 : 2); phase++) {
+  const loose = phase === 2, prune = phase >= 1, vary = !!VARY && !loose;
+  const r = loose ? rng((seed ^ mix ^ 0x1f83d9ab) >>> 0) : prune ? rng((seed ^ mix ^ 0x0b4f3a1d) >>> 0) : r0, rUse = loose ? rng((seed ^ mix ^ 0x5be0cd19) >>> 0) : prune ? rng((seed ^ mix ^ 0x7c1e9d55) >>> 0) : rUse0;
   const usedPresets = new Set([...old, ...others].map(c => c.preset).filter(Boolean)), worn = new Set(others.map(outfitKeyOf).filter(Boolean));
   const framePool = prune ? FRAMES.filter(f => (tree2.presets || []).some(p => p.frame === f && !usedPresets.has(p.key))) : FRAMES;
   if (!framePool.length) continue;
@@ -1227,10 +1385,12 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
       let got = null;
       const here = { ...U0, prop: { ...U0.prop }, ofam: { ...U0.ofam }, combo: { ...(U0.combo || {}) } }; cuts.forEach(c => { if (c.posture) here.combo[comboKey(c)] = (here.combo[comboKey(c)] || 0) + 2; const u = C2.use(T2, c.use); if (u) here.prop[u.prop] = (here.prop[u.prop] || 0) + 10; here.ofam[c.ofam] = (here.ofam[c.ofam] || 0) + 10; });   /* 묶음 안에서 이미 고른 옷 계열은 다시 덜 고른다(동탄룩 한 장까지) */   /* 칸마다 한 번(시도마다 같은 값이었다 — 2026-11-24 속도) */
       const pr = prune ? { presets: new Set([...usedPresets, ...cuts.map(c => c.preset)]), outfits: worn, fits: capFits(old, cuts), placeOk: placeOkFor(old, cuts, others) } : null;   /* 둘째 판 — 미리 나눈 프레이밍으로 스무 번, 안 되면 한도가 남은 아무 프레이밍 */
+      const vr = vary ? varyRoom(card, [...old, ...cuts], !!wants[i]) : null;   /* 새 묶음 — 비슷한 장소 · 같은 자세 꼴 · 쏠림 상한(필수 칸은 상한 반만, 2026-12-17) */
       for (let k = 0; k < 60 && !got; k++) {
-        const want = wants[i] || '', sc = slot(r, card, want, { onceUsed: new Set([...old, ...cuts].filter(Boolean).flatMap(onceOf)), once: [...old, ...cuts, ...others].some(x => x && C2.presetOnce && C2.presetOnce(T2, x.preset)), frame: pr && k >= 20 ? '' : frames[i], wantSig: i === sigAt && !want, era: eras[i], usage: here, rUse, zgOnly: i === zgAt && k < 40, sport: i === sportAt && k < 40, cut: cos ? cos.cut : '', citem: cos ? cosItemOf(cos) : '', prune: pr });
+        const want = wants[i] || '', sc = slot(r, card, want, { onceUsed: new Set([...old, ...cuts].filter(Boolean).flatMap(onceOf)), once: [...old, ...cuts, ...others].some(x => x && C2.presetOnce && C2.presetOnce(T2, x.preset)), frame: pr && k >= 20 ? '' : frames[i], wantSig: i === sigAt && !want, era: eras[i], usage: here, rUse, zgOnly: i === zgAt && k < 40, sport: i === sportAt && k < 40, cut: cos ? cos.cut : '', citem: cos ? cosItemOf(cos) : '', prune: pr, vr });
         if (!sc) continue;
         const cand = { n: slots[i], ...sc };
+        if (VARY) { cand.vary = VARY; if (loose) cand.varyLoose = true; }   /* 새 묶음 판(2026-12-17) — 묶음 규칙 · 보조 축이 이 컷을 본다 */
         if (i === sportAt && k < 40) cand.sport = true;
         if (want === 'cosplay') cand.cosplay = withAgain(cos, cosplayUsed, cand.place, rng((seed ^ mix ^ 0x68e31da4) >>> 0));
         if (!check([...cuts, cand], card, old, others).filter(e => !MUST.test(e)).length) got = cand;
@@ -1247,6 +1407,7 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
       const pre = events ? cuts.map(c => JSON.parse(JSON.stringify(c))) : null;
       const tail = ev => { const got = ev ? eventize(cuts, card, old, others, usage, rng((seed ^ mix ^ 0x6c8e9cf5) >>> 0), (usageMemo(usage).eventRecent || []), { needChar, charApart: events && total >= CHAR_FROM }) : [];
         ambient(cuts, old, rng((seed ^ mix ^ 0x7f4a7c15) >>> 0), usage, card.c ? P.hairKey(refVariant(card.key, card.world || '') === 2 ? P.card(D, card.key, { variant: 2 }) : card.c, card.world || '') : '', card.world || ''); eventAmbience(cuts); momentize(cuts, old, rng((seed ^ mix ^ 0x2545f491) >>> 0), usage);
+        if (VARY) auxize(cuts, old, rng((seed ^ mix ^ 0x2c1b3c6d) >>> 0), usage);   /* 보조 축 늘 고르기(2026-12-17 — 따로 된 난수, 판이 적힌 컷만) */
         return got; };
       let evPicked = tail(events);
       /* 인물 사건을 못 얹었다(맞는 사건이 되는 장소 · 넓은 컷이 이 묶음에 없다) — 다른 묶음(장소 · 프레이밍이 바뀐다)으로 다시 */
@@ -1262,7 +1423,7 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
       if (!free || check([...cuts, ...free], card, old, others).filter(e => events || !/^인물 사건이 없다/.test(e)).length) continue;   /* 갈래 자유 칸에 남은 갈래가 없으면(노출 갈래가 장면 컷에 다 들었으면) 다시 · events: false 면 인물 사건 필수는 안 본다 */
       if (world) worldize(cuts, old, rng((seed ^ mix ^ 0x3b9aca07) >>> 0));   /* 세계컷 색 · 디테일(2026-12-11) — 묶음이 다 정해진 뒤, 따로 된 난수 */
       const all = [...old, ...cuts, ...free];
-      return { cuts: [...cuts, ...free], attempt: phase * 400 + attempt, prune, events: [...evPicked, ...free.filter(c => c.evkind).map(c => ({ n: c.n, kind: c.evkind, free: true }))], required: [...all.map(requiredType).filter(Boolean), ...all.filter(isCosplay).map(c => 'cosplay:' + (c.cosplay || {}).game + '/' + (c.cosplay || {}).cut), ...all.filter(c => c.situ).map(c => 'situ:' + c.situ), ...all.filter(c => c.ofree && c.sfree).map(() => 'ofree'), ...all.filter(c => c.gfree).map(c => 'gfree:' + c.gfree + '+' + c.gsitu)].join(' · ') }; }
+      return { cuts: [...cuts, ...free], attempt: phase * 400 + attempt, prune, loose, events: [...evPicked, ...free.filter(c => c.evkind).map(c => ({ n: c.n, kind: c.evkind, free: true }))], required: [...all.map(requiredType).filter(Boolean), ...all.filter(isCosplay).map(c => 'cosplay:' + (c.cosplay || {}).game + '/' + (c.cosplay || {}).cut), ...all.filter(c => c.situ).map(c => 'situ:' + c.situ), ...all.filter(c => c.ofree && c.sfree).map(() => 'ofree'), ...all.filter(c => c.gfree).map(c => 'gfree:' + c.gfree + '+' + c.gsitu)].join(' · ') }; }
   }
   }
   throw new Error('규칙을 다 지키는 묶음을 못 찾았다 — 이미 있는 컷이 칸을 너무 많이 차지했는지 본다' + (charMiss ? `(인물 사건을 못 얹은 시도 ${charMiss} 번 — ${card.key} 의 인물 사건이 되는 장소가 너무 적은지 본다)` : ''));
@@ -1329,6 +1490,7 @@ function freeSlots(card, world, want = CASUAL_N) {
 /* 쓴 횟수 — 그림 저장소의 모든 카드 기록에서(그 카드는 빼고): 소품(그 원소의 물건은 빼고) · 장소 · 옷 · 자세 추천 · 자세 · 표정 */
 function sceneUsage(dir, skip) {
   const out = EMPTY_USAGE();
+  let cuts = 0; Object.defineProperty(out, 'cuts', { get: () => cuts, enumerable: false });   /* 센 장면 기록 수(2026-12-17 — plan.json read.usage). 셀 수 없는 칸이라 쓴 횟수 꼴 · mergeUsage 에는 안 섞인다 */
   if (!dir || !fs.existsSync(dir)) return out;
   const add = (m, k) => { if (k) m[k] = (m[k] || 0) + 1; };
   const evWhen = [];
@@ -1337,6 +1499,7 @@ function sceneUsage(dir, skip) {
     for (const f of fs.readdirSync(path.join(dir, k)).filter(x => /-casual\d+\.[a-z0-9_]+-ui\.json$/.test(x))) {
       let rec, sc; try { rec = JSON.parse(fs.readFileSync(path.join(dir, k, f), 'utf8')); sc = rec.scene; } catch (e) { continue; }
       if (!sc) continue;
+      cuts++;
       /* 사건(2026-11-29) — 사건 무리 · 종류의 쓴 수, 최근 기록(올린 날 늦은 차례)의 사건 무리 */
       if (sc.event) { add(out.event, evFamily(sc.event)); evWhen.push({ when: String(rec.imported || rec.date || ''), at: k + '/' + f, ev: evFamily(sc.event) }); }
       add(out.evkind, eventKindOf(sc));
@@ -1345,6 +1508,9 @@ function sceneUsage(dir, skip) {
       add(out.time, sc.time); add(out.light, sc.light); add(out.weather, sc.weather); if (sc.posture) add(out.combo, comboKey(sc)); add(out.moment, sc.moment);   /* 시간대 · 빛 · 날씨(2026-11-18 A — 전체 기록 비율) */
       add(out.place, sc.place); add(out.item, sc.item); add(out.preset, sc.preset); add(out.posture, sc.posture); add(out.expr, sc.expr); add(out.ofam, sc.ofam);
       if (sc.preset && sc.place) add(out.path, pathKey(sc.preset, sc.place));
+      /* 보조 축(2026-12-17) — 축마다 값 · 그 장소에서 · 그 자세 꼴에서. 판이 적힌 컷의 none 축 「없음」 도 센다 */
+      add(out.spot, sc.spot); add(out.depth, sc.depth); add(out.view, sc.view); const shape = shapeOfCut(sc); add(out.shape, shape);
+      if (!sc.sfree) for (const [ax, rule] of Object.entries(AUX_AXES)) { const v = sc[ax] || (sc.vary && rule.none ? AUX_NONE : ''); if (!v) continue; add(out.aux, ax + '@' + sc.place + '=' + v); if (shape) add(out.aux, ax + '#' + shape + '=' + v); }
     }
   }
   evWhen.sort((a, b) => b.when.localeCompare(a.when) || b.at.localeCompare(a.at));
@@ -1353,6 +1519,8 @@ function sceneUsage(dir, skip) {
 }
 const RECENT_EVENTS = 6;   /* 최근 기록의 사건 무리 여섯(한 카드 세계 셋 × 두 장 안팎) — 다른 후보가 있으면 안 고른다 */
 const propUsage = (dir, skip) => sceneUsage(dir, skip).prop;
+/* 보조 축 한 마디(2026-12-17) — 날씨 · 빛 · 깊이 · 화면 자리 · 시점 · 순간 */
+const auxText = c => { const ko = (kind, k) => k ? ((by(tree2[kind] || [], k) || {}).ko || k) : ''; const x = [['weather', '날씨'], ['light', '빛'], ['depth', '깊이'], ['spot', '자리'], ['view', '시점'], ['moments', '순간', 'moment']].map(([kind, nm, f]) => { const v = ko(kind, c[f || kind]); return v ? nm + ' ' + v : ''; }).filter(Boolean); return x.length ? ' · ' + x.join(' · ') : ''; };
 function line(c) {
   if (c.sfree) {
     const fam = c.gfree ? (CT.family(tree, c.gfree) || {}).ko || c.gfree : '', si = c.gsitu === 'free' ? '상황 자유' : c.gsitu ? (by(T.CASUAL.situations, c.gsitu) || {}).ko || c.gsitu : '';
@@ -1362,7 +1530,7 @@ function line(c) {
   const p = C2.place(T2, c.place) || {}, f = CT.family(tree, c.ofam) || {}, it = CT.item(tree, c.ofam, c.item), u = C2.use(T2, c.use), pr = by(tree2.presets, c.preset);
   const ko = (list, k) => (by(list, k) || {}).ko || k || '—', hand = k => k === 'prop' ? '소품' : ko(tree2.hands, k);
   return `${c.old ? '  (있음)' : '  '} ${c.n} ${requiredType(c) || isCosplay(c) ? '★' : ' '}${C2.awkward(T2, c.ofam, c.place).length ? '⚠' : ' '} ${(CT.era(tree, c.era) || {}).ko} · ${p.ko} · ${f.ko}${it ? '(' + it.ko + ')' : ''} │ ${pr ? pr.ko : '—'} │ ` +
-    `${ko(tree2.postures, c.posture)} · ${c.frame} ${c.aspect || '2:3'} · ${ko(tree2.body, c.body)} · ${ko(tree2.head, c.head)} · 오른손 ${hand(c.right)} · 왼손 ${hand(c.left)}${u ? ' · ' + ko(tree2.props, u.prop) + ' ' + u.ko : ''}${c.legs ? ' · ' + ko(tree2.legs, c.legs) : ''}${c.gaze ? ' · 시선 ' + ko(tree2.gaze, c.gaze) : ''}${c.shade ? ' · 색 ' + (shadeRow(c) || {}).ko : ''}${c.wcol ? ' · 세계컷 색' : ''}${c.wdet ? ' · 세계컷 디테일' : ''}${c.situ ? ' · 상황 ' + ko(T.CASUAL.situations, c.situ) : ''}${c.ofree ? ' · 옷 자유(노출 의상을 GPT · Claude 가)' : ''}${isCosplay(c) ? ' · 코스프레 ' + cosplayKo(c.cosplay) + (c.cosplay && c.cosplay.again ? ' · 더 없으면 ' + c.cosplay.again.character + '(2회차)' : '') : ''}${c.event ? ' · ◆ 사건 ' + ((eventRow(c.event) || {}).ko || c.event) + ((eventRow(c.event) || {}).types ? '(인물)' : '') + ' · 표정 ' + (c.expr || '—') : ''}${temperText(c)}`;
+    `${ko(tree2.postures, c.posture)} · ${c.frame} ${c.aspect || '2:3'} · ${ko(tree2.body, c.body)} · ${ko(tree2.head, c.head)} · 오른손 ${hand(c.right)} · 왼손 ${hand(c.left)}${u ? ' · ' + ko(tree2.props, u.prop) + ' ' + u.ko : ''}${c.legs ? ' · ' + ko(tree2.legs, c.legs) : ''}${c.gaze ? ' · 시선 ' + ko(tree2.gaze, c.gaze) : ''}${c.shade ? ' · 색 ' + (shadeRow(c) || {}).ko : ''}${c.wcol ? ' · 세계컷 색' : ''}${c.wdet ? ' · 세계컷 디테일' : ''}${c.situ ? ' · 상황 ' + ko(T.CASUAL.situations, c.situ) : ''}${c.ofree ? ' · 옷 자유(노출 의상을 GPT · Claude 가)' : ''}${isCosplay(c) ? ' · 코스프레 ' + cosplayKo(c.cosplay) + (c.cosplay && c.cosplay.again ? ' · 더 없으면 ' + c.cosplay.again.character + '(2회차)' : '') : ''}${c.event ? ' · ◆ 사건 ' + ((eventRow(c.event) || {}).ko || c.event) + ((eventRow(c.event) || {}).types ? '(인물)' : '') + ' · 표정 ' + (c.expr || '—') : ''}${c.vary ? auxText(c) : ''}${temperText(c)}`;
 }
 
 /* ══ 옛 계획의 코스프레 다시 정하기(2026-11-16 — 등장인물 많은 게임도 계획기가 캐릭터를 정한다. 그 전에 짜 둔 계획의 pick 칸 「…」 을 새 규칙으로).
@@ -1536,7 +1704,8 @@ function main(argv) {
   if (!worlds.every(w => card.worlds.includes(w))) { console.error(`${key} 는 ${card.worlds.join(' · ')} 에 산다 — --world 로 하나 또는 all`); return 2; }
   /* --recosplay: 계획 파일의 아직 안 그린 게임 코스프레 칸만 새 규칙으로 다시 정한다(2026-11-16) — 계획 파일을 고쳐 쓰고, --out 이면 그 칸의 기록 · 지시문도 */
   if (opt.recosplay) {
-    cosplayReposOk(opt); const used = opt['cosplay-usage'] === 'none' ? [] : cosplayUsage(opt['cosplay-usage'] ? opt['cosplay-usage'].split(',') : COSPLAY_ROOTS, { skip: worlds.map(w => key + '|' + w) });
+    try { cosplayReposOk(opt); } catch (e) { console.error(e.message); return 2; }
+    const used = opt['cosplay-usage'] === 'none' ? [] : cosplayUsage(opt['cosplay-usage'] ? opt['cosplay-usage'].split(',') : COSPLAY_ROOTS, { skip: worlds.map(w => key + '|' + w) });
     const seed = Number(opt.seed || Date.now() % 1e9);
     for (const w of worlds) { card.world = w; recosplay(card, w, opt, recDir, used, seed + worlds.indexOf(w)); }
     return 0;
@@ -1545,11 +1714,17 @@ function main(argv) {
   const usageDir = opt.usage === 'none' ? '' : (opt.usage || path.join(ROOT, '..', 'element-atelier-img', 'records'));
   /* 그림 저장소 기록이 없으면 멈춘다(2026-12-09) — 일부러 비우려면 --usage none */
   if (usageDir && !fs.existsSync(usageDir)) { console.error(`그림 저장소 기록이 없다(${usageDir}) — 옆에 element-atelier-img 를 받고 git pull 한 뒤 다시. 일부러 비우려면 --usage none`); return 2; }
+  /* 준 폴더에 일상컷 기록이 하나도 없으면 멈춘다(2026-12-17 — 사본 · 요약 · 색인 폴더로 0컷 읽고 짜던 구멍). 일부러 비우는 길은 none 하나 */
+  if (usageDir) { const errs = readGaps(usageDir, sceneFiles, '쓴 횟수 기록(--usage)', '--usage'); if (errs.length) { for (const e of errs) console.error(e); return 2; } }
+  /* 쓴 횟수는 한 번만 센다(세계마다 같은 답). 다른 카드 컷을 하나도 못 셌으면 멈춘다(그 카드 기록뿐인 폴더 따위) */
+  const baseUsage = sceneUsage(usageDir, key);
+  if (usageDir && !baseUsage.cuts) { console.error(`쓴 횟수 기록(--usage) — 다른 카드 일상컷을 하나도 못 셌다(${usageDir}) — 그림 저장소 element-atelier-img 의 records 를 받고 기본값으로 다시. 일부러 비우려면 --usage none`); return 2; }
   const extra = (opt.others || '').split(',').filter(Boolean).flatMap(f => JSON.parse(fs.readFileSync(f, 'utf8')).cuts || []);
   const roots = pendingRoots(opt), pend = usageDir ? pendingPlans(roots, key, [path.join(ROOT, '..', 'element-atelier-img', 'records')]) : [], pendU = pendingUsage(pend, key);
   const readDirs = w => [...new Set([...[recDir], ...[path.join(ROOT, '..', 'element-atelier-img', 'records', key)], ...(opt.out ? [path.resolve(opt.out), path.join(path.resolve(opt.out), 'plan-' + w)] : [])])];
   /* 게임 코스프레의 쓴 것 — 세 공방 그림 저장소(있는 것만)의 그린 기록 + 아직 안 그린 계획의 예약(2026-11-16). 지금 짜는 카드 · 세계의 옛 계획은 빼고, --cosplay-usage none 이면 비운다 */
-  cosplayReposOk(opt); const cosUsed = opt['cosplay-usage'] === 'none' ? [] : cosplayUsage(opt['cosplay-usage'] ? opt['cosplay-usage'].split(',') : COSPLAY_ROOTS, { skip: worlds.map(w => key + '|' + w) });
+  try { cosplayReposOk(opt); cosplayReposOk(opt, 'shade-usage'); } catch (e) { console.error(e.message); return 2; }
+  const cosUsed = opt['cosplay-usage'] === 'none' ? [] : cosplayUsage(opt['cosplay-usage'] ? opt['cosplay-usage'].split(',') : COSPLAY_ROOTS, { skip: worlds.map(w => key + '|' + w) });
   /* 옷 색 shade 의 쓴 수 — 같은 곳(그린 기록 + 계획 예약, 2026-11-16). --shade-usage <저장소,…>|none */
   const shUsed = opt['shade-usage'] === 'none' ? {} : shadeUsage(opt['shade-usage'] ? opt['shade-usage'].split(',') : COSPLAY_ROOTS, { skip: worlds.map(w => key + '|' + w) });
   const planned = [];
@@ -1562,25 +1737,27 @@ function main(argv) {
     const old = fresh ? [] : mine.filter(c => !slots.includes(c.n));
     const others = [...card.worlds.filter(w => w !== world).flatMap(w => otherWorldCuts(readDirs(w), card, w)), ...(fresh ? mine : []), ...extra, ...planned];
     const seed = seed0 + worlds.indexOf(world);
-    const res = plan(card, slots, old, { seed, required: opt.required || '', usage: mergeUsage(sceneUsage(usageDir, key), pendU), others, recent: recentScenes(usageDir), often: freeOften(usageDir),
+    const res = plan(card, slots, old, { seed, required: opt.required || '', usage: mergeUsage(structuredClone(baseUsage), pendU), others, recent: recentScenes(usageDir), often: freeOften(usageDir),
       cosplayUsed: [...cosUsed, ...extra.filter(c => isCosplay(c) && c.cosplay).map(c => ({ game: c.cosplay.game, character: c.cosplay.character || '', cut: c.cosplay.cut, outfit: c.cosplay.outfit, source: cosSourceOf(c.cosplay) })),
         ...planned.filter(c => isCosplay(c) && c.cosplay).map(c => ({ game: c.cosplay.game, character: c.cosplay.character || '', cut: c.cosplay.cut, outfit: c.cosplay.outfit, source: cosSourceOf(c.cosplay), card: key }))],   /* 이번에 짠 앞 세계 것은 이 카드 몫 — 출처 번갈기가 센다 */
       shadeUsed: [...extra, ...planned].reduce((m, c) => { if (c.shade) m[c.shade] = (m[c.shade] || 0) + 1; return m; }, { ...shUsed }) });   /* 이번에 짠 앞 세계 것도 센다 */   /* 이번에 짠 앞 세계 것도 센다(캐릭터까지 — 옛 pick 이면 게임 · 재단만) */
     temperCuts(card, res.cuts, [seed, key, world, 'temper'].join('|'), old);   /* 기질 반응(2026-12-03 — data/temper-cast.json 에 있는 카드만) */
     planned.push(...res.cuts);
-    console.log(`${key} ${world} 일상컷 묶음 — 칸 ${slots.join(',')} · 정해 둔 갈래 ${res.required} · 시도 ${res.attempt}${res.prune ? '(막힘 풀기 — 쓴 고를 거리를 처음부터 빼고)' : ''} · seed ${seed}${fresh ? ' · 새 묶음(옛 묶음과 겹치지 않게)' : ''}`);
+    console.log(`${key} ${world} 일상컷 묶음 — 칸 ${slots.join(',')} · 정해 둔 갈래 ${res.required} · 시도 ${res.attempt}${res.loose ? '(막힘 풀기 셋째 판 — 비슷한 장소 · 같은 자세 꼴 · 쏠림 상한을 풀고)' : res.prune ? '(막힘 풀기 — 쓴 고를 거리를 처음부터 빼고)' : ''} · seed ${seed}${fresh ? ' · 새 묶음(옛 묶음과 겹치지 않게)' : ''}`);
     for (const c of [...old, ...res.cuts].sort((a, b) => a.n - b.n)) console.log(line(c));
     if (opt.out) {
       const out = worlds.length > 1 ? path.join(opt.out, 'plan-' + world) : opt.out;
       fs.mkdirSync(out, { recursive: true });
+      /* 무엇을 읽고 짰나 — 일상컷 장면 기록에도 작게(2026-12-17 신수 꼴 — 계획 파일이 안 올라간 묶음도 사후에 알 수 있게): 쓴 횟수에 센 다른 카드 컷 · 다른 세계별 컷 */
+      const readNote = { usage: usageDir ? baseUsage.cuts : 'none', otherWorlds: Object.fromEntries(card.worlds.filter(w => w !== world).map(w => [w, otherWorldCuts(readDirs(w), card, w).length])) };
       for (const c of res.cuts) {
-        const rec = record(card, world, c);
+        const rec = { ...record(card, world, c), read: readNote };
         fs.writeFileSync(path.join(out, `${world}-casual${c.n}.${STYLE}-ui.json`), JSON.stringify(rec, null, 1) + '\n');
         fs.writeFileSync(path.join(out, `${world}-casual${c.n}-prompt.txt`), rec.prompt);
         const ap = againPrompt(card, world, c); if (ap) fs.writeFileSync(path.join(out, `${world}-casual${c.n}-again-prompt.txt`), ap);   /* 코스프레 1회차의 2회차 몫 */
       }
-      fs.writeFileSync(path.join(out, 'plan.json'), JSON.stringify({ card: key, world, seed, tree: 2, style: STYLE, required: res.required, slots, fresh, cosplayRead: opt['cosplay-usage'] || COSPLAY_ROOTS.map(d => path.basename(d)).join(','), shadeRead: opt['shade-usage'] || COSPLAY_ROOTS.map(d => path.basename(d)).join(','),
-        read: { otherWorlds: Object.fromEntries(card.worlds.filter(w => w !== world).map(w => [w, otherWorldCuts(readDirs(w), card, w).length])), pending: { roots: roots.map(d => path.relative(path.join(ROOT, '..'), d) || '.'), cuts: pend.length } },   /* 무엇을 읽고 짰나(2026-12-09) */
+      fs.writeFileSync(path.join(out, 'plan.json'), JSON.stringify({ card: key, world, seed, tree: 2, style: STYLE, ...(VARY ? { vary: VARY } : {}), required: res.required, slots, fresh, cosplayRead: opt['cosplay-usage'] || COSPLAY_ROOTS.map(d => path.basename(d)).join(','), shadeRead: opt['shade-usage'] || COSPLAY_ROOTS.map(d => path.basename(d)).join(','),
+        read: { otherWorlds: readNote.otherWorlds, usage: usageDir ? { dir: path.relative(path.join(ROOT, '..'), path.resolve(usageDir)), cuts: baseUsage.cuts } : 'none', cosplay: opt['cosplay-usage'] === 'none' ? 'none' : { rows: cosUsed.length }, pending: { roots: roots.map(d => path.relative(path.join(ROOT, '..'), d) || '.'), cuts: pend.length } },   /* 무엇을 읽고 짰나(2026-12-09 · 2026-12-17 usage · cosplay — 센 수) */
         cuts: res.cuts }, null, 1) + '\n');
       console.log('→ ' + out);
     }
@@ -1588,5 +1765,5 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { ownWorld, worldize, worldPick, worldColor, worldOk, wcolOk, worldKind, WCOL_N, WDET_N, reposeEvents, temperCuts, temperExprOk, TM, OWN_FIRST, OUTFIT_EVENT_RATE, OUTFIT_FAM_RATE, isWearEvent, isFamWearEvent, wearFits, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, reqLike, evOwn, momentize, momentSituOk, MOMENT_RATE, MOMENT_MAX, SITU_MOMENT_RATE, eventize, kindize, eventAmbience, reframe, eventRow, eventKindOf, evFamily, subjectOf, hookOf, isCharEvent, charRows, CHAR_FROM, GFREE_FROM, eventSkip, EVENT_MIN, EVENT_N, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT, RECENT_EVENTS, aspectOf, shadeUsage, shadeize, shadeRow, cosplayReposOk, ANIME, COS_SOURCES, cosSourceFor, cosSourceOf, cosGame, cosChar, cutsFor, cosModest, pickCut, COS_COVER, COS_ADULT, COS_WATER_ONLY, cosItemOf, cosCutOk, cosSituOk, cosplayKo, cosplayOpen, recosplayList, pendingCosplay, recosplayCut, planFilesOf, COSPLAY, COS_FAM, cosPlace, cosplayPaths, COS_SWIM, COSPLAY_ROOTS, isCosplay, cosItem, cutOfItem, cosplayRow, cosplayUsage, cosplayTally, cosplayFull, pickCosplay, cosplayAgain, withAgain, againScene, againPrompt, SITU_RATE, refFree, refDesign, refVariant, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX };
+module.exports = { VARY, VAR, SIMILAR, placeSibs, looksSame, shapeKey, shapeOfCut, SHAPE_OF, SHAPE_MEMBERS, BIAS, CAPS, varyRoom, sibPlaceW, sibShapeW, auxize, auxClash, auxClashFree, auxCands, auxKept, AUX_AXES, AUX_AVOID, AUX_NONE, readGaps, recordFiles, sceneFiles, ownWorld, worldize, worldPick, worldColor, worldOk, wcolOk, worldKind, WCOL_N, WDET_N, reposeEvents, temperCuts, temperExprOk, TM, OWN_FIRST, OUTFIT_EVENT_RATE, OUTFIT_FAM_RATE, isWearEvent, isFamWearEvent, wearFits, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, reqLike, evOwn, momentize, momentSituOk, MOMENT_RATE, MOMENT_MAX, SITU_MOMENT_RATE, eventize, kindize, eventAmbience, reframe, eventRow, eventKindOf, evFamily, subjectOf, hookOf, isCharEvent, charRows, CHAR_FROM, GFREE_FROM, eventSkip, EVENT_MIN, EVENT_N, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT, RECENT_EVENTS, aspectOf, shadeUsage, shadeize, shadeRow, cosplayReposOk, ANIME, COS_SOURCES, cosSourceFor, cosSourceOf, cosGame, cosChar, cutsFor, cosModest, pickCut, COS_COVER, COS_ADULT, COS_WATER_ONLY, cosItemOf, cosCutOk, cosSituOk, cosplayKo, cosplayOpen, recosplayList, pendingCosplay, recosplayCut, planFilesOf, COSPLAY, COS_FAM, cosPlace, cosplayPaths, COS_SWIM, COSPLAY_ROOTS, isCosplay, cosItem, cutOfItem, cosplayRow, cosplayUsage, cosplayTally, cosplayFull, pickCosplay, cosplayAgain, withAgain, againScene, againPrompt, SITU_RATE, refFree, refDesign, refVariant, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

@@ -19,6 +19,7 @@ const SIX = [1, 2, 3, 4, 5, 6], SEVEN = [1, 2, 3, 4, 5, 6, 7], EIGHT = [1, 2, 3,
 /* 무늬(2026-11-29 「1~5 다 해줘」 4 — 옷 꾸밈 무늬 축): 옷 색 줄에 「with <무늬>」(색 글에 with 가 있으면 and) — 공용 모듈 patternText */
 const C2W = ctx.window.AtelierCasualTreeV2, T2W = C2W.make(JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')));
 const patOf = (c, en) => { const p = C2W.patternText(T2W, c, c.color); return p ? (/ with /.test(en) ? ' and ' : ' with ') + p : ''; };
+const VARY_SEEN = [];
 let n = 0; const wcSeen = { col: 0, det: 0, both: 0 }; const dn = { fit: 0, set: 0 }, situSeen = new Set(), famSeen = new Set(), cosSeen = new Set(), srcSeen = { game: 0, anime: 0 };
 for (const key of pickKeys) {
   const card = C.cardOf(key);
@@ -29,6 +30,7 @@ for (const key of pickKeys) {
     assert.equal(res.cuts.filter(c => !c.sfree).length, 6, key + ' ' + w + ' 장면 컷 여섯(필수 셋 + 보통 셋)');
     assert.equal(res.cuts.filter(C.isCharEvent).length, 1, key + ' ' + w + ' 인물 사건 딱 한 장(2026-11-30)');
     assert.deepEqual(C.check(res.cuts, card, []), [], key + ' ' + w + ' 묶음 규칙');
+    VARY_SEEN.push({ card: { ...card }, world: w, cuts: res.cuts });   /* 새 묶음 판(2026-12-17) — 끝에서 본다 */
     /* 세계컷 색 · 디테일(2026-12-11) — 묶음마다 셋 · 둘(모자라면 있는 만큼), 따로 고른다 · 코스프레 · 자유 설계 칸 없음 · 세계컷 색은 색 고정 옷 없음 · 옷 색 · shade · 무늬 지움 · 한 갈래로 안 몰림 */
     { const okC = res.cuts.filter(C.wcolOk), okD = res.cuts.filter(C.worldOk), col = res.cuts.filter(c => c.wcol), det = res.cuts.filter(c => c.wdet), kinds = xs => new Set(xs.map(C.worldKind)).size;
       assert.equal(col.length, Math.min(C.WCOL_N, okC.length), key + ' ' + w + ' 세계컷 색 넷(되는 컷 ' + okC.length + ')');
@@ -400,4 +402,69 @@ try {
   for (const [g, free, v] of [['gpt1', true, undefined], ['gpt2', true, undefined], ['gpt_free', true, undefined], ['ours2', false, 2], ['ours1', false, undefined], ['', false, undefined]]) {
     put(g); assert.equal(C.refFree(key, w, C.STYLE, tmp), free, 'refFree ' + g); assert.equal(C.refVariant(key, w, C.STYLE, tmp), v, 'refVariant ' + g); }
   fs.rmSync(tmp, { recursive: true }); }
+/* 보이는 꼴 · 보조 축 · 쏠림 상한 · 기록 읽기(2026-12-17 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「원소공방에도 5단계까지 적용해줘」 — 1 · 2 · 3단계):
+   표 casual-variety similar_places 열쇠가 다 있는 장소 · 묶음은 둘 이상, 자세 꼴 열쇠, 위 새 묶음 — 판(vary)이 적히고 비슷한 장소 · 같은 꼴 둘 없음 · 보조 축 부딪힘 없음 · 되는 축은 늘 고름 · 순간은 묶음 두 장까지,
+   판 없는 옛 컷엔 새 규칙이 안 걸린다(같은 묶음에서 판만 지우면 걸림이 사라진다), 쏠림 상한은 무게, 기록 폴더가 아닌 --usage · --cosplay-usage · --shade-usage 는 멈춘다 */
+{ const T1 = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')), T2J = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8'));
+  const places = new Set([...T1.places, ...(T2J.extra_places || [])].map(p => p.key)), WS = ['fantasy', 'steampunk', 'mecha'];
+  assert(C.VARY >= 1, '표 casual-variety version');
+  const seenP = new Map();
+  for (const [k, g] of Object.entries(C.SIMILAR)) {
+    assert(Array.isArray(g.places) && g.places.length >= 2 && String(g.why || '').trim(), 'similar_places ' + k + ' — 둘 이상 · why');
+    for (const p of g.places) { assert(places.has(p), 'similar_places ' + k + ' — 없는 장소 ' + p); assert(!seenP.has(p), 'similar_places — ' + p + ' 가 ' + seenP.get(p) + ' · ' + k + ' 둘에'); seenP.set(p, k); }
+    for (const w of g.worlds || []) assert(WS.includes(w), 'similar_places ' + k + ' — 세계 ' + w);
+  }
+  assert(C.looksSame('bike_riverside', 'street_bike_path', 'fantasy') && C.looksSame('home_bedroom', 'nation_room', 'mecha'), '강변 자전거 길 둘 · 침실 ~ 나라의 방은 한 묶음');
+  assert(!C.looksSame('nation_mech_palm', 'nation_mech_catwalk', 'fantasy') && C.looksSame('nation_mech_palm', 'nation_mech_catwalk', 'mecha'), '세계가 정해진 묶음은 그 세계에서만');
+  assert(C.SHAPE_OF.get('rail_rear') === C.SHAPE_OF.get('rail_rear_3q') && C.SHAPE_OF.get('shush_close') === C.SHAPE_OF.get('veye_close'), '난간 뒷모습 둘 · 얼굴 옆 손 클로즈업은 같은 꼴');
+  assert.notEqual(C.SHAPE_OF.get('rail_rear'), C.SHAPE_OF.get('stand_rear_env'), '난간 기대기와 그냥 서기는 다른 꼴');
+  { const multi = [...C.SHAPE_MEMBERS.values()].filter(x => x.length > 1); assert(multi.length > 10 && C.SHAPE_MEMBERS.size < T2J.presets.length, '같은 꼴로 묶인 추천이 있다 ' + multi.length); }
+  let filled = 0, can = 0, mo = 0, looseN = 0;
+  for (const { card, world, cuts } of VARY_SEEN) {
+    const sc = cuts.filter(c => !c.sfree), at = card.key + ' ' + world + ' 새 묶음';
+    card.world = world;
+    assert(sc.every(c => c.vary === C.VARY) && cuts.filter(c => c.sfree).every(c => !c.vary), at + ': 판(vary) — 장면 컷만');
+    assert(sc.filter(c => c.moment).length <= C.MOMENT_MAX, at + ': 순간은 묶음 ' + C.MOMENT_MAX + ' 장까지');
+    if (sc.some(c => c.varyLoose)) { looseN++; continue; }   /* 셋째 판(풀어 짠 묶음)은 아래 규칙을 안 본다 */
+    for (let i = 0; i < sc.length; i++) for (let j = i + 1; j < sc.length; j++) {
+      assert(!C.looksSame(sc[i].place, sc[j].place, world), at + ': 비슷한 장소 ' + sc[i].place + ' · ' + sc[j].place);
+      assert(sc[i].preset === sc[j].preset || C.shapeOfCut(sc[i]) !== C.shapeOfCut(sc[j]), at + ': 같은 자세 꼴 ' + sc[i].preset + ' · ' + sc[j].preset);
+    }
+    for (const c of sc) {
+      assert.equal(C.auxClashFree(c), '', at + ' ' + c.n + ': 보조 축 부딪힘');
+      if (c.moment) mo++;
+      for (const ax of ['light', 'depth', 'spot']) { const l = C.auxCands(c, ax).filter(v => !C.auxClash({ ...c, [ax]: v }, ax)); if (!l.length || C.auxKept(c, ax) || (ax === 'depth' && (T2J.presets.find(p => p.key === c.preset) || {}).view_depth === false)) continue; can++; if (c[ax]) filled++; else assert.fail(at + ' ' + c.n + ': 되는 보조 축 ' + ax + ' 이 비었다'); }
+    }
+    /* 판을 지우면(옛 기록) 새 규칙이 안 걸린다 — 두 컷을 비슷한 장소로 만들어 본다 */
+    const a = sc[3], b = sc[4];
+    const twin = cuts.map(c => c === a ? { ...c, place: 'bike_riverside' } : c === b ? { ...c, place: 'street_bike_path' } : c);
+    assert(C.check(twin, card, []).some(e => /similar_places/.test(e)), at + ': 비슷한 장소를 넣으면 잡는다');
+    assert(!C.check(twin.map(c => { const { vary, ...x } = c; return x; }), card, []).some(e => /casual-variety/.test(e)), at + ': 판 없는 옛 컷엔 안 걸린다');
+  }
+  assert(filled === can && can > 30, '되는 빛 · 깊이 · 화면 자리는 늘 고른다 ' + filled + '/' + can);
+  assert(looseN < VARY_SEEN.length, '풀어 짠 묶음만 있지 않다');
+  /* 부딪힘 — 뒤 3/4 에 역광, 유리 너머에 얕은 벽, 얼룩 그림자에 비 */
+  assert(C.auxClash({ light: 'back', body: 'rear_3q' }) && C.auxClash({ view: 'glass', depth: 'flat' }) && C.auxClash({ light: 'dappled', weather: 'rain' }) && !C.auxClash({ light: 'side', body: 'rear_3q' }), '보조 축 부딪힘 표');
+  /* 쏠림 상한은 무게 — 상한이 찬 꼴을 보통 칸이 고를 무게가 깎인다(필수 칸은 반만, 막지는 않는다) */
+  { const fake = Array.from({ length: 5 }, (_, i) => ({ n: i + 1, posture: 'stand', support: 'none', camera: 'eye', gaze: 'camera', head: 'with_body', place: 'p' + i }));
+    const p = { posture: 'stand', support: 'none', camera: 'eye', gaze: 'camera', head: 'with_body' }, q = { posture: 'sit', support: 'chair', camera: 'low', gaze: 'down', head: 'tilt' };
+    const vr = C.varyRoom({ world: 'fantasy' }, fake, false), ve = C.varyRoom({ world: 'fantasy' }, fake, true);
+    assert(vr.weight(p) < ve.weight(p) && ve.weight(p) < 1 && vr.weight(q) === 1 && vr.weight(p) > 0, '쏠림 상한 무게 ' + vr.weight(p) + ' · 필수 ' + ve.weight(p)); }
+  /* 기록 읽기(1단계) — 기록 폴더가 아닌 사본 · 색인 폴더 · 없는 폴더는 멈춘다, --cosplay-usage · --shade-usage 를 줘도 본다 */
+  { const tmpV = fs.mkdtempSync(path.join(os.tmpdir(), 'casual-read-'));
+    try {
+      const recs = path.join(tmpV, 'img', 'records'), idx = path.join(tmpV, 'index');
+      fs.mkdirSync(path.join(recs, 'fe'), { recursive: true }); fs.mkdirSync(idx, { recursive: true });
+      fs.writeFileSync(path.join(recs, 'fe', 'fantasy-casual1.' + C.STYLE + '-ui.json'), JSON.stringify({ scene: { place: 'home_bedroom' } }));
+      fs.writeFileSync(path.join(idx, 'casual-index.json'), '{}');
+      assert.deepEqual(C.readGaps(recs, C.sceneFiles, 'x', '--usage'), [], '기록 폴더는 통과');
+      assert(C.readGaps(idx, C.sceneFiles, 'x', '--usage').some(e => /일상컷 기록.*없다/.test(e)) && C.readGaps(path.join(tmpV, 'nope'), C.sceneFiles, 'x', '--usage').some(e => /없는 폴더/.test(e)), '색인 · 없는 폴더는 멈춘다');
+      assert.throws(() => C.cosplayReposOk({ 'cosplay-usage': idx }), /일상컷 기록.*없다/, '--cosplay-usage 를 줘도 본다');
+      assert.throws(() => C.cosplayReposOk({ 'shade-usage': idx }, 'shade-usage'), /옷 색 기록.*없다/, '--shade-usage 도 본다');
+      assert(C.cosplayReposOk({ 'cosplay-usage': path.join(tmpV, 'img') }) && C.cosplayReposOk({ 'cosplay-usage': 'none' }), '기록이 든 저장소 · none 은 통과');
+      const run = (...a) => require('node:child_process').spawnSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), 'fe', '--world', 'fantasy', ...a], { encoding: 'utf8' });
+      const r1 = run('--usage', idx); assert(r1.status === 2 && /일상컷 기록.*없다/.test(r1.stderr), '--usage 색인 폴더면 계획기가 멈춘다 ' + r1.stderr);
+      const r2 = run('--usage', recs, '--cosplay-usage', 'none', '--shade-usage', 'none'); assert(r2.status === 2 && /하나도 못 셌다/.test(r2.stderr), '그 카드 기록뿐이면 멈춘다 ' + r2.stderr);
+    } finally { fs.rmSync(tmpV, { recursive: true, force: true }); } }
+  console.log(`PASS 일상컷 반복 줄이기: 비슷한 장소 묶음 ${Object.keys(C.SIMILAR).length} · 자세 꼴 ${C.SHAPE_MEMBERS.size} · 새 묶음 ${VARY_SEEN.length}(풀어 짠 것 ${looseN}) · 되는 보조 축 ${filled}/${can} · 순간 ${mo} · 부딪힘 · 쏠림 무게 · 기록 읽기 구멍`); }
 console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(카드 ${pickKeys.length} × 세계 × 씨앗 하나)이 여덟 장(장면 여섯 + 자유 설계 둘 · 인물 사건 한 장) · 옛 일곱 장 통과 · 묶음 규칙 · 정해 둔 세 갈래(노출 · 나라 안 · 게임 코스프레 — 옛 묶음은 상황 노출) · 자유 설계 칸 둘(옷 자유 · 갈래 자유) · 옛 여섯 장 + 일곱째 · 새 계열 · 네 시대 · 옷 색 · 데니어 · 상황 줄 · 짧은 일상컷 · 기록 꼴, 있는 두 장 위에 세 장 · 같은 씨앗 같은 답`);
