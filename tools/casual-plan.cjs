@@ -986,6 +986,7 @@ function stageable(c) {
   if ((STG.fixed_acts || []).includes(p.act) || c.sport || (STG.fixed_view && p.view)) return false;   /* 운동 · 놀이(몸 방향 · 쥐는 법이 동작) · 구도를 못박는 추천(유리 너머) */
   if (c.situ && (STG.fixed_situ || []).includes(c.situ)) return false;   /* 자세가 상황의 일부(트임 — 걷거나 앉은 다리 · 역광 실루엣 — 빛을 등진 몸) */
   const u = C2.use(T2, c.use); if (u && u.hands === 'both') return false;   /* 두 손 소품 동작 — 쥐는 법이 뜻 */
+  if (STG.fixed_rear && BODY_FAR.has(c.body)) return false;   /* 뒤쪽 몸(뒤 3/4 · 뒷모습)은 고정형 — 손 · 다리를 맡기면 모델이 몸을 앞으로 돌린다(2026-12-19 그려 보고) */
   return true;
 }
 const BODY_FAR = new Set((tree2.body || []).filter(b => b.far).map(b => b.key)), LOOK_BACK = new Set((tree2.head || []).filter(h => h.look_back).map(h => h.key));
@@ -997,6 +998,7 @@ function stageCombos(c, g = null) {
   const keepDir = STG.keep_rear !== false && (BODY_FAR.has(p.body) || LOOK_BACK.has(p.head));   /* 뒷모습 · 돌아보기 추천은 그 방향이 뜻 — 몸 · 머리는 추천 그대로, 카메라 · 시선만 다시 */
   for (const b of (tree2.body || []).map(x => x.key)) {
     if (keepDir && b !== p.body) continue;
+    if (STG.fixed_rear && BODY_FAR.has(b)) continue;   /* 방향형 컷은 뒤쪽 몸을 다시 뽑지 않는다 */
     if (notB.includes(b) || C2.why(T2, c, 'body', b, g)) continue;
     if (BODY_FAR.has(b) && si && si.front && STG.front_situ !== false) continue;   /* 앞에서만 보이는 상황(풀어 헤친 윗옷 · 묶은 밑단 …)은 뒤쪽 몸 없이 */
     if (b === 'side' && u && TO_CAM.test(String(u.en || ''))) continue;   /* 옆모습에 카메라로 내미는 동작 없음(엔진 useFits 와 같은 말) */
