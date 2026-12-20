@@ -755,7 +755,10 @@ function check(cuts, card, base = [], others = []) {
     const same = others.filter(o => o.place && o.place === c.place);
     if (same.length && (!inWorld(c) || same.some(o => o.ofam === c.ofam))) errs.push(`칸 ${c.n || '?'}: 장소 ${c.place} 는 다른 세계 · 다른 묶음이 쓴 곳`);
     if (C2.presetOnce && C2.presetOnce(T2, c.preset) && [...sCuts.filter(o => o !== c), ...others].some(o => C2.presetOnce(T2, o.preset))) errs.push(`칸 ${c.n || '?'}: 두 손 모으기 · 무릎 꿇기 · 쉿 자세 추천은 한 캐릭터(세 세계 · 묶음 통틀어) 한 장까지 — ${c.preset}`);
-    if (c.preset && others.some(o => o.preset === c.preset)) errs.push(`칸 ${c.n || '?'}: 자세 추천 ${c.preset} 는 다른 세계 · 다른 묶음이 쓴 구도`);
+    /* 사건이 동작을 정하면 preset 은 사건 전 계획의 잔여값이다.
+       실제로 쓰인 추천끼리만 견준다 — 사건·동작 검사는 아래에서 그대로 한다. */
+    const activePreset = x => x.poseBy === 'event' && eventRow(x.event) ? '' : x.preset;
+    if (activePreset(c) && others.some(o => activePreset(o) === activePreset(c))) errs.push(`칸 ${c.n || '?'}: 자세 추천 ${c.preset} 는 다른 세계 · 다른 묶음이 쓴 구도`);
     const ok = outfitKey(c); if (ok && others.some(o => outfitKey(o) === ok)) errs.push(`칸 ${c.n || '?'}: 옷 ${ok} 는 다른 세계 · 다른 묶음이 입은 옷`);
     if (c.ofam === 'bath' && others.some(o => o.ofam === 'bath')) errs.push(`칸 ${c.n || '?'}: 목욕 차림은 한 카드의 세계 셋 통틀어 한 장까지(2026-11-09)`);
   }
