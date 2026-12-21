@@ -74,7 +74,7 @@ assert(byTier.root >= 5 && byTier.lord >= 8 && byTier.citizen >= 20, JSON.string
   /* 가문주 · 주민은 근본을 따라가지 않고 제 물질 · 물건에서 떠오르는 외형(사용자 2026-11-01 「각자 그 물질이나 물건을 생각했을 때 떠오르는 이미지로」) —
      설계표에 적은 칸이 그대로 지시문 값이 된다. 체형은 글래머러스한 쪽이 많고(「hourglass, voluptuous 등 글래머러스한 몸매가 더 많았으면」) 한쪽으로 몰리지 않는다 */
   {
-    const GLAM = ['curvy', 'hourglass', 'voluptuous', 'busty_slender', 'curvy_athletic'], bodies = {};
+    const GLAM = ['curvy', 'hourglass', 'voluptuous', 'busty_slender', 'curvy_athletic', 'tall_curvy', 'strong_curvy', 'petite_curvy', 'pear_curvy', 'willowy_curvy', 'petite_voluptuous', 'lean_toned', 'athletic_hourglass', 'soft_plush', 'long_legged_curvy', 'muscular_curvy', 'wasp_waist', 'top_heavy_slim'], bodies = {};   /* 도구의 ALT_GLAM(tools/element-design.py)과 같은 목록 — 2026-12-21, 옛 다섯은 늘어난 체형(petite_curvy · pear_curvy …)을 못 셌다 */
     for (const g of GLAM) assert(T.VOCAB_EN.body[g], g + ' 체형이 어휘에 없다');
     for (const k of P.cards(D)) {
       const c = P.card(D, k); if (c.tier === 'root') continue;

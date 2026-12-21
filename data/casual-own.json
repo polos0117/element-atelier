@@ -9193,6 +9193,3290 @@
      }
     }
    }
+  },
+  "si-glass": {
+   "root": {
+    "ko": "유리 — 창을 맑게 닦는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "유리창 닦는 사람",
+     "base": "nation_square",
+     "place": "the high glass front of a tall building in her element's kingdom — a hanging cleaning platform, a bucket on a hook and the bright city reflected in the panes",
+     "activity": "she is a window cleaner walking to the next pane with her bucket",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a bucket with a sponge",
+     "outfit": {
+      "bold": "a window cleaner look fitted to her body — a cropped tank top under unbuckled dungarees, short work shorts, a harness belt and a rolled-up towel",
+      "moderate": "a window cleaner look — a short-sleeved fitted work shirt, knee-length work trousers and a harness belt",
+      "low": "a window cleaner look — a long-sleeved fitted work shirt, full dungarees and a harness belt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "유리창 닦는 사람",
+     "base": "nation_field",
+     "place": "the high glass front of a tall building in her element's kingdom — a hanging cleaning platform, a bucket on a hook and the bright city reflected in the panes",
+     "activity": "she is a window cleaner drawing a squeegee across the glass with both hands",
+     "preset": "camera_shot",
+     "use": "sig_both",
+     "prop": "a brass-handled squeegee",
+     "outfit": {
+      "bold": "a window cleaner look fitted to her body — a cropped tank top under unbuckled dungarees, short work shorts, a harness belt and a rolled-up towel",
+      "moderate": "a window cleaner look — a short-sleeved fitted work shirt, knee-length work trousers and a harness belt",
+      "low": "a window cleaner look — a long-sleeved fitted work shirt, full dungarees and a harness belt"
+     }
+    },
+    "mecha": {
+     "job_ko": "유리창 닦는 사람",
+     "base": "nation_roof",
+     "place": "the high glass front of a tall building in her element's kingdom — a hanging cleaning platform, a bucket on a hook and the bright city reflected in the panes",
+     "activity": "she is a window cleaner standing back with a hand on her hip to admire a spotless pane",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a window cleaner look fitted to her body — a cropped tank top under unbuckled dungarees, short work shorts, a harness belt and a rolled-up towel",
+      "moderate": "a window cleaner look — a short-sleeved fitted work shirt, knee-length work trousers and a harness belt",
+      "low": "a window cleaner look — a long-sleeved fitted work shirt, full dungarees and a harness belt"
+     }
+    }
+   }
+  },
+  "si-glass-slipper": {
+   "root": {
+    "ko": "유리 구두 — 옛이야기를 들려주는 사람",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "동화 구연가",
+     "base": "nation_study",
+     "place": "a story corner of a small library in her element's kingdom — a rug, a heap of cushions, a low shelf of picture books and a paper moon",
+     "activity": "she is a storyteller reading from a large picture book held in both hands",
+     "preset": "side_chair_read",
+     "use": "sig_both",
+     "prop": "a large open picture book",
+     "outfit": {
+      "bold": "a storyteller look fitted to her body — an off-shoulder ruffled blouse, a short puffed skirt and sheer thigh-high stockings",
+      "moderate": "a storyteller look — a short-sleeved ruffled blouse and a knee-length puffed skirt",
+      "low": "a storyteller look — a long-sleeved ruffled blouse and a long puffed skirt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "동화 구연가",
+     "base": "nation_inn",
+     "place": "a story corner of a small library in her element's kingdom — a rug, a heap of cushions, a low shelf of picture books and a paper moon",
+     "activity": "she is a storyteller sitting with her legs crossed, checking the next page of a small picture book",
+     "preset": "chair_cross_prop",
+     "use": "sig_hold",
+     "prop": "a small picture book",
+     "outfit": {
+      "bold": "a storyteller look fitted to her body — an off-shoulder ruffled blouse, a short puffed skirt and sheer thigh-high stockings",
+      "moderate": "a storyteller look — a short-sleeved ruffled blouse and a knee-length puffed skirt",
+      "low": "a storyteller look — a long-sleeved ruffled blouse and a long puffed skirt"
+     }
+    }
+   }
+  },
+  "si-glass-hourglass": {
+   "root": {
+    "ko": "모래시계 — 차례를 재는 작은 모래시계",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "보드게임 카페 주인",
+     "base": "nation_inn",
+     "place": "a board-game cafe of her element's kingdom — round tables with game boards and wooden pieces, shelves of boxed games and a warm hanging lamp",
+     "activity": "she is a board-game cafe owner leaning over the table, setting down a small sand timer with both hands",
+     "preset": "table_lean_use",
+     "use": "sig_both",
+     "prop": "a small wooden sand timer",
+     "outfit": {
+      "bold": "a game cafe owner look fitted to her body — a plunging fitted vest with nothing under it, a short pleated skirt and a waist apron",
+      "moderate": "a game cafe owner look — a fitted vest over a short-sleeved shirt, a knee-length skirt and a waist apron",
+      "low": "a game cafe owner look — a fitted vest over a long-sleeved shirt, a long skirt and a waist apron"
+     }
+    },
+    "steampunk": {
+     "job_ko": "보드게임 카페 주인",
+     "base": "nation_workshop",
+     "place": "a board-game cafe of her element's kingdom — round tables with game boards and wooden pieces, shelves of boxed games and a warm hanging lamp",
+     "activity": "she is a board-game cafe owner holding up a small sand timer to say time is running out",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a small wooden sand timer",
+     "outfit": {
+      "bold": "a game cafe owner look fitted to her body — a plunging fitted vest with nothing under it, a short pleated skirt and a waist apron",
+      "moderate": "a game cafe owner look — a fitted vest over a short-sleeved shirt, a knee-length skirt and a waist apron",
+      "low": "a game cafe owner look — a fitted vest over a long-sleeved shirt, a long skirt and a waist apron"
+     }
+    },
+    "mecha": {
+     "job_ko": "보드게임 카페 주인",
+     "base": "nation_kitchen",
+     "place": "a board-game cafe of her element's kingdom — round tables with game boards and wooden pieces, shelves of boxed games and a warm hanging lamp",
+     "activity": "she is a board-game cafe owner leaning by the counter, looking over a wooden game piece",
+     "preset": "counter_cup",
+     "use": "sig_hold",
+     "prop": "a carved wooden game piece",
+     "outfit": {
+      "bold": "a game cafe owner look fitted to her body — a plunging fitted vest with nothing under it, a short pleated skirt and a waist apron",
+      "moderate": "a game cafe owner look — a fitted vest over a short-sleeved shirt, a knee-length skirt and a waist apron",
+      "low": "a game cafe owner look — a fitted vest over a long-sleeved shirt, a long skirt and a waist apron"
+     }
+    }
+   }
+  },
+  "si-quartz": {
+   "root": {
+    "ko": "수정 — 원석을 고르는 가게",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "원석 가게 주인",
+     "base": "nation_inn",
+     "place": "a crystal and mineral shop of her element's kingdom — split amethyst geodes, trays of polished stones and a velvet-lined counter under small lamps",
+     "activity": "she is a crystal shop owner holding an amethyst up to the light to check its clarity",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a raw amethyst point",
+     "outfit": {
+      "bold": "a crystal shop owner look fitted to her body — a velvet slip dress with a deep neckline and a high slit, layered pendants",
+      "moderate": "a crystal shop owner look — a velvet dress with short sleeves and a knee-length skirt, layered pendants",
+      "low": "a crystal shop owner look — a long-sleeved velvet dress with a long skirt, layered pendants"
+     }
+    },
+    "steampunk": {
+     "job_ko": "원석 가게 주인",
+     "base": "nation_study",
+     "place": "a crystal and mineral shop of her element's kingdom — split amethyst geodes, trays of polished stones and a velvet-lined counter under small lamps",
+     "activity": "she is a crystal shop owner turning a small geode over the counter with both hands",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a small geode",
+     "outfit": {
+      "bold": "a crystal shop owner look fitted to her body — a velvet slip dress with a deep neckline and a high slit, layered pendants",
+      "moderate": "a crystal shop owner look — a velvet dress with short sleeves and a knee-length skirt, layered pendants",
+      "low": "a crystal shop owner look — a long-sleeved velvet dress with a long skirt, layered pendants"
+     }
+    },
+    "mecha": {
+     "job_ko": "원석 가게 주인",
+     "base": "nation_workshop",
+     "place": "a crystal and mineral shop of her element's kingdom — split amethyst geodes, trays of polished stones and a velvet-lined counter under small lamps",
+     "activity": "she is a crystal shop owner holding her favourite amethyst to her chest with both hands",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a raw amethyst point",
+     "outfit": {
+      "bold": "a crystal shop owner look fitted to her body — a velvet slip dress with a deep neckline and a high slit, layered pendants",
+      "moderate": "a crystal shop owner look — a velvet dress with short sleeves and a knee-length skirt, layered pendants",
+      "low": "a crystal shop owner look — a long-sleeved velvet dress with a long skirt, layered pendants"
+     }
+    }
+   }
+  },
+  "si-quartz-crystalball": {
+   "root": {
+    "ko": "수정 구슬 — 내일을 점치는 글",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "별자리 운세 칼럼니스트",
+     "base": "nation_study",
+     "place": "a small newspaper office at dusk in her element's kingdom — a desk with star charts, a typewriter, an ink bottle and a round window",
+     "activity": "she is a horoscope columnist leaning over a star chart, writing notes with a quill",
+     "preset": "table_lean_use",
+     "use": "sig_work",
+     "prop": "a quill pen",
+     "outfit": {
+      "bold": "a horoscope columnist look fitted to her body — a sheer star-patterned blouse open over a satin camisole and a short velvet skirt",
+      "moderate": "a horoscope columnist look — a short-sleeved star-patterned blouse and a knee-length velvet skirt",
+      "low": "a horoscope columnist look — a long-sleeved star-patterned blouse and a long velvet skirt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "별자리 운세 칼럼니스트",
+     "base": "nation_inn",
+     "place": "a small newspaper office at dusk in her element's kingdom — a desk with star charts, a typewriter, an ink bottle and a round window",
+     "activity": "she is a horoscope columnist sitting with her ankles crossed, waiting for inspiration before the evening edition",
+     "preset": "ankles_sit",
+     "outfit": {
+      "bold": "a horoscope columnist look fitted to her body — a sheer star-patterned blouse open over a satin camisole and a short velvet skirt",
+      "moderate": "a horoscope columnist look — a short-sleeved star-patterned blouse and a knee-length velvet skirt",
+      "low": "a horoscope columnist look — a long-sleeved star-patterned blouse and a long velvet skirt"
+     }
+    }
+   }
+  },
+  "si-quartz-clock": {
+   "root": {
+    "ko": "수정 시계 — 제시간에 깨워 주는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "아침 깨우기꾼",
+     "base": "nation_square",
+     "place": "a quiet street of row houses at dawn in her element's kingdom — shuttered bedroom windows, a street lamp still lit and a pale pink sky",
+     "activity": "she is a knocker-up walking her round before sunrise with a long tapping pole",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a long thin window-tapping pole",
+     "outfit": {
+      "bold": "a knocker-up look fitted to her body — a cropped jacket over a lace-up bodice, short trousers and thigh-high socks",
+      "moderate": "a knocker-up look — a short jacket over a blouse, knee-length trousers and long socks",
+      "low": "a knocker-up look — a long coat over a blouse, long trousers and a flat cap"
+     }
+    },
+    "mecha": {
+     "job_ko": "아침 깨우기꾼",
+     "base": "nation_field",
+     "place": "a quiet street of row houses at dawn in her element's kingdom — shuttered bedroom windows, a street lamp still lit and a pale pink sky",
+     "activity": "she is a wake-up caller checking a small alarm clock, one hand in her pocket",
+     "preset": "pocket_look",
+     "use": "sig_hold",
+     "prop": "a small round alarm clock",
+     "outfit": {
+      "bold": "a knocker-up look fitted to her body — a cropped jacket over a lace-up bodice, short trousers and thigh-high socks",
+      "moderate": "a knocker-up look — a short jacket over a blouse, knee-length trousers and long socks",
+      "low": "a knocker-up look — a long coat over a blouse, long trousers and a flat cap"
+     }
+    }
+   }
+  },
+  "si-chip": {
+   "root": {
+    "ko": "반도체 — 부품을 골라 주는 상가",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "전자상가 부품 상인",
+     "base": "nation_inn",
+     "place": "a cramped electronic-parts market of her element's kingdom — walls of tiny labelled drawers, coils of ribbon cable and a counter lit by a magnifier lamp",
+     "activity": "she is a parts dealer sorting a small drawer of tiny parts on the counter",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a small drawer of tiny parts",
+     "outfit": {
+      "bold": "a parts dealer look fitted to her body — a cropped zip hoodie open over a bandeau and low-slung cargo shorts",
+      "moderate": "a parts dealer look — a short-sleeved fitted tee and knee-length cargo shorts",
+      "low": "a parts dealer look — a long-sleeved fitted top and long cargo trousers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "전자상가 부품 상인",
+     "base": "nation_study",
+     "place": "a cramped electronic-parts market of her element's kingdom — walls of tiny labelled drawers, coils of ribbon cable and a counter lit by a magnifier lamp",
+     "activity": "she is a parts dealer holding up exactly the tiny valve a customer asked for",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a tiny glass valve",
+     "outfit": {
+      "bold": "a parts dealer look fitted to her body — a cropped zip hoodie open over a bandeau and low-slung cargo shorts",
+      "moderate": "a parts dealer look — a short-sleeved fitted tee and knee-length cargo shorts",
+      "low": "a parts dealer look — a long-sleeved fitted top and long cargo trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "전자상가 부품 상인",
+     "base": "nation_workshop",
+     "place": "a cramped electronic-parts market of her element's kingdom — walls of tiny labelled drawers, coils of ribbon cable and a counter lit by a magnifier lamp",
+     "activity": "she is a parts dealer turning back with a rare circuit card raised in her fingers",
+     "preset": "lookback_raise",
+     "use": "sig_raise",
+     "prop": "a small circuit card",
+     "outfit": {
+      "bold": "a parts dealer look fitted to her body — a cropped zip hoodie open over a bandeau and low-slung cargo shorts",
+      "moderate": "a parts dealer look — a short-sleeved fitted tee and knee-length cargo shorts",
+      "low": "a parts dealer look — a long-sleeved fitted top and long cargo trousers"
+     }
+    }
+   }
+  },
+  "si-chip-board": {
+   "root": {
+    "ko": "회로 기판 — 손으로 짜 맞추는 자판",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "키보드 조립 장인",
+     "base": "nation_inn",
+     "place": "a keyboard-building workshop of her element's kingdom — a tray of coloured keycaps, a small lamp, tweezers and half-finished boards on a cutting mat",
+     "activity": "she is a keyboard builder sitting sideways on the bench, setting keys into place",
+     "preset": "bench_fix",
+     "use": "sig_work",
+     "prop": "a small keyboard and tweezers",
+     "outfit": {
+      "bold": "a keyboard builder look fitted to her body — a loose tank top slipping off one shoulder over a bralette and short shorts",
+      "moderate": "a keyboard builder look — a short-sleeved overshirt over a tee and knee-length shorts",
+      "low": "a keyboard builder look — a long-sleeved overshirt and long loose trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "키보드 조립 장인",
+     "base": "nation_workshop",
+     "place": "a keyboard-building workshop of her element's kingdom — a tray of coloured keycaps, a small lamp, tweezers and half-finished boards on a cutting mat",
+     "activity": "she is a keyboard builder showing off a finished keyboard in both hands",
+     "preset": "camera_shot",
+     "use": "sig_both",
+     "prop": "a finished keyboard with coloured keycaps",
+     "outfit": {
+      "bold": "a keyboard builder look fitted to her body — a loose tank top slipping off one shoulder over a bralette and short shorts",
+      "moderate": "a keyboard builder look — a short-sleeved overshirt over a tee and knee-length shorts",
+      "low": "a keyboard builder look — a long-sleeved overshirt and long loose trousers"
+     }
+    }
+   }
+  },
+  "si-chip-solar": {
+   "root": {
+    "ko": "태양 전지판 — 볕 드는 지붕에 다는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "옥상 태양광 설치 기사",
+     "base": "nation_roof",
+     "place": "a sunny rooftop of her element's kingdom — rows of dark panels half installed, a toolbox, coils of cable and a wide blue sky",
+     "activity": "she is a solar installer taking a breather on the roof with a hand on her hip",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a solar installer look fitted to her body — a cropped work vest over a sports top, short work shorts and a tool belt",
+      "moderate": "a solar installer look — a short-sleeved work shirt, knee-length work trousers and a tool belt",
+      "low": "a solar installer look — a long-sleeved work shirt, full work trousers and a tool belt"
+     }
+    },
+    "mecha": {
+     "job_ko": "옥상 태양광 설치 기사",
+     "base": "nation_square",
+     "place": "a sunny rooftop of her element's kingdom — rows of dark panels half installed, a toolbox, coils of cable and a wide blue sky",
+     "activity": "she is a solar installer kneeling on one knee to tighten a panel bolt with a small wrench",
+     "preset": "half_kneel_use",
+     "use": "sig_hold",
+     "prop": "a small wrench",
+     "outfit": {
+      "bold": "a solar installer look fitted to her body — a cropped work vest over a sports top, short work shorts and a tool belt",
+      "moderate": "a solar installer look — a short-sleeved work shirt, knee-length work trousers and a tool belt",
+      "low": "a solar installer look — a long-sleeved work shirt, full work trousers and a tool belt"
+     }
+    }
+   }
+  },
+  "ca-pearl": {
+   "root": {
+    "ko": "진주 — 드레스에 구슬을 놓는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "구슬 자수사",
+     "base": "nation_inn",
+     "place": "a bridal embroidery atelier of her element's kingdom — a white gown on a dress form, trays of beads and pearls, and soft window light",
+     "activity": "she is a bead embroiderer sitting by the window, working over a round hoop with both hands",
+     "preset": "side_chair_read",
+     "use": "sig_both",
+     "prop": "a round embroidery hoop with pearls",
+     "outfit": {
+      "bold": "a bead embroiderer look fitted to her body — a lace-trimmed satin slip with a deep back and a pincushion tied at the wrist",
+      "moderate": "a bead embroiderer look — a short-sleeved satin blouse, a knee-length skirt and a pincushion tied at the wrist",
+      "low": "a bead embroiderer look — a long-sleeved satin blouse, a long skirt and a pincushion tied at the wrist"
+     }
+    },
+    "steampunk": {
+     "job_ko": "구슬 자수사",
+     "base": "nation_workshop",
+     "place": "a bridal embroidery atelier of her element's kingdom — a white gown on a dress form, trays of beads and pearls, and soft window light",
+     "activity": "she is a bead embroiderer standing at the dress form, sewing pearls onto the bodice",
+     "preset": "stand_use",
+     "use": "sig_work",
+     "prop": "a threaded needle",
+     "outfit": {
+      "bold": "a bead embroiderer look fitted to her body — a lace-trimmed satin slip with a deep back and a pincushion tied at the wrist",
+      "moderate": "a bead embroiderer look — a short-sleeved satin blouse, a knee-length skirt and a pincushion tied at the wrist",
+      "low": "a bead embroiderer look — a long-sleeved satin blouse, a long skirt and a pincushion tied at the wrist"
+     }
+    },
+    "mecha": {
+     "job_ko": "구슬 자수사",
+     "base": "nation_study",
+     "place": "a bridal embroidery atelier of her element's kingdom — a white gown on a dress form, trays of beads and pearls, and soft window light",
+     "activity": "she is a bead embroiderer holding a string of pearls to the light to match their colour",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a short string of pearls",
+     "outfit": {
+      "bold": "a bead embroiderer look fitted to her body — a lace-trimmed satin slip with a deep back and a pincushion tied at the wrist",
+      "moderate": "a bead embroiderer look — a short-sleeved satin blouse, a knee-length skirt and a pincushion tied at the wrist",
+      "low": "a bead embroiderer look — a long-sleeved satin blouse, a long skirt and a pincushion tied at the wrist"
+     }
+    }
+   }
+  },
+  "ca-pearl-necklace": {
+   "root": {
+    "ko": "진주 목걸이 — 만찬의 몸가짐",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "예절 강사",
+     "base": "nation_workshop",
+     "place": "a dining room set for a manners class in her element's kingdom — a long white table, ranks of cutlery, folded napkins and crystal glasses",
+     "activity": "she is an etiquette teacher standing with her hands clasped, waiting for the class to sit up straight",
+     "preset": "clasp_low",
+     "outfit": {
+      "bold": "an etiquette teacher look fitted to her body — a fitted black dress with a plunging neckline and a thigh-high slit, long gloves",
+      "moderate": "an etiquette teacher look — a fitted sleeveless dress to the knee and short gloves",
+      "low": "an etiquette teacher look — a fitted long-sleeved dress to the ankle and short gloves"
+     }
+    },
+    "steampunk": {
+     "job_ko": "예절 강사",
+     "base": "nation_inn",
+     "place": "a dining room set for a manners class in her element's kingdom — a long white table, ranks of cutlery, folded napkins and crystal glasses",
+     "activity": "she is an etiquette teacher leaning over the table, folding a napkin with both hands",
+     "preset": "table_lean_use",
+     "use": "sig_both",
+     "prop": "a folded white napkin",
+     "outfit": {
+      "bold": "an etiquette teacher look fitted to her body — a fitted black dress with a plunging neckline and a thigh-high slit, long gloves",
+      "moderate": "an etiquette teacher look — a fitted sleeveless dress to the knee and short gloves",
+      "low": "an etiquette teacher look — a fitted long-sleeved dress to the ankle and short gloves"
+     }
+    },
+    "mecha": {
+     "job_ko": "예절 강사",
+     "base": "nation_study",
+     "place": "a dining room set for a manners class in her element's kingdom — a long white table, ranks of cutlery, folded napkins and crystal glasses",
+     "activity": "she is an etiquette teacher showing how to sit, ankles neatly crossed",
+     "preset": "ankles_sit",
+     "outfit": {
+      "bold": "an etiquette teacher look fitted to her body — a fitted black dress with a plunging neckline and a thigh-high slit, long gloves",
+      "moderate": "an etiquette teacher look — a fitted sleeveless dress to the knee and short gloves",
+      "low": "an etiquette teacher look — a fitted long-sleeved dress to the ankle and short gloves"
+     }
+    }
+   }
+  },
+  "ca-pearl-conch": {
+   "root": {
+    "ko": "소라고둥 — 바다 소리를 파는 가게",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "바닷가 기념품 가게 주인",
+     "base": "nation_square",
+     "place": "a seaside souvenir stall of her element's kingdom — hanging shell chimes, baskets of shells, straw hats and the bright beach behind",
+     "activity": "she is a souvenir seller holding a conch up beside her ear",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a spiral conch shell",
+     "outfit": {
+      "bold": "a souvenir seller look fitted to her body — a bikini top with a knotted sarong and a shell anklet",
+      "moderate": "a souvenir seller look — a short-sleeved knotted shirt and a knee-length sarong",
+      "low": "a souvenir seller look — a long loose linen shirt and a long sarong"
+     }
+    },
+    "steampunk": {
+     "job_ko": "바닷가 기념품 가게 주인",
+     "base": "nation_field",
+     "place": "a seaside souvenir stall of her element's kingdom — hanging shell chimes, baskets of shells, straw hats and the bright beach behind",
+     "activity": "she is a souvenir seller waving to the holiday crowd from her stall",
+     "preset": "wave_chest",
+     "outfit": {
+      "bold": "a souvenir seller look fitted to her body — a bikini top with a knotted sarong and a shell anklet",
+      "moderate": "a souvenir seller look — a short-sleeved knotted shirt and a knee-length sarong",
+      "low": "a souvenir seller look — a long loose linen shirt and a long sarong"
+     }
+    }
+   }
+  },
+  "ca-bone": {
+   "root": {
+    "ko": "뼈 — 몸의 기둥을 세우는 운동",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "필라테스 강사",
+     "base": "nation_training",
+     "place": "a bright pilates studio of her element's kingdom — a wooden reformer, exercise balls, a mirror wall and pale morning light",
+     "activity": "she is a pilates teacher standing tall with her hands clasped, showing how to line up the spine",
+     "preset": "clasp_low",
+     "outfit": {
+      "bold": "a pilates teacher look fitted to her body — a strappy sports bra and short leggings",
+      "moderate": "a pilates teacher look — a fitted tank top and knee-length leggings",
+      "low": "a pilates teacher look — a fitted long-sleeved top and full-length leggings"
+     }
+    },
+    "steampunk": {
+     "job_ko": "필라테스 강사",
+     "base": "nation_workshop",
+     "place": "a bright pilates studio of her element's kingdom — a wooden reformer, exercise balls, a mirror wall and pale morning light",
+     "activity": "she is a pilates teacher kneeling on one knee with a small exercise ring for the next stretch",
+     "preset": "half_kneel_use",
+     "use": "sig_hold",
+     "prop": "a small exercise ring",
+     "outfit": {
+      "bold": "a pilates teacher look fitted to her body — a strappy sports bra and short leggings",
+      "moderate": "a pilates teacher look — a fitted tank top and knee-length leggings",
+      "low": "a pilates teacher look — a fitted long-sleeved top and full-length leggings"
+     }
+    },
+    "mecha": {
+     "job_ko": "필라테스 강사",
+     "base": "nation_inn",
+     "place": "a bright pilates studio of her element's kingdom — a wooden reformer, exercise balls, a mirror wall and pale morning light",
+     "activity": "she is a pilates teacher giving a thumbs-up for perfect posture",
+     "preset": "thumbs_waist",
+     "outfit": {
+      "bold": "a pilates teacher look fitted to her body — a strappy sports bra and short leggings",
+      "moderate": "a pilates teacher look — a fitted tank top and knee-length leggings",
+      "low": "a pilates teacher look — a fitted long-sleeved top and full-length leggings"
+     }
+    }
+   }
+  },
+  "ca-bone-fossil": {
+   "root": {
+    "ko": "화석 — 뼈 이야기를 들려주는 박물관",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "공룡 해설사",
+     "base": "nation_training",
+     "place": "a natural history hall of her element's kingdom — a towering dinosaur skeleton, glass cases of fossils and tall arched windows",
+     "activity": "she is a museum guide holding up a huge curved tooth for the visitors",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a curved fossil tooth",
+     "outfit": {
+      "bold": "a museum guide look fitted to her body — a safari shirt tied open over a bandeau and short khaki shorts",
+      "moderate": "a museum guide look — a short-sleeved safari shirt and knee-length khaki shorts",
+      "low": "a museum guide look — a long-sleeved safari shirt and long khaki trousers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "공룡 해설사",
+     "base": "nation_inn",
+     "place": "a natural history hall of her element's kingdom — a towering dinosaur skeleton, glass cases of fossils and tall arched windows",
+     "activity": "she is a museum guide leaning by the rail, studying a small ammonite",
+     "preset": "counter_cup",
+     "use": "sig_hold",
+     "prop": "a small ammonite fossil",
+     "outfit": {
+      "bold": "a museum guide look fitted to her body — a safari shirt tied open over a bandeau and short khaki shorts",
+      "moderate": "a museum guide look — a short-sleeved safari shirt and knee-length khaki shorts",
+      "low": "a museum guide look — a long-sleeved safari shirt and long khaki trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "공룡 해설사",
+     "base": "nation_temple",
+     "place": "a natural history hall of her element's kingdom — a towering dinosaur skeleton, glass cases of fossils and tall arched windows",
+     "activity": "she is a museum guide waving her group over to the skeleton",
+     "preset": "wave_chest",
+     "outfit": {
+      "bold": "a museum guide look fitted to her body — a safari shirt tied open over a bandeau and short khaki shorts",
+      "moderate": "a museum guide look — a short-sleeved safari shirt and knee-length khaki shorts",
+      "low": "a museum guide look — a long-sleeved safari shirt and long khaki trousers"
+     }
+    }
+   }
+  },
+  "ca-bone-whistle": {
+   "root": {
+    "ko": "뼈피리 — 피리 소리로 부르는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "개 훈련사",
+     "base": "nation_field",
+     "place": "a grassy training yard of her element's kingdom — low hurdles, a rope toy on the grass and a wooden fence",
+     "activity": "she is a dog trainer crouching on the grass with a small whistle, about to call the dog in",
+     "preset": "squat_prop",
+     "use": "sig_hold",
+     "prop": "a small bone whistle",
+     "outfit": {
+      "bold": "a dog trainer look fitted to her body — a cropped training vest and short shorts with a treat pouch at the hip",
+      "moderate": "a dog trainer look — a short-sleeved training polo and knee-length shorts with a treat pouch",
+      "low": "a dog trainer look — a long-sleeved training jacket and long trousers with a treat pouch"
+     }
+    },
+    "steampunk": {
+     "job_ko": "개 훈련사",
+     "base": "nation_square",
+     "place": "a grassy training yard of her element's kingdom — low hurdles, a rope toy on the grass and a wooden fence",
+     "activity": "she is a dog trainer walking the yard with a rolled leash in her lowered hand",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a rolled leather leash",
+     "outfit": {
+      "bold": "a dog trainer look fitted to her body — a cropped training vest and short shorts with a treat pouch at the hip",
+      "moderate": "a dog trainer look — a short-sleeved training polo and knee-length shorts with a treat pouch",
+      "low": "a dog trainer look — a long-sleeved training jacket and long trousers with a treat pouch"
+     }
+    }
+   }
+  },
+  "ca-marble": {
+   "root": {
+    "ko": "대리석 — 돌에서 사람을 꺼내는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "대리석 조각가",
+     "base": "nation_training",
+     "place": "a sculptor's studio of her element's kingdom — a half-carved marble figure, stone chips on the floor, chisels on a bench and a north window",
+     "activity": "she is a sculptor holding up a chisel, measuring the figure by eye",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a steel chisel",
+     "outfit": {
+      "bold": "a sculptor look fitted to her body — a linen shirt knotted under the bust, low-slung short trousers and a dusty waist apron",
+      "moderate": "a sculptor look — a short-sleeved linen shirt, knee-length trousers and a dusty apron",
+      "low": "a sculptor look — a long-sleeved linen shirt, long trousers and a dusty apron"
+     }
+    },
+    "steampunk": {
+     "job_ko": "대리석 조각가",
+     "base": "nation_workshop",
+     "place": "a sculptor's studio of her element's kingdom — a half-carved marble figure, stone chips on the floor, chisels on a bench and a north window",
+     "activity": "she is a sculptor standing at the block, carving with a chisel and a small mallet",
+     "preset": "stand_use",
+     "use": "sig_work",
+     "prop": "a chisel and a small mallet",
+     "outfit": {
+      "bold": "a sculptor look fitted to her body — a linen shirt knotted under the bust, low-slung short trousers and a dusty waist apron",
+      "moderate": "a sculptor look — a short-sleeved linen shirt, knee-length trousers and a dusty apron",
+      "low": "a sculptor look — a long-sleeved linen shirt, long trousers and a dusty apron"
+     }
+    },
+    "mecha": {
+     "job_ko": "대리석 조각가",
+     "base": "nation_inn",
+     "place": "a sculptor's studio of her element's kingdom — a half-carved marble figure, stone chips on the floor, chisels on a bench and a north window",
+     "activity": "she is a sculptor sitting sideways on her bench, finishing a small marble hand",
+     "preset": "bench_fix",
+     "use": "sig_work",
+     "prop": "a chisel and a small mallet",
+     "outfit": {
+      "bold": "a sculptor look fitted to her body — a linen shirt knotted under the bust, low-slung short trousers and a dusty waist apron",
+      "moderate": "a sculptor look — a short-sleeved linen shirt, knee-length trousers and a dusty apron",
+      "low": "a sculptor look — a long-sleeved linen shirt, long trousers and a dusty apron"
+     }
+    }
+   }
+  },
+  "ca-marble-column": {
+   "root": {
+    "ko": "대리석 기둥 — 무너진 신전을 안내하는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "유적 관광 안내인",
+     "base": "nation_stairs",
+     "place": "sunlit ruins of an old temple in her element's kingdom — a row of white columns, broken steps and wild thyme",
+     "activity": "she is a ruins guide resting one foot on a temple step and looking over the valley",
+     "preset": "step_pause",
+     "outfit": {
+      "bold": "a ruins guide look fitted to her body — a sleeveless linen top tied under the bust, a short wrap skirt and a wide hat",
+      "moderate": "a ruins guide look — a short-sleeved linen blouse, a knee-length skirt and a wide hat",
+      "low": "a ruins guide look — a long-sleeved linen blouse, a long skirt and a wide hat"
+     }
+    },
+    "steampunk": {
+     "job_ko": "유적 관광 안내인",
+     "base": "nation_square",
+     "place": "sunlit ruins of an old temple in her element's kingdom — a row of white columns, broken steps and wild thyme",
+     "activity": "she is a ruins guide turning back to her group with a small flag raised",
+     "preset": "lookback_raise",
+     "use": "sig_raise",
+     "prop": "a small folded guide flag",
+     "outfit": {
+      "bold": "a ruins guide look fitted to her body — a sleeveless linen top tied under the bust, a short wrap skirt and a wide hat",
+      "moderate": "a ruins guide look — a short-sleeved linen blouse, a knee-length skirt and a wide hat",
+      "low": "a ruins guide look — a long-sleeved linen blouse, a long skirt and a wide hat"
+     }
+    },
+    "mecha": {
+     "job_ko": "유적 관광 안내인",
+     "base": "nation_field",
+     "place": "sunlit ruins of an old temple in her element's kingdom — a row of white columns, broken steps and wild thyme",
+     "activity": "she is a ruins guide standing before the columns with a hand on her hip",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a ruins guide look fitted to her body — a sleeveless linen top tied under the bust, a short wrap skirt and a wide hat",
+      "moderate": "a ruins guide look — a short-sleeved linen blouse, a knee-length skirt and a wide hat",
+      "low": "a ruins guide look — a long-sleeved linen blouse, a long skirt and a wide hat"
+     }
+    }
+   }
+  },
+  "ca-marble-chesspiece": {
+   "root": {
+    "ko": "대리석 체스말 — 말을 깎는 작업대",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "체스말 세공사",
+     "base": "nation_inn",
+     "place": "a turner's workshop of her element's kingdom — a small lathe, rows of half-turned chess pieces and curls of shavings",
+     "activity": "she is a chess piece maker sitting sideways at the bench, filing the crown of a queen",
+     "preset": "bench_fix",
+     "use": "sig_work",
+     "prop": "a small file and a chess piece",
+     "outfit": {
+      "bold": "a chess piece maker look fitted to her body — a leather apron over a strapless top and a short skirt",
+      "moderate": "a chess piece maker look — a leather apron over a short-sleeved shirt and a knee-length skirt",
+      "low": "a chess piece maker look — a leather apron over a long-sleeved shirt and a long skirt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "체스말 세공사",
+     "base": "nation_workshop",
+     "place": "a turner's workshop of her element's kingdom — a small lathe, rows of half-turned chess pieces and curls of shavings",
+     "activity": "she is a chess piece maker holding a finished queen up to the light",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a finished chess queen",
+     "outfit": {
+      "bold": "a chess piece maker look fitted to her body — a leather apron over a strapless top and a short skirt",
+      "moderate": "a chess piece maker look — a leather apron over a short-sleeved shirt and a knee-length skirt",
+      "low": "a chess piece maker look — a leather apron over a long-sleeved shirt and a long skirt"
+     }
+    }
+   }
+  },
+  "ca-marble-chalk": {
+   "root": {
+    "ko": "분필 — 광장에 그리는 그림",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "길바닥 분필 화가",
+     "base": "nation_square",
+     "place": "a stone plaza of her element's kingdom — a huge half-finished chalk picture on the pavement, a box of pastels and a coin hat",
+     "activity": "she is a pavement artist crouching over her picture with a stick of chalk",
+     "preset": "squat_prop",
+     "use": "sig_hold",
+     "prop": "a stick of pink chalk",
+     "outfit": {
+      "bold": "a pavement artist look fitted to her body — a paint-smudged cropped tee and cut-off shorts, a bandana",
+      "moderate": "a pavement artist look — a paint-smudged short-sleeved shirt and knee-length dungarees, a bandana",
+      "low": "a pavement artist look — a paint-smudged long-sleeved shirt and long dungarees, a bandana"
+     }
+    },
+    "mecha": {
+     "job_ko": "길바닥 분필 화가",
+     "base": "nation_field",
+     "place": "a stone plaza of her element's kingdom — a huge half-finished chalk picture on the pavement, a box of pastels and a coin hat",
+     "activity": "she is a pavement artist holding up a stick of chalk to measure the picture",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a stick of blue chalk",
+     "outfit": {
+      "bold": "a pavement artist look fitted to her body — a paint-smudged cropped tee and cut-off shorts, a bandana",
+      "moderate": "a pavement artist look — a paint-smudged short-sleeved shirt and knee-length dungarees, a bandana",
+      "low": "a pavement artist look — a paint-smudged long-sleeved shirt and long dungarees, a bandana"
+     }
+    }
+   }
+  },
+  "cu-bronze": {
+   "root": {
+    "ko": "청동 — 거푸집에 붓는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "청동 주물공",
+     "base": "nation_workshop",
+     "place": "a bronze foundry of her element's kingdom — clay moulds in a sand pit, a glowing crucible and finished castings on racks",
+     "activity": "she is a bronze founder standing beside the crucible with a hand on her hip, waiting for the colour to be right",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a bronze founder look fitted to her body — a leather apron over a bandeau, short work breeches and heavy gloves tucked in the belt",
+      "moderate": "a bronze founder look — a leather apron over a short-sleeved shirt, knee-length breeches and heavy gloves tucked in the belt",
+      "low": "a bronze founder look — a leather apron over a long-sleeved shirt, long breeches and heavy gloves tucked in the belt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "청동 주물공",
+     "base": "nation_inn",
+     "place": "a bronze foundry of her element's kingdom — clay moulds in a sand pit, a glowing crucible and finished castings on racks",
+     "activity": "she is a bronze founder standing at the bench, brushing a fresh casting clean",
+     "preset": "stand_use",
+     "use": "sig_work",
+     "prop": "a small wire brush and a casting",
+     "outfit": {
+      "bold": "a bronze founder look fitted to her body — a leather apron over a bandeau, short work breeches and heavy gloves tucked in the belt",
+      "moderate": "a bronze founder look — a leather apron over a short-sleeved shirt, knee-length breeches and heavy gloves tucked in the belt",
+      "low": "a bronze founder look — a leather apron over a long-sleeved shirt, long breeches and heavy gloves tucked in the belt"
+     }
+    },
+    "mecha": {
+     "job_ko": "청동 주물공",
+     "base": "nation_study",
+     "place": "a bronze foundry of her element's kingdom — clay moulds in a sand pit, a glowing crucible and finished castings on racks",
+     "activity": "she is a bronze founder kneeling by a mould, tapping it open with a wooden hammer",
+     "preset": "half_kneel_use",
+     "use": "sig_hold",
+     "prop": "a wooden tapping hammer",
+     "outfit": {
+      "bold": "a bronze founder look fitted to her body — a leather apron over a bandeau, short work breeches and heavy gloves tucked in the belt",
+      "moderate": "a bronze founder look — a leather apron over a short-sleeved shirt, knee-length breeches and heavy gloves tucked in the belt",
+      "low": "a bronze founder look — a leather apron over a long-sleeved shirt, long breeches and heavy gloves tucked in the belt"
+     }
+    }
+   }
+  },
+  "cu-bronze-bell": {
+   "root": {
+    "ko": "청동 종 — 손에 쥔 종으로 내는 노래",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "핸드벨 연주자",
+     "base": "nation_temple",
+     "place": "a small concert stage of her element's kingdom — a long velvet table lined with polished hand bells and rows of candles",
+     "activity": "she is a handbell player lifting a polished bell for the first note",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a polished hand bell",
+     "outfit": {
+      "bold": "a handbell player look fitted to her body — a velvet concert dress with bare shoulders and a high slit, white gloves",
+      "moderate": "a handbell player look — a short-sleeved velvet concert dress to the knee, white gloves",
+      "low": "a handbell player look — a long-sleeved velvet concert dress to the ankle, white gloves"
+     }
+    },
+    "steampunk": {
+     "job_ko": "핸드벨 연주자",
+     "base": "nation_workshop",
+     "place": "a small concert stage of her element's kingdom — a long velvet table lined with polished hand bells and rows of candles",
+     "activity": "she is a handbell player lining up two small bells on the velvet table",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "two small hand bells",
+     "outfit": {
+      "bold": "a handbell player look fitted to her body — a velvet concert dress with bare shoulders and a high slit, white gloves",
+      "moderate": "a handbell player look — a short-sleeved velvet concert dress to the knee, white gloves",
+      "low": "a handbell player look — a long-sleeved velvet concert dress to the ankle, white gloves"
+     }
+    },
+    "mecha": {
+     "job_ko": "핸드벨 연주자",
+     "base": "nation_inn",
+     "place": "a small concert stage of her element's kingdom — a long velvet table lined with polished hand bells and rows of candles",
+     "activity": "she is a handbell player muffling a bell against her chest with both hands",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a polished hand bell",
+     "outfit": {
+      "bold": "a handbell player look fitted to her body — a velvet concert dress with bare shoulders and a high slit, white gloves",
+      "moderate": "a handbell player look — a short-sleeved velvet concert dress to the knee, white gloves",
+      "low": "a handbell player look — a long-sleeved velvet concert dress to the ankle, white gloves"
+     }
+    }
+   }
+  },
+  "cu-bronze-statue": {
+   "root": {
+    "ko": "청동상 — 꼼짝 않고 서 있는 재주",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "살아 있는 동상 거리 예술가",
+     "base": "nation_square",
+     "place": "a busy square of her element's kingdom — a small painted plinth, a coin box, pigeons and a passing crowd",
+     "activity": "she is a living statue performer standing perfectly still with her hands clasped",
+     "preset": "clasp_low",
+     "outfit": {
+      "bold": "a living statue performer look fitted to her body — a bronze-painted corset with a short draped skirt and bare shoulders",
+      "moderate": "a living statue performer look — a bronze-painted short-sleeved gown to the knee",
+      "low": "a living statue performer look — a bronze-painted long-sleeved robe to the ankle"
+     }
+    },
+    "steampunk": {
+     "job_ko": "살아 있는 동상 거리 예술가",
+     "base": "nation_field",
+     "place": "a busy square of her element's kingdom — a small painted plinth, a coin box, pigeons and a passing crowd",
+     "activity": "she is a living statue performer suddenly waving to a startled passer-by",
+     "preset": "wave_chest",
+     "outfit": {
+      "bold": "a living statue performer look fitted to her body — a bronze-painted corset with a short draped skirt and bare shoulders",
+      "moderate": "a living statue performer look — a bronze-painted short-sleeved gown to the knee",
+      "low": "a living statue performer look — a bronze-painted long-sleeved robe to the ankle"
+     }
+    }
+   }
+  },
+  "cu-brass": {
+   "root": {
+    "ko": "놋쇠 — 악대를 이끄는 사람",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "고적대장",
+     "base": "nation_square",
+     "place": "a festival parade street of her element's kingdom — bunting overhead, a marching band behind her and confetti in the air",
+     "activity": "she is a drum major raising her baton to start the band",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a tasselled baton",
+     "outfit": {
+      "bold": "a drum major look fitted to her body — a cropped braided parade jacket over a bandeau, a short pleated skirt and tall white boots",
+      "moderate": "a drum major look — a short braided parade jacket, a knee-length pleated skirt and tall white boots",
+      "low": "a drum major look — a long braided parade coat, white trousers and tall boots"
+     }
+    },
+    "steampunk": {
+     "job_ko": "고적대장",
+     "base": "nation_field",
+     "place": "a festival parade street of her element's kingdom — bunting overhead, a marching band behind her and confetti in the air",
+     "activity": "she is a drum major striding at the head of the parade, her baton lowered in one hand",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a tasselled baton",
+     "outfit": {
+      "bold": "a drum major look fitted to her body — a cropped braided parade jacket over a bandeau, a short pleated skirt and tall white boots",
+      "moderate": "a drum major look — a short braided parade jacket, a knee-length pleated skirt and tall white boots",
+      "low": "a drum major look — a long braided parade coat, white trousers and tall boots"
+     }
+    },
+    "mecha": {
+     "job_ko": "고적대장",
+     "base": "nation_roof",
+     "place": "a festival parade street of her element's kingdom — bunting overhead, a marching band behind her and confetti in the air",
+     "activity": "she is a drum major waving to the crowd along the parade",
+     "preset": "wave_chest",
+     "outfit": {
+      "bold": "a drum major look fitted to her body — a cropped braided parade jacket over a bandeau, a short pleated skirt and tall white boots",
+      "moderate": "a drum major look — a short braided parade jacket, a knee-length pleated skirt and tall white boots",
+      "low": "a drum major look — a long braided parade coat, white trousers and tall boots"
+     }
+    }
+   }
+  },
+  "cu-brass-trumpet": {
+   "root": {
+    "ko": "나팔 — 밤무대의 한 소절",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "재즈 트럼펫 연주자",
+     "base": "nation_temple",
+     "place": "a small jazz club of her element's kingdom — a low stage, a stand-up bass in the shadows and warm spotlights through haze",
+     "activity": "she is a jazz trumpeter hugging her trumpet to her chest between songs",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a brass trumpet",
+     "outfit": {
+      "bold": "a jazz trumpeter look fitted to her body — a sequin slip dress with a plunging neckline and a feathered hairpin",
+      "moderate": "a jazz trumpeter look — a sleeveless sequin dress to the knee and a feathered hairpin",
+      "low": "a jazz trumpeter look — a long-sleeved sequin dress to the ankle and a feathered hairpin"
+     }
+    },
+    "steampunk": {
+     "job_ko": "재즈 트럼펫 연주자",
+     "base": "nation_inn",
+     "place": "a small jazz club of her element's kingdom — a low stage, a stand-up bass in the shadows and warm spotlights through haze",
+     "activity": "she is a jazz trumpeter sitting with her legs crossed, looking over her trumpet before the next set",
+     "preset": "chair_cross_prop",
+     "use": "sig_hold",
+     "prop": "a brass trumpet",
+     "outfit": {
+      "bold": "a jazz trumpeter look fitted to her body — a sequin slip dress with a plunging neckline and a feathered hairpin",
+      "moderate": "a jazz trumpeter look — a sleeveless sequin dress to the knee and a feathered hairpin",
+      "low": "a jazz trumpeter look — a long-sleeved sequin dress to the ankle and a feathered hairpin"
+     }
+    },
+    "mecha": {
+     "job_ko": "재즈 트럼펫 연주자",
+     "base": "nation_workshop",
+     "place": "a small jazz club of her element's kingdom — a low stage, a stand-up bass in the shadows and warm spotlights through haze",
+     "activity": "she is a jazz trumpeter turning back to the audience with her trumpet raised",
+     "preset": "lookback_raise",
+     "use": "sig_raise",
+     "prop": "a brass trumpet",
+     "outfit": {
+      "bold": "a jazz trumpeter look fitted to her body — a sequin slip dress with a plunging neckline and a feathered hairpin",
+      "moderate": "a jazz trumpeter look — a sleeveless sequin dress to the knee and a feathered hairpin",
+      "low": "a jazz trumpeter look — a long-sleeved sequin dress to the ankle and a feathered hairpin"
+     }
+    }
+   }
+  },
+  "cu-brass-gear": {
+   "root": {
+    "ko": "톱니바퀴 — 톱니와 사슬을 만지는 가게",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "자전거 수리점 주인",
+     "base": "nation_inn",
+     "place": "a bicycle repair shop of her element's kingdom — wheels hanging from the ceiling, a repair stand, jars of small parts and an open shutter",
+     "activity": "she is a bicycle mechanic sitting sideways on a stool, mending a chain",
+     "preset": "bench_fix",
+     "use": "sig_work",
+     "prop": "a bicycle chain and a small tool",
+     "outfit": {
+      "bold": "a bicycle mechanic look fitted to her body — a cropped tee and unbuckled dungaree shorts with an oil rag in the pocket",
+      "moderate": "a bicycle mechanic look — a short-sleeved work shirt and knee-length dungarees with an oil rag",
+      "low": "a bicycle mechanic look — a long-sleeved work shirt and long dungarees with an oil rag"
+     }
+    },
+    "mecha": {
+     "job_ko": "자전거 수리점 주인",
+     "base": "nation_workshop",
+     "place": "a bicycle repair shop of her element's kingdom — wheels hanging from the ceiling, a repair stand, jars of small parts and an open shutter",
+     "activity": "she is a bicycle mechanic crouching beside a wheel with a small spanner",
+     "preset": "squat_prop",
+     "use": "sig_hold",
+     "prop": "a small spanner",
+     "outfit": {
+      "bold": "a bicycle mechanic look fitted to her body — a cropped tee and unbuckled dungaree shorts with an oil rag in the pocket",
+      "moderate": "a bicycle mechanic look — a short-sleeved work shirt and knee-length dungarees with an oil rag",
+      "low": "a bicycle mechanic look — a long-sleeved work shirt and long dungarees with an oil rag"
+     }
+    }
+   }
+  },
+  "cu-wire": {
+   "root": {
+    "ko": "전선 — 집집마다 불을 잇는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "전기 공사 기사",
+     "base": "nation_workshop",
+     "place": "a half-built house of her element's kingdom — bare timber walls, looping cables, a stepladder and a work lamp",
+     "activity": "she is an electrician stripping the end of a wire at the workbench",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a coil of copper wire and pliers",
+     "outfit": {
+      "bold": "an electrician look fitted to her body — a cropped tank top, low-slung work shorts and a tool belt with pliers",
+      "moderate": "an electrician look — a short-sleeved work tee, knee-length work trousers and a tool belt with pliers",
+      "low": "an electrician look — a long-sleeved work shirt, full work trousers and a tool belt with pliers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "전기 공사 기사",
+     "base": "nation_inn",
+     "place": "a half-built house of her element's kingdom — bare timber walls, looping cables, a stepladder and a work lamp",
+     "activity": "she is an electrician holding a bulb up to the light to check its filament",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a clear light bulb",
+     "outfit": {
+      "bold": "an electrician look fitted to her body — a cropped tank top, low-slung work shorts and a tool belt with pliers",
+      "moderate": "an electrician look — a short-sleeved work tee, knee-length work trousers and a tool belt with pliers",
+      "low": "an electrician look — a long-sleeved work shirt, full work trousers and a tool belt with pliers"
+     }
+    },
+    "mecha": {
+     "job_ko": "전기 공사 기사",
+     "base": "nation_study",
+     "place": "a half-built house of her element's kingdom — bare timber walls, looping cables, a stepladder and a work lamp",
+     "activity": "she is an electrician reading a small tester with one hand in her pocket",
+     "preset": "pocket_look",
+     "use": "sig_hold",
+     "prop": "a small voltage tester",
+     "outfit": {
+      "bold": "an electrician look fitted to her body — a cropped tank top, low-slung work shorts and a tool belt with pliers",
+      "moderate": "an electrician look — a short-sleeved work tee, knee-length work trousers and a tool belt with pliers",
+      "low": "an electrician look — a long-sleeved work shirt, full work trousers and a tool belt with pliers"
+     }
+    }
+   }
+  },
+  "cu-wire-telegraph": {
+   "root": {
+    "ko": "전신기 — 먼 곳의 신호를 듣는 취미",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "무선 교신 동호인",
+     "base": "nation_study",
+     "place": "an attic radio room of her element's kingdom — a glowing radio set, a wall map stuck with pins, headphones and a night window",
+     "activity": "she is a radio operator leaning over the desk, tapping out a call",
+     "preset": "table_lean_use",
+     "use": "sig_work",
+     "prop": "a small brass telegraph key",
+     "outfit": {
+      "bold": "a radio operator look fitted to her body — an oversized shirt slipping off one shoulder over a camisole and bare legs with knee socks",
+      "moderate": "a radio operator look — a short-sleeved knit top and a knee-length skirt with knee socks",
+      "low": "a radio operator look — a long-sleeved knit sweater and a long skirt"
+     }
+    },
+    "mecha": {
+     "job_ko": "무선 교신 동호인",
+     "base": "nation_inn",
+     "place": "an attic radio room of her element's kingdom — a glowing radio set, a wall map stuck with pins, headphones and a night window",
+     "activity": "she is a radio operator checking the night's contacts in an open logbook",
+     "preset": "side_chair_read",
+     "use": "sig_both",
+     "prop": "an open logbook",
+     "outfit": {
+      "bold": "a radio operator look fitted to her body — an oversized shirt slipping off one shoulder over a camisole and bare legs with knee socks",
+      "moderate": "a radio operator look — a short-sleeved knit top and a knee-length skirt with knee socks",
+      "low": "a radio operator look — a long-sleeved knit sweater and a long skirt"
+     }
+    }
+   }
+  },
+  "cu-wire-coil": {
+   "root": {
+    "ko": "코일 — 머리카락을 감아 마는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "펌 전문 미용사",
+     "base": "nation_workshop",
+     "place": "a hair salon of her element's kingdom — a row of mirrors with round bulbs, trays of curlers and a dome dryer",
+     "activity": "she is a hairdresser holding up a curler and choosing the size of the curls",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a round hair curler",
+     "outfit": {
+      "bold": "a hairdresser look fitted to her body — a satin wrap blouse knotted low, a short tight skirt and a tool belt of combs",
+      "moderate": "a hairdresser look — a short-sleeved satin blouse, a knee-length skirt and a tool belt of combs",
+      "low": "a hairdresser look — a long-sleeved satin blouse, a long skirt and a tool belt of combs"
+     }
+    },
+    "mecha": {
+     "job_ko": "펌 전문 미용사",
+     "base": "nation_inn",
+     "place": "a hair salon of her element's kingdom — a row of mirrors with round bulbs, trays of curlers and a dome dryer",
+     "activity": "she is a hairdresser posing beside the mirror with a hand on her hip after a perfect perm",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a hairdresser look fitted to her body — a satin wrap blouse knotted low, a short tight skirt and a tool belt of combs",
+      "moderate": "a hairdresser look — a short-sleeved satin blouse, a knee-length skirt and a tool belt of combs",
+      "low": "a hairdresser look — a long-sleeved satin blouse, a long skirt and a tool belt of combs"
+     }
+    }
+   }
+  },
+  "ag-mirror": {
+   "root": {
+    "ko": "거울 — 거울 앞에서 얼굴을 만드는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "분장실 메이크업 아티스트",
+     "base": "nation_temple",
+     "place": "a theatre dressing room of her element's kingdom — a wide mirror ringed with bulbs, brushes in jars, wigs on stands and a rack of costumes",
+     "activity": "she is a make-up artist raising a powder brush, judging the light on a face",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a soft powder brush",
+     "outfit": {
+      "bold": "a make-up artist look fitted to her body — a black silk camisole, a short leather skirt and a brush belt",
+      "moderate": "a make-up artist look — a short-sleeved black fitted top, a knee-length skirt and a brush belt",
+      "low": "a make-up artist look — a long-sleeved black fitted top, long trousers and a brush belt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "분장실 메이크업 아티스트",
+     "base": "nation_room",
+     "place": "a theatre dressing room of her element's kingdom — a wide mirror ringed with bulbs, brushes in jars, wigs on stands and a rack of costumes",
+     "activity": "she is a make-up artist mixing a colour on a small palette at the dressing table",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a small palette and a brush",
+     "outfit": {
+      "bold": "a make-up artist look fitted to her body — a black silk camisole, a short leather skirt and a brush belt",
+      "moderate": "a make-up artist look — a short-sleeved black fitted top, a knee-length skirt and a brush belt",
+      "low": "a make-up artist look — a long-sleeved black fitted top, long trousers and a brush belt"
+     }
+    },
+    "mecha": {
+     "job_ko": "분장실 메이크업 아티스트",
+     "base": "nation_inn",
+     "place": "a theatre dressing room of her element's kingdom — a wide mirror ringed with bulbs, brushes in jars, wigs on stands and a rack of costumes",
+     "activity": "she is a make-up artist sitting with her legs crossed, picking a lipstick for the lead actress",
+     "preset": "chair_cross_prop",
+     "use": "sig_hold",
+     "prop": "a lipstick",
+     "outfit": {
+      "bold": "a make-up artist look fitted to her body — a black silk camisole, a short leather skirt and a brush belt",
+      "moderate": "a make-up artist look — a short-sleeved black fitted top, a knee-length skirt and a brush belt",
+      "low": "a make-up artist look — a long-sleeved black fitted top, long trousers and a brush belt"
+     }
+    }
+   }
+  },
+  "ag-mirror-handmirror": {
+   "root": {
+    "ko": "손거울 — 써 본 얼굴을 비춰 주는 가게",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "안경점 주인",
+     "base": "nation_inn",
+     "place": "an optician's shop of her element's kingdom — rows of frames on lit shelves, a letter chart and small round mirrors",
+     "activity": "she is an optician holding a small mirror at her chest in both hands for a customer",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a small round mirror",
+     "outfit": {
+      "bold": "an optician look fitted to her body — a fitted white shirt unbuttoned low, a short pencil skirt and stockings",
+      "moderate": "an optician look — a short-sleeved white shirt and a knee-length pencil skirt",
+      "low": "an optician look — a long-sleeved white shirt and a long pencil skirt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "안경점 주인",
+     "base": "nation_workshop",
+     "place": "an optician's shop of her element's kingdom — rows of frames on lit shelves, a letter chart and small round mirrors",
+     "activity": "she is an optician holding a pair of glasses up to the light to look for smudges",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a pair of round glasses",
+     "outfit": {
+      "bold": "an optician look fitted to her body — a fitted white shirt unbuttoned low, a short pencil skirt and stockings",
+      "moderate": "an optician look — a short-sleeved white shirt and a knee-length pencil skirt",
+      "low": "an optician look — a long-sleeved white shirt and a long pencil skirt"
+     }
+    },
+    "mecha": {
+     "job_ko": "안경점 주인",
+     "base": "nation_study",
+     "place": "an optician's shop of her element's kingdom — rows of frames on lit shelves, a letter chart and small round mirrors",
+     "activity": "she is an optician giving a thumbs-up to a customer's new glasses",
+     "preset": "thumbs_waist",
+     "outfit": {
+      "bold": "an optician look fitted to her body — a fitted white shirt unbuttoned low, a short pencil skirt and stockings",
+      "moderate": "an optician look — a short-sleeved white shirt and a knee-length pencil skirt",
+      "low": "an optician look — a long-sleeved white shirt and a long pencil skirt"
+     }
+    }
+   }
+  },
+  "ag-mirror-telescope": {
+   "root": {
+    "ko": "반사 망원경 — 별 보는 밤의 옥상",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "옥상 별 관측 모임지기",
+     "base": "nation_roof",
+     "place": "a city rooftop at night in her element's kingdom — a telescope on a tripod, folding chairs, blankets and a sky full of stars",
+     "activity": "she is a stargazing host crossing the rooftop with a small lantern lowered in one hand",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a small lantern",
+     "outfit": {
+      "bold": "a stargazing host look fitted to her body — a cropped knit cardigan open over a lace bralette, a short skirt and thigh-high socks",
+      "moderate": "a stargazing host look — a short-sleeved knit top, a knee-length skirt and knee socks",
+      "low": "a stargazing host look — a thick long-sleeved sweater, a long skirt and a scarf"
+     }
+    },
+    "mecha": {
+     "job_ko": "옥상 별 관측 모임지기",
+     "base": "nation_square",
+     "place": "a city rooftop at night in her element's kingdom — a telescope on a tripod, folding chairs, blankets and a sky full of stars",
+     "activity": "she is a stargazing host checking a round star chart, one hand in her pocket",
+     "preset": "pocket_look",
+     "use": "sig_hold",
+     "prop": "a round star chart",
+     "outfit": {
+      "bold": "a stargazing host look fitted to her body — a cropped knit cardigan open over a lace bralette, a short skirt and thigh-high socks",
+      "moderate": "a stargazing host look — a short-sleeved knit top, a knee-length skirt and knee socks",
+      "low": "a stargazing host look — a thick long-sleeved sweater, a long skirt and a scarf"
+     }
+    }
+   }
+  },
+  "ag-silverware": {
+   "root": {
+    "ko": "은세공 — 식탁을 차리는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "연회 상차림 전문가",
+     "base": "nation_inn",
+     "place": "a grand banquet room before the guests arrive in her element's kingdom — a long table, silver candelabra, folded linen and flowers",
+     "activity": "she is a table stylist leaning over the table, straightening a candlestick with both hands",
+     "preset": "table_lean_use",
+     "use": "sig_both",
+     "prop": "a silver candlestick",
+     "outfit": {
+      "bold": "a table stylist look fitted to her body — a backless satin apron dress over bare shoulders and a short hem, long gloves",
+      "moderate": "a table stylist look — a sleeveless satin apron dress to the knee and short gloves",
+      "low": "a table stylist look — a long-sleeved dress under a satin apron, to the ankle, and short gloves"
+     }
+    },
+    "steampunk": {
+     "job_ko": "연회 상차림 전문가",
+     "base": "nation_workshop",
+     "place": "a grand banquet room before the guests arrive in her element's kingdom — a long table, silver candelabra, folded linen and flowers",
+     "activity": "she is a table stylist holding a fork to the light to check its shine",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a silver fork",
+     "outfit": {
+      "bold": "a table stylist look fitted to her body — a backless satin apron dress over bare shoulders and a short hem, long gloves",
+      "moderate": "a table stylist look — a sleeveless satin apron dress to the knee and short gloves",
+      "low": "a table stylist look — a long-sleeved dress under a satin apron, to the ankle, and short gloves"
+     }
+    },
+    "mecha": {
+     "job_ko": "연회 상차림 전문가",
+     "base": "nation_study",
+     "place": "a grand banquet room before the guests arrive in her element's kingdom — a long table, silver candelabra, folded linen and flowers",
+     "activity": "she is a table stylist standing with her hands clasped beside the finished table",
+     "preset": "clasp_low",
+     "outfit": {
+      "bold": "a table stylist look fitted to her body — a backless satin apron dress over bare shoulders and a short hem, long gloves",
+      "moderate": "a table stylist look — a sleeveless satin apron dress to the knee and short gloves",
+      "low": "a table stylist look — a long-sleeved dress under a satin apron, to the ankle, and short gloves"
+     }
+    }
+   }
+  },
+  "ag-silverware-teapot": {
+   "root": {
+    "ko": "은주전자 — 차를 따르는 오후",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "애프터눈 티룸 주인",
+     "base": "nation_kitchen",
+     "place": "a sunny tea room of her element's kingdom — tiered cake stands, lace tablecloths and a bay window",
+     "activity": "she is a tea room owner pouring tea at the counter, holding the pot in both hands",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a silver teapot",
+     "outfit": {
+      "bold": "a tea room owner look fitted to her body — a frilled apron over an off-shoulder dress with a short full skirt",
+      "moderate": "a tea room owner look — a frilled apron over a short-sleeved dress to the knee",
+      "low": "a tea room owner look — a frilled apron over a long-sleeved dress to the ankle"
+     }
+    },
+    "steampunk": {
+     "job_ko": "애프터눈 티룸 주인",
+     "base": "nation_inn",
+     "place": "a sunny tea room of her element's kingdom — tiered cake stands, lace tablecloths and a bay window",
+     "activity": "she is a tea room owner sitting with her legs crossed, tasting the new blend from a teacup",
+     "preset": "chair_cross_prop",
+     "use": "sig_hold",
+     "prop": "a porcelain teacup",
+     "outfit": {
+      "bold": "a tea room owner look fitted to her body — a frilled apron over an off-shoulder dress with a short full skirt",
+      "moderate": "a tea room owner look — a frilled apron over a short-sleeved dress to the knee",
+      "low": "a tea room owner look — a frilled apron over a long-sleeved dress to the ankle"
+     }
+    }
+   }
+  },
+  "ag-silverware-flute": {
+   "root": {
+    "ko": "은플루트 — 숨으로 부르는 노래",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "오케스트라 플루트 주자",
+     "base": "nation_training",
+     "place": "an orchestra stage before the concert in her element's kingdom — music stands, empty velvet chairs and a golden hall",
+     "activity": "she is an orchestral flautist holding her flute close with both hands before going on",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a silver flute",
+     "outfit": {
+      "bold": "an orchestral flautist look fitted to her body — a black concert dress with an open back and a high slit",
+      "moderate": "an orchestral flautist look — a sleeveless black concert dress to the knee",
+      "low": "an orchestral flautist look — a long-sleeved black concert dress to the floor"
+     }
+    },
+    "steampunk": {
+     "job_ko": "오케스트라 플루트 주자",
+     "base": "nation_temple",
+     "place": "an orchestra stage before the concert in her element's kingdom — music stands, empty velvet chairs and a golden hall",
+     "activity": "she is an orchestral flautist sitting in her chair, reading through the score",
+     "preset": "side_chair_read",
+     "use": "sig_both",
+     "prop": "a folded music score",
+     "outfit": {
+      "bold": "an orchestral flautist look fitted to her body — a black concert dress with an open back and a high slit",
+      "moderate": "an orchestral flautist look — a sleeveless black concert dress to the knee",
+      "low": "an orchestral flautist look — a long-sleeved black concert dress to the floor"
+     }
+    },
+    "mecha": {
+     "job_ko": "오케스트라 플루트 주자",
+     "base": "nation_inn",
+     "place": "an orchestra stage before the concert in her element's kingdom — music stands, empty velvet chairs and a golden hall",
+     "activity": "she is an orchestral flautist sitting on the edge of the stage with her ankles crossed after the last bow",
+     "preset": "ankles_sit",
+     "outfit": {
+      "bold": "an orchestral flautist look fitted to her body — a black concert dress with an open back and a high slit",
+      "moderate": "an orchestral flautist look — a sleeveless black concert dress to the knee",
+      "low": "an orchestral flautist look — a long-sleeved black concert dress to the floor"
+     }
+    }
+   }
+  },
+  "ag-photo": {
+   "root": {
+    "ko": "사진 — 어둠 속에서 떠오르는 그림",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "암실 인화 기사",
+     "base": "nation_workshop",
+     "place": "a photographer's darkroom of her element's kingdom — red safelight, trays of developer and prints drying on a line",
+     "activity": "she is a darkroom printer holding a wet print up to the red light",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a wet photographic print",
+     "outfit": {
+      "bold": "a darkroom printer look fitted to her body — a rubber apron over a camisole and short shorts, sleeves of bare skin in red light",
+      "moderate": "a darkroom printer look — a rubber apron over a short-sleeved shirt and a knee-length skirt",
+      "low": "a darkroom printer look — a rubber apron over a long-sleeved shirt and long trousers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "암실 인화 기사",
+     "base": "nation_inn",
+     "place": "a photographer's darkroom of her element's kingdom — red safelight, trays of developer and prints drying on a line",
+     "activity": "she is a darkroom printer rocking a print in its tray with wooden tongs",
+     "preset": "counter_work",
+     "use": "sig_work",
+     "prop": "wooden tongs and a print tray",
+     "outfit": {
+      "bold": "a darkroom printer look fitted to her body — a rubber apron over a camisole and short shorts, sleeves of bare skin in red light",
+      "moderate": "a darkroom printer look — a rubber apron over a short-sleeved shirt and a knee-length skirt",
+      "low": "a darkroom printer look — a rubber apron over a long-sleeved shirt and long trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "암실 인화 기사",
+     "base": "nation_kitchen",
+     "place": "a photographer's darkroom of her element's kingdom — red safelight, trays of developer and prints drying on a line",
+     "activity": "she is a darkroom printer leaning by the counter, looking through a strip of negatives",
+     "preset": "counter_cup",
+     "use": "sig_hold",
+     "prop": "a strip of negatives",
+     "outfit": {
+      "bold": "a darkroom printer look fitted to her body — a rubber apron over a camisole and short shorts, sleeves of bare skin in red light",
+      "moderate": "a darkroom printer look — a rubber apron over a short-sleeved shirt and a knee-length skirt",
+      "low": "a darkroom printer look — a rubber apron over a long-sleeved shirt and long trousers"
+     }
+    }
+   }
+  },
+  "ag-photo-camera": {
+   "root": {
+    "ko": "사진기 — 멋진 순간을 노리는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "패션 화보 사진작가",
+     "base": "nation_training",
+     "place": "a fashion shoot studio of her element's kingdom — a seamless paper backdrop, big soft lights and a rolling clothes rack",
+     "activity": "she is a fashion photographer framing the shot with a folding camera in both hands",
+     "preset": "camera_shot",
+     "use": "sig_both",
+     "prop": "a wooden folding camera",
+     "outfit": {
+      "bold": "a fashion photographer look fitted to her body — a leather jacket open over a lace bra top and high-cut shorts",
+      "moderate": "a fashion photographer look — a leather vest over a fitted tee and knee-length trousers",
+      "low": "a fashion photographer look — a leather jacket over a fitted turtleneck and long trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "패션 화보 사진작가",
+     "base": "nation_workshop",
+     "place": "a fashion shoot studio of her element's kingdom — a seamless paper backdrop, big soft lights and a rolling clothes rack",
+     "activity": "she is a fashion photographer raising a compact camera and calling for one more pose",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a compact camera",
+     "outfit": {
+      "bold": "a fashion photographer look fitted to her body — a leather jacket open over a lace bra top and high-cut shorts",
+      "moderate": "a fashion photographer look — a leather vest over a fitted tee and knee-length trousers",
+      "low": "a fashion photographer look — a leather jacket over a fitted turtleneck and long trousers"
+     }
+    }
+   }
+  },
+  "ag-photo-film": {
+   "root": {
+    "ko": "필름 — 옛 카메라를 파는 가게",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "필름 카메라 가게 점원",
+     "base": "nation_inn",
+     "place": "a vintage camera shop of her element's kingdom — glass cases of old cameras, boxes of film and a wall of faded prints",
+     "activity": "she is a camera shop clerk leaning by the counter, reading the label on a film canister",
+     "preset": "counter_cup",
+     "use": "sig_hold",
+     "prop": "a small film canister",
+     "outfit": {
+      "bold": "a camera shop clerk look fitted to her body — a mesh top over a bralette, a short plaid skirt and tights",
+      "moderate": "a camera shop clerk look — a short-sleeved band tee and a knee-length plaid skirt",
+      "low": "a camera shop clerk look — an oversized long-sleeved shirt and a long plaid skirt"
+     }
+    },
+    "mecha": {
+     "job_ko": "필름 카메라 가게 점원",
+     "base": "nation_workshop",
+     "place": "a vintage camera shop of her element's kingdom — glass cases of old cameras, boxes of film and a wall of faded prints",
+     "activity": "she is a camera shop clerk turning back with a rare old camera raised in her hand",
+     "preset": "lookback_raise",
+     "use": "sig_raise",
+     "prop": "an old rangefinder camera",
+     "outfit": {
+      "bold": "a camera shop clerk look fitted to her body — a mesh top over a bralette, a short plaid skirt and tights",
+      "moderate": "a camera shop clerk look — a short-sleeved band tee and a knee-length plaid skirt",
+      "low": "a camera shop clerk look — an oversized long-sleeved shirt and a long plaid skirt"
+     }
+    }
+   }
+  },
+  "cl-salt": {
+   "root": {
+    "ko": "소금 — 짠 공기를 쉬러 오는 동굴",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "소금 동굴 휴양소 관리인",
+     "base": "nation_inn",
+     "place": "a salt-cave rest house of her element's kingdom — walls of glowing pink rock salt, wooden loungers, blankets and a floor of white grains",
+     "activity": "she is a salt cave host resting with her ankles crossed while the guests nap",
+     "preset": "ankles_sit",
+     "outfit": {
+      "bold": "a salt cave host look fitted to her body — a short linen spa wrap tied low at the chest with bare shoulders, bare feet",
+      "moderate": "a salt cave host look — a short-sleeved linen spa tunic to the knee, bare feet",
+      "low": "a salt cave host look — a long-sleeved linen spa robe to the ankle, soft slippers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "소금 동굴 휴양소 관리인",
+     "base": "nation_workshop",
+     "place": "a salt-cave rest house of her element's kingdom — walls of glowing pink rock salt, wooden loungers, blankets and a floor of white grains",
+     "activity": "she is a salt cave host holding a folded blanket close with both hands for the next guest",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a folded wool blanket",
+     "outfit": {
+      "bold": "a salt cave host look fitted to her body — a short linen spa wrap tied low at the chest with bare shoulders, bare feet",
+      "moderate": "a salt cave host look — a short-sleeved linen spa tunic to the knee, bare feet",
+      "low": "a salt cave host look — a long-sleeved linen spa robe to the ankle, soft slippers"
+     }
+    },
+    "mecha": {
+     "job_ko": "소금 동굴 휴양소 관리인",
+     "base": "nation_study",
+     "place": "a salt-cave rest house of her element's kingdom — walls of glowing pink rock salt, wooden loungers, blankets and a floor of white grains",
+     "activity": "she is a salt cave host holding up a glowing pink stone to show its layers",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a small glowing salt stone",
+     "outfit": {
+      "bold": "a salt cave host look fitted to her body — a short linen spa wrap tied low at the chest with bare shoulders, bare feet",
+      "moderate": "a salt cave host look — a short-sleeved linen spa tunic to the knee, bare feet",
+      "low": "a salt cave host look — a long-sleeved linen spa robe to the ankle, soft slippers"
+     }
+    }
+   }
+  },
+  "cl-salt-saltlamp": {
+   "root": {
+    "ko": "암염 등 — 잠자리를 봐 주는 가게",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "침구 가게 주인",
+     "base": "nation_inn",
+     "place": "a bedding shop of her element's kingdom — a big soft display bed, towers of pillows, quilts and small warm lamps",
+     "activity": "she is a bedding shop owner hugging a plump pillow to show how soft it is",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a plump feather pillow",
+     "outfit": {
+      "bold": "a bedding shop owner look fitted to her body — a satin camisole and short lounge shorts under an open knit robe",
+      "moderate": "a bedding shop owner look — a short-sleeved lounge dress to the knee and a knit wrap",
+      "low": "a bedding shop owner look — a long-sleeved lounge dress to the ankle and a knit wrap"
+     }
+    },
+    "steampunk": {
+     "job_ko": "침구 가게 주인",
+     "base": "nation_room",
+     "place": "a bedding shop of her element's kingdom — a big soft display bed, towers of pillows, quilts and small warm lamps",
+     "activity": "she is a bedding shop owner standing by the display bed with her hands clasped, ready to help",
+     "preset": "clasp_low",
+     "outfit": {
+      "bold": "a bedding shop owner look fitted to her body — a satin camisole and short lounge shorts under an open knit robe",
+      "moderate": "a bedding shop owner look — a short-sleeved lounge dress to the knee and a knit wrap",
+      "low": "a bedding shop owner look — a long-sleeved lounge dress to the ankle and a knit wrap"
+     }
+    },
+    "mecha": {
+     "job_ko": "침구 가게 주인",
+     "base": "nation_study",
+     "place": "a bedding shop of her element's kingdom — a big soft display bed, towers of pillows, quilts and small warm lamps",
+     "activity": "she is a bedding shop owner sitting on the edge of the display bed with her ankles crossed",
+     "preset": "ankles_sit",
+     "outfit": {
+      "bold": "a bedding shop owner look fitted to her body — a satin camisole and short lounge shorts under an open knit robe",
+      "moderate": "a bedding shop owner look — a short-sleeved lounge dress to the knee and a knit wrap",
+      "low": "a bedding shop owner look — a long-sleeved lounge dress to the ankle and a knit wrap"
+     }
+    }
+   }
+  },
+  "cl-salt-saltlake": {
+   "root": {
+    "ko": "소금 호수 — 하늘을 비추는 촬영지",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "웨딩 스냅 촬영 안내인",
+     "base": "nation_training",
+     "place": "a mirror-flat salt lake of her element's kingdom — a sheet of shallow water reflecting pink clouds, a single white chair and a parked cart",
+     "activity": "she is a photo tour guide looking back from the water with a straw hat raised in one hand",
+     "preset": "lookback_raise",
+     "use": "sig_raise",
+     "prop": "a white straw hat",
+     "outfit": {
+      "bold": "a photo tour guide look fitted to her body — a gauzy white halter dress with a short front hem, bare feet",
+      "moderate": "a photo tour guide look — a gauzy short-sleeved white dress to the knee, bare feet",
+      "low": "a photo tour guide look — a gauzy long-sleeved white dress to the ankle, bare feet"
+     }
+    },
+    "steampunk": {
+     "job_ko": "웨딩 스냅 촬영 안내인",
+     "base": "nation_field",
+     "place": "a mirror-flat salt lake of her element's kingdom — a sheet of shallow water reflecting pink clouds, a single white chair and a parked cart",
+     "activity": "she is a photo tour guide walking through the shallow water with a folded parasol",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a folded white parasol",
+     "outfit": {
+      "bold": "a photo tour guide look fitted to her body — a gauzy white halter dress with a short front hem, bare feet",
+      "moderate": "a photo tour guide look — a gauzy short-sleeved white dress to the knee, bare feet",
+      "low": "a photo tour guide look — a gauzy long-sleeved white dress to the ankle, bare feet"
+     }
+    }
+   }
+  },
+  "cl-bleach": {
+   "root": {
+    "ko": "표백 — 새 이불보를 펴는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "호텔 객실 청소 담당",
+     "base": "nation_room",
+     "place": "a bright hotel room being made up in her element's kingdom — a bed with crisp white sheets, a linen cart and open curtains",
+     "activity": "she is a hotel housekeeper holding a stack of fresh towels to her chest",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a stack of folded white towels",
+     "outfit": {
+      "bold": "a hotel housekeeper look fitted to her body — a fitted black housekeeping dress with a low square neckline and a short hem, a white apron",
+      "moderate": "a hotel housekeeper look — a short-sleeved housekeeping dress to the knee, a white apron",
+      "low": "a hotel housekeeper look — a long-sleeved housekeeping dress to the ankle, a white apron"
+     }
+    },
+    "steampunk": {
+     "job_ko": "호텔 객실 청소 담당",
+     "base": "nation_workshop",
+     "place": "a bright hotel room being made up in her element's kingdom — a bed with crisp white sheets, a linen cart and open curtains",
+     "activity": "she is a hotel housekeeper reaching up to the linen shelf",
+     "preset": "reach_shelf",
+     "outfit": {
+      "bold": "a hotel housekeeper look fitted to her body — a fitted black housekeeping dress with a low square neckline and a short hem, a white apron",
+      "moderate": "a hotel housekeeper look — a short-sleeved housekeeping dress to the knee, a white apron",
+      "low": "a hotel housekeeper look — a long-sleeved housekeeping dress to the ankle, a white apron"
+     }
+    },
+    "mecha": {
+     "job_ko": "호텔 객실 청소 담당",
+     "base": "nation_inn",
+     "place": "a bright hotel room being made up in her element's kingdom — a bed with crisp white sheets, a linen cart and open curtains",
+     "activity": "she is a hotel housekeeper checking the finished room with a hand on her hip",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a hotel housekeeper look fitted to her body — a fitted black housekeeping dress with a low square neckline and a short hem, a white apron",
+      "moderate": "a hotel housekeeper look — a short-sleeved housekeeping dress to the knee, a white apron",
+      "low": "a hotel housekeeper look — a long-sleeved housekeeping dress to the ankle, a white apron"
+     }
+    }
+   }
+  },
+  "cl-bleach-laundry": {
+   "root": {
+    "ko": "흰 빨래 — 주름을 펴는 다리미",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "수제 다림질 가게 주인",
+     "base": "nation_inn",
+     "place": "a pressing shop of her element's kingdom — a long ironing board, hanging white shirts and curls of steam",
+     "activity": "she is an ironing shop owner pressing the collar of a white shirt on the board",
+     "preset": "counter_work",
+     "use": "sig_work",
+     "prop": "a small flat iron",
+     "outfit": {
+      "bold": "an ironing shop owner look fitted to her body — an unbuttoned sleeveless cotton blouse over a camisole and a short apron skirt",
+      "moderate": "an ironing shop owner look — a short-sleeved cotton blouse and a knee-length apron skirt",
+      "low": "an ironing shop owner look — a long-sleeved cotton blouse and a long apron skirt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "수제 다림질 가게 주인",
+     "base": "nation_workshop",
+     "place": "a pressing shop of her element's kingdom — a long ironing board, hanging white shirts and curls of steam",
+     "activity": "she is an ironing shop owner holding a white collar up to the light to look for creases",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a crisp white collar",
+     "outfit": {
+      "bold": "an ironing shop owner look fitted to her body — an unbuttoned sleeveless cotton blouse over a camisole and a short apron skirt",
+      "moderate": "an ironing shop owner look — a short-sleeved cotton blouse and a knee-length apron skirt",
+      "low": "an ironing shop owner look — a long-sleeved cotton blouse and a long apron skirt"
+     }
+    }
+   }
+  },
+  "cl-bleach-pool": {
+   "root": {
+    "ko": "수영장 — 물속에서 하는 체조",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "아쿠아로빅 강사",
+     "base": "nation_training",
+     "place": "a sparkling indoor pool of her element's kingdom — blue water, white tiles, floating foam dumbbells and a glass roof",
+     "activity": "she is a water aerobics teacher waving the class into the water from the poolside",
+     "preset": "wave_chest",
+     "outfit": {
+      "bold": "a water aerobics teacher look fitted to her body — a deep-backed high-cut swimsuit and a whistle on a cord",
+      "moderate": "a water aerobics teacher look — a sporty swimsuit with a short swim skirt and a whistle on a cord",
+      "low": "a water aerobics teacher look — a long-sleeved swim top with swim leggings and a whistle on a cord"
+     }
+    },
+    "mecha": {
+     "job_ko": "아쿠아로빅 강사",
+     "base": "nation_workshop",
+     "place": "a sparkling indoor pool of her element's kingdom — blue water, white tiles, floating foam dumbbells and a glass roof",
+     "activity": "she is a water aerobics teacher lifting a foam dumbbell to show the next move",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a foam dumbbell",
+     "outfit": {
+      "bold": "a water aerobics teacher look fitted to her body — a deep-backed high-cut swimsuit and a whistle on a cord",
+      "moderate": "a water aerobics teacher look — a sporty swimsuit with a short swim skirt and a whistle on a cord",
+      "low": "a water aerobics teacher look — a long-sleeved swim top with swim leggings and a whistle on a cord"
+     }
+    }
+   }
+  },
+  "n-air": {
+   "root": {
+    "ko": "공기 — 바람을 타는 언덕",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "패러글라이딩 강사",
+     "base": "nation_field",
+     "place": "a grassy launch hill of her element's kingdom — a bright canopy spread on the slope, a wide valley and drifting clouds",
+     "activity": "she is a paragliding instructor reading the wind on the hill with a hand on her hip",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a paragliding instructor look fitted to her body — a cropped sports top, short shorts and a flight harness",
+      "moderate": "a paragliding instructor look — a short-sleeved fitted top, knee-length trousers and a flight harness",
+      "low": "a paragliding instructor look — a long-sleeved windproof jacket, long trousers and a flight harness"
+     }
+    },
+    "steampunk": {
+     "job_ko": "패러글라이딩 강사",
+     "base": "nation_square",
+     "place": "a grassy launch hill of her element's kingdom — a bright canopy spread on the slope, a wide valley and drifting clouds",
+     "activity": "she is a paragliding instructor walking up the slope with her goggles in one hand",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a pair of flying goggles",
+     "outfit": {
+      "bold": "a paragliding instructor look fitted to her body — a cropped sports top, short shorts and a flight harness",
+      "moderate": "a paragliding instructor look — a short-sleeved fitted top, knee-length trousers and a flight harness",
+      "low": "a paragliding instructor look — a long-sleeved windproof jacket, long trousers and a flight harness"
+     }
+    },
+    "mecha": {
+     "job_ko": "패러글라이딩 강사",
+     "base": "nation_roof",
+     "place": "a grassy launch hill of her element's kingdom — a bright canopy spread on the slope, a wide valley and drifting clouds",
+     "activity": "she is a paragliding instructor giving a thumbs-up before take-off",
+     "preset": "thumbs_waist",
+     "outfit": {
+      "bold": "a paragliding instructor look fitted to her body — a cropped sports top, short shorts and a flight harness",
+      "moderate": "a paragliding instructor look — a short-sleeved fitted top, knee-length trousers and a flight harness",
+      "low": "a paragliding instructor look — a long-sleeved windproof jacket, long trousers and a flight harness"
+     }
+    }
+   }
+  },
+  "n-air-kite": {
+   "root": {
+    "ko": "연 — 바람을 타는 긴 천",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "축제 용춤 공연자",
+     "base": "nation_square",
+     "place": "a festival square of her element's kingdom — paper streamers, drums and a long silk dragon resting on poles",
+     "activity": "she is a festival dancer lifting a silk ribbon into the wind",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a long silk ribbon",
+     "outfit": {
+      "bold": "a festival dancer look fitted to her body — a cropped silk vest over a bandeau and low-slung silk trousers with ribbons",
+      "moderate": "a festival dancer look — a short-sleeved silk festival top and knee-length silk trousers with ribbons",
+      "low": "a festival dancer look — a long-sleeved silk festival jacket and long silk trousers with ribbons"
+     }
+    },
+    "steampunk": {
+     "job_ko": "축제 용춤 공연자",
+     "base": "nation_field",
+     "place": "a festival square of her element's kingdom — paper streamers, drums and a long silk dragon resting on poles",
+     "activity": "she is a festival dancer strolling to the stage with a paper mask in one hand",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a paper festival mask",
+     "outfit": {
+      "bold": "a festival dancer look fitted to her body — a cropped silk vest over a bandeau and low-slung silk trousers with ribbons",
+      "moderate": "a festival dancer look — a short-sleeved silk festival top and knee-length silk trousers with ribbons",
+      "low": "a festival dancer look — a long-sleeved silk festival jacket and long silk trousers with ribbons"
+     }
+    },
+    "mecha": {
+     "job_ko": "축제 용춤 공연자",
+     "base": "nation_roof",
+     "place": "a festival square of her element's kingdom — paper streamers, drums and a long silk dragon resting on poles",
+     "activity": "she is a festival dancer waving to the children in the front row",
+     "preset": "wave_chest",
+     "outfit": {
+      "bold": "a festival dancer look fitted to her body — a cropped silk vest over a bandeau and low-slung silk trousers with ribbons",
+      "moderate": "a festival dancer look — a short-sleeved silk festival top and knee-length silk trousers with ribbons",
+      "low": "a festival dancer look — a long-sleeved silk festival jacket and long silk trousers with ribbons"
+     }
+    }
+   }
+  },
+  "n-air-windmill": {
+   "root": {
+    "ko": "풍차 — 풍차 옆 꽃밭",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "튤립 농장 주인",
+     "base": "nation_field",
+     "place": "a tulip farm beside a windmill in her element's kingdom — striped fields of red, yellow and pink tulips under a wide sky",
+     "activity": "she is a tulip farmer kneeling on one knee between the rows, checking a bulb",
+     "preset": "half_kneel_use",
+     "use": "sig_hold",
+     "prop": "a single tulip bulb",
+     "outfit": {
+      "bold": "a tulip farmer look fitted to her body — a laced bodice over an off-shoulder blouse and a short full skirt",
+      "moderate": "a tulip farmer look — a laced bodice over a short-sleeved blouse and a knee-length full skirt",
+      "low": "a tulip farmer look — a laced bodice over a long-sleeved blouse and a long full skirt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "튤립 농장 주인",
+     "base": "nation_square",
+     "place": "a tulip farm beside a windmill in her element's kingdom — striped fields of red, yellow and pink tulips under a wide sky",
+     "activity": "she is a tulip farmer holding an armful of fresh tulips close with both hands",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "an armful of tulips",
+     "outfit": {
+      "bold": "a tulip farmer look fitted to her body — a laced bodice over an off-shoulder blouse and a short full skirt",
+      "moderate": "a tulip farmer look — a laced bodice over a short-sleeved blouse and a knee-length full skirt",
+      "low": "a tulip farmer look — a laced bodice over a long-sleeved blouse and a long full skirt"
+     }
+    }
+   }
+  },
+  "n-frost": {
+   "root": {
+    "ko": "액체 질소 — 시간을 얼려 두는 방",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "냉동 표본 보관소 연구원",
+     "base": "nation_workshop",
+     "place": "a cold-storage laboratory of her element's kingdom — round steel vats with lids ajar, white mist on the floor and racks of labelled vials",
+     "activity": "she is a cryo-archive researcher holding up a frosted vial to read its label",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a frosted glass vial",
+     "outfit": {
+      "bold": "a cryo-archive researcher look fitted to her body — an open white lab coat over a fitted bandeau dress and thigh-high boots",
+      "moderate": "a cryo-archive researcher look — a white lab coat over a short-sleeved top and a knee-length skirt",
+      "low": "a cryo-archive researcher look — a buttoned white lab coat over a turtleneck and long trousers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "냉동 표본 보관소 연구원",
+     "base": "nation_inn",
+     "place": "a cold-storage laboratory of her element's kingdom — round steel vats with lids ajar, white mist on the floor and racks of labelled vials",
+     "activity": "she is a cryo-archive researcher standing at a vat, lifting a vial with long tongs",
+     "preset": "stand_use",
+     "use": "sig_work",
+     "prop": "long steel tongs and a frosted vial",
+     "outfit": {
+      "bold": "a cryo-archive researcher look fitted to her body — an open white lab coat over a fitted bandeau dress and thigh-high boots",
+      "moderate": "a cryo-archive researcher look — a white lab coat over a short-sleeved top and a knee-length skirt",
+      "low": "a cryo-archive researcher look — a buttoned white lab coat over a turtleneck and long trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "냉동 표본 보관소 연구원",
+     "base": "nation_study",
+     "place": "a cold-storage laboratory of her element's kingdom — round steel vats with lids ajar, white mist on the floor and racks of labelled vials",
+     "activity": "she is a cryo-archive researcher leaning over the bench, setting down a small rack of vials with both hands",
+     "preset": "table_lean_use",
+     "use": "sig_both",
+     "prop": "a small rack of vials",
+     "outfit": {
+      "bold": "a cryo-archive researcher look fitted to her body — an open white lab coat over a fitted bandeau dress and thigh-high boots",
+      "moderate": "a cryo-archive researcher look — a white lab coat over a short-sleeved top and a knee-length skirt",
+      "low": "a cryo-archive researcher look — a buttoned white lab coat over a turtleneck and long trousers"
+     }
+    }
+   }
+  },
+  "n-frost-icecream": {
+   "root": {
+    "ko": "아이스크림 — 차가운 간식 차",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "이동 디저트 트럭 주인",
+     "base": "nation_platform",
+     "place": "a dessert truck parked by a park in her element's kingdom — a striped awning, a menu of sundaes and a queue of children",
+     "activity": "she is a dessert truck owner holding up a freshly made cone",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "an ice cream cone",
+     "outfit": {
+      "bold": "a dessert truck owner look fitted to her body — a pastel cropped top and a short frilled apron skirt with a paper hat",
+      "moderate": "a dessert truck owner look — a pastel short-sleeved shirt and a knee-length frilled apron skirt with a paper hat",
+      "low": "a dessert truck owner look — a pastel long-sleeved shirt and a long frilled apron skirt with a paper hat"
+     }
+    },
+    "mecha": {
+     "job_ko": "이동 디저트 트럭 주인",
+     "base": "nation_training",
+     "place": "a dessert truck parked by a park in her element's kingdom — a striped awning, a menu of sundaes and a queue of children",
+     "activity": "she is a dessert truck owner sitting on the truck step with her legs crossed, taking a break with a cone",
+     "preset": "chair_cross_prop",
+     "use": "sig_hold",
+     "prop": "an ice cream cone",
+     "outfit": {
+      "bold": "a dessert truck owner look fitted to her body — a pastel cropped top and a short frilled apron skirt with a paper hat",
+      "moderate": "a dessert truck owner look — a pastel short-sleeved shirt and a knee-length frilled apron skirt with a paper hat",
+      "low": "a dessert truck owner look — a pastel long-sleeved shirt and a long frilled apron skirt with a paper hat"
+     }
+    }
+   }
+  },
+  "n-frost-cryoflask": {
+   "root": {
+    "ko": "보온 플라스크 — 산마루의 따뜻한 한 잔",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "등산로 매점 주인",
+     "base": "nation_study",
+     "place": "a small mountain-trail kiosk of her element's kingdom — a wooden counter, steaming kettles, a rack of walking sticks and foggy ridges",
+     "activity": "she is a trail kiosk owner filling a flask with hot tea at the counter",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a steel vacuum flask",
+     "outfit": {
+      "bold": "a trail kiosk owner look fitted to her body — a fleece vest zipped low over a camisole and short hiking shorts with thick socks",
+      "moderate": "a trail kiosk owner look — a fleece vest over a short-sleeved tee and knee-length hiking trousers",
+      "low": "a trail kiosk owner look — a fleece jacket over a long-sleeved top and long hiking trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "등산로 매점 주인",
+     "base": "nation_inn",
+     "place": "a small mountain-trail kiosk of her element's kingdom — a wooden counter, steaming kettles, a rack of walking sticks and foggy ridges",
+     "activity": "she is a trail kiosk owner leaning by the counter with a steaming cup while the fog clears",
+     "preset": "counter_cup",
+     "use": "sig_hold",
+     "prop": "a steaming tin cup",
+     "outfit": {
+      "bold": "a trail kiosk owner look fitted to her body — a fleece vest zipped low over a camisole and short hiking shorts with thick socks",
+      "moderate": "a trail kiosk owner look — a fleece vest over a short-sleeved tee and knee-length hiking trousers",
+      "low": "a trail kiosk owner look — a fleece jacket over a long-sleeved top and long hiking trousers"
+     }
+    }
+   }
+  },
+  "s-powder": {
+   "root": {
+    "ko": "화약 — 안전하게 터뜨리는 폭발",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "영화 특수 효과 기사",
+     "base": "nation_square",
+     "place": "a film set at dusk in her element's kingdom — a burnt-out stage house, cables, sandbags and drifting smoke",
+     "activity": "she is a special effects technician standing in front of drifting smoke with a hand on her hip",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a special effects technician look fitted to her body — a leather vest over a cropped tank top, short utility shorts and knee boots",
+      "moderate": "a special effects technician look — a utility vest over a short-sleeved tee and knee-length trousers",
+      "low": "a special effects technician look — a heavy work jacket, long trousers and gloves tucked in the belt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "영화 특수 효과 기사",
+     "base": "nation_field",
+     "place": "a film set at dusk in her element's kingdom — a burnt-out stage house, cables, sandbags and drifting smoke",
+     "activity": "she is a special effects technician crouching to check a coil of fuse cord",
+     "preset": "squat_prop",
+     "use": "sig_hold",
+     "prop": "a coil of fuse cord",
+     "outfit": {
+      "bold": "a special effects technician look fitted to her body — a leather vest over a cropped tank top, short utility shorts and knee boots",
+      "moderate": "a special effects technician look — a utility vest over a short-sleeved tee and knee-length trousers",
+      "low": "a special effects technician look — a heavy work jacket, long trousers and gloves tucked in the belt"
+     }
+    },
+    "mecha": {
+     "job_ko": "영화 특수 효과 기사",
+     "base": "nation_roof",
+     "place": "a film set at dusk in her element's kingdom — a burnt-out stage house, cables, sandbags and drifting smoke",
+     "activity": "she is a special effects technician checking a small switch box, one hand in her pocket",
+     "preset": "pocket_look",
+     "use": "sig_hold",
+     "prop": "a small remote switch box",
+     "outfit": {
+      "bold": "a special effects technician look fitted to her body — a leather vest over a cropped tank top, short utility shorts and knee boots",
+      "moderate": "a special effects technician look — a utility vest over a short-sleeved tee and knee-length trousers",
+      "low": "a special effects technician look — a heavy work jacket, long trousers and gloves tucked in the belt"
+     }
+    }
+   }
+  },
+  "s-powder-firework": {
+   "root": {
+    "ko": "폭죽 — 축하를 들고 가는 사람",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "생일 케이크 배달부",
+     "base": "nation_square",
+     "place": "an evening street of lit apartment doors in her element's kingdom — balloons tied to a railing, a cake box and a string of lights",
+     "activity": "she is a party delivery rider holding out a ribboned cake box in both hands",
+     "preset": "camera_shot",
+     "use": "sig_both",
+     "prop": "a ribboned cake box",
+     "outfit": {
+      "bold": "a party delivery rider look fitted to her body — a bright cropped jacket over a bandeau, short shorts and roller shoes",
+      "moderate": "a party delivery rider look — a bright short-sleeved jacket, knee-length shorts and trainers",
+      "low": "a party delivery rider look — a bright long-sleeved jacket, long trousers and trainers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "생일 케이크 배달부",
+     "base": "nation_field",
+     "place": "an evening street of lit apartment doors in her element's kingdom — balloons tied to a railing, a cake box and a string of lights",
+     "activity": "she is a party delivery rider looking back with a party popper raised, ready to pull",
+     "preset": "lookback_raise",
+     "use": "sig_raise",
+     "prop": "a paper party popper",
+     "outfit": {
+      "bold": "a party delivery rider look fitted to her body — a bright cropped jacket over a bandeau, short shorts and roller shoes",
+      "moderate": "a party delivery rider look — a bright short-sleeved jacket, knee-length shorts and trainers",
+      "low": "a party delivery rider look — a bright long-sleeved jacket, long trousers and trainers"
+     }
+    },
+    "mecha": {
+     "job_ko": "생일 케이크 배달부",
+     "base": "nation_roof",
+     "place": "an evening street of lit apartment doors in her element's kingdom — balloons tied to a railing, a cake box and a string of lights",
+     "activity": "she is a party delivery rider waving goodbye at the door",
+     "preset": "wave_chest",
+     "outfit": {
+      "bold": "a party delivery rider look fitted to her body — a bright cropped jacket over a bandeau, short shorts and roller shoes",
+      "moderate": "a party delivery rider look — a bright short-sleeved jacket, knee-length shorts and trainers",
+      "low": "a party delivery rider look — a bright long-sleeved jacket, long trousers and trainers"
+     }
+    }
+   }
+  },
+  "s-powder-cannon": {
+   "root": {
+    "ko": "대포 — 무거운 것을 옮기는 힘",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "이사 업체 대표",
+     "base": "nation_platform",
+     "place": "a house on moving day in her element's kingdom — stacked crates, a wrapped sofa, a ramp and a loaded wagon",
+     "activity": "she is a mover carrying a small crate against her chest with both hands",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a small wooden crate",
+     "outfit": {
+      "bold": "a mover look fitted to her body — a sleeveless work shirt tied at the waist, short work shorts and thick gloves in the belt",
+      "moderate": "a mover look — a short-sleeved work shirt, knee-length work trousers and thick gloves in the belt",
+      "low": "a mover look — a long-sleeved work shirt, long work trousers and thick gloves in the belt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "이사 업체 대표",
+     "base": "nation_square",
+     "place": "a house on moving day in her element's kingdom — stacked crates, a wrapped sofa, a ramp and a loaded wagon",
+     "activity": "she is a mover standing by the loaded wagon with a hand on her hip",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a mover look fitted to her body — a sleeveless work shirt tied at the waist, short work shorts and thick gloves in the belt",
+      "moderate": "a mover look — a short-sleeved work shirt, knee-length work trousers and thick gloves in the belt",
+      "low": "a mover look — a long-sleeved work shirt, long work trousers and thick gloves in the belt"
+     }
+    }
+   }
+  },
+  "s-volcano": {
+   "root": {
+    "ko": "화산 — 뜨거운 돌 화덕",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "화덕 피자집 주인",
+     "base": "nation_kitchen",
+     "place": "a brick-oven pizzeria of her element's kingdom — a domed oven glowing orange, dough on a floured table and strings of garlic",
+     "activity": "she is a pizzaiola stretching a round of dough with both hands on the floured table",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a round of pizza dough",
+     "outfit": {
+      "bold": "a pizzaiola look fitted to her body — a knotted sleeveless top, a short apron skirt and a red bandana",
+      "moderate": "a pizzaiola look — a short-sleeved kitchen shirt, a knee-length apron skirt and a red bandana",
+      "low": "a pizzaiola look — a long-sleeved kitchen shirt, a long apron and a red bandana"
+     }
+    },
+    "steampunk": {
+     "job_ko": "화덕 피자집 주인",
+     "base": "nation_workshop",
+     "place": "a brick-oven pizzeria of her element's kingdom — a domed oven glowing orange, dough on a floured table and strings of garlic",
+     "activity": "she is a pizzaiola standing by the glowing oven with a hand on her hip",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a pizzaiola look fitted to her body — a knotted sleeveless top, a short apron skirt and a red bandana",
+      "moderate": "a pizzaiola look — a short-sleeved kitchen shirt, a knee-length apron skirt and a red bandana",
+      "low": "a pizzaiola look — a long-sleeved kitchen shirt, a long apron and a red bandana"
+     }
+    },
+    "mecha": {
+     "job_ko": "화덕 피자집 주인",
+     "base": "nation_inn",
+     "place": "a brick-oven pizzeria of her element's kingdom — a domed oven glowing orange, dough on a floured table and strings of garlic",
+     "activity": "she is a pizzaiola lifting the first slice of the day",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a slice of pizza",
+     "outfit": {
+      "bold": "a pizzaiola look fitted to her body — a knotted sleeveless top, a short apron skirt and a red bandana",
+      "moderate": "a pizzaiola look — a short-sleeved kitchen shirt, a knee-length apron skirt and a red bandana",
+      "low": "a pizzaiola look — a long-sleeved kitchen shirt, a long apron and a red bandana"
+     }
+    }
+   }
+  },
+  "s-volcano-crater": {
+   "root": {
+    "ko": "분화구 — 산의 숨을 재는 사람",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "화산 감시원",
+     "base": "nation_field",
+     "place": "an observation hut on a volcano ridge in her element's kingdom — a smoking crater in the distance, instruments on a tripod and black gravel",
+     "activity": "she is a volcano watcher crouching on the gravel with a piece of fresh lava rock",
+     "preset": "squat_prop",
+     "use": "sig_hold",
+     "prop": "a piece of black lava rock",
+     "outfit": {
+      "bold": "a volcano watcher look fitted to her body — a heat-proof jacket open over a sports top, short shorts and heavy boots",
+      "moderate": "a volcano watcher look — a short-sleeved field shirt, knee-length trousers and heavy boots",
+      "low": "a volcano watcher look — a silver heat-proof jacket, long trousers and heavy boots"
+     }
+    },
+    "mecha": {
+     "job_ko": "화산 감시원",
+     "base": "nation_square",
+     "place": "an observation hut on a volcano ridge in her element's kingdom — a smoking crater in the distance, instruments on a tripod and black gravel",
+     "activity": "she is a volcano watcher looking back from the ridge with a small gas meter raised",
+     "preset": "lookback_raise",
+     "use": "sig_raise",
+     "prop": "a small gas meter",
+     "outfit": {
+      "bold": "a volcano watcher look fitted to her body — a heat-proof jacket open over a sports top, short shorts and heavy boots",
+      "moderate": "a volcano watcher look — a short-sleeved field shirt, knee-length trousers and heavy boots",
+      "low": "a volcano watcher look — a silver heat-proof jacket, long trousers and heavy boots"
+     }
+    }
+   }
+  },
+  "s-volcano-onsen": {
+   "root": {
+    "ko": "유황 온천 — 피로를 풀어 주는 손",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "아로마 마사지사",
+     "base": "nation_workshop",
+     "place": "a quiet massage room of her element's kingdom — a padded table, folded towels, oil bottles and a bowl of floating petals",
+     "activity": "she is a massage therapist standing beside the table with her hands clasped to greet the next guest",
+     "preset": "clasp_low",
+     "outfit": {
+      "bold": "a massage therapist look fitted to her body — a short wrap tunic with a deep neckline and bare legs",
+      "moderate": "a massage therapist look — a short-sleeved wrap tunic and knee-length trousers",
+      "low": "a massage therapist look — a long-sleeved wrap tunic and long trousers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "아로마 마사지사",
+     "base": "nation_inn",
+     "place": "a quiet massage room of her element's kingdom — a padded table, folded towels, oil bottles and a bowl of floating petals",
+     "activity": "she is a massage therapist holding a small bottle of oil up to the lamp",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a small bottle of scented oil",
+     "outfit": {
+      "bold": "a massage therapist look fitted to her body — a short wrap tunic with a deep neckline and bare legs",
+      "moderate": "a massage therapist look — a short-sleeved wrap tunic and knee-length trousers",
+      "low": "a massage therapist look — a long-sleeved wrap tunic and long trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "아로마 마사지사",
+     "base": "nation_study",
+     "place": "a quiet massage room of her element's kingdom — a padded table, folded towels, oil bottles and a bowl of floating petals",
+     "activity": "she is a massage therapist holding a warm rolled towel close with both hands",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a rolled white towel",
+     "outfit": {
+      "bold": "a massage therapist look fitted to her body — a short wrap tunic with a deep neckline and bare legs",
+      "moderate": "a massage therapist look — a short-sleeved wrap tunic and knee-length trousers",
+      "low": "a massage therapist look — a long-sleeved wrap tunic and long trousers"
+     }
+    }
+   }
+  },
+  "s-rubber": {
+   "root": {
+    "ko": "고무 — 통통 튀는 바닥",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "트램펄린 체육관 코치",
+     "base": "nation_training",
+     "place": "a trampoline gym of her element's kingdom — wide bouncing mats, foam cubes and bright padded walls",
+     "activity": "she is a trampoline coach giving a thumbs-up after a perfect jump",
+     "preset": "thumbs_waist",
+     "outfit": {
+      "bold": "a trampoline coach look fitted to her body — a cropped sports top and high-waisted short shorts with grip socks",
+      "moderate": "a trampoline coach look — a fitted sports tee and knee-length leggings with grip socks",
+      "low": "a trampoline coach look — a fitted long-sleeved sports top and full-length leggings with grip socks"
+     }
+    },
+    "steampunk": {
+     "job_ko": "트램펄린 체육관 코치",
+     "base": "nation_workshop",
+     "place": "a trampoline gym of her element's kingdom — wide bouncing mats, foam cubes and bright padded walls",
+     "activity": "she is a trampoline coach waving the next jumper onto the mat",
+     "preset": "wave_chest",
+     "outfit": {
+      "bold": "a trampoline coach look fitted to her body — a cropped sports top and high-waisted short shorts with grip socks",
+      "moderate": "a trampoline coach look — a fitted sports tee and knee-length leggings with grip socks",
+      "low": "a trampoline coach look — a fitted long-sleeved sports top and full-length leggings with grip socks"
+     }
+    },
+    "mecha": {
+     "job_ko": "트램펄린 체육관 코치",
+     "base": "nation_inn",
+     "place": "a trampoline gym of her element's kingdom — wide bouncing mats, foam cubes and bright padded walls",
+     "activity": "she is a trampoline coach holding up a small ball to catch the children's attention",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a small rubber ball",
+     "outfit": {
+      "bold": "a trampoline coach look fitted to her body — a cropped sports top and high-waisted short shorts with grip socks",
+      "moderate": "a trampoline coach look — a fitted sports tee and knee-length leggings with grip socks",
+      "low": "a trampoline coach look — a fitted long-sleeved sports top and full-length leggings with grip socks"
+     }
+    }
+   }
+  },
+  "s-rubber-boot": {
+   "root": {
+    "ko": "고무장화 — 진흙 밭의 수업",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "모내기 체험 농장 선생",
+     "base": "nation_field",
+     "place": "a flooded rice paddy in spring in her element's kingdom — rows of seedlings, muddy banks and mountains reflected in the water",
+     "activity": "she is a farm teacher holding a tray of seedlings close with both hands",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a tray of rice seedlings",
+     "outfit": {
+      "bold": "a farm teacher look fitted to her body — a sleeveless checked shirt tied at the waist, short shorts and a straw hat",
+      "moderate": "a farm teacher look — a short-sleeved checked shirt, rolled knee-length trousers and a straw hat",
+      "low": "a farm teacher look — a long-sleeved checked shirt, long rolled trousers and a straw hat"
+     }
+    },
+    "mecha": {
+     "job_ko": "모내기 체험 농장 선생",
+     "base": "nation_square",
+     "place": "a flooded rice paddy in spring in her element's kingdom — rows of seedlings, muddy banks and mountains reflected in the water",
+     "activity": "she is a farm teacher crouching at the bank with a small bundle of seedlings",
+     "preset": "squat_prop",
+     "use": "sig_hold",
+     "prop": "a bundle of rice seedlings",
+     "outfit": {
+      "bold": "a farm teacher look fitted to her body — a sleeveless checked shirt tied at the waist, short shorts and a straw hat",
+      "moderate": "a farm teacher look — a short-sleeved checked shirt, rolled knee-length trousers and a straw hat",
+      "low": "a farm teacher look — a long-sleeved checked shirt, long rolled trousers and a straw hat"
+     }
+    }
+   }
+  },
+  "s-rubber-tire": {
+   "root": {
+    "ko": "타이어 — 밤새 달리는 길",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "장거리 트럭 기사",
+     "base": "nation_platform",
+     "place": "the cab of a big truck of her element's kingdom — a wide windscreen, a hanging charm, a folded map and the highway at sunset",
+     "activity": "she is a truck driver standing beside her truck, giving a thumbs-up before the long road",
+     "preset": "thumbs_waist",
+     "outfit": {
+      "bold": "a truck driver look fitted to her body — a denim vest over a cropped tank top and short denim shorts",
+      "moderate": "a truck driver look — a short-sleeved plaid shirt and knee-length denim shorts",
+      "low": "a truck driver look — a long-sleeved plaid shirt and long jeans"
+     }
+    },
+    "mecha": {
+     "job_ko": "장거리 트럭 기사",
+     "base": "nation_cockpit",
+     "place": "the cab of a big truck of her element's kingdom — a wide windscreen, a hanging charm, a folded map and the highway at sunset",
+     "activity": "she is a truck driver at the wheel of her big truck on a long road",
+     "preset": "drive_seat",
+     "outfit": {
+      "bold": "a truck driver look fitted to her body — a denim vest over a cropped tank top and short denim shorts",
+      "moderate": "a truck driver look — a short-sleeved plaid shirt and knee-length denim shorts",
+      "low": "a truck driver look — a long-sleeved plaid shirt and long jeans"
+     }
+    }
+   }
+  },
+  "al-corundum": {
+   "root": {
+    "ko": "강옥 — 원석에 빛을 깎아 넣는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "보석 연마사",
+     "base": "nation_inn",
+     "place": "a gem-cutting workshop of her element's kingdom — a spinning polishing wheel, trays of rough red and blue stones and a bright lamp",
+     "activity": "she is a gem cutter holding a half-cut red stone up to the lamp",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a half-cut red gemstone",
+     "outfit": {
+      "bold": "a gem cutter look fitted to her body — a leather work apron over a silk camisole and a short skirt",
+      "moderate": "a gem cutter look — a leather work apron over a short-sleeved shirt and a knee-length skirt",
+      "low": "a gem cutter look — a leather work apron over a long-sleeved shirt and long trousers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "보석 연마사",
+     "base": "nation_workshop",
+     "place": "a gem-cutting workshop of her element's kingdom — a spinning polishing wheel, trays of rough red and blue stones and a bright lamp",
+     "activity": "she is a gem cutter sitting sideways at her bench, polishing a stone fixed to a stick",
+     "preset": "bench_fix",
+     "use": "sig_work",
+     "prop": "a gemstone on a polishing stick",
+     "outfit": {
+      "bold": "a gem cutter look fitted to her body — a leather work apron over a silk camisole and a short skirt",
+      "moderate": "a gem cutter look — a leather work apron over a short-sleeved shirt and a knee-length skirt",
+      "low": "a gem cutter look — a leather work apron over a long-sleeved shirt and long trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "보석 연마사",
+     "base": "nation_study",
+     "place": "a gem-cutting workshop of her element's kingdom — a spinning polishing wheel, trays of rough red and blue stones and a bright lamp",
+     "activity": "she is a gem cutter raising a finished blue stone between two fingers",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a cut blue gemstone",
+     "outfit": {
+      "bold": "a gem cutter look fitted to her body — a leather work apron over a silk camisole and a short skirt",
+      "moderate": "a gem cutter look — a leather work apron over a short-sleeved shirt and a knee-length skirt",
+      "low": "a gem cutter look — a leather work apron over a long-sleeved shirt and long trousers"
+     }
+    }
+   }
+  },
+  "al-corundum-ruby": {
+   "root": {
+    "ko": "루비 — 붉은 치맛자락의 춤",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "탱고 무용수",
+     "base": "nation_training",
+     "place": "a tango hall of her element's kingdom — a polished floor, small tables with red lamps and a bandoneon on a chair",
+     "activity": "she is a tango dancer striking the opening pose with a hand on her hip",
+     "preset": "hip_contra",
+     "outfit": {
+      "bold": "a tango dancer look fitted to her body — a red backless tango dress slit to the hip and high heels",
+      "moderate": "a tango dancer look — a red sleeveless tango dress slit to the knee and high heels",
+      "low": "a tango dancer look — a red long-sleeved tango dress to the ankle and high heels"
+     }
+    },
+    "steampunk": {
+     "job_ko": "탱고 무용수",
+     "base": "nation_training",
+     "place": "a tango hall of her element's kingdom — a polished floor, small tables with red lamps and a bandoneon on a chair",
+     "activity": "she is a tango dancer pausing on the steps to the dance floor",
+     "preset": "step_pause",
+     "outfit": {
+      "bold": "a tango dancer look fitted to her body — a red backless tango dress slit to the hip and high heels",
+      "moderate": "a tango dancer look — a red sleeveless tango dress slit to the knee and high heels",
+      "low": "a tango dancer look — a red long-sleeved tango dress to the ankle and high heels"
+     }
+    },
+    "mecha": {
+     "job_ko": "탱고 무용수",
+     "base": "nation_temple",
+     "place": "a tango hall of her element's kingdom — a polished floor, small tables with red lamps and a bandoneon on a chair",
+     "activity": "she is a tango dancer lifting a red rose before the music starts",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a single red rose",
+     "outfit": {
+      "bold": "a tango dancer look fitted to her body — a red backless tango dress slit to the hip and high heels",
+      "moderate": "a tango dancer look — a red sleeveless tango dress slit to the knee and high heels",
+      "low": "a tango dancer look — a red long-sleeved tango dress to the ankle and high heels"
+     }
+    }
+   }
+  },
+  "al-corundum-sapphire": {
+   "root": {
+    "ko": "사파이어 — 푸른 드레스의 독창",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "오페라 가수",
+     "base": "nation_temple",
+     "place": "a grand opera stage of her element's kingdom — a painted night-sky backdrop, footlights and red velvet boxes",
+     "activity": "she is an opera singer standing in the footlights with her hands clasped before her solo",
+     "preset": "clasp_low",
+     "outfit": {
+      "bold": "an opera singer look fitted to her body — a deep-blue velvet gown with bare shoulders, a plunging neckline and a high slit",
+      "moderate": "an opera singer look — a deep-blue velvet gown with short sleeves to the knee",
+      "low": "an opera singer look — a deep-blue velvet gown with long sleeves and a high neck"
+     }
+    },
+    "steampunk": {
+     "job_ko": "오페라 가수",
+     "base": "nation_workshop",
+     "place": "a grand opera stage of her element's kingdom — a painted night-sky backdrop, footlights and red velvet boxes",
+     "activity": "she is an opera singer lifting a feathered fan as the curtain rises",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a feathered opera fan",
+     "outfit": {
+      "bold": "an opera singer look fitted to her body — a deep-blue velvet gown with bare shoulders, a plunging neckline and a high slit",
+      "moderate": "an opera singer look — a deep-blue velvet gown with short sleeves to the knee",
+      "low": "an opera singer look — a deep-blue velvet gown with long sleeves and a high neck"
+     }
+    }
+   }
+  },
+  "al-alloy": {
+   "root": {
+    "ko": "경합금 — 가볍게 짜는 집 한 칸",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "캠핑카 제작자",
+     "base": "nation_inn",
+     "place": "a camper workshop of her element's kingdom — a rounded silver trailer half finished, panels on trestles and open doors to a meadow",
+     "activity": "she is a camper builder leaning over the bench, drawing the floor plan",
+     "preset": "table_lean_use",
+     "use": "sig_work",
+     "prop": "a pencil over a floor plan",
+     "outfit": {
+      "bold": "a camper builder look fitted to her body — a cropped work tee, unbuckled dungaree shorts and a tool belt",
+      "moderate": "a camper builder look — a short-sleeved work shirt, knee-length dungarees and a tool belt",
+      "low": "a camper builder look — a long-sleeved work shirt, long dungarees and a tool belt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "캠핑카 제작자",
+     "base": "nation_workshop",
+     "place": "a camper workshop of her element's kingdom — a rounded silver trailer half finished, panels on trestles and open doors to a meadow",
+     "activity": "she is a camper builder standing at a silver panel, tapping in rivets",
+     "preset": "stand_use",
+     "use": "sig_work",
+     "prop": "a small rivet hammer",
+     "outfit": {
+      "bold": "a camper builder look fitted to her body — a cropped work tee, unbuckled dungaree shorts and a tool belt",
+      "moderate": "a camper builder look — a short-sleeved work shirt, knee-length dungarees and a tool belt",
+      "low": "a camper builder look — a long-sleeved work shirt, long dungarees and a tool belt"
+     }
+    },
+    "mecha": {
+     "job_ko": "캠핑카 제작자",
+     "base": "nation_square",
+     "place": "a camper workshop of her element's kingdom — a rounded silver trailer half finished, panels on trestles and open doors to a meadow",
+     "activity": "she is a camper builder waving from the door of a finished camper",
+     "preset": "wave_chest",
+     "outfit": {
+      "bold": "a camper builder look fitted to her body — a cropped work tee, unbuckled dungaree shorts and a tool belt",
+      "moderate": "a camper builder look — a short-sleeved work shirt, knee-length dungarees and a tool belt",
+      "low": "a camper builder look — a long-sleeved work shirt, long dungarees and a tool belt"
+     }
+    }
+   }
+  },
+  "al-alloy-airplane": {
+   "root": {
+    "ko": "비행기 — 활주로에서 부르는 신호",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "비행장 유도 신호수",
+     "base": "nation_field",
+     "place": "an airfield apron at sunset in her element's kingdom — a parked silver airplane, painted lines and a windsock",
+     "activity": "she is a ground marshaller raising a signal paddle to an arriving airplane",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "an orange signal paddle",
+     "outfit": {
+      "bold": "a ground marshaller look fitted to her body — a high-visibility vest over a cropped top, short shorts and ear protectors around the neck",
+      "moderate": "a ground marshaller look — a high-visibility vest over a short-sleeved shirt, knee-length trousers and ear protectors around the neck",
+      "low": "a ground marshaller look — a high-visibility jacket, long trousers and ear protectors around the neck"
+     }
+    },
+    "mecha": {
+     "job_ko": "비행장 유도 신호수",
+     "base": "nation_platform",
+     "place": "an airfield apron at sunset in her element's kingdom — a parked silver airplane, painted lines and a windsock",
+     "activity": "she is a ground marshaller walking the line with a glowing wand lowered in one hand",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a glowing marshalling wand",
+     "outfit": {
+      "bold": "a ground marshaller look fitted to her body — a high-visibility vest over a cropped top, short shorts and ear protectors around the neck",
+      "moderate": "a ground marshaller look — a high-visibility vest over a short-sleeved shirt, knee-length trousers and ear protectors around the neck",
+      "low": "a ground marshaller look — a high-visibility jacket, long trousers and ear protectors around the neck"
+     }
+    }
+   }
+  },
+  "al-alloy-can": {
+   "root": {
+    "ko": "음료 깡통 — 버린 것으로 만드는 새것",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "재활용 공예가",
+     "base": "nation_training",
+     "place": "an upcycling craft studio of her element's kingdom — jars of pull rings, lamps made of cans and a wall of bright metal flowers",
+     "activity": "she is an upcycling artist sitting and shaping a bright metal flower in both hands",
+     "preset": "side_chair_read",
+     "use": "sig_both",
+     "prop": "a flower made from a cut can",
+     "outfit": {
+      "bold": "an upcycling artist look fitted to her body — a patchwork cropped top and a short patchwork skirt with a tool apron",
+      "moderate": "an upcycling artist look — a patchwork short-sleeved top and a knee-length patchwork skirt with a tool apron",
+      "low": "an upcycling artist look — a patchwork long-sleeved top and a long patchwork skirt with a tool apron"
+     }
+    },
+    "mecha": {
+     "job_ko": "재활용 공예가",
+     "base": "nation_workshop",
+     "place": "an upcycling craft studio of her element's kingdom — jars of pull rings, lamps made of cans and a wall of bright metal flowers",
+     "activity": "she is an upcycling artist holding out a small can robot in both hands",
+     "preset": "camera_shot",
+     "use": "sig_both",
+     "prop": "a small robot made from cans",
+     "outfit": {
+      "bold": "an upcycling artist look fitted to her body — a patchwork cropped top and a short patchwork skirt with a tool apron",
+      "moderate": "an upcycling artist look — a patchwork short-sleeved top and a knee-length patchwork skirt with a tool apron",
+      "low": "an upcycling artist look — a patchwork long-sleeved top and a long patchwork skirt with a tool apron"
+     }
+    }
+   }
+  },
+  "sn-bronze": {
+   "root": {
+    "ko": "청동 — 두드려 소리를 찾는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "징 만드는 장인",
+     "base": "nation_workshop",
+     "place": "a gong maker's forge of her element's kingdom — golden discs of many sizes hanging from beams, a hearth and a stone anvil",
+     "activity": "she is a gong maker standing at the anvil, tuning a disc with light taps",
+     "preset": "stand_use",
+     "use": "sig_work",
+     "prop": "a small round hammer",
+     "outfit": {
+      "bold": "a gong maker look fitted to her body — a leather vest laced over bare skin, short breeches and a waist cloth",
+      "moderate": "a gong maker look — a leather vest over a short-sleeved tunic and knee-length breeches",
+      "low": "a gong maker look — a leather apron over a long-sleeved tunic and long breeches"
+     }
+    },
+    "steampunk": {
+     "job_ko": "징 만드는 장인",
+     "base": "nation_inn",
+     "place": "a gong maker's forge of her element's kingdom — golden discs of many sizes hanging from beams, a hearth and a stone anvil",
+     "activity": "she is a gong maker raising a padded mallet to test the sound",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a padded gong mallet",
+     "outfit": {
+      "bold": "a gong maker look fitted to her body — a leather vest laced over bare skin, short breeches and a waist cloth",
+      "moderate": "a gong maker look — a leather vest over a short-sleeved tunic and knee-length breeches",
+      "low": "a gong maker look — a leather apron over a long-sleeved tunic and long breeches"
+     }
+    },
+    "mecha": {
+     "job_ko": "징 만드는 장인",
+     "base": "nation_kitchen",
+     "place": "a gong maker's forge of her element's kingdom — golden discs of many sizes hanging from beams, a hearth and a stone anvil",
+     "activity": "she is a gong maker leaning by the bench, feeling the edge of a small disc",
+     "preset": "counter_cup",
+     "use": "sig_hold",
+     "prop": "a small brass-coloured disc",
+     "outfit": {
+      "bold": "a gong maker look fitted to her body — a leather vest laced over bare skin, short breeches and a waist cloth",
+      "moderate": "a gong maker look — a leather vest over a short-sleeved tunic and knee-length breeches",
+      "low": "a gong maker look — a leather apron over a long-sleeved tunic and long breeches"
+     }
+    }
+   }
+  },
+  "sn-bronze-cymbal": {
+   "root": {
+    "ko": "심벌즈 — 박자를 터뜨리는 자리",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "밴드 드러머",
+     "base": "nation_temple",
+     "place": "a live rock venue of her element's kingdom — a drum kit under coloured lights, amplifiers and a crowd in the dark",
+     "activity": "she is a band drummer raising her drumsticks to count in the song",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a pair of drumsticks",
+     "outfit": {
+      "bold": "a band drummer look fitted to her body — a cropped mesh top over a bralette and ripped short shorts with a wristband",
+      "moderate": "a band drummer look — a sleeveless band tee and knee-length ripped shorts with a wristband",
+      "low": "a band drummer look — a long-sleeved band tee and long ripped jeans with a wristband"
+     }
+    },
+    "steampunk": {
+     "job_ko": "밴드 드러머",
+     "base": "nation_workshop",
+     "place": "a live rock venue of her element's kingdom — a drum kit under coloured lights, amplifiers and a crowd in the dark",
+     "activity": "she is a band drummer waiting backstage, one hand in her pocket, looking down at her drumsticks",
+     "preset": "pocket_look",
+     "use": "sig_hold",
+     "prop": "a pair of drumsticks",
+     "outfit": {
+      "bold": "a band drummer look fitted to her body — a cropped mesh top over a bralette and ripped short shorts with a wristband",
+      "moderate": "a band drummer look — a sleeveless band tee and knee-length ripped shorts with a wristband",
+      "low": "a band drummer look — a long-sleeved band tee and long ripped jeans with a wristband"
+     }
+    },
+    "mecha": {
+     "job_ko": "밴드 드러머",
+     "base": "nation_inn",
+     "place": "a live rock venue of her element's kingdom — a drum kit under coloured lights, amplifiers and a crowd in the dark",
+     "activity": "she is a band drummer sitting on an amplifier with her ankles crossed after the encore",
+     "preset": "ankles_sit",
+     "outfit": {
+      "bold": "a band drummer look fitted to her body — a cropped mesh top over a bralette and ripped short shorts with a wristband",
+      "moderate": "a band drummer look — a sleeveless band tee and knee-length ripped shorts with a wristband",
+      "low": "a band drummer look — a long-sleeved band tee and long ripped jeans with a wristband"
+     }
+    }
+   }
+  },
+  "sn-bronze-spear": {
+   "root": {
+    "ko": "청동 창 — 한 점을 찌르는 경기",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "펜싱 선수",
+     "base": "nation_training",
+     "place": "a fencing hall of her element's kingdom — a long strip, racks of masks and high windows",
+     "activity": "she is a fencer kneeling on one knee on the strip, straightening her glove before the bout",
+     "preset": "half_kneel_use",
+     "use": "sig_hold",
+     "prop": "a white fencing glove",
+     "outfit": {
+      "bold": "a fencer look fitted to her body — a white fencing jacket unzipped over a sports bra and short white breeches",
+      "moderate": "a fencer look — a short-sleeved white fencing top and white breeches",
+      "low": "a fencer look — a full white fencing jacket and white breeches"
+     }
+    },
+    "mecha": {
+     "job_ko": "펜싱 선수",
+     "base": "nation_temple",
+     "place": "a fencing hall of her element's kingdom — a long strip, racks of masks and high windows",
+     "activity": "she is a fencer looking back with her mask raised in one hand after the winning point",
+     "preset": "lookback_raise",
+     "use": "sig_raise",
+     "prop": "a wire-mesh fencing mask",
+     "outfit": {
+      "bold": "a fencer look fitted to her body — a white fencing jacket unzipped over a sports bra and short white breeches",
+      "moderate": "a fencer look — a short-sleeved white fencing top and white breeches",
+      "low": "a fencer look — a full white fencing jacket and white breeches"
+     }
+    }
+   }
+  },
+  "sn-tinplate": {
+   "root": {
+    "ko": "양철 — 접고 두드려 만드는 틀",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "쿠키 틀 만드는 양철공",
+     "base": "nation_inn",
+     "place": "a tinsmith's shop of her element's kingdom — shelves of shiny cookie cutters, snips and rolled sheets, and a small stove",
+     "activity": "she is a tinsmith sitting sideways on the bench, bending a star-shaped cutter",
+     "preset": "bench_fix",
+     "use": "sig_work",
+     "prop": "a star-shaped cookie cutter and pliers",
+     "outfit": {
+      "bold": "a tinsmith look fitted to her body — a leather apron over a strapless top and short puffed shorts with striped stockings",
+      "moderate": "a tinsmith look — a leather apron over a short-sleeved blouse and a knee-length skirt with striped stockings",
+      "low": "a tinsmith look — a leather apron over a long-sleeved blouse and a long skirt with striped stockings"
+     }
+    },
+    "steampunk": {
+     "job_ko": "쿠키 틀 만드는 양철공",
+     "base": "nation_workshop",
+     "place": "a tinsmith's shop of her element's kingdom — shelves of shiny cookie cutters, snips and rolled sheets, and a small stove",
+     "activity": "she is a tinsmith arranging a tray of cookie cutters on the counter",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a tray of cookie cutters",
+     "outfit": {
+      "bold": "a tinsmith look fitted to her body — a leather apron over a strapless top and short puffed shorts with striped stockings",
+      "moderate": "a tinsmith look — a leather apron over a short-sleeved blouse and a knee-length skirt with striped stockings",
+      "low": "a tinsmith look — a leather apron over a long-sleeved blouse and a long skirt with striped stockings"
+     }
+    },
+    "mecha": {
+     "job_ko": "쿠키 틀 만드는 양철공",
+     "base": "nation_study",
+     "place": "a tinsmith's shop of her element's kingdom — shelves of shiny cookie cutters, snips and rolled sheets, and a small stove",
+     "activity": "she is a tinsmith holding out a heart-shaped cutter in both hands",
+     "preset": "camera_shot",
+     "use": "sig_both",
+     "prop": "a heart-shaped cookie cutter",
+     "outfit": {
+      "bold": "a tinsmith look fitted to her body — a leather apron over a strapless top and short puffed shorts with striped stockings",
+      "moderate": "a tinsmith look — a leather apron over a short-sleeved blouse and a knee-length skirt with striped stockings",
+      "low": "a tinsmith look — a leather apron over a long-sleeved blouse and a long skirt with striped stockings"
+     }
+    }
+   }
+  },
+  "sn-tinplate-soldier": {
+   "root": {
+    "ko": "양철 병정 — 작은 병사에 색을 입히는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "미니어처 도색가",
+     "base": "nation_study",
+     "place": "a miniature painter's desk of her element's kingdom — rows of tiny figures, pots of paint, a magnifying lamp and a toy castle",
+     "activity": "she is a miniature painter leaning over the desk, painting a tiny red coat",
+     "preset": "table_lean_use",
+     "use": "sig_work",
+     "prop": "a fine paintbrush",
+     "outfit": {
+      "bold": "a miniature painter look fitted to her body — an oversized paint-stained shirt slipping off one shoulder and short shorts",
+      "moderate": "a miniature painter look — a paint-stained short-sleeved smock to the knee",
+      "low": "a miniature painter look — a paint-stained long-sleeved smock and long trousers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "미니어처 도색가",
+     "base": "nation_workshop",
+     "place": "a miniature painter's desk of her element's kingdom — rows of tiny figures, pots of paint, a magnifying lamp and a toy castle",
+     "activity": "she is a miniature painter holding a tiny soldier up to the lamp",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a tiny painted soldier",
+     "outfit": {
+      "bold": "a miniature painter look fitted to her body — an oversized paint-stained shirt slipping off one shoulder and short shorts",
+      "moderate": "a miniature painter look — a paint-stained short-sleeved smock to the knee",
+      "low": "a miniature painter look — a paint-stained long-sleeved smock and long trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "미니어처 도색가",
+     "base": "nation_inn",
+     "place": "a miniature painter's desk of her element's kingdom — rows of tiny figures, pots of paint, a magnifying lamp and a toy castle",
+     "activity": "she is a miniature painter holding a box of finished figures close with both hands",
+     "preset": "wrap_close",
+     "use": "sig_both",
+     "prop": "a small box of figures",
+     "outfit": {
+      "bold": "a miniature painter look fitted to her body — an oversized paint-stained shirt slipping off one shoulder and short shorts",
+      "moderate": "a miniature painter look — a paint-stained short-sleeved smock to the knee",
+      "low": "a miniature painter look — a paint-stained long-sleeved smock and long trousers"
+     }
+    }
+   }
+  },
+  "sn-tinplate-wateringcan": {
+   "root": {
+    "ko": "양철 물뿌리개 — 작은 화분을 돌보는 가게",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "다육 식물 가게 주인",
+     "base": "nation_inn",
+     "place": "a small succulent shop of her element's kingdom — wooden shelves of tiny pots, hanging baskets and a sunlit window",
+     "activity": "she is a succulent shop owner leaning by the counter, looking at a tiny pot in her hand",
+     "preset": "counter_cup",
+     "use": "sig_hold",
+     "prop": "a tiny potted succulent",
+     "outfit": {
+      "bold": "a succulent shop owner look fitted to her body — a linen apron over a halter top and a short skirt",
+      "moderate": "a succulent shop owner look — a linen apron over a short-sleeved top and a knee-length skirt",
+      "low": "a succulent shop owner look — a linen apron over a long-sleeved top and a long skirt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "다육 식물 가게 주인",
+     "base": "nation_workshop",
+     "place": "a small succulent shop of her element's kingdom — wooden shelves of tiny pots, hanging baskets and a sunlit window",
+     "activity": "she is a succulent shop owner reaching up to the top shelf of tiny pots",
+     "preset": "reach_shelf",
+     "outfit": {
+      "bold": "a succulent shop owner look fitted to her body — a linen apron over a halter top and a short skirt",
+      "moderate": "a succulent shop owner look — a linen apron over a short-sleeved top and a knee-length skirt",
+      "low": "a succulent shop owner look — a linen apron over a long-sleeved top and a long skirt"
+     }
+    }
+   }
+  },
+  "hg-cinnabar": {
+   "root": {
+    "ko": "진사 — 붉은 칠을 겹겹이 올리는 일",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "옻칠 공예가",
+     "base": "nation_training",
+     "place": "a lacquer studio of her element's kingdom — black and red bowls drying on racks, brushes, bowls of pigment and a paper screen",
+     "activity": "she is a lacquer artist sitting and turning a red bowl in both hands to check the shine",
+     "preset": "side_chair_read",
+     "use": "sig_both",
+     "prop": "a red lacquer bowl",
+     "outfit": {
+      "bold": "a lacquer artist look fitted to her body — a silk robe tied low off the shoulders with a wide sash and a high slit",
+      "moderate": "a lacquer artist look — a short-sleeved silk wrap top, a knee-length skirt and a work sash",
+      "low": "a lacquer artist look — a long-sleeved silk robe, a long skirt and a work sash"
+     }
+    },
+    "steampunk": {
+     "job_ko": "옻칠 공예가",
+     "base": "nation_workshop",
+     "place": "a lacquer studio of her element's kingdom — black and red bowls drying on racks, brushes, bowls of pigment and a paper screen",
+     "activity": "she is a lacquer artist brushing red lacquer onto a small tray",
+     "preset": "counter_work",
+     "use": "sig_work",
+     "prop": "a flat lacquer brush and a small tray",
+     "outfit": {
+      "bold": "a lacquer artist look fitted to her body — a silk robe tied low off the shoulders with a wide sash and a high slit",
+      "moderate": "a lacquer artist look — a short-sleeved silk wrap top, a knee-length skirt and a work sash",
+      "low": "a lacquer artist look — a long-sleeved silk robe, a long skirt and a work sash"
+     }
+    },
+    "mecha": {
+     "job_ko": "옻칠 공예가",
+     "base": "nation_inn",
+     "place": "a lacquer studio of her element's kingdom — black and red bowls drying on racks, brushes, bowls of pigment and a paper screen",
+     "activity": "she is a lacquer artist raising a flat brush, choosing where the red should go",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a flat lacquer brush",
+     "outfit": {
+      "bold": "a lacquer artist look fitted to her body — a silk robe tied low off the shoulders with a wide sash and a high slit",
+      "moderate": "a lacquer artist look — a short-sleeved silk wrap top, a knee-length skirt and a work sash",
+      "low": "a lacquer artist look — a long-sleeved silk robe, a long skirt and a work sash"
+     }
+    }
+   }
+  },
+  "hg-cinnabar-seal": {
+   "root": {
+    "ko": "도장 — 약속에 찍는 붉은 도장",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "혼인 신고 접수원",
+     "base": "nation_study",
+     "place": "a town registry counter of her element's kingdom — ledgers, a stamp rack, flowers from the last couple and tall windows",
+     "activity": "she is a registry clerk stamping a certificate on the counter",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a wooden stamp and a certificate",
+     "outfit": {
+      "bold": "a registry clerk look fitted to her body — a fitted blazer with nothing under it, a short pencil skirt and stockings",
+      "moderate": "a registry clerk look — a fitted short-sleeved blouse, a knee-length pencil skirt and a ribbon tie",
+      "low": "a registry clerk look — a fitted blazer over a high-necked blouse and a long pencil skirt"
+     }
+    },
+    "steampunk": {
+     "job_ko": "혼인 신고 접수원",
+     "base": "nation_workshop",
+     "place": "a town registry counter of her element's kingdom — ledgers, a stamp rack, flowers from the last couple and tall windows",
+     "activity": "she is a registry clerk raising a stamp to congratulate the new couple",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a wooden stamp",
+     "outfit": {
+      "bold": "a registry clerk look fitted to her body — a fitted blazer with nothing under it, a short pencil skirt and stockings",
+      "moderate": "a registry clerk look — a fitted short-sleeved blouse, a knee-length pencil skirt and a ribbon tie",
+      "low": "a registry clerk look — a fitted blazer over a high-necked blouse and a long pencil skirt"
+     }
+    }
+   }
+  },
+  "hg-cinnabar-talisman": {
+   "root": {
+    "ko": "부적 — 귀신 쫓는 탈을 파는 자리",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "축제 가면 노점 주인",
+     "base": "nation_square",
+     "place": "a night festival stall of her element's kingdom — rows of painted masks, red lanterns and paper charms swaying on strings",
+     "activity": "she is a festival mask seller looking back with a fox mask raised beside her face",
+     "preset": "lookback_raise",
+     "use": "sig_raise",
+     "prop": "a painted fox mask",
+     "outfit": {
+      "bold": "a festival mask seller look fitted to her body — a festival coat worn open over a chest wrap and short shorts",
+      "moderate": "a festival mask seller look — a short-sleeved festival coat and knee-length shorts",
+      "low": "a festival mask seller look — a long-sleeved festival robe to the ankle"
+     }
+    },
+    "mecha": {
+     "job_ko": "축제 가면 노점 주인",
+     "base": "nation_field",
+     "place": "a night festival stall of her element's kingdom — rows of painted masks, red lanterns and paper charms swaying on strings",
+     "activity": "she is a festival mask seller looking over a fox mask, one hand in her pocket",
+     "preset": "pocket_look",
+     "use": "sig_hold",
+     "prop": "a painted fox mask",
+     "outfit": {
+      "bold": "a festival mask seller look fitted to her body — a festival coat worn open over a chest wrap and short shorts",
+      "moderate": "a festival mask seller look — a short-sleeved festival coat and knee-length shorts",
+      "low": "a festival mask seller look — a long-sleeved festival robe to the ankle"
+     }
+    }
+   }
+  },
+  "hg-gauge": {
+   "root": {
+    "ko": "수은주 — 한 눈금도 어긋나지 않는 온실",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "온실 난방지기",
+     "base": "nation_greenhouse",
+     "place": "a tropical glasshouse of her element's kingdom — palms and orchids, brass heating pipes and rows of gauges on a white column",
+     "activity": "she is a glasshouse keeper standing among the palms with her hands clasped, feeling the warmth of the air",
+     "preset": "clasp_low",
+     "outfit": {
+      "bold": "a glasshouse keeper look fitted to her body — a linen vest with nothing under it, short linen shorts and a key ring at the hip",
+      "moderate": "a glasshouse keeper look — a short-sleeved linen shirt, knee-length linen shorts and a key ring at the hip",
+      "low": "a glasshouse keeper look — a long-sleeved linen shirt, long linen trousers and a key ring at the hip"
+     }
+    },
+    "steampunk": {
+     "job_ko": "온실 난방지기",
+     "base": "nation_garden",
+     "place": "a tropical glasshouse of her element's kingdom — palms and orchids, brass heating pipes and rows of gauges on a white column",
+     "activity": "she is a glasshouse keeper holding up a small glass gauge to read it",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a small glass gauge",
+     "outfit": {
+      "bold": "a glasshouse keeper look fitted to her body — a linen vest with nothing under it, short linen shorts and a key ring at the hip",
+      "moderate": "a glasshouse keeper look — a short-sleeved linen shirt, knee-length linen shorts and a key ring at the hip",
+      "low": "a glasshouse keeper look — a long-sleeved linen shirt, long linen trousers and a key ring at the hip"
+     }
+    },
+    "mecha": {
+     "job_ko": "온실 난방지기",
+     "base": "nation_square",
+     "place": "a tropical glasshouse of her element's kingdom — palms and orchids, brass heating pipes and rows of gauges on a white column",
+     "activity": "she is a glasshouse keeper checking the day's readings in a small notebook, one hand in her pocket",
+     "preset": "pocket_look",
+     "use": "sig_hold",
+     "prop": "a small notebook",
+     "outfit": {
+      "bold": "a glasshouse keeper look fitted to her body — a linen vest with nothing under it, short linen shorts and a key ring at the hip",
+      "moderate": "a glasshouse keeper look — a short-sleeved linen shirt, knee-length linen shorts and a key ring at the hip",
+      "low": "a glasshouse keeper look — a long-sleeved linen shirt, long linen trousers and a key ring at the hip"
+     }
+    }
+   }
+  },
+  "hg-gauge-thermometer": {
+   "root": {
+    "ko": "온도계 — 온도로 윤을 내는 초콜릿",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "수제 초콜릿 가게 주인",
+     "base": "nation_kitchen",
+     "place": "a chocolate shop kitchen of her element's kingdom — a marble slab, bowls of melted chocolate, moulds and ribboned boxes",
+     "activity": "she is a chocolatier leaning over the marble slab, smoothing chocolate with a small spatula",
+     "preset": "table_lean_use",
+     "use": "sig_work",
+     "prop": "a small spatula",
+     "outfit": {
+      "bold": "a chocolatier look fitted to her body — a chocolate-brown apron over a strapless top and a short skirt",
+      "moderate": "a chocolatier look — a chocolate-brown apron over a short-sleeved blouse and a knee-length skirt",
+      "low": "a chocolatier look — a chocolate-brown apron over a long-sleeved blouse and a long skirt"
+     }
+    },
+    "mecha": {
+     "job_ko": "수제 초콜릿 가게 주인",
+     "base": "nation_inn",
+     "place": "a chocolate shop kitchen of her element's kingdom — a marble slab, bowls of melted chocolate, moulds and ribboned boxes",
+     "activity": "she is a chocolatier holding out an open box of chocolates in both hands",
+     "preset": "camera_shot",
+     "use": "sig_both",
+     "prop": "an open box of chocolates",
+     "outfit": {
+      "bold": "a chocolatier look fitted to her body — a chocolate-brown apron over a strapless top and a short skirt",
+      "moderate": "a chocolatier look — a chocolate-brown apron over a short-sleeved blouse and a knee-length skirt",
+      "low": "a chocolatier look — a chocolate-brown apron over a long-sleeved blouse and a long skirt"
+     }
+    }
+   }
+  },
+  "hg-gauge-barometer": {
+   "root": {
+    "ko": "기압계 — 날씨를 읽는 갑판",
+    "from": "use"
+   },
+   "mode": "same_job",
+   "worlds": {
+    "steampunk": {
+     "job_ko": "요트 경주 선장",
+     "base": "nation_harbor",
+     "place": "the deck of a racing yacht of her element's kingdom — white sails, coiled ropes, a bright sea and a dark line of cloud far off",
+     "activity": "she is a yacht skipper looking back along the deck with her cap raised in one hand",
+     "preset": "lookback_raise",
+     "use": "sig_raise",
+     "prop": "a white skipper's cap",
+     "outfit": {
+      "bold": "a yacht skipper look fitted to her body — a cropped sailing jacket over a bikini top and short white shorts",
+      "moderate": "a yacht skipper look — a short-sleeved sailing polo and knee-length white shorts",
+      "low": "a yacht skipper look — a waterproof sailing jacket and long white trousers"
+     }
+    },
+    "mecha": {
+     "job_ko": "요트 경주 선장",
+     "base": "nation_platform",
+     "place": "the deck of a racing yacht of her element's kingdom — white sails, coiled ropes, a bright sea and a dark line of cloud far off",
+     "activity": "she is a yacht skipper crossing the deck with a coil of rope in her lowered hand",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a coil of rope",
+     "outfit": {
+      "bold": "a yacht skipper look fitted to her body — a cropped sailing jacket over a bikini top and short white shorts",
+      "moderate": "a yacht skipper look — a short-sleeved sailing polo and knee-length white shorts",
+      "low": "a yacht skipper look — a waterproof sailing jacket and long white trousers"
+     }
+    }
+   }
   }
  }
 }
