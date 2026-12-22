@@ -440,6 +440,13 @@
      "fx_cloudpavilion"
     ],
     "why": "구름 바다 위에 뜬 땅 — 공중 정원 · 떠 있는 섬 가장자리 · 구름 위 정자"
+   },
+   "hill_car": {
+    "places": [
+     "travel_cablecar",
+     "funicular_car"
+    ],
+    "why": "산비탈을 오르며 창밖을 내려다보는 객차 — 케이블카 · 푸니쿨라"
    }
   }
  },

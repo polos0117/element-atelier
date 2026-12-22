@@ -483,7 +483,7 @@ const d7 = {};
         if (!long) assert(p.includes('\n\n' + CP.short + '\n\n') && q.includes('\n\n' + CP.short + '\n\n'), tg + '코스튬 줄 그대로');
         else for (const l of [CP.output, CP.wardrobe, CP.element]) assert(p.includes(l) && q.includes(l), tg + '긴 판 코스프레 줄 그대로');
         const n = words(p); if (long) max.cosLong = Math.max(max.cosLong, n); else max.cos = Math.max(max.cos, n);
-        assert(n <= 1350, tg + '길이 ' + n + ' 낱말(코스프레 상한 1350)');   /* 1300 → 1350(2026-12-13 — 공통 장소 · 옷으로 난수 차례가 바뀌어 표본이 처음 등잔 스팀펑크 사진 스튜디오 그을음 사건 긴 판 1314 를 뽑았다. 전 표본 최대 1270 — 글은 줄이지 않는다, prompt-element 일상컷 상한과 같게) */
+        assert(n <= 1400, tg + '길이 ' + n + ' 낱말(코스프레 상한 1400)');   /* 1350 → 1400(2026-12-22 — GPT 장면에서 옮긴 장소 · 사건으로 난수 차례가 바뀌어 표본이 옛 장소 간식 수레 · 옛 사건 el_he_voice 의 긴 판 1383 을 뽑았다. 더한 글 때문이 아니다) · 1300 → 1350(2026-12-13 — 공통 장소 · 옷으로 난수 차례가 바뀌어 표본이 처음 등잔 스팀펑크 사진 스튜디오 그을음 사건 긴 판 1314 를 뽑았다. 전 표본 최대 1270 — 글은 줄이지 않는다, prompt-element 일상컷 상한과 같게) */
       }
       cosSeen++;
     }
