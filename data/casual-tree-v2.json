@@ -61653,6 +61653,1415 @@
    "needs": [
     "edge"
    ]
+  },
+  {
+   "key": "el_obj_slipper_fit",
+   "kind": "romance",
+   "ko": "내민 손이 신겨 준 유리 구두가 꼭 맞음",
+   "en": "a hand from the frame edge has just slid a clear glass slipper onto her foot as she sits with that leg held out, and it has fitted perfectly — she is looking from the slipper to its owner",
+   "exprs": [
+    "soft_smile",
+    "surprised",
+    "playful"
+   ],
+   "types": [
+    "obj:slipper"
+   ],
+   "needs_any": [
+    "chair",
+    "stool",
+    "edge"
+   ]
+  },
+  {
+   "key": "el_obj_hourglass_last_grain",
+   "kind": "challenge",
+   "ko": "모래시계 마지막 알갱이에 답을 탁",
+   "en": "the last grains are dropping through the little sand timer on the table and she is leaning right across to slap down her answer in the word game before they land",
+   "world": "the other hands round the table are still hovering over their tiles",
+   "exprs": [
+    "determined",
+    "focused",
+    "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:hourglass"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "el_obj_crystalball_upside",
+   "kind": "discovery",
+   "ko": "수정 구슬 속에 거꾸로 선 방",
+   "en": "she has bent close to the crystal ball on the table with her hands cupped round it, and inside it the whole room is hanging upside down, tiny and perfectly clear",
+   "exprs": [
+    "curious",
+    "surprised",
+    "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:crystalball"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "el_obj_clock_stopped",
+   "kind": "breakdown",
+   "ko": "멈춘 벽시계를 떼어 귀에 대 보기",
+   "en": "the wall clock has just stopped ticking and she has lifted it down and is holding it against her ear, giving it a careful little shake",
+   "exprs": [
+    "curious",
+    "focused",
+    "mildly_annoyed"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:clock"
+   ],
+   "needs": [
+    "indoor",
+    "wall"
+   ],
+   "needs_any": [
+    "k_private",
+    "k_public",
+    "k_work"
+   ],
+   "not_has": [
+    "aboard"
+   ]
+  },
+  {
+   "key": "el_obj_board_lights",
+   "kind": "work_moment",
+   "ko": "밤새 만든 기판에 작은 초록 불이 처음 켜짐",
+   "en": "the little green circuit board on the bench in front of her has just lit up all its tiny lamps for the first time — she is leaning over it, the soldering iron still held up in one hand",
+   "exprs": [
+    "proud",
+    "focused",
+    "soft_smile"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:board"
+   ],
+   "needs_any": [
+    "worktable",
+    "table"
+   ],
+   "eras": [
+    "now",
+    "site"
+   ]
+  },
+  {
+   "key": "el_obj_solar_cloud",
+   "kind": "weather",
+   "ko": "구름에 멈춘 태양광 장난감 차에 거울로 햇빛 보내기",
+   "en": "a cloud shadow has just stopped her toy solar car on the path and she is crouched beside it, tilting a small mirror to throw a patch of sunlight back onto its roof",
+   "exprs": [
+    "focused",
+    "amused",
+    "determined"
+   ],
+   "types": [
+    "obj:solar"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "eras": [
+    "now"
+   ],
+   "not_has": [
+    "night",
+    "zero_g"
+   ],
+   "times": [
+    "",
+    "morning",
+    "forenoon",
+    "noon",
+    "golden"
+   ],
+   "weather": [
+    "",
+    "spring",
+    "summer",
+    "autumn"
+   ]
+  },
+  {
+   "key": "el_obj_firework_ember",
+   "kind": "seasonal",
+   "ko": "여름 끝 선향불꽃의 마지막 불씨 지키기",
+   "en": "at the end of the summer night she is crouched with one hand cupped round the last thin paper sparkler, holding quite still so that its trembling orange bead will not fall",
+   "exprs": [
+    "focused",
+    "calm",
+    "wistful"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:firework"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "weather": [
+    "",
+    "summer"
+   ],
+   "times": [
+    "",
+    "night",
+    "dusk"
+   ]
+  },
+  {
+   "key": "el_obj_cannon_petals",
+   "kind": "festival",
+   "ko": "축제 대포를 당기자 포탄 대신 꽃잎이 펑",
+   "en": "she has just pulled the cord of the old brass festival cannon and it has thrown a great cloud of petals and paper streamers over the square instead of a ball",
+   "world": "the crowd is reaching up to catch the petals",
+   "exprs": [
+    "proud",
+    "amused",
+    "surprised"
+   ],
+   "types": [
+    "obj:cannon"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "el_obj_crater_lake",
+   "kind": "discovery",
+   "ko": "구름이 걷히자 드러난 청록빛 화구호",
+   "en": "she has just reached the rim of the volcano as the cloud parts, and far below her a bright turquoise crater lake has appeared — she has stopped at the edge, one hand shading her eyes, looking down",
+   "exprs": [
+    "surprised",
+    "calm",
+    "curious"
+   ],
+   "types": [
+    "obj:crater"
+   ],
+   "places": [
+    "travel_trail",
+    "travel_lookout"
+   ]
+  },
+  {
+   "key": "el_obj_onsen_yuzu",
+   "kind": "seasonal",
+   "ko": "동짓날 온천에 동동 뜬 노란 유자",
+   "en": "on the shortest day of winter dozens of yellow yuzu are bobbing on the steaming hot spring and she has just picked one out of the water and is holding it to her nose",
+   "exprs": [
+    "calm",
+    "soft_smile",
+    "curious"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:onsen"
+   ],
+   "places": [
+    "spa_onsen",
+    "spa_footbath",
+    "hotspring_pool",
+    "nation_bath"
+   ],
+   "weather": [
+    "",
+    "snow"
+   ]
+  },
+  {
+   "key": "el_obj_boot_catch",
+   "kind": "mishap",
+   "ko": "한참 씨름해 낚아 올린 건 고무장화 한 짝",
+   "en": "after a long fight she has just swung her catch up out of the water, and hanging from the end of her fishing line is an old rubber boot with water pouring out of its toe",
+   "exprs": [
+    "unimpressed",
+    "amused",
+    "flustered"
+   ],
+   "types": [
+    "obj:boot"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_water",
+    "deep_water"
+   ],
+   "places": [
+    "travel_lake",
+    "water_river",
+    "harbour_jetty",
+    "travel_coast",
+    "nation_harbor",
+    "park_pond"
+   ]
+  },
+  {
+   "key": "el_obj_tire_flip",
+   "kind": "challenge",
+   "ko": "허리까지 오는 트랙터 타이어 일으켜 뒤집기",
+   "en": "she has both hands under a huge tractor tyre as tall as her waist and has just heaved it up onto its edge, about to push it over",
+   "exprs": [
+    "determined",
+    "focused",
+    "proud"
+   ],
+   "types": [
+    "obj:tire"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_public",
+    "k_work"
+   ],
+   "not_has": [
+    "zero_g"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "el_obj_saltlamp_lick",
+   "kind": "encounter",
+   "ko": "소금 등을 핥으려는 고양이 말리기",
+   "en": "a cat has just stretched up on the table to give her glowing pink salt lamp a long lick, and she is sliding her hand in between its tongue and the lamp",
+   "exprs": [
+    "amused",
+    "mildly_annoyed",
+    "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:saltlamp"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "el_obj_saltlake_read",
+   "kind": "stillness",
+   "ko": "소금 호수에 둥실 누워 책 읽기",
+   "en": "the heavy water of the salt lake is holding her up like a cushion — she is lying back on the surface without moving a finger, reading a paperback held up in both hands",
+   "exprs": [
+    "calm",
+    "soft_smile",
+    "focused"
+   ],
+   "types": [
+    "obj:saltlake"
+   ],
+   "outfit": [
+    "swimsuit"
+   ],
+   "places": [
+    "water_beach",
+    "travel_lake",
+    "fx_oasis"
+   ],
+   "not_cosplay": true
+  },
+  {
+   "key": "el_obj_laundry_pink",
+   "kind": "craft_fail",
+   "ko": "빨간 양말 한 짝에 분홍빛이 된 흰 빨래",
+   "en": "she has just pulled the white shirts out of the wash and every one of them has come out pale pink — she is holding one up by the shoulders, a single red sock hanging from its sleeve",
+   "exprs": [
+    "unimpressed",
+    "flustered",
+    "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:laundry"
+   ],
+   "places": [
+    "street_laundromat",
+    "nation_laundry",
+    "drying_terrace",
+    "home_balcony",
+    "home_veranda"
+   ]
+  },
+  {
+   "key": "el_obj_pool_ball",
+   "kind": "encounter",
+   "ko": "수영장에서 날아온 비치볼을 두 손으로 척",
+   "en": "a striped beach ball has just sailed out of the pool trailing a fan of drops and she has caught it in both hands right in front of her chest",
+   "world": "the swimmers in the pool are waving for it back",
+   "exprs": [
+    "surprised",
+    "amused",
+    "confident"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:pool"
+   ],
+   "places": [
+    "water_pool",
+    "water_indoor_pool",
+    "pool_party",
+    "water_infinity",
+    "water_resort"
+   ]
+  },
+  {
+   "key": "el_obj_necklace_snap",
+   "kind": "mishap",
+   "ko": "끊어진 진주 목걸이 — 바닥에 통통 튀는 진주알",
+   "en": "her string of pearls has just snapped and the pearls are bouncing away across the floor in every direction — she is bending with both hands out, catching the last few as they drop",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "determined"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:necklace"
+   ],
+   "needs": [
+    "indoor",
+    "floor"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "el_obj_conch_listen",
+   "kind": "stillness",
+   "ko": "소라 껍데기를 귀에 대고 바다 소리 듣기",
+   "en": "she has picked up a big spiral conch and pressed it to her ear, and has gone quite still with her gaze far away, listening for the sea inside it",
+   "exprs": [
+    "calm",
+    "wistful",
+    "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:conch"
+   ],
+   "needs_any": [
+    "k_water",
+    "k_street",
+    "k_private"
+   ]
+  },
+  {
+   "key": "el_obj_fossil_split",
+   "kind": "discovery",
+   "ko": "돌을 쪼개자 나온 완벽한 암모나이트",
+   "en": "she has just tapped a grey stone open along its seam and is holding one half in each hand — inside lies a perfect coiled ammonite and its print",
+   "exprs": [
+    "surprised",
+    "proud",
+    "curious"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:fossil"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_work"
+   ]
+  },
+  {
+   "key": "el_obj_whistle_dogs",
+   "kind": "encounter",
+   "ko": "소리 안 나는 뼈피리에 줄지어 모인 개들",
+   "en": "she has just blown the little bone whistle, hearing nothing at all, and three dogs have lined up in front of her with their heads tilted — she is looking from the whistle to them",
+   "world": "the owners are hurrying up behind with empty leads",
+   "exprs": [
+    "surprised",
+    "amused",
+    "curious"
+   ],
+   "types": [
+    "obj:whistle"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_nature",
+    "k_public"
+   ]
+  },
+  {
+   "key": "el_obj_column_stripes",
+   "kind": "stillness",
+   "ko": "기둥 그림자 사이 햇빛 줄만 밟기",
+   "en": "the low sun has laid the long shadows of the columns across the floor and she has paused with one foot lifted and her arms a little out, stepping only on the bright stripes",
+   "exprs": [
+    "playful",
+    "calm",
+    "soft_smile"
+   ],
+   "types": [
+    "obj:column"
+   ],
+   "needs": [
+    "floor",
+    "wall"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ],
+   "times": [
+    "",
+    "golden",
+    "dusk",
+    "morning"
+   ],
+   "not_has": [
+    "night",
+    "zero_g"
+   ]
+  },
+  {
+   "key": "el_obj_chesspiece_mate",
+   "kind": "celebration",
+   "ko": "퀸을 놓자 상대 손이 제 왕을 눕힘",
+   "en": "she has just set the white marble queen down on the chessboard and across the table a hand is tipping its own king over in surrender",
+   "world": "the people watching the game are applauding",
+   "exprs": [
+    "confident",
+    "proud",
+    "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:chesspiece"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "el_obj_chalk_wings",
+   "kind": "prank",
+   "ko": "칠판 앞 친구 등에 분필 날개 그려 주기",
+   "en": "a friend is waiting with their back to the blackboard and she has just finished chalking a huge pair of wings onto it behind their shoulders, one finger raised to her lips",
+   "exprs": [
+    "mischievous",
+    "playful",
+    "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:chalk"
+   ],
+   "places": [
+    "lecture_hall",
+    "street_cafe",
+    "studio_art",
+    "nation_study",
+    "nation_inventor_lab"
+   ]
+  },
+  {
+   "key": "el_obj_bell_lift",
+   "kind": "mishap",
+   "ko": "종 줄을 당기다 발이 둥실",
+   "en": "she has hauled on the rope of the great bronze bell overhead and its swing back up has just lifted her clean off the floor, both hands tight on the rope and her feet dangling",
+   "world": "the swinging bell fills the top of the room",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "amused"
+   ],
+   "types": [
+    "obj:bell"
+   ],
+   "not_has": [
+    "zero_g"
+   ],
+   "not_outfit": [
+    "heels"
+   ],
+   "places": [
+    "fx_castle",
+    "fx_chapel",
+    "nation_temple",
+    "nation_stairs",
+    "nation_clock_gears",
+    "museum_workshop",
+    "lighthouse_stair",
+    "stair_landing"
+   ]
+  },
+  {
+   "key": "el_obj_statue_scarf",
+   "kind": "seasonal",
+   "ko": "눈 맞은 청동상에 목도리 둘러 주기",
+   "en": "it is a freezing winter day and she is on tiptoe winding a thick red scarf round the neck of a bronze statue with snow on its shoulders",
+   "exprs": [
+    "gentle",
+    "soft_smile",
+    "focused"
+   ],
+   "types": [
+    "obj:statue"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ],
+   "weather": [
+    "",
+    "snow",
+    "night_snow"
+   ]
+  },
+  {
+   "key": "el_obj_trumpet_sock",
+   "kind": "prank",
+   "ko": "힘껏 불자 나팔에서 튀어나온 양말",
+   "en": "she has just blown the trumpet with all her breath and a rolled-up striped sock has shot out of its bell — she is lowering it, staring after the sock",
+   "world": "a friend at the frame edge is looking away far too innocently",
+   "exprs": [
+    "surprised",
+    "unimpressed",
+    "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:trumpet"
+   ],
+   "needs_any": [
+    "k_private",
+    "k_public",
+    "k_stage",
+    "k_street"
+   ]
+  },
+  {
+   "key": "el_obj_gear_last",
+   "kind": "work_moment",
+   "ko": "마지막 톱니를 끼우자 한꺼번에 도는 바퀴들",
+   "en": "with a pair of fine tweezers she has just set the last small brass gear into the open clockwork on the bench, and all the wheels round it have begun to turn",
+   "exprs": [
+    "focused",
+    "proud",
+    "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:gear"
+   ],
+   "needs_any": [
+    "worktable",
+    "table"
+   ]
+  },
+  {
+   "key": "el_obj_telegraph_reply",
+   "kind": "romance",
+   "ko": "전신기로 톡톡 — 옆 손가락의 톡톡 대답",
+   "en": "she is tapping out a short message on the brass telegraph key, and on the tabletop beside it another person's finger has just tapped back the answer",
+   "exprs": [
+    "soft_smile",
+    "playful",
+    "flustered"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:telegraph"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "el_obj_coil_hair",
+   "kind": "discovery",
+   "ko": "구리 코일이 웅 울리자 붕 떠오른 머리카락",
+   "en": "the big copper coil beside her has just hummed into life and all the loose ends of her hair are floating up toward it — she is holding out one hand, watching the sleeve ruffle",
+   "exprs": [
+    "surprised",
+    "curious",
+    "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:coil"
+   ],
+   "needs_any": [
+    "k_work"
+   ],
+   "places": [
+    "site_lab",
+    "site_control",
+    "maintenance_shed",
+    "nation_inventor_lab",
+    "nation_workshop"
+   ]
+  },
+  {
+   "key": "el_obj_handmirror_spot",
+   "kind": "prank",
+   "ko": "손거울 햇빛 점으로 고양이 놀리기",
+   "en": "she is tilting a silver hand mirror to send a bright spot of sunlight sliding along the ground, and a kitten has just pounced on it with both paws",
+   "exprs": [
+    "playful",
+    "mischievous",
+    "amused"
+   ],
+   "types": [
+    "obj:handmirror"
+   ],
+   "needs": [
+    "floor"
+   ],
+   "needs_any": [
+    "sky",
+    "window"
+   ],
+   "not_has": [
+    "night",
+    "zero_g"
+   ],
+   "times": [
+    "",
+    "morning",
+    "forenoon",
+    "noon",
+    "golden"
+   ],
+   "weather": [
+    "",
+    "spring",
+    "summer",
+    "autumn"
+   ]
+  },
+  {
+   "key": "el_obj_telescope_gap",
+   "kind": "weather",
+   "ko": "저녁 내내 흐리다 열린 구름 틈으로 망원경 돌리기",
+   "en": "after a whole evening of cloud one clear gap full of stars has just opened overhead, and she has swung the silver telescope round to it, one eye at the eyepiece and one hand beckoning the others over",
+   "exprs": [
+    "focused",
+    "surprised",
+    "soft_smile"
+   ],
+   "types": [
+    "obj:telescope"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "times": [
+    "",
+    "night",
+    "dusk"
+   ],
+   "weather": [
+    "",
+    "autumn",
+    "spring",
+    "summer"
+   ]
+  },
+  {
+   "key": "el_obj_teapot_pour",
+   "kind": "challenge",
+   "ko": "머리 위 높이에서 가는 물줄기로 차 따르기",
+   "en": "she is pouring tea from a silver teapot held high above her head, and the long thin stream is dropping straight into the small glass on the table without a splash",
+   "world": "the guests at the table have leaned back to watch",
+   "exprs": [
+    "focused",
+    "confident",
+    "proud"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:teapot"
+   ],
+   "needs_any": [
+    "table"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "el_obj_flute_bird",
+   "kind": "encounter",
+   "ko": "부는 플루트 끝에 내려앉은 작은 새",
+   "en": "she is in the middle of a tune on her silver flute and a small bird has just landed on the far end of it — she is playing on, only her eyes turned toward it",
+   "exprs": [
+    "surprised",
+    "soft_smile",
+    "gentle"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:flute"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "el_obj_camera_thumb",
+   "kind": "craft_fail",
+   "ko": "뽑아 본 사진 가득 제 엄지손가락",
+   "en": "she is holding up the photograph she has just taken, and nearly all of it is a big blurry picture of her own thumb — the camera is hanging from her other hand",
+   "exprs": [
+    "unimpressed",
+    "flustered",
+    "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:camera"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public",
+    "k_private",
+    "k_nature"
+   ]
+  },
+  {
+   "key": "el_obj_film_tangle",
+   "kind": "breakdown",
+   "ko": "영사기에서 풀려 나온 필름에 휘감김",
+   "en": "the reel has just jumped off the old film projector and she is standing in the middle of the spilling ribbon of film, loops of it over both arms, holding a length up to the light",
+   "exprs": [
+    "flustered",
+    "focused",
+    "amused"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:film"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "table",
+    "k_work",
+    "k_stage"
+   ]
+  },
+  {
+   "key": "el_obj_kite_tail",
+   "kind": "rush",
+   "ko": "아이 손을 떠난 연 꼬리를 덥석",
+   "en": "the string has just slipped out of a small child's hand and she has jumped with one arm stretched up, closing her fingers on the tail of the red kite before it can sail away",
+   "world": "the child is looking up with both arms raised",
+   "exprs": [
+    "determined",
+    "surprised",
+    "amused"
+   ],
+   "types": [
+    "obj:kite"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_public"
+   ],
+   "not_has": [
+    "zero_g"
+   ],
+   "not_outfit": [
+    "heels"
+   ],
+   "kids": true
+  },
+  {
+   "key": "el_obj_windmill_gust",
+   "kind": "weather",
+   "ko": "돌풍에 한꺼번에 돌기 시작한 풍차와 바람개비",
+   "en": "a gust has just come over the hill and set the big windmill and a whole row of paper pinwheels turning all at once — she is standing among them, holding her blowing hair back with one hand",
+   "exprs": [
+    "soft_smile",
+    "surprised",
+    "calm"
+   ],
+   "types": [
+    "obj:windmill"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_public"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "el_obj_icecream_trick",
+   "kind": "festival",
+   "ko": "축제 아이스크림 장수의 손장난에 빈손",
+   "en": "at the festival stall the seller's long paddle has just whisked the ice cream cone away again as she reaches for it, and her fingers have closed on nothing",
+   "world": "the people in the queue are enjoying the show",
+   "exprs": [
+    "flustered",
+    "amused",
+    "mildly_annoyed"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:icecream"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public",
+    "k_stage"
+   ]
+  },
+  {
+   "key": "el_obj_cryoflask_rose",
+   "kind": "work_moment",
+   "ko": "차가운 플라스크에서 건져 올린 유리 같은 장미",
+   "en": "with long tongs she has just lifted a rose out of the wide silvered flask, white mist rolling off it and every petal frosted stiff as glass",
+   "exprs": [
+    "focused",
+    "calm",
+    "proud"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:cryoflask"
+   ],
+   "needs_any": [
+    "worktable",
+    "k_work"
+   ]
+  },
+  {
+   "key": "el_obj_cymbal_hush",
+   "kind": "rush",
+   "ko": "연주 직전 심벌즈를 끌어안고 살금살금",
+   "en": "the concert is about to begin and she is hurrying along the back row on tiptoe with a cymbal hugged flat under each arm so that they cannot touch",
+   "world": "the players near her are turning to look",
+   "exprs": [
+    "flustered",
+    "focused",
+    "determined"
+   ],
+   "types": [
+    "obj:cymbal"
+   ],
+   "needs_any": [
+    "k_stage"
+   ],
+   "not_has": [
+    "zero_g"
+   ]
+  },
+  {
+   "key": "el_obj_spear_line",
+   "kind": "breakdown",
+   "ko": "끊어진 빨랫줄을 창으로 받치기",
+   "en": "the washing line has just come down and she has caught it on the tip of her long spear, propping up the whole row of flapping laundry like a tent pole with both hands",
+   "exprs": [
+    "determined",
+    "amused",
+    "flustered"
+   ],
+   "types": [
+    "obj:spear"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_private",
+    "k_nature"
+   ]
+  },
+  {
+   "key": "el_obj_soldier_dancer",
+   "kind": "romance",
+   "ko": "양철 병정 곁에 종이 무용수를 나란히",
+   "en": "she has just moved a little tin soldier next to a paper dancer in front of her so that the two stand side by side, and is resting her chin on her folded arms to look at them",
+   "exprs": [
+    "soft_smile",
+    "gentle",
+    "wistful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:soldier"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "el_obj_wateringcan_rainbow",
+   "kind": "seasonal",
+   "ko": "봄 화단에 뿌린 물줄기 속 작은 무지개",
+   "en": "on the first warm morning of spring she is tipping a tin watering can over the new green shoots and a small rainbow has just appeared in the fine spray",
+   "exprs": [
+    "soft_smile",
+    "surprised",
+    "calm"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:wateringcan"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_private",
+    "k_street"
+   ],
+   "weather": [
+    "",
+    "spring"
+   ],
+   "times": [
+    "",
+    "morning",
+    "forenoon"
+   ],
+   "not_has": [
+    "night"
+   ]
+  },
+  {
+   "key": "el_obj_seal_press",
+   "kind": "celebration",
+   "ko": "다 그린 그림에 붉은 인장을 꾹",
+   "en": "she has just pressed her red seal onto the corner of the finished ink painting and lifted it away, and a crisp red square is shining wet on the paper",
+   "world": "the hands round the table are clapping softly",
+   "exprs": [
+    "proud",
+    "soft_smile",
+    "calm"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:seal"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "el_obj_talisman_forehead",
+   "kind": "mishap",
+   "ko": "문에 붙이려던 부적이 제 이마에 착",
+   "en": "she was reaching up to stick a yellow paper charm with abstract red brush strokes over the door, and a draught has just slapped it flat onto her own forehead",
+   "exprs": [
+    "unimpressed",
+    "surprised",
+    "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:talisman"
+   ],
+   "needs_any": [
+    "doorway"
+   ]
+  },
+  {
+   "key": "el_obj_thermometer_fake",
+   "kind": "prank",
+   "ko": "꾀병 — 뜨거운 찻잔에 체온계 담그기",
+   "en": "she is sitting up under a blanket pretending to be ill, holding a glass thermometer against a steaming mug, and a hand has just opened the door at the edge of the frame",
+   "exprs": [
+    "flustered",
+    "mischievous",
+    "playful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:thermometer"
+   ],
+   "needs": [
+    "k_private",
+    "lie"
+   ]
+  },
+  {
+   "key": "el_obj_barometer_fair",
+   "kind": "celebration",
+   "ko": "일주일 비 끝에 「맑음」 으로 돌아온 바늘",
+   "en": "after a week of rain the needle of the brass barometer beside her has finally swung round to the little sun, and she is pushing the window open with one hand to let the light in",
+   "exprs": [
+    "relieved",
+    "soft_smile",
+    "proud"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:barometer"
+   ],
+   "needs": [
+    "indoor",
+    "window"
+   ],
+   "needs_any": [
+    "k_private",
+    "k_public",
+    "k_work"
+   ],
+   "not_has": [
+    "aboard",
+    "night"
+   ],
+   "times": [
+    "",
+    "morning",
+    "forenoon",
+    "noon",
+    "golden"
+   ],
+   "weather": [
+    "",
+    "spring",
+    "summer",
+    "autumn"
+   ]
+  },
+  {
+   "key": "el_obj_ruby_magpie",
+   "kind": "encounter",
+   "ko": "루비를 문 까치에게 과자로 거래 신청",
+   "en": "a magpie has just landed on the table with a red ruby in its beak and she is holding out a biscuit on her open palm, offering it a trade",
+   "exprs": [
+    "amused",
+    "curious",
+    "playful"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:ruby"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "el_obj_sapphire_sky",
+   "kind": "stillness",
+   "ko": "하늘에 대자 색이 똑같아진 사파이어",
+   "en": "she is holding a blue sapphire up at arm's length against the clear sky, and its colour has just matched so exactly that only its bright edges can be seen between her fingers",
+   "exprs": [
+    "calm",
+    "curious",
+    "soft_smile"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:sapphire"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "not_has": [
+    "night"
+   ],
+   "times": [
+    "",
+    "morning",
+    "forenoon",
+    "noon",
+    "golden"
+   ],
+   "weather": [
+    "",
+    "spring",
+    "summer",
+    "autumn"
+   ]
+  },
+  {
+   "key": "el_obj_airplane_marshal",
+   "kind": "work_moment",
+   "ko": "양팔 신호로 은빛 비행기 세우기",
+   "en": "she is standing with both marshalling paddles crossed above her head, and the small silver aeroplane rolling toward her has just stopped with its nose a few steps away",
+   "exprs": [
+    "confident",
+    "focused",
+    "proud"
+   ],
+   "types": [
+    "obj:airplane"
+   ],
+   "places": [
+    "travel_airport",
+    "plane_stairs",
+    "nation_hangar",
+    "nation_launch_deck",
+    "glider_launch"
+   ]
+  },
+  {
+   "key": "el_obj_can_ring",
+   "kind": "breakdown",
+   "ko": "캔은 그대로, 고리만 손가락에",
+   "en": "the ring has just snapped off the top of her drink can and left it sealed tight — she is holding the can in one hand and the useless little ring in the other",
+   "exprs": [
+    "unimpressed",
+    "mildly_annoyed",
+    "amused"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "types": [
+    "obj:can"
+   ],
+   "needs_any": [
+    "table",
+    "k_street",
+    "k_public",
+    "k_nature"
+   ]
   }
  ],
  "note_event_kids": "아이가 나오는 사건(kids, 2026-12-03): 공용 모듈 eventOk 가 놀이터(k_kids)가 받는 옷 계열(평상복 · 운동복 · 레트로)에 목선 열린 옷 · 상황 노출 없는 컷에만 고르고, 조립기가 노출을 적게 · 덮인 옷 줄(kids_place.cover)을 싣는다",
