@@ -23016,7 +23016,10 @@
       },
       "hairdetail": "2026-11-29",
       "outfitdetail": "2026-11-29",
-      "chestcut": "2026-12-09"
+      "chestcut": "2026-12-09",
+      "pick": {
+       "mecha": 2
+      }
      },
      "hold": {
       "en": "a small marble bust no bigger than a fist"
