@@ -22700,7 +22700,11 @@
         },
         "hairdetail": "2026-11-29",
         "outfitdetail": "2026-11-29",
-        "chestcut": "2026-12-09"
+        "chestcut": "2026-12-09",
+        "pick": {
+         "fantasy": 2,
+         "steampunk": 2
+        }
        }
       },
       {
