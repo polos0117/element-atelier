@@ -25,7 +25,7 @@ for (const key of P.cards(D)) for (const w of P.worldsOf(D, key)) {
   assert.deepEqual(B.slice(1).map(b => b.split('\n')[0]), [CF.s1, CF.s2, CF.s3.replace('{costume}', 'COSTUME').replace('{genre}', T.WORLDS.find(x => x.key === w).en), CF.s4, CF.s5], id + ' 칸 머리 차례');
   assert(B[1].includes(styleNo.text) && B[1].includes('described below') && !B[1].includes('described above'), id + ' 1칸 — 화풍 · 얼굴 비율(②)');
   assert(/^Age: /m.test(B[2]) && /^Body and hair: /m.test(B[2]) && /^Her element, carried in her design: /m.test(B[2]) && B[2].endsWith(CF.anatomy), id + ' 2칸 — 나이 · 몸과 머리 · 원소 · 해부');
-  assert(/^Costume: /m.test(B[3]) && /^Colours: /m.test(B[3]) && /^Exposure \(/m.test(B[3]) && !B[3].includes('WORLD describes'), id + ' 3칸 — 의상 · 색 · 노출(③)');
+  assert(/^Costume: /m.test(B[3]) && /^(?:Colours|House colours): /m.test(B[3]) && /^Exposure \(/m.test(B[3]) && !B[3].includes('WORLD describes'), id + ' 3칸 — 의상 · 색 · 노출(③)');
   assert(/^World: /m.test(B[4]) && /^Pose: /m.test(B[4]) && /^Composition: /m.test(B[4]), id + ' 4칸 — 세계 · 자세 · 구도');
   assert.equal(lines.filter(l => /^Light: /.test(l)).length, 1, id + ' 빛 줄 하나(①)');
   assert(/^One figure only; no text/m.test(B[5]) && !/five fingers/.test(B[5]) && /^Avoid: /m.test(B[5]), id + ' 5칸 — 손가락 말 없음 · Avoid(④⑤)');

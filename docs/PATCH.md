@@ -9,6 +9,13 @@
 
 
 
+## 2026-12-28 · claude · GPT 설계에 안마다 다른 몫
+- tools/gpt-deal.cjs · data/gpt-deal.json · tests/gpt-deal.cjs — 새로(신수 공방에서 옮김, 도시 · 원소 같은 사본). 사용자 「원소,도시공방에도 gpt 설계 관련 수정해줘」: 고른 120장이 앞쪽 인상 · 실루엣과 허리까지 오는 머리에 몰렸다. 카드 차례 × 세계 × 안으로 얼굴 · 머리 · 체형 · 실루엣 · 디테일 · 아이디어 방향을 나눈다. 우리 두 안 · 다른 세계 · 다른 설계와 안 겹치고, 덜 뽑힌 값은 안 준다.
+- lib/prompt-element.js — `worldFillLists`(몫이 읽는 목록) · `buildWorldFree` 의 `dealt`(긴 목록 대신 몫의 글). `dealt` 없이 부르면 그대로.
+- tools/prompt-pack.cjs · tools/world-fill-check.cjs — 주문서에 「Shares」, 검사가 몫도 본다. `world-fill-check` 가 기질을 안 읽어 기질 붙은 카드(예: 철 메카)의 자세 · 표정 줄이 늘 어긋난다고 하던 것도 고쳤다.
+- AGENTS.md · IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md — 규칙. index.html · prompt.html — `?v=deal1`.
+- tests/prompt-element.cjs · tests/prompt-sections.cjs — 2안을 고른 주민(유리 물병)이 생긴 뒤 1안만 보던 견줌이 늘 걸리던 것을 고쳤다.
+
 ## 2026-12-22 · claude · 일상컷 — GPT 세션이 지은 장면에서 장소 열 · 사건 열, 피하기 소재 넷
 - data/casual-tree.json · data/casual-tree-v2.json — 사용자 「각 공방의 gpt 세션 작업 일상컷 내용을 검토해서, 많이 사용됐거나, 독특한 느낌의 장면이 있으면 우리 일상컷 계획기로 옮기는 안 검토해줘.」 → 「셋 다 진행」. 다섯 공방에서 GPT 가 장소 · 하는 일까지 지은 7,266장면을 우리 표와 견줘, 자주 지었는데 표에 없던 장소 아홉(아침 식탁 창가 · 페리 대합실 · 인형극장 · 푸니쿨라 · 바다 풀 · 음악 감상실 · 식당칸 · 미니 골프 · 조각 공원 — 화풍공방 공통 원본)과 궤도 묶음의 무중력 놀이방, 독특한 장면을 사건 열(gpt_* — 두 손 그림자 다리 · 큰 메아리 · 무빙워크 · 문에 끼인 인형 · 철수한 장터 · 잼 방울 · 선 달걀 · 팝콘 · 꽃 포장지 · 멈춘 회전 벨트)로
 - data/casual-variety.json — 비슷한 장소에 케이블카 · 푸니쿨라

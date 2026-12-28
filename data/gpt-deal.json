@@ -1,0 +1,390 @@
+{
+ "note": "GPT 설계(시트 5 · 6) 몫 표(2026-12-28) — tools/gpt-deal.cjs 가 읽는다. pick 은 안마다 주는 개수, no 는 몫으로 안 주는 값(열쇠), where · how 는 디자인 아이디어를 넣을 자리와 방법, mood 표정 · hand 빈손 · touch 배경 세부, cheek 얼굴형마다 맞는 볼(빈 글 = 수수한 볼 글), dark 어두운 피부엔 안 주는 입술. no 는 원소 세계컷에서 덜 뽑힌 값(tools/element-design.py STRONG · IMP_BAN · BODY_HARD 와 같은 결). 머리색은 우리 1안 · 2안 색 그대로라 몫이 없다",
+ "version": 1,
+ "pick": {
+  "hair": 3,
+  "bangs": 3,
+  "body": 3,
+  "hcol": 4,
+  "sil": 5,
+  "eye_color": 3,
+  "where": 2,
+  "how": 2,
+  "mood": 2,
+  "hand": 2,
+  "touch": 2
+ },
+ "no": {
+  "face_shape": [
+   "angular",
+   "diamond",
+   "square_soft",
+   "long",
+   "baby_face"
+  ],
+  "eyes": [
+   "double_lid",
+   "monolid_long",
+   "cat",
+   "deep_set",
+   "phoenix",
+   "narrow_upturned"
+  ],
+  "brows": [
+   "straight_thick",
+   "low_heavy",
+   "thick_arched",
+   "angled_sharp",
+   "arched_thin"
+  ],
+  "nose": [
+   "broad_soft",
+   "upturned",
+   "snub",
+   "aquiline"
+  ],
+  "lips": [
+   "thin_bow",
+   "soft_medium",
+   "cat_mouth",
+   "thin_long",
+   "m_lip",
+   "wide_smile"
+  ],
+  "eye_detail": [
+   "heavy_lids"
+  ],
+  "impression": [
+   "provocative",
+   "sharp",
+   "stoic",
+   "boyish",
+   "languid",
+   "femme_fatale",
+   "icy",
+   "androgynous",
+   "fierce",
+   "haughty",
+   "mischievous"
+  ],
+  "eye_color": [],
+  "body": [
+   "broad_strong",
+   "muscular_curvy",
+   "athletic",
+   "athletic_hourglass",
+   "lanky",
+   "curvy_athletic",
+   "strong_curvy",
+   "lean_toned",
+   "tall_statuesque"
+  ]
+ },
+ "cheek": {
+  "heart": [
+   "full",
+   "high"
+  ],
+  "v_line": [
+   "full",
+   "lean"
+  ],
+  "oval": [
+   "full",
+   "high"
+  ],
+  "round": [
+   ""
+  ],
+  "inverted_triangle": [
+   ""
+  ]
+ },
+ "dark": {
+  "skin": [
+   "bronze",
+   "deep_brown"
+  ],
+  "lips": [
+   "full_wide",
+   "heart_full",
+   "plush_pout",
+   "m_lip"
+  ]
+ },
+ "where": [
+  {
+   "key": "bodice",
+   "ko": "가슴판 · 몸통",
+   "en": "the bodice"
+  },
+  {
+   "key": "sleeve",
+   "ko": "어깨 · 소매",
+   "en": "the shoulders and sleeves"
+  },
+  {
+   "key": "back",
+   "ko": "등 · 뒷자락",
+   "en": "the back and train"
+  },
+  {
+   "key": "hem",
+   "ko": "치맛단 · 아랫단",
+   "en": "the hem of the skirt or lower garment"
+  },
+  {
+   "key": "collar",
+   "ko": "깃 · 목둘레",
+   "en": "the collar"
+  },
+  {
+   "key": "side",
+   "ko": "옆선 · 트임",
+   "en": "one side seam and its slit"
+  },
+  {
+   "key": "legs",
+   "ko": "다리 · 신발",
+   "en": "the legwear and boots"
+  },
+  {
+   "key": "cape",
+   "ko": "걸친 겉옷",
+   "en": "the outer layer worn over the shoulders"
+  },
+  {
+   "key": "belt",
+   "ko": "허리 여밈",
+   "en": "the closure at the waist"
+  }
+ ],
+ "how": [
+  {
+   "key": "cutout",
+   "ko": "오려 낸 모양",
+   "en": "cutting it out as a shaped opening"
+  },
+  {
+   "key": "lattice",
+   "ko": "격자 · 살창",
+   "en": "an openwork lattice"
+  },
+  {
+   "key": "pleat",
+   "ko": "주름 접기",
+   "en": "folding and pleating the cloth into its form"
+  },
+  {
+   "key": "fasten",
+   "ko": "여밈 장치",
+   "en": "turning it into the way the garment fastens"
+  },
+  {
+   "key": "section",
+   "ko": "단면",
+   "en": "showing it as a cross-section with contrasting inner layers"
+  },
+  {
+   "key": "step",
+   "ko": "층층 단",
+   "en": "stepped tiers"
+  },
+  {
+   "key": "spiral",
+   "ko": "감아 도는 띠",
+   "en": "one long band that spirals around her"
+  },
+  {
+   "key": "asym",
+   "ko": "한쪽만",
+   "en": "an asymmetric cut that exists on one side only"
+  },
+  {
+   "key": "lacing",
+   "ko": "엮은 끈",
+   "en": "laced or knotted cords under tension"
+  },
+  {
+   "key": "fold",
+   "ko": "펼쳐지는 판",
+   "en": "a part that unfolds like a fan or a wing"
+  }
+ ],
+ "mood": [
+  {
+   "key": "relief",
+   "ko": "막 마음이 놓인 얼굴",
+   "en": "a look of quiet relief"
+  },
+  {
+   "key": "shy",
+   "ko": "조금 수줍은 얼굴",
+   "en": "a slightly shy look"
+  },
+  {
+   "key": "proud",
+   "ko": "조용한 자신감",
+   "en": "calm, quiet pride"
+  },
+  {
+   "key": "curious",
+   "ko": "궁금한 얼굴",
+   "en": "gentle curiosity"
+  },
+  {
+   "key": "dreamy",
+   "ko": "딴생각에 잠긴 얼굴",
+   "en": "a faraway, dreamy look with her eyes still toward the viewer"
+  },
+  {
+   "key": "warm",
+   "ko": "반가운 얼굴",
+   "en": "warm recognition, as if meeting an old friend"
+  },
+  {
+   "key": "secret",
+   "ko": "즐거운 비밀",
+   "en": "the look of keeping a pleasant secret"
+  },
+  {
+   "key": "solemn",
+   "ko": "차분하고 엄숙한 얼굴",
+   "en": "a solemn, composed look"
+  },
+  {
+   "key": "moved",
+   "ko": "살짝 뭉클한 얼굴",
+   "en": "a softly moved look"
+  },
+  {
+   "key": "bright",
+   "ko": "맑고 또렷한 얼굴",
+   "en": "a clear, bright and attentive look"
+  }
+ ],
+ "hand": [
+  {
+   "key": "hair",
+   "ko": "머리칼을 넘긴다",
+   "en": "tucks a lock of hair behind her ear"
+  },
+  {
+   "key": "collar",
+   "ko": "깃에 손끝",
+   "en": "rests its fingertips on her collar"
+  },
+  {
+   "key": "skirt",
+   "ko": "옷자락을 쥔다",
+   "en": "lifts the edge of her skirt or outer layer a little"
+  },
+  {
+   "key": "back",
+   "ko": "등 뒤",
+   "en": "is held behind her back"
+  },
+  {
+   "key": "chin",
+   "ko": "턱 가까이",
+   "en": "is raised near her chin, not touching her face"
+  },
+  {
+   "key": "greet",
+   "ko": "작은 인사",
+   "en": "is raised in a small greeting at shoulder height"
+  },
+  {
+   "key": "cuff",
+   "ko": "소맷부리를 잡는다",
+   "en": "holds the cuff of her other sleeve"
+  },
+  {
+   "key": "arm",
+   "ko": "팔을 감싼다",
+   "en": "rests on her other upper arm"
+  },
+  {
+   "key": "head",
+   "ko": "머리 장식을 잡는다",
+   "en": "steadies her headpiece"
+  },
+  {
+   "key": "palm",
+   "ko": "손바닥을 편다",
+   "en": "is held out open, palm up, at waist height"
+  },
+  {
+   "key": "side",
+   "ko": "옆으로 뻗는다",
+   "en": "reaches out to the side as if to touch the wind"
+  },
+  {
+   "key": "ribbon",
+   "ko": "끈 · 띠를 쥔다",
+   "en": "holds one loose ribbon or cord of her costume"
+  }
+ ],
+ "touch": [
+  {
+   "key": "mist",
+   "ko": "옅은 안개",
+   "en": "a thin mist low over the ground"
+  },
+  {
+   "key": "wet",
+   "ko": "비 갠 바닥",
+   "en": "ground still wet from rain with shallow puddles"
+  },
+  {
+   "key": "petals",
+   "ko": "흩날리는 꽃잎 · 잎",
+   "en": "loose petals or leaves drifting through the air"
+  },
+  {
+   "key": "banners",
+   "ko": "바람에 부푼 천",
+   "en": "long strips of cloth filled by the wind"
+  },
+  {
+   "key": "steps",
+   "ko": "오르내리는 계단",
+   "en": "a flight of steps leading up behind her"
+  },
+  {
+   "key": "arch",
+   "ko": "가까운 문틀 · 아치",
+   "en": "an archway close behind her framing the view"
+  },
+  {
+   "key": "lamps",
+   "ko": "줄지은 작은 등",
+   "en": "a row of small lamps running into the distance"
+  },
+  {
+   "key": "shadow",
+   "ko": "길게 드리운 그늘",
+   "en": "one long architectural shadow crossing the ground"
+  },
+  {
+   "key": "crates",
+   "ko": "쌓인 짐",
+   "en": "stacked crates and bundles at one side"
+  },
+  {
+   "key": "water",
+   "ko": "곁을 흐르는 물",
+   "en": "a narrow channel of water running beside her"
+  },
+  {
+   "key": "smoke",
+   "ko": "가는 연기 줄기",
+   "en": "a few thin columns of smoke or steam far behind her"
+  },
+  {
+   "key": "paper",
+   "ko": "흩어진 종이",
+   "en": "blank sheets of paper scattered on the ground"
+  }
+ ]
+}

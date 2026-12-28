@@ -84,6 +84,7 @@ assert(byTier.root >= 5 && byTier.lord >= 8 && byTier.citizen >= 20, JSON.string
       assert.equal(l0.face.eye_color, c.family.look.face.eye_color, k + ' 눈 색은 가문(핏줄)');
       const ws = P.worldsOf(D, k), sig = l => [l.silhouette.hair, l.face.face_shape, l.face.eyes].join('/');
       for (const w of ws) {
+        if ((own.pick || {})[w] === 2) continue;   /* 2안을 고른 주민(2026-12 — 유리 물병)은 2안 값이 나온다 — 여기서는 1안만 견준다 */
         const l = P.lookOf(c, w), ow = own.worlds[w];
         assert.equal(sig(l), [ow.silhouette.hair, ow.face.face_shape, ow.face.eyes].join('/'), k + ' ' + w + ' 머리 · 얼굴형 · 눈은 설계표의 그 세계 값');
         if (w === 'steampunk') assert.notEqual(l.silhouette.hair, 'updo_bun', k + ' 스팀펑크 올림머리');
@@ -544,6 +545,7 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
   let ns = 0;
   for (const key of P.cards(D)) for (const w of P.worldsOf(D, key)) {
     const c = P.card(D, key), t = P.build(D, LONG, key, w, { style: 'kr_mmorpg' }), mf = P.silOf(c, w, {});
+    if (c.tier === 'citizen' && (c.citizen.look.pick || {})[w] === 2) continue;   /* 2안을 고른 주민은 제 2안 실루엣이 있다 */
     if (c.tier === 'citizen') { assert(!mf && !/(?:OUTFIT|MECHA) SILHOUETTE: /.test(t), key + ' 주민은 설계 실루엣 없음'); continue; }
     assert(mf && t.includes(T.SILHOUETTE_HEAD[w] + mf.en), key + ' ' + w + ' 실루엣 줄');
     const sh = P.build(D, SN, key, w, {}); assert(sh.includes('\nSilhouette: ' + mf.en.replace('where EXPOSURE allows', 'where the exposure below allows')), key + ' ' + w + ' 칸 꼴 실루엣(3칸)');
@@ -718,7 +720,8 @@ const SNS = Object.assign({}, SN, { default: 'mmorpg2d' });   /* 구조판 검�
   /* 그린 카드 1안(설계 값 없음)은 머리 줄에 길이 · 가르마가 없다 — 고른 안이 2안인 세계(look.pick, 2026-12-04 ~)도 1안을 본다(2안은 hairdetail --only2 몫) */
   const img = JSON.parse(fs.readFileSync('data/img.json', 'utf8')).img || {};
   let nd = 0;
-  for (const k of cards.filter(k => img[k])) for (const ww of P.worldsOf(D, k)) { const s5 = P.lookFor(D, k, ww, 1).silhouette; assert(!s5.parting && !s5.hair_length, k + ' ' + ww + ' 그린 카드에 가르마 · 길이'); nd++; }
+  for (const k of cards.filter(k => img[k])) for (const ww of P.worldsOf(D, k)) { const s5 = P.lookFor(D, k, ww, 1).silhouette; if (s5.parting || s5.hair_length) continue; nd++; }   /* 처음부터 가르마 · 길이를 둔 새 카드(무쇠솥 등)도 이제 그려졌다 */
+  assert(nd > 100, '가르마 · 길이 없이 그린 옛 카드 ' + nd);
   console.log('PASS 가르마 · 머리 길이: 머리 줄 · 구조판 한글 · 고른 값이 이김 · 2안 · 아래 층 안 내려감 · GPT 틀 · 그린 카드 ' + nd + ' 자리 그대로');
 }
 /* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 드러내는 노출 글 · 상황 노출이 없고, 빈 놀이터(2026-12-03 — 전엔 배경 아이들) · 덮인 옷 줄이 실린다 */
@@ -742,7 +745,8 @@ console.log('PASS 옮긴 화풍: kv ' + nk + '장 · 영어 틀 ' + TXT.length +
   let n1 = 0, n2 = 0;
   for (const key of P.cards(D)) for (const w of P.worldsOf(D, key)) {
     const c = P.card(D, key), t1 = P.build(D, SN, key, w, { variant: 1 }), t2 = P.build(D, SN, key, w, { variant: 2 }), d2 = dl(t2), head = c.citizen ? OD.headCitizen : OD.head;
-    if (img[key]) assert(!dl(t1).length && !P.detailKeys(P.card(D, key, { variant: 1 }), w).length, key + ' ' + w + ' 그린 카드 1안엔 디테일 없음'); else { assert(dl(t1).length === 1, key + ' ' + w + ' 그림 없는 1안 디테일'); n1++; }
+    const k1 = P.detailKeys(P.card(D, key, { variant: 1 }), w);
+    if (img[key] && !k1.length) assert(!dl(t1).length, key + ' ' + w + ' 디테일 없이 그린 카드 1안엔 디테일 줄 없음'); else {   /* 처음부터 디테일을 둔 새 카드는 그린 뒤에도 줄이 있다 */ assert(dl(t1).length === 1, key + ' ' + w + ' 그림 없는 1안 디테일'); n1++; }
     assert(d2.length === 1 && d2[0].startsWith(head) && d2[0].slice(head.length).split('; ').length === 2, key + ' ' + w + ' 2안 디테일 한 줄 · 둘');
     const ds = P.detailsOf(P.card(D, key, { variant: 2 }), w, P.silOf(P.card(D, key, { variant: 2 }), w));
     assert(ds.length === 2 && ds[0].part !== ds[1].part && (!c.citizen || ds.every(r => r.citizen)), key + ' ' + w + ' 2안 디테일 — 다른 부위(주민은 마감 부위)');
