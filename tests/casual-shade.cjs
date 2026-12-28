@@ -67,13 +67,13 @@ assert.equal(P.hairHue(P.card(D, 'hg'), 'steampunk'), '', '못 읽으면 빈 칸
   assert.deepEqual(Object.keys(even).sort(), [...keys].sort(), '빈 기록 — 여섯 다 ' + JSON.stringify(even));
   assert(keys.every(k => even[k] > 1000 / keys.length * 0.7 && even[k] < 1000 / keys.length * 1.3), '빈 기록 — 고르게 ' + JSON.stringify(even));
   const lean = run({ powder_pink: 5, baby_blue: 2, mint: 1 });
-  assert(!lean.powder_pink && !lean.baby_blue && !lean.mint && lean.lavender > 250 && lean.butter > 250 && lean.peach > 250, '많이 쓴 shade 는 덜 ' + JSON.stringify(lean));
+  assert(!lean.powder_pink && !lean.baby_blue && !lean.mint && ['lavender', 'butter', 'peach'].every(k => lean[k] > 750 / (keys.length - 3)), '많이 쓴 shade 는 덜 ' + JSON.stringify(lean));
   /* 같은 batch 안에서 쓴 수를 더해 가면 shade 가 돌아간다 */
-  const counts = {}, got = []; for (let i = 0; i < 12; i++) { const c = { n: 1, color: 'pastel' }; C.shadeize([c], card, [], counts, rnd); counts[c.shade] = (counts[c.shade] || 0) + 1; got.push(c.shade); }
-  assert(keys.every(k => counts[k] === 2), '열두 번 — 여섯이 두 번씩 ' + got.join(','));
+  const counts = {}, got = []; for (let i = 0; i < keys.length * 2; i++) { const c = { n: 1, color: 'pastel' }; C.shadeize([c], card, [], counts, rnd); counts[c.shade] = (counts[c.shade] || 0) + 1; got.push(c.shade); }
+  assert(keys.every(k => counts[k] === 2), '개수의 두 배 번 — 저마다 두 번씩 ' + got.join(','));
   /* 분홍 머리 — 1000 번에 분홍 갈래 없음 · 다 피하면 피하지 않는다(데님은 다 blue — 파란 머리여도 고른다) */
   const hc = C.cardOf('he'); hc.world = 'fantasy'; const pk = {}; for (let i = 0; i < 1000; i++) { const c = { n: 1, color: 'vivid' }; C.shadeize([c], hc, [], {}, rnd); pk[c.shade] = (pk[c.shade] || 0) + 1; }
-  assert(!pk.fuchsia && Object.keys(pk).length === 5, '분홍 머리 — 비비드에서 푸크시아 없음 ' + JSON.stringify(pk));
+  assert(!pk.fuchsia && Object.keys(pk).length === P.shadesOf('vivid').filter(x => !(x.hues || [x.hue]).includes('pink')).length, '분홍 머리 — 비비드에서 푸크시아 없음 ' + JSON.stringify(pk));
   const blue = P.cards(D).map(k => C.cardOf(k)).flatMap(cd => cd.worlds.map(w => ({ cd, w }))).find(({ cd, w }) => P.hairHue(cd.c, w) === 'blue');
   blue.cd.world = blue.w; const dc = { n: 1, color: 'denim' }; C.shadeize([dc], blue.cd, [], {}, rnd); assert(dc.shade, '파란 머리 — 데님(다 blue)도 고른다');
   /* 한 묶음 안 — 같은 shade 금지 · 같은 hue 되도록(옛 컷 포함) */
