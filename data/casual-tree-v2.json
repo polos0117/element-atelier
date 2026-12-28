@@ -22649,6 +22649,138 @@
    ],
    "pt_white_fox_shrug": [
     "heels"
+   ],
+   "dy_shirt_wide_slacks": [
+    "collar"
+   ],
+   "dy_polo_knit_skirt": [
+    "collar"
+   ],
+   "dy_double_denim": [
+    "collar"
+   ],
+   "dy_tank_cargo_maxi": [
+    "strap"
+   ],
+   "dy_leather_blazer": [
+    "collar"
+   ],
+   "dy_cord_pinafore": [
+    "legwear"
+   ],
+   "dy_knit_polo_dress": [
+    "collar"
+   ],
+   "ev_offshoulder_ballgown": [
+    "cleavage"
+   ],
+   "ev_tiered_tulle_gown": [
+    "cleavage"
+   ],
+   "ev_mermaid_gown": [
+    "cleavage"
+   ],
+   "ev_feather_hem_dress": [
+    "act_feather"
+   ],
+   "ev_opera_glove_corset": [
+    "cleavage",
+    "act_gloves"
+   ],
+   "ev_fur_stole_gown": [
+    "act_gloves"
+   ],
+   "wk_long_fur_coat": [
+    "act_coat",
+    "act_gloves"
+   ],
+   "wk_ushanka_parka": [
+    "act_padding"
+   ],
+   "wk_earmuff_duffle": [
+    "act_coat",
+    "legwear"
+   ],
+   "wk_fur_vest_turtleneck": [
+    "legwear"
+   ],
+   "wk_fur_trim_cape": [
+    "act_cape",
+    "act_gloves"
+   ],
+   "wk_shearling_long": [
+    "collar",
+    "act_coat"
+   ],
+   "wk_fair_isle_set": [
+    "legwear"
+   ],
+   "dy_scarf_coat_jeans": [
+    "act_coat",
+    "act_gloves"
+   ],
+   "dy_fleece_zip_beanie": [
+    "collar"
+   ],
+   "dy_knit_dress_mittens": [
+    "legwear"
+   ],
+   "hw_hooded_fleece_robe": [
+    "strap"
+   ],
+   "pt_long_fur_mini": [
+    "heels"
+   ],
+   "pt_velvet_bow_mini": [
+    "heels",
+    "legwear"
+   ],
+   "pt_pearl_strand_dress": [
+    "heels"
+   ],
+   "pt_balloon_bubble_mini": [
+    "heels",
+    "cleavage"
+   ],
+   "st_fur_hood_bomber": [
+    "act_padding"
+   ],
+   "st_moto_racing_set": [
+    "act_biker"
+   ],
+   "of_long_vest_slacks": [
+    "heels"
+   ],
+   "of_winter_coat_dress": [
+    "act_coat",
+    "act_gloves"
+   ],
+   "od_winter_hike": [
+    "act_padding",
+    "act_gloves"
+   ],
+   "go_fur_collar_cloak": [
+    "act_cape",
+    "act_gloves"
+   ],
+   "go_tiered_lace_ballgown": [
+    "cleavage"
+   ],
+   "sc_vintage_scholar": [
+    "collar"
+   ],
+   "ed_feather_coat": [
+    "act_feather",
+    "act_coat"
+   ],
+   "rt_30s_fur_wrap": [
+    "act_gloves"
+   ],
+   "dt_fur_trim_knit_mini": [
+    "legwear"
+   ],
+   "dt_halter_midi_knit": [
+    "heels"
    ]
   },
   "remove": {
@@ -29899,13 +30031,49 @@
    "weather": [
     "summer"
    ],
-   "outfits": [],
+   "outfits": [
+    "winter_knit"
+   ],
    "items": [
     "ski_set",
     "turtleneck_quilted_vest",
     "fleece_joggers",
     "wool_coat",
-    "long_coat_scarf"
+    "long_coat_scarf",
+    "fur_coat_mini",
+    "apres_ski_set",
+    "dy_winter_puffer",
+    "dy_leopard_fur_jacket",
+    "rt_leopard_swing_coat",
+    "ev_leopard_fur_coat",
+    "sw_puffer_crop",
+    "ev_fur_stole_gown",
+    "wk_long_fur_coat",
+    "wk_ushanka_parka",
+    "wk_earmuff_duffle",
+    "wk_giant_scarf_knit",
+    "wk_fur_vest_turtleneck",
+    "wk_fluffy_knit_set",
+    "wk_fur_trim_cape",
+    "wk_shearling_long",
+    "wk_fair_isle_set",
+    "wk_winter_velvet_dress",
+    "dy_scarf_coat_jeans",
+    "dy_fleece_zip_beanie",
+    "dy_knit_dress_mittens",
+    "hw_hooded_fleece_robe",
+    "hw_teddy_romper",
+    "pt_long_fur_mini",
+    "st_fur_hood_bomber",
+    "st_blazer_hoodie_muffler",
+    "of_winter_coat_dress",
+    "od_winter_hike",
+    "go_fur_collar_cloak",
+    "sc_fluffy_y2k",
+    "ed_feather_coat",
+    "rt_30s_fur_wrap",
+    "rt_60s_apres_ski",
+    "dt_fur_trim_knit_mini"
    ],
    "ko": "한여름 볕에 겨울 옷"
   }
@@ -32212,9 +32380,101 @@
        "everyday",
        "dongtan"
       ]
+     },
+     {
+      "key": "mohair",
+      "ko": "보송한 모헤어",
+      "en": "a fluffy brushed-mohair texture",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "homewear",
+       "dongtan",
+       "subculture"
+      ],
+      "warm": true,
+      "note": "2026-12-28 공통",
+      "needs": "\\b(knit|sweater|cardigan|turtleneck|pullover)\\b"
+     },
+     {
+      "key": "shearling_trim",
+      "ko": "양털 안감 테두리",
+      "en": "fleecy shearling edging at the collar and hems",
+      "fams": [
+       "winter_knit",
+       "everyday",
+       "outdoor",
+       "streetwear"
+      ],
+      "warm": true,
+      "note": "2026-12-28 공통",
+      "needs": "\\b(coat|jacket|parka|vest|boots|gilet)\\b"
+     },
+     {
+      "key": "boucle",
+      "ko": "부클레",
+      "en": "a soft looped boucle texture",
+      "fams": [
+       "everyday",
+       "office",
+       "winter_knit",
+       "retro"
+      ],
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "organza",
+      "ko": "오간자",
+      "en": "a crisp translucent organza overlay on a full lining",
+      "fams": [
+       "evening",
+       "party",
+       "bridal",
+       "editorial",
+       "gothic"
+      ],
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "pleated_satin",
+      "ko": "잔주름 새틴",
+      "en": "fine knife-pleated satin",
+      "fams": [
+       "evening",
+       "party",
+       "office",
+       "drape",
+       "everyday"
+      ],
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "eyelet_cotton",
+      "ko": "펀칭 코튼",
+      "en": "crisp eyelet cotton",
+      "fams": [
+       "everyday",
+       "resort",
+       "homewear",
+       "retro"
+      ],
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "terry",
+      "ko": "테리 천",
+      "en": "soft looped terry fabric",
+      "fams": [
+       "resort",
+       "homewear",
+       "active",
+       "streetwear"
+      ],
+      "note": "2026-12-28 공통"
      }
     ],
-    "world_rate": 0.5
+    "world_rate": 0.5,
+    "warm_rate": 0.35
    },
    "wear": {
     "ko": "입은 모양",
@@ -32709,7 +32969,8 @@
        "winter_knit",
        "gothic"
       ],
-      "warm": true
+      "warm": true,
+      "cool": true
      },
      {
       "key": "scarf_wrap",
@@ -32731,7 +32992,9 @@
        "three_quarter",
        "full_body",
        "environmental"
-      ]
+      ],
+      "cool": true,
+      "clash": "\\b(scarf|muffler|stole|cowl|ruff|collar|turtleneck|high-necked|high neck|neck warmer|cape|cloak|shawl)\\b"
      },
      {
       "key": "boyfriend_shirt",
@@ -32775,8 +33038,125 @@
        "environmental"
       ],
       "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+     },
+     {
+      "key": "fur_stole",
+      "ko": "페이크 퍼 스톨",
+      "en": "a plush faux-fur stole around her shoulders",
+      "fams": [
+       "evening",
+       "party",
+       "retro",
+       "bridal",
+       "gothic"
+      ],
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "fur_jacket",
+      "ko": "짧은 페이크 퍼 재킷",
+      "en": "a cropped shaggy faux-fur jacket worn open over it",
+      "fams": [
+       "party",
+       "dongtan",
+       "everyday",
+       "streetwear",
+       "subculture",
+       "evening"
+      ],
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "padded_vest",
+      "ko": "패딩 조끼",
+      "en": "a short quilted padded vest zipped halfway over it",
+      "fams": [
+       "everyday",
+       "streetwear",
+       "outdoor",
+       "winter_knit",
+       "active"
+      ],
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "wool_cape",
+      "ko": "울 망토",
+      "en": "a soft wool cape over the shoulders",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "office",
+       "retro",
+       "gothic",
+       "evening"
+      ],
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "teddy_jacket",
+      "ko": "뽀글이 재킷",
+      "en": "a fluffy teddy-fleece jacket worn open over it",
+      "fams": [
+       "everyday",
+       "homewear",
+       "streetwear",
+       "outdoor",
+       "dongtan"
+      ],
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "denim_jacket",
+      "ko": "데님 재킷",
+      "en": "a worn-in denim jacket over it",
+      "fams": [
+       "everyday",
+       "streetwear",
+       "retro",
+       "dongtan",
+       "resort"
+      ],
+      "clash": "\\b(denim|jeans|gown)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "leather_jacket",
+      "ko": "가죽 재킷",
+      "en": "a short soft leather jacket over it",
+      "fams": [
+       "everyday",
+       "party",
+       "dongtan",
+       "streetwear",
+       "evening",
+       "gothic"
+      ],
+      "clash": "\\b(leather|gown)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "knit_bolero",
+      "ko": "니트 볼레로",
+      "en": "a tiny knit bolero covering only the arms and shoulders",
+      "fams": [
+       "everyday",
+       "subculture",
+       "dongtan",
+       "party",
+       "resort",
+       "retro"
+      ],
+      "clash": "\\b(long-sleeved|long sleeves|sweater|turtleneck|hoodie|sweatshirt)\\b",
+      "note": "2026-12-28 공통"
      }
-    ]
+    ],
+    "warm_rate": 0.45
    },
    "acc": {
     "ko": "장신구",
@@ -32929,7 +33309,7 @@
        "waist_up",
        "three_quarter"
       ],
-      "clash": "\\b(scarf|necklace|choker|collar|turtleneck|tie)\\b"
+      "clash": "\\b(scarf|muffler|necklace|choker|collar|turtleneck|high-necked|cowl|tie|stole)\\b"
      },
      {
       "key": "bangles",
@@ -32955,7 +33335,7 @@
        "winter_knit",
        "gothic"
       ],
-      "clash": "\\b(glove|gloves|gauntlet|mitt)\\b",
+      "clash": "\\b(glove|gloves|gauntlet|mitt|mittens|muff)\\b",
       "warm": true
      },
      {
@@ -33503,8 +33883,483 @@
        "three_quarter"
       ],
       "note": "2026-11-27 사용자 「응 모자종류,안경등의 종류를 더 늘리고 쓰는것만 아니라 걸치거나 드는 장면 등도 넣으면 좋을거 같아.」"
+     },
+     {
+      "key": "fur_hat",
+      "ko": "둥근 털모자",
+      "en": "a round plush faux-fur hat",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "retro",
+       "evening",
+       "gothic",
+       "office"
+      ],
+      "place_any": [
+       "sky",
+       "skates"
+      ],
+      "slot": [
+       "head"
+      ],
+      "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "trapper_hat",
+      "ko": "귀달이 털모자",
+      "en": "a faux-fur trapper hat with soft ear flaps",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "streetwear",
+       "outdoor",
+       "subculture",
+       "adventure"
+      ],
+      "place_any": [
+       "sky",
+       "skates"
+      ],
+      "slot": [
+       "head"
+      ],
+      "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "pompom_hat",
+      "ko": "방울 니트 모자",
+      "en": "a chunky knit hat with a big pompom",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "streetwear",
+       "outdoor",
+       "retro",
+       "subculture",
+       "dongtan",
+       "office",
+       "active"
+      ],
+      "place_any": [
+       "sky",
+       "skates"
+      ],
+      "slot": [
+       "head"
+      ],
+      "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "earmuffs",
+      "ko": "보송한 귀마개",
+      "en": "fluffy round earmuffs over her ears",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "streetwear",
+       "outdoor",
+       "retro",
+       "subculture",
+       "dongtan",
+       "office",
+       "active"
+      ],
+      "frames": [
+       "face_close",
+       "chest_up",
+       "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ],
+      "place_any": [
+       "sky",
+       "skates"
+      ],
+      "slot": [
+       "head"
+      ],
+      "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통",
+      "eras": [
+       "now",
+       "site"
+      ]
+     },
+     {
+      "key": "fur_headband",
+      "ko": "털 헤어밴드",
+      "en": "a wide faux-fur headband covering her ears",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "streetwear",
+       "outdoor",
+       "retro",
+       "subculture",
+       "dongtan",
+       "office",
+       "party"
+      ],
+      "frames": [
+       "face_close",
+       "chest_up",
+       "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ],
+      "place_any": [
+       "sky",
+       "skates"
+      ],
+      "slot": [
+       "head"
+      ],
+      "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "blanket_scarf",
+      "ko": "커다란 담요 목도리",
+      "en": "a huge soft blanket scarf wound high around her neck",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "streetwear",
+       "outdoor",
+       "retro",
+       "subculture",
+       "dongtan",
+       "office",
+       "active"
+      ],
+      "clash": "\\b(scarf|muffler|stole|cowl|ruff|collar|turtleneck|high-necked|high neck|neck warmer|cape|cloak|shawl)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "long_muffler",
+      "ko": "길게 늘어뜨린 머플러",
+      "en": "an extra-long knit muffler with fringed ends hanging down her front",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "streetwear",
+       "outdoor",
+       "retro",
+       "subculture",
+       "dongtan",
+       "office"
+      ],
+      "frames": [
+       "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ],
+      "clash": "\\b(scarf|muffler|stole|cowl|ruff|collar|turtleneck|high-necked|high neck|neck warmer|cape|cloak|shawl)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "fur_collar",
+      "ko": "털 목도리 칼라",
+      "en": "a snug faux-fur collar fastened at her throat",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "evening",
+       "retro",
+       "party",
+       "gothic",
+       "office",
+       "dongtan"
+      ],
+      "clash": "\\b(scarf|muffler|stole|cowl|ruff|collar|turtleneck|high-necked|high neck|neck warmer|cape|cloak|shawl)\\b|\\bfaux-fur\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "mittens",
+      "ko": "벙어리장갑",
+      "en": "thick knit mittens",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "streetwear",
+       "outdoor",
+       "subculture"
+      ],
+      "place_any": [
+       "sky",
+       "skates"
+      ],
+      "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "leather_gloves",
+      "ko": "가죽 장갑",
+      "en": "slim leather gloves",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "streetwear",
+       "outdoor",
+       "retro",
+       "subculture",
+       "dongtan",
+       "office",
+       "evening",
+       "gothic"
+      ],
+      "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "fur_cuff_gloves",
+      "ko": "털 달린 장갑",
+      "en": "soft gloves with faux-fur cuffs",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "evening",
+       "party",
+       "retro",
+       "gothic"
+      ],
+      "place_any": [
+       "sky",
+       "skates"
+      ],
+      "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "fingerless_gloves",
+      "ko": "손가락 없는 니트 장갑",
+      "en": "fingerless knit gloves",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "streetwear",
+       "subculture",
+       "workwear",
+       "homewear"
+      ],
+      "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "leg_warmers",
+      "ko": "니트 레그워머",
+      "en": "slouchy knit leg warmers",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "streetwear",
+       "subculture",
+       "active",
+       "homewear"
+      ],
+      "frames": [
+       "full_body",
+       "environmental"
+      ],
+      "clash": "\\b(leg warmers|trousers|jeans|slacks|leggings|pants|joggers|jumpsuit|tall boots|knee-high boots|maxi|midi|gown|long [a-z -]*(?:dress|skirt))\\b",
+      "warm": true,
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "opera_gloves",
+      "ko": "팔꿈치 위까지 오는 긴 장갑",
+      "en": "long satin opera gloves reaching above the elbows",
+      "fams": [
+       "evening",
+       "party",
+       "bridal",
+       "retro",
+       "gothic",
+       "editorial"
+      ],
+      "frames": [
+       "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ],
+      "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b|\\b(long-sleeved|long sleeves|full sleeves|coat|jacket|blazer)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "lace_gloves",
+      "ko": "짧은 레이스 장갑",
+      "en": "short lace gloves",
+      "fams": [
+       "evening",
+       "party",
+       "bridal",
+       "retro",
+       "gothic",
+       "subculture"
+      ],
+      "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "big_bow",
+      "ko": "커다란 머리 리본",
+      "en": "one large soft bow at the back of her head",
+      "fams": [
+       "everyday",
+       "subculture",
+       "party",
+       "retro",
+       "homewear",
+       "evening"
+      ],
+      "frames": [
+       "face_close",
+       "chest_up",
+       "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ],
+      "slot": [
+       "head"
+      ],
+      "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b|\\b(bow|bows|ribbon)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "pearl_headband",
+      "ko": "진주 머리띠",
+      "en": "a slim pearl-studded headband",
+      "fams": [
+       "everyday",
+       "evening",
+       "party",
+       "retro",
+       "bridal",
+       "office"
+      ],
+      "frames": [
+       "face_close",
+       "chest_up",
+       "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ],
+      "slot": [
+       "head"
+      ],
+      "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "corsage",
+      "ko": "꽃 코르사주",
+      "en": "a single fabric-flower corsage pinned at the shoulder",
+      "fams": [
+       "evening",
+       "party",
+       "retro",
+       "bridal",
+       "office",
+       "gothic"
+      ],
+      "frames": [
+       "chest_up",
+       "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ],
+      "clash": "\\b(corsage|brooch|flower|flowers|petals|strapless|off-shoulder|halter)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "waist_chain",
+      "ko": "가는 허리 체인",
+      "en": "a fine chain draped around the waist",
+      "fams": [
+       "party",
+       "evening",
+       "dongtan",
+       "streetwear",
+       "subculture",
+       "resort"
+      ],
+      "frames": [
+       "waist_up",
+       "three_quarter",
+       "full_body",
+       "environmental"
+      ],
+      "clash": "\\b(belt|belted|sash|corset|chain|coat|jacket)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "neck_ribbon",
+      "ko": "목에 맨 가는 리본",
+      "en": "a narrow satin ribbon tied at her throat",
+      "fams": [
+       "everyday",
+       "subculture",
+       "party",
+       "evening",
+       "homewear",
+       "gothic",
+       "lingerie"
+      ],
+      "frames": [
+       "chest_up",
+       "waist_up",
+       "three_quarter",
+       "face_close"
+      ],
+      "clash": "\\b(necklace|choker|collar|turtleneck|high-necked|high neck|scarf|muffler|tie|ribbon|cowl)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "statement_necklace",
+      "ko": "큼직한 목걸이",
+      "en": "one bold sculptural necklace",
+      "fams": [
+       "evening",
+       "party",
+       "editorial",
+       "resort",
+       "dongtan",
+       "office"
+      ],
+      "frames": [
+       "chest_up",
+       "waist_up",
+       "three_quarter",
+       "face_close"
+      ],
+      "clash": "\\b(necklace|choker|collar|turtleneck|high-necked|high neck|scarf|muffler|pendant|pearls)\\b",
+      "note": "2026-12-28 공통"
      }
-    ]
+    ],
+    "warm_rate": 0.65
    },
    "pattern": {
     "ko": "무늬",
@@ -33516,7 +34371,7 @@
       "key": "plain",
       "ko": "민무늬",
       "en": "",
-      "weight": 6
+      "weight": 10
      },
      {
       "key": "check",
@@ -33654,6 +34509,84 @@
        "party",
        "active"
       ]
+     },
+     {
+      "key": "argyle",
+      "ko": "아가일",
+      "en": "a fine argyle knit pattern",
+      "fams": [
+       "everyday",
+       "winter_knit",
+       "retro",
+       "office",
+       "subculture"
+      ],
+      "needs": "\\b(knit|sweater|cardigan|vest|turtleneck|jumper)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "fair_isle",
+      "ko": "페어아일",
+      "en": "a Fair Isle band across the knit",
+      "fams": [
+       "winter_knit",
+       "everyday",
+       "homewear",
+       "retro"
+      ],
+      "needs": "\\b(knit|sweater|cardigan|turtleneck|mittens)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "pinstripe",
+      "ko": "핀스트라이프",
+      "en": "a thin tonal pinstripe",
+      "fams": [
+       "office",
+       "retro",
+       "everyday",
+       "streetwear"
+      ],
+      "needs": "\\b(blazer|trousers|slacks|suit|vest|waistcoat|shirt|skirt)\\b",
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "tie_dye",
+      "ko": "타이다이",
+      "en": "a soft hand-dyed swirl",
+      "fams": [
+       "streetwear",
+       "resort",
+       "swimwear",
+       "subculture",
+       "active"
+      ],
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "tiny_stars",
+      "ko": "작은 별무늬",
+      "en": "tiny scattered stars",
+      "fams": [
+       "homewear",
+       "party",
+       "subculture",
+       "everyday"
+      ],
+      "note": "2026-12-28 공통"
+     },
+     {
+      "key": "brushstroke",
+      "ko": "붓 자국 무늬",
+      "en": "an abstract painterly brushstroke print",
+      "fams": [
+       "resort",
+       "evening",
+       "everyday",
+       "editorial",
+       "swimwear"
+      ],
+      "note": "2026-12-28 공통"
      }
     ]
    },
@@ -63817,5 +64750,86 @@
    ],
    "rx": "\\b(compass|camera|lantern|lamp|flashlight|torch|watch|clock|radio|music box|phone|smartphone|console|controller|hair dryer|binoculars|monitor|tablet|lighter|sparkler|pen|fountain pen|wand)\\b"
   }
- ]
+ ],
+ "winter_wear": {
+  "note": "겨울 옷 · 겨울 소품의 자리(2026-12-28). fams 갈래 전부와 items 는 겨울 옷 — hot_places(물가 · 목욕 · 한여름 자리)에선 고르지 않고, hot_season(계절 · 날씨 열쇠)엔 그 계절을 피한다. cold_places 는 늘 추운 자리(눈밭 · 빙판). warm 꾸밈은 추운 장면(계절 · 날씨 · cold_places)이거나 겨울 옷을 입은 컷에서만, cool 꾸밈은 더운 철 · hot_places 만 빼고. cold_season — 도시 · 신수 계획기가 겨울 옷 컷의 계절을 이 가운데서 먼저 고른다",
+  "fams": [
+   "winter_knit"
+  ],
+  "items": [
+   "long_coat_scarf",
+   "wool_coat",
+   "turtleneck_quilted_vest",
+   "ski_set",
+   "fur_coat_mini",
+   "apres_ski_set",
+   "dy_winter_puffer",
+   "dy_leopard_fur_jacket",
+   "fleece_joggers",
+   "rt_leopard_swing_coat",
+   "ev_leopard_fur_coat",
+   "sw_puffer_crop",
+   "ev_fur_stole_gown",
+   "wk_long_fur_coat",
+   "wk_ushanka_parka",
+   "wk_earmuff_duffle",
+   "wk_giant_scarf_knit",
+   "wk_fur_vest_turtleneck",
+   "wk_fluffy_knit_set",
+   "wk_fur_trim_cape",
+   "wk_shearling_long",
+   "wk_fair_isle_set",
+   "wk_winter_velvet_dress",
+   "dy_scarf_coat_jeans",
+   "dy_fleece_zip_beanie",
+   "dy_knit_dress_mittens",
+   "hw_hooded_fleece_robe",
+   "hw_teddy_romper",
+   "pt_long_fur_mini",
+   "st_fur_hood_bomber",
+   "st_blazer_hoodie_muffler",
+   "of_winter_coat_dress",
+   "od_winter_hike",
+   "go_fur_collar_cloak",
+   "sc_fluffy_y2k",
+   "ed_feather_coat",
+   "rt_30s_fur_wrap",
+   "rt_60s_apres_ski",
+   "dt_fur_trim_knit_mini"
+  ],
+  "hot_season": "summer|monsoon|tsuyu|jangma|plum_rain|songkran|carnival|muggy|heat|(^| )hot( |$)|(^| )warm( |$)|(^| )rainy( |$)",
+  "cold_season": "winter|autumn|cold|new year|tet|(^| )cool( |$)",
+  "hot_places": [
+   "@water",
+   "@spa",
+   "lavender_field",
+   "travel_dunes",
+   "beach_club",
+   "pool_party",
+   "beach_volleyball",
+   "sea_pool",
+   "rock_pools",
+   "roller_boardwalk",
+   "camel_ride",
+   "surf_beach",
+   "wave_pool_surf",
+   "sup_cove",
+   "wake_lake",
+   "waterski_bay",
+   "jetski_jetty",
+   "banana_boat",
+   "raft_river",
+   "kayak_river"
+  ],
+  "cold_places": [
+   "ski_slope",
+   "ski_lift",
+   "sled_hill",
+   "snowboard_slope",
+   "ice_rink",
+   "lodge_terrace",
+   "fx_ice",
+   "nation_snowfield"
+  ]
+ }
 }

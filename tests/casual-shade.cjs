@@ -15,12 +15,12 @@ const C2W = ctx.window.AtelierCasualTreeV2, T2W = C2W.make(tree2, tree), patOf =
 
 /* 1. 표 — 열여섯 묶음(2026-11-29 +4 · 2026-12-07 여러 색 +4), shade 마다 key · ko · en(그 색 하나, such as 없음 — 포인트의 「piece or trim」 은 색 나열이 아니다) · hue(열둘 중 하나), 열쇠는 묶음 안에서 하나.
    여러 색 묶음(multi — 무늬 + 새 넷) · 새 넷은 line({color}) · shade 마다 hues(첫 갈래 = hue) */
-assert.deepEqual([...CL.colors.map(g => g.key)], ['pastel', 'vivid', 'earth', 'mono', 'jewel', 'denim', 'pattern', 'neutral', 'metallic', 'neon', 'dusty', 'deep', 'twotone', 'tonal', 'pop', 'block']);   /* 열둘 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크 · 2026-12-07 투톤 · 톤온톤 · 포인트 · 컬러 블록 */
+assert.deepEqual([...CL.colors.map(g => g.key)], ['pastel', 'vivid', 'earth', 'mono', 'jewel', 'denim', 'pattern', 'neutral', 'metallic', 'neon', 'dusty', 'deep', 'sorbet', 'cozy', 'aurora', 'twotone', 'tonal', 'pop', 'block']);   /* 열둘 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크 · 2026-12-07 투톤 · 톤온톤 · 포인트 · 컬러 블록 */
 assert.deepEqual([...CL.colors.filter(g => g.multi).map(g => g.key)], ['pattern', 'twotone', 'tonal', 'pop', 'block'], '여러 색 묶음');
 assert(!CL.colors.some(g => 'weight' in g), '무게 칸 없음(명세 2판 — 반반)');
 assert.deepEqual([...CL.colors.filter(g => g.line).map(g => g.key)], ['twotone', 'tonal', 'pop', 'block'], '새 넷만 line — 무늬는 colorLine 그대로');
 for (const g of CL.colors.filter(g => g.line)) assert(g.line.startsWith(' — ') && g.line.split('{color}').length === 2 && /at first glance$/.test(g.line), g.key + ' line');
-assert.deepEqual([...CL.colors.filter(g => g.line).map(g => g.shades.length)], [8, 6, 7, 5], '새 넷 shade 수');
+[8, 6, 7, 5].forEach((n, i) => assert(CL.colors.filter(g => g.line)[i].shades.length >= n, '새 넷 shade 수'));   /* 2026-12-28 색 더하기 — 모자라지 않은지만 */
 for (const g of CL.colors) for (const s of g.shades) {
   if (g.line) assert(Array.isArray(s.hues) && s.hues.length && s.hues[0] === s.hue && s.hues.every(h => CL.hues.includes(h)) && new Set(s.hues).size === s.hues.length, g.key + ' hues ' + s.key);
   else assert(!('hues' in s), g.key + ' 옛 shade 는 hues 없이(글자 그대로) ' + s.key);

@@ -102,7 +102,7 @@ const out = {};
   const list = SPEC.OUTFIT_COLORS || (SPEC.CASUAL || {}).colors, hues = (SPEC.CASUAL || {}).hues || ['pink', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'brown', 'black', 'white', 'grey'];
   for (const k of ['metallic', 'neon', 'dusty', 'deep']) {
     const c = by(list, k); assert(c && HAN.test(c.ko) && !HAN.test(c.en), '색 ' + k);
-    if (list.some(x => x.shades && x.shades.length)) assert(c.shades.length === 6 && c.shades.every(s => s.key && HAN.test(s.ko) && !HAN.test(s.en) && hues.includes(s.hue)), '구체 색 ' + k);
+    if (list.some(x => x.shades && x.shades.length)) assert(c.shades.length >= 6 && c.shades.every(s => s.key && HAN.test(s.ko) && !HAN.test(s.en) && hues.includes(s.hue)), '구체 색 ' + k);
   }
   const ks = list.flatMap(c => (c.shades || []).map(s => s.key)); assert.equal(new Set(ks).size, ks.length, '구체 색 열쇠 겹침');
   out.colors = list.length;

@@ -1641,8 +1641,7 @@
     "dongtan",
     "adventure",
     "streetwear",
-    "outdoor",
-    "winter_knit"
+    "outdoor"
    ]
   },
   {
@@ -10113,6 +10112,109 @@
      "ko": "타이거 무늬 니트 가디건",
      "en": "a tiger-stripe intarsia knit cardigan buttoned over a black lace camisole, with a leather mini skirt",
      "start_median": true
+    },
+    {
+     "key": "dy_shirt_wide_slacks",
+     "ko": "셔츠 + 와이드 슬랙스",
+     "en": "a softly draped button shirt half-tucked into pleated wide-leg slacks, with leather loafers",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "dy_polo_knit_skirt",
+     "ko": "폴로 니트 + 미디 스커트",
+     "en": "a short-sleeve collared polo knit tucked into a flowing midi skirt, with low sling-backs",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "dy_double_denim",
+     "ko": "청청 — 데님 셔츠 + 데님 스커트",
+     "en": "a fitted denim shirt worn open over a ribbed tank top with a button-front denim midi skirt and ankle boots",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "dy_sweatshirt_jeans",
+     "ko": "맨투맨 + 와이드 진",
+     "en": "a boxy cropped sweatshirt with loose wide-leg jeans and canvas sneakers",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "dy_tank_cargo_maxi",
+     "ko": "민소매 + 카고 롱스커트",
+     "en": "a fitted ribbed tank top with a low-slung cargo maxi skirt slit at one side and chunky sandals",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "dy_leather_blazer",
+     "ko": "가죽 블레이저 + 슬랙스",
+     "en": "a boxy leather blazer over a fine-gauge fitted knit and straight cropped trousers, with pointed flats",
+     "start_median": true
+    },
+    {
+     "key": "dy_tweed_set",
+     "ko": "트위드 재킷 + 미니스커트 셋업",
+     "en": "a cropped collarless tweed jacket with a matching tweed mini skirt and slim knee-high boots",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "dy_cord_pinafore",
+     "ko": "코듀로이 점퍼스커트",
+     "en": "a corduroy pinafore dress over a snug fine-knit top, with opaque tights and low lace-up boots",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "dy_wrap_midi_dress",
+     "ko": "랩 미디 원피스",
+     "en": "a soft wrap midi dress tied at the side of the waist, the skirt parting lightly as she moves, with strappy flats",
+     "start_median": true
+    },
+    {
+     "key": "dy_tiered_maxi_dress",
+     "ko": "티어드 롱 원피스",
+     "en": "a loose tiered cotton maxi dress with short flutter sleeves and a gathered waist, with flat sandals",
+     "start_median": true
+    },
+    {
+     "key": "dy_puff_mini_dress",
+     "ko": "퍼프소매 미니 원피스",
+     "en": "a square-neck mini dress with puffed short sleeves, a smocked bodice and a full skirt, with ankle-strap flats",
+     "start_median": true
+    },
+    {
+     "key": "dy_knit_polo_dress",
+     "ko": "카라 니트 원피스",
+     "en": "a slim ribbed knit midi dress with a small open collar and a thin belt, with ankle boots",
+     "start_median": true
+    },
+    {
+     "key": "dy_halter_maxi_sundress",
+     "ko": "홀터 롱 선드레스",
+     "en": "a backless halter maxi sundress in light flowing fabric, tied behind the neck, with flat sandals",
+     "start_median": true
+    },
+    {
+     "key": "dy_scarf_coat_jeans",
+     "ko": "목도리 + 반코트 + 청바지",
+     "en": "a mid-length wool coat left open over a crew-neck sweater and straight jeans, with a long striped scarf and leather gloves",
+     "start_median": true
+    },
+    {
+     "key": "dy_fleece_zip_beanie",
+     "ko": "뽀글이 재킷 + 니트 모자",
+     "en": "a curly teddy-fleece zip jacket over a hooded sweatshirt and joggers, with a ribbed knit beanie",
+     "start_median": true
+    },
+    {
+     "key": "dy_knit_dress_mittens",
+     "ko": "니트 원피스 + 벙어리장갑",
+     "en": "a chunky cable-knit sweater dress with a cowl collar, fluffy mittens, over-knee socks and suede boots",
+     "start_median": true
     }
    ],
    "en": "everyday clothes that suit the place and activity"
@@ -10295,6 +10397,30 @@
      "key": "hw_jersey_wrap_lounge",
      "ko": "저지 랩 라운지 셋",
      "en": "a fitted jersey lounge set of a long-sleeve wrap top and matching flared lounge trousers",
+     "start_median": true
+    },
+    {
+     "key": "hw_hooded_fleece_robe",
+     "ko": "후드 플리스 가운 + 털 슬리퍼",
+     "en": "a plush hooded fleece robe tied over a soft camisole and shorts, with fluffy slippers",
+     "start_median": true
+    },
+    {
+     "key": "hw_teddy_romper",
+     "ko": "테디 플리스 롬퍼",
+     "en": "a soft short teddy-fleece romper with a zip front and ribbed cuffs, with thick slouchy socks",
+     "start_median": true
+    },
+    {
+     "key": "hw_cotton_nightdress",
+     "ko": "긴 코튼 잠옷 드레스",
+     "en": "a loose long cotton nightdress with a ruffled yoke, ribbon-tied neckline and full sleeves",
+     "start_median": true
+    },
+    {
+     "key": "hw_henley_long_johns",
+     "ko": "헨리넥 와플 셋",
+     "en": "a snug waffle-knit henley top with a few buttons open and matching slim lounge leggings",
      "start_median": true
     }
    ],
@@ -11765,6 +11891,60 @@
      "ko": "파이톤 무늬 슬릿 드레스",
      "en": "a python-print satin slip gown in black and silver with a cowl neckline and a high leg slit",
      "start_median": true
+    },
+    {
+     "key": "ev_offshoulder_ballgown",
+     "ko": "오프숄더 볼가운",
+     "en": "an off-shoulder ballgown with a fitted boned bodice and an enormous sweeping satin skirt",
+     "start_median": true
+    },
+    {
+     "key": "ev_tiered_tulle_gown",
+     "ko": "층층이 튤 드레스",
+     "en": "a strapless gown of many airy ruffled tulle tiers, short at the front and trailing long behind",
+     "start_median": true
+    },
+    {
+     "key": "ev_mermaid_gown",
+     "ko": "머메이드 드레스",
+     "en": "a figure-tracing mermaid gown that flares into a fan of fabric below the knees, with a low sweetheart neckline",
+     "start_median": true
+    },
+    {
+     "key": "ev_velvet_longsleeve",
+     "ko": "긴소매 벨벳 드레스",
+     "en": "a long-sleeved velvet gown with a deep V back, a slim column skirt and one high side slit",
+     "start_median": true
+    },
+    {
+     "key": "ev_bow_back_midi",
+     "ko": "등에 큰 리본 미디 드레스",
+     "en": "a satin midi dress, plain in front, with an open back crossed by one oversized sculptural bow, and pointed heels",
+     "start_median": true
+    },
+    {
+     "key": "ev_feather_hem_dress",
+     "ko": "깃털 밑단 드레스",
+     "en": "a slim sleeveless cocktail dress finished with a swaying ostrich-feather hem, with pointed heels",
+     "start_median": true
+    },
+    {
+     "key": "ev_cape_chiffon_gown",
+     "ko": "시폰 망토 드레스",
+     "en": "a bias-cut slip gown with two sheer chiffon panels falling from the shoulders to the floor like a cape",
+     "start_median": true
+    },
+    {
+     "key": "ev_opera_glove_corset",
+     "ko": "오페라 장갑 + 코르셋 드레스",
+     "en": "a corset-bodice satin gown with a draped hip and matching gloves reaching above the elbows",
+     "start_median": true
+    },
+    {
+     "key": "ev_fur_stole_gown",
+     "ko": "페이크 퍼 스톨 + 벨벳 드레스",
+     "en": "a strapless velvet gown with a thick faux-fur stole wrapped around her shoulders and long satin gloves",
+     "start_median": true
     }
    ],
    "en": "an evening dress or night-out outfit"
@@ -12864,6 +13044,31 @@
      "ko": "카우 프린트 퍼 재킷 Y2K",
      "en": "a Y2K look — a cropped black-and-white cow-print faux-fur jacket over a glossy vinyl bra top, a pleated mini skirt and platform boots",
      "start_median": true
+    },
+    {
+     "key": "sc_balletcore",
+     "ko": "발레코어",
+     "en": "a balletcore look — a wrap cardigan over a scoop-neck bodysuit, a floaty tulle skirt, slouchy leg warmers and ribbon-tied flats",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "sc_ribbon_coquette",
+     "ko": "리본 룩",
+     "en": "a romantic ribbon look — a lace-trimmed corset top, a ruffled mini skirt covered in little satin bows and lace-topped socks",
+     "start_median": true
+    },
+    {
+     "key": "sc_vintage_scholar",
+     "ko": "빈티지 학자풍",
+     "en": "a vintage scholar look — a tweed blazer over a knit vest and shirt with a loose silk tie, pleated wool trousers and polished brogues",
+     "start_median": true
+    },
+    {
+     "key": "sc_fluffy_y2k",
+     "ko": "퍼 레그워머 + 퍼 버킷햇 Y2K",
+     "en": "a Y2K look — a fuzzy faux-fur bucket hat, a cropped zip track top, a mini skirt and huge fluffy leg warmers over platform shoes",
+     "start_median": true
     }
    ],
    "en": "a subculture street look"
@@ -13836,6 +14041,36 @@
      "ko": "롱 페이크 밍크 코트 · 가죽 팬츠",
      "en": "a long chocolate faux-mink coat over a black turtleneck bodysuit and slim leather trousers",
      "start_median": true
+    },
+    {
+     "key": "ed_liquid_metal_gown",
+     "ko": "녹아내린 금속 드레스",
+     "en": "a couture gown that looks like poured liquid metal, clinging at the waist and pooling in rippled folds at the floor",
+     "start_median": true
+    },
+    {
+     "key": "ed_petal_gown",
+     "ko": "꽃잎 드레스",
+     "en": "a couture dress built from hundreds of overlapping fabric petals that open outward from the waist like a huge blossom",
+     "start_median": true
+    },
+    {
+     "key": "ed_organza_cloud",
+     "ko": "오간자 구름 드레스",
+     "en": "a slim fully lined sheath swallowed in a floating cloud of layered organza around the shoulders and hips",
+     "start_median": true
+    },
+    {
+     "key": "ed_feather_coat",
+     "ko": "깃털 롱코트",
+     "en": "a sweeping floor-length coat covered in layered faux feathers over a sleek high-neck bodysuit and tall boots",
+     "start_median": true
+    },
+    {
+     "key": "ed_ribbon_wrap_dress",
+     "ko": "리본을 감은 드레스",
+     "en": "a sculptural dress made of one wide continuous ribbon wound around the body from bust to knee, its end trailing behind her",
+     "start_median": true
     }
    ],
    "en": "an editorial couture look whose cut and tailoring read clearly"
@@ -14086,6 +14321,30 @@
      "ko": "60년대 레오파드 퍼 스윙코트",
      "en": "a 1960s leopard-print faux-fur swing coat over a black shift dress, with a pillbox hat and kitten heels",
      "start_median": true
+    },
+    {
+     "key": "rt_30s_fur_wrap",
+     "ko": "30년대 바이어스 드레스 + 퍼 랩",
+     "en": "a 1930s bias-cut satin evening dress with a short faux-fur wrap, wrist gloves and finger waves",
+     "start_median": true
+    },
+    {
+     "key": "rt_edwardian_tea_dress",
+     "ko": "1900년대 티 드레스",
+     "en": "a 1900s-inspired high-necked lace tea dress with a satin waist sash, full sleeves and buttoned boots",
+     "start_median": true
+    },
+    {
+     "key": "rt_60s_apres_ski",
+     "ko": "60년대 애프터스키",
+     "en": "a 1960s apres-ski look — a zip-front quilted jacket, slim stirrup trousers, a wide knit headband and furry boots",
+     "start_median": true
+    },
+    {
+     "key": "rt_70s_prairie_dress",
+     "ko": "70년대 프레리 드레스",
+     "en": "a 1970s prairie maxi dress with a ruffled bib, puffed sleeves and a tiered skirt, with tall leather boots",
+     "start_median": true
     }
    ],
    "en": "a period look from a past decade"
@@ -14177,6 +14436,18 @@
      "key": "dt_leopard_bodycon",
      "ko": "레오파드 롱슬리브 바디콘",
      "en": "a long-sleeved leopard-print bodycon mini dress with a deep scoop back and strappy heels",
+     "start_median": true
+    },
+    {
+     "key": "dt_fur_trim_knit_mini",
+     "ko": "퍼 트림 니트 미니 원피스",
+     "en": "a body-hugging ribbed knit mini dress with an off-shoulder faux-fur neckline, sheer tights and slim knee-high boots",
+     "start_median": true
+    },
+    {
+     "key": "dt_halter_midi_knit",
+     "ko": "홀터 니트 미디",
+     "en": "a body-hugging halter-neck knit midi dress with bare shoulders and a side slit, with strappy heels",
      "start_median": true
     }
    ]
@@ -14413,6 +14684,18 @@
      "key": "rs_halter_romper",
      "ko": "홀터 롬퍼",
      "en": "a halter-neck romper with a tie waist and woven sandals",
+     "start_median": true
+    },
+    {
+     "key": "rs_ruffle_maxi_dress",
+     "ko": "러플 맥시 드레스",
+     "en": "a breezy off-shoulder maxi dress with wide ruffles at the neckline and hem and a high front slit, with flat sandals",
+     "start_median": true
+    },
+    {
+     "key": "rs_scarf_top_skirt",
+     "ko": "스카프 톱 + 랩스커트",
+     "en": "a large silk scarf tied as a halter top with a matching knotted wrap skirt and woven sandals",
      "start_median": true
     }
    ]
@@ -14683,6 +14966,31 @@
      "ko": "크록 가죽 트렌치",
      "en": "a black croc-embossed leather trench coat belted over a short knit dress with knee-high boots",
      "start_median": true
+    },
+    {
+     "key": "st_fur_hood_bomber",
+     "ko": "퍼 후드 봄버",
+     "en": "an oversized bomber jacket with a big faux-fur hood over a cropped sweatshirt, baggy cargo trousers and high-top sneakers",
+     "start_median": true
+    },
+    {
+     "key": "st_blazer_hoodie_muffler",
+     "ko": "블레이저 + 후디 + 긴 머플러",
+     "en": "an oversized blazer over a hoodie and wide jeans, with an extra-long knit muffler hanging to her knees",
+     "start_median": true
+    },
+    {
+     "key": "st_moto_racing_set",
+     "ko": "모토 레이싱 재킷 + 가죽 팬츠",
+     "en": "a cropped panelled moto racing jacket with plain blank panels, a fitted zip top and matching leather trousers",
+     "start_median": true
+    },
+    {
+     "key": "st_parachute_set",
+     "ko": "패러슈트 팬츠 + 튜브 톱",
+     "en": "billowy parachute trousers with drawstring ankles, a ruched tube top and a cropped nylon jacket slipping off her shoulders",
+     "low": true,
+     "start_median": true
     }
    ],
    "en": "a contemporary streetwear or techwear look — layered, utilitarian and fitted to her"
@@ -14786,6 +15094,18 @@
      "ko": "페플럼 블라우스 + 시가렛 팬츠",
      "en": "a fitted peplum blouse with slim cigarette trousers and pointed flats",
      "start_median": true
+    },
+    {
+     "key": "of_long_vest_slacks",
+     "ko": "롱 베스트 + 슬랙스",
+     "en": "a long tailored sleeveless vest buttoned over bare arms with matching straight slacks and slim heels",
+     "start_median": true
+    },
+    {
+     "key": "of_winter_coat_dress",
+     "ko": "울 코트 + 정장 원피스 + 가죽 장갑",
+     "en": "a tailored wool coat over a sheath dress, a fine scarf folded at the neck, leather gloves and pointed boots",
+     "start_median": true
     }
    ],
    "en": "smart office or business wear — tailored, polished and work-ready"
@@ -14885,6 +15205,12 @@
      "key": "od_fishing_vest",
      "ko": "포켓 많은 피싱 조끼",
      "en": "a many-pocket fishing vest over a light long-sleeve shirt with rolled cargo trousers",
+     "start_median": true
+    },
+    {
+     "key": "od_winter_hike",
+     "ko": "겨울 산행 — 다운 재킷 + 털 방울 모자",
+     "en": "a quilted down jacket over a fleece mid-layer and stretch hiking trousers, with a pompom knit hat, a neck warmer pushed down and insulated gloves",
      "start_median": true
     }
    ],
@@ -15026,6 +15352,30 @@
      "ko": "화이트 페이크 퍼 숄 · 시퀸 미니",
      "en": "a white faux-fox-fur shrug over a sequined silver mini dress, with strappy heels",
      "start_median": true
+    },
+    {
+     "key": "pt_long_fur_mini",
+     "ko": "롱 페이크 퍼 코트 + 미니",
+     "en": "a floor-skimming shaggy faux-fur coat falling open over a tiny beaded mini dress, with strappy heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_velvet_bow_mini",
+     "ko": "벨벳 리본 미니 원피스",
+     "en": "a strapless velvet mini dress with a giant satin bow across the bust, sheer tights and pointed heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_pearl_strand_dress",
+     "ko": "진주 가닥 드레스",
+     "en": "a fully lined satin mini dress veiled in draped strands of pearls that sway from the shoulders, with satin heels",
+     "start_median": true
+    },
+    {
+     "key": "pt_balloon_bubble_mini",
+     "ko": "풍선 치마 미니 드레스",
+     "en": "a strapless party dress with a sleek bodice and a hugely puffed bubble skirt ending mid-thigh, with ankle-strap heels",
+     "start_median": true
     }
    ],
    "en": "a club or party outfit — made for a night out, catching the light and moving well"
@@ -15135,6 +15485,67 @@
      "ko": "레오파드 퍼 후드 파카",
      "en": "a hooded leopard-print faux-fur parka over a snug cream ribbed knit dress and fur-lined boots",
      "start_median": true
+    },
+    {
+     "key": "wk_long_fur_coat",
+     "ko": "롱 페이크 퍼 코트 + 털모자",
+     "en": "a long plush faux-fur coat over a slim knit dress, with a round faux-fur hat, leather gloves and heeled boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_ushanka_parka",
+     "ko": "귀달이 털모자 + 파카",
+     "en": "a belted parka with a wide faux-fur hood trim over a chunky sweater and slim trousers, with a faux-fur trapper hat, its ear flaps down, and lined snow boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_earmuff_duffle",
+     "ko": "귀마개 + 벙어리장갑 + 울 코트",
+     "en": "a short wool toggle coat over a cable-knit dress, with fluffy round earmuffs, knit mittens on a cord and thick tights",
+     "start_median": true
+    },
+    {
+     "key": "wk_giant_scarf_knit",
+     "ko": "커다란 목도리 + 롱 니트",
+     "en": "an oversized long sweater with a huge soft blanket scarf wound twice around her neck, slim leggings and shearling boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_fur_vest_turtleneck",
+     "ko": "퍼 조끼 + 터틀넥",
+     "en": "a shaggy faux-fur vest over a fitted turtleneck and a suede mini skirt, with thick tights and tall boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_fluffy_knit_set",
+     "ko": "보송보송 니트 셋업",
+     "en": "a fluffy brushed-mohair cropped cardigan and matching knit skirt set, soft fibres catching the light, with knit leg warmers",
+     "low": true,
+     "start_median": true
+    },
+    {
+     "key": "wk_fur_trim_cape",
+     "ko": "털 트림 망토 + 긴 장갑",
+     "en": "a knee-length wool cape edged all round with thick faux fur over a slim knit dress, with elbow-length gloves and tall boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_shearling_long",
+     "ko": "시어링 롱코트 + 목도리",
+     "en": "a long suede shearling coat with a turned-up fleecy collar, a ribbed scarf tucked inside, straight jeans and lined boots",
+     "start_median": true
+    },
+    {
+     "key": "wk_fair_isle_set",
+     "ko": "페어아일 스웨터 + 니트 모자 세트",
+     "en": "a Fair Isle yoke sweater with a matching pompom knit hat and mittens, a pleated wool skirt and thick tights",
+     "start_median": true
+    },
+    {
+     "key": "wk_winter_velvet_dress",
+     "ko": "겨울 벨벳 롱드레스 + 퍼 머프",
+     "en": "a high-necked long velvet winter dress with faux-fur cuffs and hem and a small round faux-fur hat, a faux-fur hand muff hanging from a cord at her waist",
+     "start_median": true
     }
    ],
    "en": "winter outerwear and knitwear — warm coats, padding and chunky knits"
@@ -15237,6 +15648,18 @@
      "key": "gt_batwing",
      "ko": "박쥐 소매 톱 + 슬릿 스커트",
      "en": "a draped batwing-sleeve top with a long slit skirt and a studded belt",
+     "start_median": true
+    },
+    {
+     "key": "go_fur_collar_cloak",
+     "ko": "퍼 칼라 망토 + 벨벳 드레스",
+     "en": "a floor-length hooded velvet cloak with a deep faux-fur collar over a corseted velvet dress and lace gloves",
+     "start_median": true
+    },
+    {
+     "key": "go_tiered_lace_ballgown",
+     "ko": "층층이 레이스 볼가운",
+     "en": "a dramatic tiered lace ballgown with a boned bodice, detached bell sleeves and a high lace choker",
      "start_median": true
     }
    ],

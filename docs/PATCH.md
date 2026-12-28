@@ -9,6 +9,13 @@
 
 
 
+## 2026-12-28 · claude · 일상컷 옷 · 꾸밈 · 옷 색 늘리기, 겨울 옷 자리
+- data/casual-tree.json · data/casual-tree-v2.json — 사용자 「일상컷 의상이랑 색상등도 더 늘려줘. … 드레스, 털옷,털모자,목도리,귀마개,장갑 등등」. 화풍공방 공통 표에서 옮긴 옷 69 · 꾸밈 42 · 겨울 자리 표(winter_wear)
+- lib/casual-tree-v2.js — 겨울 옷 · 겨울 소품은 물가 · 목욕 · 더운 철에 안 붙는다(화풍공방 사본)
+- lib/prompt-spec.js — 옷 색 묶음 셋과 구체 색을 더한 casual-colors 블록(화풍공방 shared/sync-casual.cjs 가 쓴다)
+- tests/casual-expand.cjs · tests/casual-shade.cjs — 새 색 묶음 셋, 구체 색 수는 모자라지 않은지만
+- index.html · prompt.html — 바뀐 js 의 캐시 번호 wear1
+
 ## 2026-12-28 · claude · GPT 설계에 안마다 다른 몫
 - tools/gpt-deal.cjs · data/gpt-deal.json · tests/gpt-deal.cjs — 새로(신수 공방에서 옮김, 도시 · 원소 같은 사본). 사용자 「원소,도시공방에도 gpt 설계 관련 수정해줘」: 고른 120장이 앞쪽 인상 · 실루엣과 허리까지 오는 머리에 몰렸다. 카드 차례 × 세계 × 안으로 얼굴 · 머리 · 체형 · 실루엣 · 디테일 · 아이디어 방향을 나눈다. 우리 두 안 · 다른 세계 · 다른 설계와 안 겹치고, 덜 뽑힌 값은 안 준다.
 - lib/prompt-element.js — `worldFillLists`(몫이 읽는 목록) · `buildWorldFree` 의 `dealt`(긴 목록 대신 몫의 글). `dealt` 없이 부르면 그대로.
