@@ -9,6 +9,9 @@
 
 
 
+## 2026-12-29 · gpt · 겨울 옷의 노출 단계 유지
+- lib/casual-tree-v2.js — winter_wear.covered에 등록된 옷도 선택한 노출 단계와 상황 노출 · 드러내기 · 데니어를 유지한다.
+
 ## 2026-12-29 · claude · 필수 갈래 옷 — 겨울 · 연말 역할극 열둘 · 수영복 넷
 - data/casual-tree.json · data/casual-tree-v2.json — 사용자 「일상쪽 의상을 변형해서 필수 갈래 의상쪽에 추가할 수 있는지도 검토해줘」 → 「둘 다 넣기」. 화풍공방 공통 표에서 옮긴 역할극 열둘 · 수영복 넷, 크리스마스 파티 옷은 겨울 옷으로(더운 자리 · 더운 철에 안 나온다)
 - lib/casual-tree-v2.js — 덮는 옷(표 winter_wear.covered)은 노출 단계를 낮추고 상황 노출을 뺀다. 화면 번호 ?v=wear2
