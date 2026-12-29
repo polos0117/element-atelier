@@ -7754,6 +7754,39 @@
    "indoor",
    "k_work",
    "upright"
+  ],
+  "paper_marbling": [
+   "stool",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "mosaic_tray": [
+   "stool",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "ornament_gallery": [
+   "stool",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
   ]
  },
  "props": [
@@ -10084,6 +10117,46 @@
     "vineyard_rows",
     "lighthouse_cliff",
     "sculpture_park"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "ink_rake",
+   "ko": "마블링 빗",
+   "en": "a small marbling comb",
+   "places": [
+    "paper_marbling"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "inlay_rosette",
+   "ko": "꽃무늬 상감판",
+   "en": "a palm-sized mosaic rosette",
+   "places": [
+    "mosaic_tray"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "bell_strand",
+   "ko": "방울 장식 줄",
+   "en": "a short garland of tiny bells",
+   "places": [
+    "ornament_gallery"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "winter_globe",
+   "ko": "겨울 눈구슬",
+   "en": "a snow globe with a tiny cabin",
+   "places": [
+    "ornament_gallery"
+   ],
+   "eras": [
+    "now",
+    "site"
    ],
    "start_median": true
   }
@@ -20928,6 +21001,118 @@
     "half_kneel"
    ],
    "gaze": "at_prop"
+  },
+  {
+   "key": "ink_rake_use",
+   "prop": "ink_rake",
+   "kind": "both",
+   "hands": "both",
+   "zone": "chest",
+   "ko": "빗살 사이의 잉크 닦기",
+   "en": "cleans the teeth of {prop} with a folded cloth",
+   "grip": {
+    "right": "draws the cloth between the teeth",
+    "left": "holds the comb by its spine"
+   },
+   "frames": [
+    "face_close",
+    "detail",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "postures": [
+    "stand",
+    "sit_chair",
+    "sit_edge"
+   ],
+   "gaze": "at_prop"
+  },
+  {
+   "key": "inlay_rosette_use",
+   "prop": "inlay_rosette",
+   "kind": "both",
+   "hands": "both",
+   "zone": "chest",
+   "ko": "꽃잎 조각 끼우기",
+   "en": "fits a petal into {prop}",
+   "grip": {
+    "right": "presses a petal into its recess",
+    "left": "cups the rosette"
+   },
+   "frames": [
+    "face_close",
+    "detail",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "postures": [
+    "stand",
+    "sit_chair",
+    "sit_edge"
+   ],
+   "gaze": "at_prop"
+  },
+  {
+   "key": "bell_strand_use",
+   "prop": "bell_strand",
+   "kind": "both",
+   "hands": "both",
+   "zone": "chest",
+   "ko": "방울 사이 간격 맞추기",
+   "en": "spaces the bells evenly along {prop}",
+   "grip": {
+    "right": "slides one bell along the strand",
+    "left": "holds the end taut"
+   },
+   "frames": [
+    "face_close",
+    "detail",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "postures": [
+    "stand",
+    "sit_chair",
+    "sit_edge"
+   ],
+   "gaze": "at_prop"
+  },
+  {
+   "key": "winter_globe_use",
+   "prop": "winter_globe",
+   "kind": "both",
+   "hands": "both",
+   "zone": "chest",
+   "ko": "눈구슬 기울이기",
+   "en": "tips {prop} sideways to start a slow swirl of snow",
+   "grip": {
+    "right": "guides the curved top",
+    "left": "supports the base"
+   },
+   "frames": [
+    "face_close",
+    "detail",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "postures": [
+    "stand",
+    "sit_chair",
+    "sit_edge"
+   ],
+   "gaze": "at_prop"
   }
  ],
  "outfit_features": {
@@ -23226,6 +23411,67 @@
    "sw_plush_robe": [
     "act_coverup",
     "act_robe"
+   ],
+   "lg_santa_pom": [
+    "act_hat",
+    "legwear"
+   ],
+   "lg_holly_garters": [
+    "legwear"
+   ],
+   "lg_snow_lace": [
+    "act_gloves"
+   ],
+   "rp_santa_dispatch": [
+    "act_hat",
+    "act_gloves",
+    "strap",
+    "cleavage"
+   ],
+   "rp_gift_archer": [
+    "strap",
+    "cleavage"
+   ],
+   "rp_mistletoe_host": [
+    "cleavage",
+    "act_cape"
+   ],
+   "rp_frost_chime": [
+    "strap",
+    "cleavage"
+   ],
+   "rp_star_crown": [
+    "cleavage"
+   ],
+   "rp_clock_strike": [
+    "act_gloves",
+    "cleavage"
+   ],
+   "rp_toy_key": [
+    "cleavage",
+    "legwear"
+   ],
+   "rp_ribbon_magician": [
+    "act_hat",
+    "strap",
+    "cleavage"
+   ],
+   "rp_moth_lamp": [
+    "strap",
+    "cleavage",
+    "act_cape"
+   ],
+   "rp_harp_siren": [
+    "strap",
+    "cleavage"
+   ],
+   "rp_harlequin_pair": [
+    "act_gloves",
+    "strap",
+    "cleavage"
+   ],
+   "rp_peacock_train": [
+    "cleavage"
    ]
   },
   "remove": {
@@ -23473,6 +23719,45 @@
    "sw_plush_robe": [
     "cleavage",
     "allure"
+   ],
+   "lg_candle_drip": [
+    "strap"
+   ],
+   "lg_fan_pleat": [
+    "strap"
+   ],
+   "rp_santa_dispatch": [
+    "collar"
+   ],
+   "rp_mistletoe_host": [
+    "collar"
+   ],
+   "rp_frost_chime": [
+    "collar"
+   ],
+   "rp_star_crown": [
+    "collar"
+   ],
+   "rp_clock_strike": [
+    "collar"
+   ],
+   "rp_ribbon_magician": [
+    "collar"
+   ],
+   "rp_moth_lamp": [
+    "collar"
+   ],
+   "rp_harp_siren": [
+    "collar"
+   ],
+   "rp_peacock_train": [
+    "collar"
+   ],
+   "sw_parcel_tails": [
+    "strap"
+   ],
+   "sw_reef_fan": [
+    "strap"
    ]
   },
   "venue": [
@@ -30595,7 +30880,18 @@
     "rp_gingerbread_baker",
     "rp_ice_show",
     "rp_elf_helper",
-    "rp_new_year_eve"
+    "rp_new_year_eve",
+    "lg_santa_pom",
+    "lg_holly_garters",
+    "lg_bell_teddy",
+    "lg_snow_lace",
+    "rp_santa_dispatch",
+    "rp_gift_archer",
+    "rp_mistletoe_host",
+    "rp_frost_chime",
+    "rp_star_crown",
+    "rp_clock_strike",
+    "rp_toy_key"
    ],
    "ko": "한여름 볕에 겨울 옷"
   }
@@ -65314,6 +65610,190 @@
     "full_body",
     "environmental"
    ]
+  },
+  {
+   "key": "cm_ink_peacock",
+   "kind": "discovery",
+   "ko": "먹물 사이로 펼쳐진 공작 꼬리",
+   "en": "her last comb stroke has just opened a fan of peacock eyes across the floating ink",
+   "exprs": [
+    "curious",
+    "proud"
+   ],
+   "places": [
+    "paper_marbling"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_paper_twin",
+   "kind": "mishap",
+   "ko": "한 귀퉁이에 찍힌 거울 무늬",
+   "en": "one wet corner has folded back on itself and she is peeling it up to reveal a mirror print",
+   "exprs": [
+    "surprised",
+    "amused"
+   ],
+   "places": [
+    "paper_marbling"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_ink_island",
+   "kind": "work_moment",
+   "ko": "물감 섬을 가른 맑은 한 방울",
+   "en": "a clear drop from her brush has just split a floating island of blue pigment into two crescents",
+   "exprs": [
+    "focused",
+    "surprised"
+   ],
+   "places": [
+    "paper_marbling"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_stone_wink",
+   "kind": "discovery",
+   "ko": "돌고래 눈에 켜진 빛",
+   "en": "she has just tilted the tray and a glint from a single polished stone makes the mosaic dolphin wink",
+   "exprs": [
+    "soft_smile",
+    "curious"
+   ],
+   "places": [
+    "mosaic_tray"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_chip_dam",
+   "kind": "mishap",
+   "ko": "손날로 막은 돌조각 행렬",
+   "en": "a divider has slipped out of the sorting tray and the edge of her hand is barely stopping a stream of blue chips",
+   "exprs": [
+    "focused",
+    "flustered"
+   ],
+   "places": [
+    "mosaic_tray"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_spiral_join",
+   "kind": "work_moment",
+   "ko": "두 나선이 맞물리는 순간",
+   "en": "she has just slid two mosaic trays together and their half spirals meet in one continuous curl",
+   "exprs": [
+    "proud",
+    "soft_smile"
+   ],
+   "places": [
+    "mosaic_tray"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_bell_echo",
+   "kind": "mishap",
+   "ko": "소매 끝이 울린 종 한 줄",
+   "en": "her cuff has just brushed the lowest bell and a row of tiny bells is swinging one after another",
+   "exprs": [
+    "surprised",
+    "amused"
+   ],
+   "places": [
+    "ornament_gallery"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_bauble_faces",
+   "kind": "discovery",
+   "ko": "장식 공마다 작게 비친 얼굴",
+   "en": "she has leaned between two branches and just spotted her face repeated in a dozen mirrored baubles",
+   "exprs": [
+    "curious",
+    "amused"
+   ],
+   "places": [
+    "ornament_gallery"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_snowglobe_roof",
+   "kind": "stillness",
+   "ko": "눈구슬 지붕에 내려앉는 마지막 눈",
+   "en": "she is watching the last flake settle on the tiny roof inside the snow globe she just turned over",
+   "exprs": [
+    "gentle",
+    "calm"
+   ],
+   "places": [
+    "ornament_gallery"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "eras": [
+    "now",
+    "site"
+   ]
   }
  ],
  "note_event_kids": "아이가 나오는 사건(kids, 2026-12-03): 공용 모듈 eventOk 가 놀이터(k_kids)가 받는 옷 계열(평상복 · 운동복 · 레트로)에 목선 열린 옷 · 상황 노출 없는 컷에만 고르고, 조립기가 노출을 적게 · 덮인 옷 줄(kids_place.cover)을 싣는다",
@@ -65754,7 +66234,18 @@
    "rp_gingerbread_baker",
    "rp_ice_show",
    "rp_elf_helper",
-   "rp_new_year_eve"
+   "rp_new_year_eve",
+   "lg_santa_pom",
+   "lg_holly_garters",
+   "lg_bell_teddy",
+   "lg_snow_lace",
+   "rp_santa_dispatch",
+   "rp_gift_archer",
+   "rp_mistletoe_host",
+   "rp_frost_chime",
+   "rp_star_crown",
+   "rp_clock_strike",
+   "rp_toy_key"
   ],
   "hot_season": "summer|monsoon|tsuyu|jangma|plum_rain|songkran|carnival|muggy|heat|(^| )hot( |$)|(^| )warm( |$)|(^| )rainy( |$)",
   "cold_season": "winter|autumn|cold|new year|tet|(^| )cool( |$)",
