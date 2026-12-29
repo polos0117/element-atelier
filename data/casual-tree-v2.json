@@ -23168,6 +23168,64 @@
    ],
    "dt_halter_midi_knit": [
     "heels"
+   ],
+   "rp_santa_romper": [
+    "legwear",
+    "act_hat"
+   ],
+   "rp_santa_cape": [
+    "act_cape",
+    "act_gloves"
+   ],
+   "rp_santa_coat": [
+    "act_coat",
+    "legwear"
+   ],
+   "rp_reindeer_knit": [
+    "legwear",
+    "act_ears"
+   ],
+   "rp_snow_queen": [
+    "act_cape",
+    "act_train"
+   ],
+   "rp_polar_bear": [
+    "act_ears",
+    "act_gloves"
+   ],
+   "rp_snow_bunny": [
+    "act_ears",
+    "act_cape",
+    "legwear"
+   ],
+   "rp_nutcracker": [
+    "collar",
+    "act_hat",
+    "legwear"
+   ],
+   "rp_gingerbread_baker": [
+    "act_apron"
+   ],
+   "rp_ice_show": [
+    "legwear",
+    "act_stage"
+   ],
+   "rp_elf_helper": [
+    "legwear",
+    "collar",
+    "act_hat"
+   ],
+   "rp_new_year_eve": [
+    "legwear",
+    "heels",
+    "act_sequin"
+   ],
+   "sw_nordic_longsleeve": [
+    "act_rash"
+   ],
+   "sw_plush_robe": [
+    "act_coverup",
+    "act_robe"
    ]
   },
   "remove": {
@@ -23353,6 +23411,68 @@
    ],
    "sideboob_triangle": [
     "cleavage"
+   ],
+   "rp_santa_romper": [
+    "allure",
+    "collar"
+   ],
+   "rp_santa_cape": [
+    "allure",
+    "collar"
+   ],
+   "rp_santa_coat": [
+    "allure",
+    "collar"
+   ],
+   "rp_reindeer_knit": [
+    "allure",
+    "collar"
+   ],
+   "rp_snow_queen": [
+    "allure"
+   ],
+   "rp_polar_bear": [
+    "allure",
+    "collar"
+   ],
+   "rp_snow_bunny": [
+    "allure",
+    "collar"
+   ],
+   "rp_nutcracker": [
+    "allure"
+   ],
+   "rp_gingerbread_baker": [
+    "allure",
+    "collar"
+   ],
+   "rp_ice_show": [
+    "allure",
+    "collar"
+   ],
+   "rp_elf_helper": [
+    "allure"
+   ],
+   "rp_new_year_eve": [
+    "allure",
+    "collar"
+   ],
+   "sw_candy_stripe": [
+    "allure"
+   ],
+   "sw_nordic_longsleeve": [
+    "cleavage",
+    "allure",
+    "strap"
+   ],
+   "sw_velvet_highneck": [
+    "cleavage",
+    "allure",
+    "strap"
+   ],
+   "sw_plush_robe": [
+    "cleavage",
+    "allure"
    ]
   },
   "venue": [
@@ -30460,7 +30580,22 @@
     "ed_feather_coat",
     "rt_30s_fur_wrap",
     "rt_60s_apres_ski",
-    "dt_fur_trim_knit_mini"
+    "dt_fur_trim_knit_mini",
+    "santa_party",
+    "rp_santa_party_corset",
+    "rp_santa_party_leotard",
+    "rp_santa_romper",
+    "rp_santa_cape",
+    "rp_santa_coat",
+    "rp_reindeer_knit",
+    "rp_snow_queen",
+    "rp_polar_bear",
+    "rp_snow_bunny",
+    "rp_nutcracker",
+    "rp_gingerbread_baker",
+    "rp_ice_show",
+    "rp_elf_helper",
+    "rp_new_year_eve"
    ],
    "ko": "한여름 볕에 겨울 옷"
   }
@@ -65561,7 +65696,7 @@
   }
  ],
  "winter_wear": {
-  "note": "겨울 옷 · 겨울 소품의 자리(2026-12-28). fams 갈래 전부와 items 는 겨울 옷 — hot_places(물가 · 목욕 · 한여름 자리)에선 고르지 않고, hot_season(계절 · 날씨 열쇠)엔 그 계절을 피한다. cold_places 는 늘 추운 자리(눈밭 · 빙판). warm 꾸밈은 추운 장면(계절 · 날씨 · cold_places)이거나 겨울 옷을 입은 컷에서만, cool 꾸밈은 더운 철 · hot_places 만 빼고. cold_season — 도시 · 신수 계획기가 겨울 옷 컷의 계절을 이 가운데서 먼저 고른다",
+  "note": "겨울 옷 · 겨울 소품의 자리(2026-12-28). fams 갈래 전부와 items 는 겨울 옷 — hot_places(물가 · 목욕 · 한여름 자리)에선 고르지 않고, hot_season(계절 · 날씨 열쇠)엔 그 계절을 피한다. cold_places 는 늘 추운 자리(눈밭 · 빙판). warm 꾸밈은 추운 장면(계절 · 날씨 · cold_places)이거나 겨울 옷을 입은 컷에서만, cool 꾸밈은 더운 철 · hot_places 만 빼고. cold_season — 도시 · 신수 계획기가 겨울 옷 컷의 계절을 이 가운데서 먼저 고른다 · 2026-12-29 크리스마스 파티 옷과 그 변형도 겨울 옷(한여름 물가에 나오던 것) · covered 는 덮는 옷 → 노출 단계(lib/casual-tree-v2.js coverScene)",
   "fams": [
    "winter_knit"
   ],
@@ -65578,6 +65713,9 @@
    "rt_leopard_swing_coat",
    "ev_leopard_fur_coat",
    "sw_puffer_crop",
+   "santa_party",
+   "rp_santa_party_corset",
+   "rp_santa_party_leotard",
    "ev_fur_stole_gown",
    "wk_long_fur_coat",
    "wk_ushanka_parka",
@@ -65604,7 +65742,19 @@
    "ed_feather_coat",
    "rt_30s_fur_wrap",
    "rt_60s_apres_ski",
-   "dt_fur_trim_knit_mini"
+   "dt_fur_trim_knit_mini",
+   "rp_santa_romper",
+   "rp_santa_cape",
+   "rp_santa_coat",
+   "rp_reindeer_knit",
+   "rp_snow_queen",
+   "rp_polar_bear",
+   "rp_snow_bunny",
+   "rp_nutcracker",
+   "rp_gingerbread_baker",
+   "rp_ice_show",
+   "rp_elf_helper",
+   "rp_new_year_eve"
   ],
   "hot_season": "summer|monsoon|tsuyu|jangma|plum_rain|songkran|carnival|muggy|heat|(^| )hot( |$)|(^| )warm( |$)|(^| )rainy( |$)",
   "cold_season": "winter|autumn|cold|new year|tet|(^| )cool( |$)",
@@ -65639,6 +65789,24 @@
    "lodge_terrace",
    "fx_ice",
    "nation_snowfield"
-  ]
+  ],
+  "covered": {
+   "rp_santa_romper": "low",
+   "rp_santa_cape": "low",
+   "rp_santa_coat": "low",
+   "rp_reindeer_knit": "low",
+   "rp_snow_queen": "low",
+   "rp_polar_bear": "low",
+   "rp_snow_bunny": "low",
+   "rp_nutcracker": "low",
+   "rp_gingerbread_baker": "low",
+   "rp_ice_show": "low",
+   "rp_elf_helper": "low",
+   "rp_new_year_eve": "low",
+   "sw_candy_stripe": "moderate",
+   "sw_nordic_longsleeve": "moderate",
+   "sw_velvet_highneck": "moderate",
+   "sw_plush_robe": "moderate"
+  }
  }
 }

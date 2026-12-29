@@ -11664,6 +11664,38 @@
      "ko": "레오파드 트라이앵글 비키니",
      "en": "a leopard-print triangle bikini with a sheer black sarong tied low at the hip",
      "start_median": true
+    },
+    {
+     "key": "sw_candy_stripe",
+     "ko": "빨강 · 흰 줄무늬 원피스 수영복",
+     "en": "a scoop-neck one-piece swimsuit in red-and-white candy-cane stripes with a slim white belt",
+     "low": true,
+     "cls": "onepiece",
+     "start_median": true
+    },
+    {
+     "key": "sw_nordic_longsleeve",
+     "ko": "노르딕 무늬 긴소매 수영복",
+     "en": "a long-sleeved zip-front one-piece swimsuit printed with a navy-and-white Nordic snowflake pattern across the yoke",
+     "low": true,
+     "cls": "sporty",
+     "start_median": true
+    },
+    {
+     "key": "sw_velvet_highneck",
+     "ko": "벨벳 하이넥 수영복",
+     "en": "a sleeveless high-neck one-piece swimsuit in deep green stretch velvet with a small gold button at the nape",
+     "low": true,
+     "cls": "divehigh",
+     "start_median": true
+    },
+    {
+     "key": "sw_plush_robe",
+     "ko": "수영복 + 후드 플러시 가운",
+     "en": "a simple navy one-piece swimsuit under a long hooded white plush robe tied loosely at the waist, with soft slippers",
+     "low": true,
+     "cls": "coverup",
+     "start_median": true
     }
    ],
    "en": "modern swimwear, fully lined and secure during movement",
@@ -13135,6 +13167,102 @@
      "en": "a hair stylist costume cut as a fitted jumpsuit — a slim tool belt of combs and clips at the waist and a cropped cape-apron",
      "low": false,
      "cls": "jumpsuit",
+     "start_median": true
+    },
+    {
+     "key": "rp_santa_romper",
+     "ko": "산타 플러시 롬퍼",
+     "en": "a Santa costume cut as a cosy long-sleeved plush romper in bright red with soft white faux-fur cuffs and hem, a wide black belt, ribbed white tights and a floppy Santa hat",
+     "low": true,
+     "cls": "jumpsuit",
+     "start_median": true
+    },
+    {
+     "key": "rp_santa_cape",
+     "ko": "산타 털 망토 + 벨벳 원피스",
+     "en": "a Santa costume with a short hooded red cape edged in white faux fur, tied with a big bow over a long-sleeved red velvet dress, white gloves and lace-up boots",
+     "low": true,
+     "cls": "cape_layer",
+     "start_median": true
+    },
+    {
+     "key": "rp_santa_coat",
+     "ko": "산타 후드 롱코트",
+     "en": "a Santa costume with a long fitted red velvet coat, its hood and wide hem trimmed in white faux fur, brass buttons and a wide black belt over cream knit tights and tall boots",
+     "low": true,
+     "cls": "tailored",
+     "start_median": true
+    },
+    {
+     "key": "rp_reindeer_knit",
+     "ko": "루돌프 니트 셋업",
+     "en": "a reindeer costume with a felt antler headband and a small red bow, a fluffy cocoa-brown knit sweater with a cream front, a matching knit skirt, thick tights and ankle boots",
+     "low": true,
+     "cls": "crop_set",
+     "start_median": true
+    },
+    {
+     "key": "rp_snow_queen",
+     "ko": "눈의 여왕 망토 드레스",
+     "en": "a snow queen costume with a long ice-blue velvet gown, a sweeping white cape with a deep faux-fur collar, silver snowflake embroidery and a slim crystal tiara",
+     "low": true,
+     "cls": "gown",
+     "start_median": true
+    },
+    {
+     "key": "rp_polar_bear",
+     "ko": "북극곰 후드 점프수트",
+     "en": "a polar bear costume cut as a belted cream plush jumpsuit with a round-eared hood, big paw-shaped mittens, a sky-blue knit scarf and soft boots",
+     "low": true,
+     "cls": "jumpsuit",
+     "start_median": true
+    },
+    {
+     "key": "rp_snow_bunny",
+     "ko": "눈토끼 후드 케이프",
+     "en": "a snow bunny costume with a white plush cape and long soft ears on its hood, over a pale pink ribbed knit dress, white tights and pompom boots",
+     "low": true,
+     "cls": "cape_layer",
+     "start_median": true
+    },
+    {
+     "key": "rp_nutcracker",
+     "ko": "호두까기 병정",
+     "en": "a nutcracker costume with a cropped red parade jacket in gold braid and big gold buttons, high-waisted white shorts over opaque white tights, tall black boots and a plumed hat",
+     "low": true,
+     "cls": "tailored",
+     "start_median": true
+    },
+    {
+     "key": "rp_gingerbread_baker",
+     "ko": "진저브레드 제빵사",
+     "en": "a gingerbread baker costume with a ginger-brown knit dress piped in white like icing, big candy-coloured buttons, a frilled white apron and a small striped hair bow",
+     "low": true,
+     "cls": "mini_dress",
+     "start_median": true
+    },
+    {
+     "key": "rp_ice_show",
+     "ko": "빙판 공연 의상",
+     "en": "an ice show costume with a long-sleeved midnight-blue velvet skating dress, white faux fur at the cuffs and hem, scattered crystal snowflakes, opaque tights and white knit ear warmers",
+     "low": true,
+     "cls": "mini_dress",
+     "start_median": true
+    },
+    {
+     "key": "rp_elf_helper",
+     "ko": "산타의 요정 조수",
+     "en": "a Santa's helper costume with a belted green velvet tunic, a zigzag red collar with tiny bells, red-and-white striped tights, curled-toe ankle boots and a pointed green hat",
+     "low": true,
+     "cls": "mini_dress",
+     "start_median": true
+    },
+    {
+     "key": "rp_new_year_eve",
+     "ko": "새해 전야 진행자",
+     "en": "a New Year's Eve host costume with a long-sleeved champagne-gold sequin mini dress, a white faux-fur shawl, sheer black tights, a glittering star headband and heels",
+     "low": true,
+     "cls": "mini_dress",
      "start_median": true
     }
    ],
