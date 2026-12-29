@@ -53,4 +53,24 @@ for (const key of P.cards(D)) if (P.worldsOf(D, key).includes('mecha')) {
   assert(/carry the motif\. [A-Z]/.test(mc) && !/[a-z]\. [a-z]/.test(mc), key + ' 메카 의상 줄 문장 이음');
 }
 assert(/carry the motif\. Heavy dark-iron plating/.test(P.build(D, S, 'fe', 'mecha', {})), 'fe 메카 — 「motif. Heavy dark-iron」');
+/* 둘째 화풍 watercolor_backlight(2026-12-29) — 기본은 그대로, 고르면 화풍 글 · 보석 눈 · 역광 한 줄이 실리고 제 상한(worldCap) 안. 도구는 --style 로 그 화풍 이름 · 기록을 쓴다 */
+let maxK = 0;
+{ const K = 'watercolor_backlight', row = S.styles[K].versions[0], cap = P.worldCap(S, K);
+  assert(S['default'] !== K && P.worldCap(S, S['default']) === 1000 && cap > 1000, '기본 화풍 · 그 상한은 그대로');
+  assert.equal(P.shortStyle(S, K), row.text, '화풍 글이 안 잘린다(shortMax)');
+  for (const key of P.cards(D)) for (const w of P.worldsOf(D, key)) for (const v of [1, 2]) {
+    const t = P.build(D, S, key, w, { style: K, variant: v }), wc = t.split(/\s+/).length, id = key + ' ' + w + ' ' + v; maxK = Math.max(maxK, wc);
+    assert(wc < cap, id + ' 낱말 ' + wc + ' (상한 ' + cap + ')');
+    assert(t.includes(row.text) && t.includes('size described below: ' + row.eyes + '\n') && t.includes('\n' + row.worldLight + '\n') && t.match(/^Light: /gm).length === 1, id + ' 화풍 글 · 눈 · 빛 한 줄');
+  }
+  assert(!P.build(D, S, 'be', 'fantasy', {}).includes('cut-gemstone irises'), '기본 화풍엔 보석 눈 글이 없다');
+  const cp = require('node:child_process'), path = require('node:path'), tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'el-style-')), env = { ...process.env }; delete env.ELEMENT_STYLE;
+  const run = (...a) => cp.spawnSync(process.execPath, ['tools/prompt-pack.cjs', ...a], { encoding: 'utf8', env });
+  assert.equal(run('init', 'be', '--dir', tmp + '/k', '--style', K).status, 0); assert.equal(run('build', '--dir', tmp + '/k').status, 0, 'build 는 settings.json 의 화풍');
+  const made = fs.readFileSync(tmp + '/k/fantasy-prompt.txt', 'utf8'); assert(made.includes(row.text) && made.includes(row.eyes) && made.includes(row.worldLight), '묶음 지시문도 그 화풍');   /* 묶음엔 기질이 실려 통째 비교는 안 한다 */
+  const ui = JSON.parse(fs.readFileSync(tmp + '/k/fantasy-ui.json', 'utf8')); assert(ui.style === K && ui.file === 'be_fantasy_' + K + '_f.webp', '기록 · 파일 이름');
+  assert.equal(run('init', 'be', '--dir', tmp + '/r', '--style', 'mmorpg2d').status, 1, '내린 화풍은 멈춘다');
+  fs.rmSync(tmp, { recursive: true });
+}
+console.log('둘째 화풍 watercolor_backlight — 가장 긴 것 ' + maxK + '낱말 / ' + P.worldCap(S, 'watercolor_backlight'));
 console.log('PASS 칸 꼴 세계 그림: ' + n + '장 · 칸 머리 = core 칸 틀 · 걸림 다섯 · 옛 줄 이름 없음 · 가장 긴 것 ' + maxW + '낱말');

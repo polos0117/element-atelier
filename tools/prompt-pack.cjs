@@ -4,7 +4,7 @@
    같은 값으로 불러, 한 카드의 자리(사는 세계마다 세계 그림 한 장 + 일상컷 여덟 장(2026-11-30 — 전엔 일곱, 계획기 plan.json 의 칸 그대로) — IMAGE_RULES 2절)의 지시문과 기록을 쓴다.
    기록(<자리>-ui.json)은 생성기 「기록 내보내기」 와 같은 꼴에 생성기 저장값(storage)을 더한 것 — 그 storage 를 생성기에 넣으면 같은 지시문이 나온다(tests/prompt-pack-screen.cjs).
 
-   node tools/prompt-pack.cjs init <카드> --dir <작업 폴더> [--plan <세계 하나의 plan.json> …]
+   node tools/prompt-pack.cjs init <카드> --dir <작업 폴더> [--style <화풍 열쇠>] [--plan <세계 하나의 plan.json> …]
      작업 폴더에 settings.json(고칠 수 있는 칸만)을 만든다 — 이미 있으면 덮지 않고 멈춘다.
      --plan 은 일상컷 계획기(tools/casual-plan.cjs <카드> --world <세계> --out)의 plan.json — 세계마다 하나, 여럿 준다. 일상 컷의 선택값은 계획에서만 온다.
    node tools/prompt-pack.cjs build --dir <작업 폴더>
@@ -16,7 +16,7 @@
    node tools/prompt-pack.cjs submit <채운 일상컷 지시문 파일> [--out <파일>]
      자유 설계 칸(2026-12-15) — 「…」 를 채운 지시문에서 설계 주문 줄을 뺀 제출본 <파일>-submit.txt 를 쓴다. 그림은 이 글로 그리고, 기록 generation.free_prompt 에 채운 지시문 통째, submitted_prompt 에 이 글.
 
-   자리 — <세계>(세계 그림 — 첨부 없이 한 장씩) · <세계>-casualN(일상컷 — 그 세계 그림 첨부). 화풍은 늘 기본(data/style.json default). 고칠 수 있는 칸:
+   자리 — <세계>(세계 그림 — 첨부 없이 한 장씩) · <세계>-casualN(일상컷 — 그 세계 그림 첨부). 화풍은 기본(data/style.json default) — init --style 로 둘째 화풍(2026-12-29 watercolor_backlight), build 는 settings.json 의 style 을 따른다. 고칠 수 있는 칸:
      worlds.<세계>   notes(scene · outfit · custom — 직접 입력, why) · look(params · faceDesignOn · silhouetteOn · exposure — 표에 없는 외형은 직접 입력이라 why) ·
                      shot(scene — 설계표 장면 변주 열쇠 · time · pose · expr · frame(실루엣 — 세계마다 제 갈래 · free · 비우면 카드 설계값 sil.<세계>) — 표의 값)
      casual.<자리>   scene · outfit · custom(직접 입력 — why) · exposure(moderate · low — 그 컷만 피부 노출 축을 낮춘다, why 필요) · color(옷 색 갈래 — 비우면 계획. 계획과 다른 갈래면 그 안 구체 색은 조립부가 정한다) · denier(d40 · d60 · d80 · none) ·
@@ -38,7 +38,13 @@ const T = ctx.window.AtelierSpec, C2 = ctx.window.AtelierCasualTreeV2, P = ctx.w
 const D = JSON.parse(process.env.ELEMENT_DESIGN_FILE ? fs.readFileSync(process.env.ELEMENT_DESIGN_FILE, 'utf8') : read('data/element-design.json')), S = JSON.parse(read('data/style.json'));   /* ELEMENT_DESIGN_FILE — 검사용 설계표 사본(2026-11-30, tools/prompt-snapshot.cjs · tests/prompt-snapshot.cjs — 삼국지 SAM_DESIGN_FILE 과 같이) */
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
 const Deal = require('./gpt-deal.cjs');   /* GPT 설계 안마다의 몫(2026-12-28) */
-const PLAN = require('./casual-plan.cjs'), STYLE = S['default'];
+/* 화풍(2026-12-29) — init 은 --style, build 는 settings.json 의 style. 없으면 ELEMENT_STYLE · 기본. 계획기(casual-plan)와 같은 값이어야 해서 환경 변수로 넘긴다 */
+if (require.main === module) {
+  const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ''; }, f = arg('--dir') && path.join(arg('--dir'), 'settings.json');
+  const st = arg('--style') || (process.argv[2] === 'build' && f && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).style : '');
+  if (st) process.env.ELEMENT_STYLE = st;
+}
+const PLAN = require('./casual-plan.cjs'), STYLE = PLAN.STYLE;
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const DEFS = (T.PARAM_DEFS || []).filter(d => T.IDENTITY_GROUPS.includes(d.group) && !T.IDENTITY_EXCLUDED.includes(d.key));
 const keys = rows => rows.map(r => Array.isArray(r) ? r[0] : r.key).filter(v => v && v !== '__custom__');
@@ -78,7 +84,7 @@ function validate(set, card, plans) {
   const errs = [], list = slots(card, plans);
   const unknown = (obj, allowed, where) => Object.keys(obj || {}).forEach(k => { if (!allowed.includes(k)) errs.push(where + ' 에 없는 칸 ' + k); });
   if (set.card !== card.key) errs.push('settings.card 가 ' + card.key + ' 가 아니다');
-  if (set.style !== STYLE) errs.push('화풍은 기본(' + STYLE + ') 하나다 — data/style.json');
+  if (set.style !== STYLE) errs.push('settings.style 이 이번 화풍(' + STYLE + ')과 다르다 — init 때 --style 로 정한다');
   unknown(set.worlds, card.worlds, 'worlds');
   for (const w of card.worlds) {
     const x = (set.worlds || {})[w], where = 'worlds.' + w;
@@ -117,7 +123,7 @@ function validate(set, card, plans) {
   }
   for (const p of plans) {
     if (p.card !== card.key || !card.worlds.includes(p.world)) { errs.push('계획 ' + p.path + ' 이 이 카드 · 세계 것이 아니다'); continue; }
-    if (p.style && p.style !== STYLE) errs.push('계획 ' + p.world + ' 의 화풍 ' + p.style + ' 가 기본이 아니다');
+    if (p.style && p.style !== STYLE) errs.push('계획 ' + p.world + ' 의 화풍 ' + p.style + ' 가 이번 화풍(' + STYLE + ')이 아니다');
     for (const cut of p.cuts) {
       if (cut.sfree) continue;   /* 자유 설계 칸은 장면을 짜지 않는다(2026-11-11) */
       const { n, ...sc } = cut, fixed = C2.repair(C2.make(tree2, tree), { ...sc }, card.g);

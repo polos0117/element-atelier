@@ -29,6 +29,7 @@ const CO = require('../lib/cosplay-outfits.js');
      node tools/casual-plan.cjs <카드> --world <세계>|all [--fresh] [--slots 1,2,3] [--records <그림 저장소>/records/<카드>] [--seed N] [--out <폴더>] [--usage <폴더>|none] [--cosplay-usage <저장소,…>|none] [--shade-usage <저장소,…>|none]
      node tools/casual-plan.cjs <카드> --world <세계> --check <기록 폴더> [--from N]   # 올리기 전
      node tools/casual-plan.cjs <카드> --world <세계>|all --recosplay [--records <폴더>] [--out <폴더>] [--seed N]   # 옛 계획의 안 그린 코스프레 칸만 새 규칙으로(2026-11-16)
+     --style <화풍 열쇠> — 기본이 아닌 화풍(2026-12-29, data/style.json — 예: watercolor_backlight)의 묶음. 기록 · 등록부 · 파일 이름을 다 그 화풍으로 센다
      node tools/casual-plan.cjs --recosplay-list [--img <그림 저장소>]   # 계획은 있는데 아직 안 그린 pick 칸(카드 · 세계 · 번호) — 바꾸지 않는다 */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), os = require('node:os');
@@ -44,7 +45,10 @@ const D = JSON.parse(process.env.ELEMENT_DESIGN_FILE ? fs.readFileSync(process.e
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
 /* 2026-11-30 여덟 장(사용자 「…최대 생성 이미지수를 한장씩 더 만드는걸로 할까?」 — 보통 장면 컷 하나 더, 필수 갈래 · 자유 설계 칸은 그대로). 전엔 일곱(2026-11-11 「…그럼 일상컷은 총 7장 되는거야」 — 일곱째는 갈래 자유 칸),
    그 전 여섯(2026-11-09 「일상컷 생성수를 6장으로 늘려줘」) · 다섯. 이 수는 기본 화풍(2026-12-01 셋째 판 anime_25d_paint — 아직 일상컷이 없다)의 새 계획 몫이다 — 옛 판의 일곱 장 묶음은 계획기가 안 본다 */
-const T2 = C2.make(tree2, tree), STYLE = S['default'], CASUAL_N = 8;
+/* 화풍 — 기본(data/style.json default). 둘째 화풍(2026-12-29 watercolor_backlight)은 --style <열쇠>(이 도구를 바로 돌릴 때) 또는 환경 변수 ELEMENT_STYLE(prompt-pack 이 넘긴다). 내린 화풍 · 없는 열쇠는 멈춘다 */
+function pickStyle(st) { const x = (S.styles || {})[st]; if (!x || x.retired) throw new Error('쓸 수 없는 화풍: ' + st + ' — data/style.json 의 열쇠(내린 것 빼고)'); return st; }
+const styleArg = require.main === module ? process.argv.indexOf('--style') : -1;
+const T2 = C2.make(tree2, tree), STYLE = pickStyle((styleArg > 0 ? process.argv[styleArg + 1] : process.env.ELEMENT_STYLE) || S['default']), CASUAL_N = 8;
 /* 상황 노출 · 옷 자유는 여섯 장 묶음부터(옛 다섯 장 묶음은 그 전), 갈래 자유는 일곱 장 묶음부터(옛 여섯 장 묶음은 그대로 통과 — 다음 계획 때 일곱째 칸만 짠다),
    인물 사건 필수는 여덟 장 묶음부터(CHAR_FROM — 2026-11-30 새 계획. 옛 일곱 장 이하 묶음은 없어도 통과) */
 const SITU_FROM = 6, OFREE_FROM = 6, GFREE_FROM = 7, CHAR_FROM = 8, RECENT_N = 8;
@@ -1639,7 +1643,8 @@ function refDesign(key, world, style = STYLE, dir) {
   try { const g = (JSON.parse(fs.readFileSync(f, 'utf8')).generation || {}).design; return typeof g === 'string' ? g : ''; } catch (e) { return ''; }
 }
 function refFree(key, world, style = STYLE, dir) { return /^gpt(_free|1|2)$/.test(refDesign(key, world, style, dir)); }
-function refVariant(key, world, style = STYLE, dir) { return refDesign(key, world, style, dir) === 'ours2' ? 2 : undefined; }
+/* 기본이 아닌 화풍은 1안도 박는다(2026-12-29) — 설계표 look.pick 은 기본 화풍에서 고른 안이라 따르면 다른 안의 몸 · 색 글이 붙는다 */
+function refVariant(key, world, style = STYLE, dir) { const d = refDesign(key, world, style, dir); return d === 'ours2' ? 2 : d === 'ours1' && style !== S['default'] ? 1 : undefined; }
 function record(card, world, cut) {
   const { n, ...scene } = cut;
   return { ...P.casualRecord(D, S, card.key, scene, { world, style: STYLE, tree, tree2, refFree: refFree(card.key, world), variant: refVariant(card.key, world), cosplay: COSPLAY }, n), record: recordRel(card.key, world, n) };

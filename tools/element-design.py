@@ -516,7 +516,7 @@ HAIR_WORLD = {
 FAVOR = 1.8
 HAIR_BAL, HAIR_BAL_W, HAIR_NOISE = 1.0, 0.6, 1.2   # 전체 고르게 · 세계 안에서도 고르게 · 흔들기(삼국지와 같은 값)
 DEFAULT_STYLE = roster.read("style")["default"]   # 2026-12-01 셋째 판 anime_25d_paint(애니 2.5D · 유화 배경). 기본 화풍 — data/style.json default(2026-11-29 새 판 jp_paint_anime_r2. 옛 판 jp_paint_anime 그림은 그 열쇠에 남는다)
-NEW_STYLES = [DEFAULT_STYLE] + [k for k in ("jp_paint_anime_r2",) if k != DEFAULT_STYLE]   # 2안이 생긴 뒤 판(2026-11-29 2판부터) — 2안 잠금(drawn_new)
+NEW_STYLES = [DEFAULT_STYLE] + [k for k in ("jp_paint_anime_r2", "watercolor_backlight") if k != DEFAULT_STYLE]   # 2안이 생긴 뒤 판(2026-11-29 2판부터 · 2026-12-29 둘째 화풍 watercolor_backlight) — 2안 잠금(drawn_new)
 WORLDS = ("fantasy", "steampunk", "mecha")
 
 

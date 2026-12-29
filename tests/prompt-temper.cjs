@@ -164,7 +164,7 @@ const EXK = Object.keys(T.EXPRESSION_DETAIL)[0];
   /* 칸 꼴은 쓰는 화풍(은퇴 안 한 것) 모두 · 짧은 판은 기본 화풍. 긴 꼴은 칸 꼴 · 짧은 판의 재료(_long)라 홀로 나가지 않는다 */
   const wc = t => t.split(/\s+/).length, live = Object.keys(S.styles).filter(k => !S.styles[k].retired && P.worldSectionsOn(S, k));
   assert(live.length >= 5 && live.includes(S.default), '쓰는 화풍 — 칸 꼴 ' + live.join(' · '));
-  for (const key of cards) for (const w of P.worldsOf(D, key)) for (const [SS, o, cap] of live.map(st => [S, { style: st }, 1000]).concat([[SNs, {}, 880]])) {
+  for (const key of cards) for (const w of P.worldsOf(D, key)) for (const [SS, o, cap] of live.map(st => [S, { style: st }, P.worldCap(S, st)]).concat([[SNs, {}, 880]])) {
     TM.use({ cast: {} }); const was = wc(P.build(D, SS, key, w, o)); TM.use({ cast: CAST }); const now = wc(P.build(D, SS, key, w, o));
     assert(!(was < cap && now >= cap), key + ' ' + w + ' 기질이 상한 ' + cap + ' 을 넘긴다 ' + was + ' → ' + now); if (was >= cap) wOver++; }
   TM.use({ table: null, cast: null });

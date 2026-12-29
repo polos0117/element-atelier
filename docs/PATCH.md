@@ -9,6 +9,15 @@
 
 
 
+## 2026-12-29 · claude · 둘째 화풍 「수채 · 역광」
+- data/style.json — 새 화풍 watercolor_backlight(수채 + 역광 + 맑은 피부 광택 + 보석 눈). 기본 화풍은 그대로 두고 고르개로 쓴다(베릴륨 · 구리 시험 뒤 사용자 「두 번째 화풍으로 넣어줘」).
+- lib/prompt-element.js — 화풍 판의 눈 글(eyes)과 그 화풍만의 세계컷 낱말 상한(worldCap 1400 — 「글자 상한 늘려서 넉넉하게」). 기본 화풍 지시문은 글자 하나 안 바뀐다.
+- tools/prompt-pack.cjs · tools/casual-plan.cjs · tools/image-claim.cjs — --style 로 둘째 화풍 묶음 · 계획 · 빈 자리.
+- tools/element-design.py — 둘째 화풍에 그림이 있는 카드도 2안을 잠근다.
+- tests/prompt-sections.cjs · tests/prompt-temper.cjs — 둘째 화풍을 모든 카드로 본다(상한은 화풍마다).
+- IMAGE_RULES.md — 둘째 화풍 쓰는 법.
+- index.html · prompt.html — 바뀐 조립부를 새로 받게 주소 꼬리표.
+
 ## 2026-12-29 · gpt · 일상컷 필수 의상 36벌과 공방 체험 세 곳
 - data/casual-tree-v2.json — 새 장소에서 일어나는 사건 9개, 소품과 동작 4쌍, 의상과 장소 특징을 동기화했다.
 - data/casual-tree.json — 화풍공방 원본에서 필수 세 갈래 옷을 각 12벌씩, 체험 장소 세 곳과 할 일을 동기화했다.

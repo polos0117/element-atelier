@@ -12,6 +12,7 @@
      node tools/image-claim.cjs done <카드> --execution <실행 ID>         # 끝 — data/img.json 에 빈 자리가 없어야 한다(코드 저장소를 pull 한 뒤).
                                                                          등록은 늦게 될 수 있어 다음 실행이 끝내도 된다(누가 끝냈는지 남는다)
      node tools/image-claim.cjs release <카드> --execution <실행 ID> --approval <사용자 말>   # 멈춘 잠금을 푼다 — 사용자가 정한 뒤에만
+   --style <화풍 열쇠> — 기본이 아닌 화풍의 빈 자리(2026-12-29, status · next · claim. done 은 잡을 때의 화풍) ·
    --img <그림 저장소 경로>(기본 ../element-atelier-img) · --no-push(시험용 — 커밋만) */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process');
@@ -29,7 +30,8 @@ const P = (() => { const vm = require('node:vm'), ctx = { window: {}, console };
 function order() { const D = read('data/element-design.json'); return P.cards(D).map(k => ({ key: k, title: (P.card(D, k) || {}).ko || k })); }
 /* 한 카드의 빈 자리 — 사는 세계마다 세계 그림 + 일상컷 여덟 장(세 세계면 스물일곱 — 2026-11-30, 전엔 스물넷 · 스물하나)(세계마다 따로 센다, 번호도 세계마다 — 사용자 2026-10-31) */
 function missing(key) {
-  const D = read('data/element-design.json'), st = read('data/style.json')['default'];
+  const D = read('data/element-design.json'), S = read('data/style.json'), st = process.env.ELEMENT_STYLE || S['default'];
+  if (!S.styles[st] || S.styles[st].retired) throw new Error('쓸 수 없는 화풍: ' + st);
   const by = (((((read('data/img.json').img || {})[key] || {}).byStyle || {})[st]) || {}).byForm || {}, out = [];
   for (const w of P.worldsOf(D, key)) {
     const b = by[w] || {};
@@ -89,6 +91,7 @@ function main(argv) {
   for (let i = 1; i < argv.length; i++) {
     if (argv[i] === '--no-push') o.push = false; else if (argv[i].startsWith('--')) o[argv[i].slice(2)] = argv[++i]; else o.key = argv[i];
   }
+  if (o.style) process.env.ELEMENT_STYLE = o.style;   /* 둘째 화풍(2026-12-29) — 빈 자리를 그 화풍으로 센다 */
   const img = path.resolve(o.img || path.join(ROOT, '..', IMG_REPO));
   if (!fs.existsSync(path.join(img, '.git'))) throw new Error(img + ' 가 없다 — ' + IMG_REPO + ' 를 코드 저장소 옆에 받는다');
   const all = claims(img), now = new Date();
@@ -112,7 +115,7 @@ function main(argv) {
     if (DAILY_MAX && (u.kst >= DAILY_MAX || u.utc >= DAILY_MAX)) throw new Error('오늘 몫(' + DAILY_MAX + ')을 다 썼다 — Asia/Seoul ' + u.kst + ' · UTC ' + u.utc);
     const m = missing(o.key);
     if (!m.length) throw new Error(o.key + ' 는 빈 자리가 없다');
-    c.runs.push({ key: o.key, execution: o.execution, status: 'working', claimed_at: now.toISOString(), date_kst: kst(now), date_utc: now.toISOString().slice(0, 10), missing: m });
+    c.runs.push({ key: o.key, execution: o.execution, status: 'working', claimed_at: now.toISOString(), date_kst: kst(now), date_utc: now.toISOString().slice(0, 10), missing: m, ...(process.env.ELEMENT_STYLE ? { style: process.env.ELEMENT_STYLE } : {}) });
   } else if (!r) throw new Error(o.key + ' 는 잡혀 있지 않다');
   else if (cmd === 'release') {
     if (!o.approval) throw new Error('--approval(사용자가 풀라고 한 말)이 있어야 한다');
@@ -122,6 +125,7 @@ function main(argv) {
     if (!o.reason) throw new Error('--reason 이 있어야 한다');
     Object.assign(r, { status: 'blocked', reason: o.reason, blocked_at: now.toISOString() });
   } else {
+    if (r.style) process.env.ELEMENT_STYLE = r.style;   /* 잡을 때의 화풍으로 센다 */
     const m = missing(o.key);
     if (m.length) throw new Error('아직 빈 자리 ' + m.length + ' — 등록(코드 저장소 data/img.json)을 pull 한 뒤: ' + m.join(', '));
     if (r.status === 'blocked') throw new Error(o.key + ' 는 멈춰 있다(' + r.reason + ') — 사용자가 정한 뒤 release');
