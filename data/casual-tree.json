@@ -828,6 +828,197 @@
    "start_median": true
   },
   {
+   "key": "weaving_studio",
+   "group": "studio",
+   "ko": "직조 · 염색 공방",
+   "en": "a bright weaving and dyeing studio — a tall wooden floor loom with a half-finished cloth and a low bench, skeins of dyed yarn hanging along the wall, a worktable of thread bobbins and a wide window of daylight",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "homewear",
+    "retro",
+    "streetwear",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "무지개 실 직조방",
+     "en": "a high-fantasy weaving studio — a tall carved floor loom with a half-finished shimmering cloth and a low bench, skeins of faintly glowing dyed yarn hanging along the wall, a worktable of wooden bobbins and a wide arched window of daylight"
+    },
+    "steampunk": {
+     "ko": "황동 직조기 공방",
+     "en": "a storybook gaslamp weaving studio — a tall loom with polished brass gears, a half-finished cloth and a low bench, skeins of dyed yarn hanging along the wall, a worktable of thread bobbins and a tall paned window of daylight"
+    },
+    "mecha": {
+     "ko": "정착지 직물실",
+     "en": "a textile bay in a colony craft deck — a tall white frame loom with a half-finished cloth and a low bench, skeins of dyed yarn hanging along the wall, a worktable of bobbins and a wide viewport of soft daylight"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "smithy_visit",
+   "group": "studio",
+   "ko": "대장간 체험 공방",
+   "en": "a tidy hands-on smithy — a glowing brick forge behind a low rail, an anvil on a wooden block, a worktable laid out with small finished hooks and bells, hammers hanging in rows on the wall and a tall open window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "마을 대장간",
+     "en": "a high-fantasy village smithy — a glowing stone forge behind a low rail, a rune-carved anvil on a wooden block, a worktable laid out with small finished charms and bells, hammers hanging in rows on the wall and a tall arched window"
+    },
+    "steampunk": {
+     "ko": "증기 대장간",
+     "en": "a storybook gaslamp smithy — a glowing brick forge with a polished copper hood behind a low rail, an anvil on a wooden block, a worktable laid out with small brass hooks and bells, hammers hanging in rows on the wall and a tall paned window"
+    },
+    "mecha": {
+     "ko": "기체 정비 대장간",
+     "en": "a small forge bay beside a mech hangar — a compact glowing forge behind a low rail, an anvil on an alloy block, a worktable laid out with small finished hooks and bells, hammers hanging in rows on the wall and a tall viewport"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "doll_hospital",
+   "group": "studio",
+   "ko": "인형 수선실",
+   "en": "a cosy doll and teddy-bear repair shop — shelves of mended bears and porcelain dolls waiting in rows, a worktable with buttons in jars, thread and stuffing, a cushioned stool and a warm lamp by the window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "homewear",
+    "retro",
+    "streetwear",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "움직이는 인형 수선실",
+     "en": "a high-fantasy doll mender's room — shelves of mended bears and little wooden puppets waiting in rows, a worktable with buttons in jars, silver thread and stuffing, a cushioned stool and a warm lantern by the arched window"
+    },
+    "steampunk": {
+     "ko": "태엽 인형 수선실",
+     "en": "a storybook gaslamp doll hospital — shelves of mended bears and wind-up dolls waiting in rows, a worktable with tiny brass gears and buttons in jars, thread and stuffing, a cushioned stool and a warm gas lamp by the window"
+    },
+    "mecha": {
+     "ko": "정착지 인형 수선실",
+     "en": "a cosy toy-mending room in a colony — shelves of mended bears and small plush robots waiting in rows, a worktable with buttons in jars, thread and stuffing, a cushioned stool and a warm lamp by the viewport"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "wood_shop",
+   "group": "studio",
+   "ko": "목공방",
+   "en": "a sunlit woodworking studio — a long workbench with a vice and a half-finished chair, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "숲의 목공방",
+     "en": "a high-fantasy woodworker's studio inside a great tree — a long workbench with a half-finished carved chair, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide round window"
+    },
+    "steampunk": {
+     "ko": "놋쇠 선반 목공방",
+     "en": "a storybook gaslamp woodworking studio — a long workbench with a polished brass vice and a half-finished chair, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide paned window"
+    },
+    "mecha": {
+     "ko": "정착지 목공실",
+     "en": "a woodworking bay in a colony garden deck — a long white workbench with a vice and a half-finished chair of pale wood, chisels and planes hanging in rows on the wall, curls of wood shavings on the floor, a tall stool and a wide viewport"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "glass_workshop",
+   "group": "studio",
+   "ko": "유리 공방",
+   "en": "a glassblowing studio open to visitors — a round furnace mouth glowing orange behind a waist-high rail, shelves of coloured glass vases and floats catching the light, a cooling table of small ornaments and a high window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "요정 불 유리 공방",
+     "en": "a high-fantasy glassblowing studio — a round furnace mouth glowing with golden fire behind a waist-high rail, shelves of coloured glass bottles and floats catching the light, a cooling table of small ornaments and a high arched window"
+    },
+    "steampunk": {
+     "ko": "구리 가마 유리 공방",
+     "en": "a storybook gaslamp glassblowing studio — a round copper-hooped furnace mouth glowing orange behind a waist-high brass rail, shelves of coloured glass vases and lamps catching the light, a cooling table of small ornaments and a high paned window"
+    },
+    "mecha": {
+     "ko": "정착지 유리 공방",
+     "en": "a glassblowing bay in a colony craft deck — a round furnace mouth glowing orange behind a waist-high rail, shelves of coloured glass vases and floats catching the light, a cooling table of small ornaments and a high viewport"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "radio_booth",
+   "group": "studio",
+   "ko": "라디오 부스",
+   "en": "a small radio booth at night — a round table with a big studio microphone on a swing arm, foam-panelled walls, a padded chair, a small red lamp above the door and a wide glass window onto the control room",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "streetwear",
+    "retro",
+    "office",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "목소리 수정 방송실",
+     "en": "a high-fantasy story-telling booth — a round table with a large voice-carrying crystal on a curved silver arm, quilted velvet walls, a padded chair, a small red lantern above the door and a wide window onto the scribes' room"
+    },
+    "steampunk": {
+     "ko": "전파 살롱 방송실",
+     "en": "a storybook gaslamp wireless booth — a round table with a big polished brass microphone on a swing arm, quilted velvet walls, a padded chair, a small red lamp above the door and a wide glass window onto the dial room"
+    },
+    "mecha": {
+     "ko": "함선 방송실",
+     "en": "a small ship's broadcast booth in an orbital colony — a round table with a microphone on a swing arm, pale padded walls, a padded chair, a small red lamp above the door and a wide glass window onto the control room"
+    }
+   },
+   "start_median": true
+  },
+  {
    "key": "water_pool",
    "group": "water",
    "ko": "수영장",
@@ -4435,6 +4626,69 @@
    "start_median": true
   },
   {
+   "key": "clock_repair",
+   "group": "shop",
+   "ko": "시계방",
+   "en": "an old clock shop — dozens of wall clocks and tall pendulum clocks ticking along dark wood panels, a narrow counter with an open pocket watch under a small lamp, a high stool and a bay window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "달과 별 시계방",
+     "en": "a high-fantasy clock shop — dozens of wall clocks with moon and star faces and tall pendulum clocks along carved wood panels, a narrow counter with an open pocket watch under a small light-crystal, a high stool and a bay window"
+    },
+    "steampunk": {
+     "ko": "태엽 시계방",
+     "en": "a storybook gaslamp clock shop — dozens of polished brass wall clocks and tall pendulum clocks along dark wood panels, a narrow counter with an open pocket watch under a small gas lamp, a high stool and a bay window"
+    },
+    "mecha": {
+     "ko": "함선 시계실",
+     "en": "a chronometer shop in an orbital colony — dozens of round ship's clocks and tall pendulum clocks along pale panels, a narrow counter with an open pocket watch under a small lamp, a high stool and a wide viewport"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "herb_shop",
+   "group": "shop",
+   "ko": "약초방",
+   "en": "an old herbalist's shop — a whole wall of small wooden drawers, bundles of dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a sunny shopfront window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "homewear",
+    "dongtan",
+    "winter_knit",
+    "office"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "마녀의 약초방",
+     "en": "a high-fantasy herbalist's shop — a whole wall of small wooden drawers, bundles of faintly glowing dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a sunny round window"
+    },
+    "steampunk": {
+     "ko": "가스등 약초방",
+     "en": "a storybook gaslamp apothecary — a whole wall of small wooden drawers with polished brass handles, bundles of dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a sunny shopfront window"
+    },
+    "mecha": {
+     "ko": "정착지 약초실",
+     "en": "a herbalist's shop in a colony garden dome — a whole wall of small white drawers, bundles of dried herbs hanging overhead, a long counter with a small scale and paper packets, a tall stool and a sunny viewport"
+    }
+   },
+   "start_median": true
+  },
+  {
    "key": "car_kerb",
    "group": "ride",
    "ko": "길가에 세운 차",
@@ -6503,7 +6757,10 @@
     "nation_games",
     "harbour_jetty",
     "rock_pools",
-    "sculpture_park"
+    "sculpture_park",
+    "smithy_visit",
+    "glass_workshop",
+    "radio_booth"
    ],
    "en": "taking a photo of the scenery with a small camera"
   },
@@ -6791,7 +7048,13 @@
     "vintage_shop",
     "wine_cellar",
     "candle_workshop",
-    "listening_room"
+    "listening_room",
+    "weaving_studio",
+    "smithy_visit",
+    "doll_hospital",
+    "clock_repair",
+    "glass_workshop",
+    "herb_shop"
    ],
    "en": "browsing a shelf and pulling one item out for a closer look"
   },
@@ -6924,7 +7187,9 @@
     "blossom_lane",
     "ginkgo_avenue",
     "lighthouse_cliff",
-    "sculpture_park"
+    "sculpture_park",
+    "smithy_visit",
+    "wood_shop"
    ],
    "en": "sketching the scenery in a small notebook"
   },
@@ -6983,7 +7248,8 @@
    "ko": "그림 그리기",
    "family": "stand",
    "places": [
-    "studio_art"
+    "studio_art",
+    "wood_shop"
    ],
    "en": "painting at an easel, brush raised"
   },
@@ -8163,7 +8429,9 @@
    "family": "stand",
    "places": [
     "street_grocery",
-    "record_shop"
+    "record_shop",
+    "clock_repair",
+    "herb_shop"
    ],
    "en": "picking up a small parcel at the counter"
   },
@@ -8186,7 +8454,12 @@
     "home_kitchen",
     "street_shop",
     "nation_kitchen",
-    "pottery_studio"
+    "pottery_studio",
+    "weaving_studio",
+    "doll_hospital",
+    "wood_shop",
+    "clock_repair",
+    "herb_shop"
    ],
    "en": "reaching up for a box on a high shelf"
   },
@@ -8328,7 +8601,8 @@
     "studio_art",
     "street_cafe",
     "street_diner",
-    "street_office"
+    "street_office",
+    "doll_hospital"
    ],
    "en": "threading beads into a small charm with tidy craft tools",
    "seat": [
@@ -8346,7 +8620,8 @@
     "studio_sound",
     "street_park",
     "piano_room",
-    "conductor_podium"
+    "conductor_podium",
+    "radio_booth"
    ],
    "en": "practising a small acoustic instrument"
   },
@@ -8425,7 +8700,8 @@
     "travel_lodge",
     "nation_room",
     "nation_study",
-    "nation_kitchen"
+    "nation_kitchen",
+    "weaving_studio"
    ],
    "en": "knitting a soft scarf, a ball of yarn in a basket at her side",
    "seat": [
@@ -9175,7 +9451,8 @@
    "ko": "그림 감상",
    "family": "stand",
    "places": [
-    "gallery_white"
+    "gallery_white",
+    "glass_workshop"
    ],
    "en": "standing before a large painting, head tilted as she takes it in"
   },

@@ -447,6 +447,13 @@
      "funicular_car"
     ],
     "why": "산비탈을 오르며 창밖을 내려다보는 객차 — 케이블카 · 푸니쿨라"
+   },
+   "cm_glow_furnace": {
+    "places": [
+     "smithy_visit",
+     "glass_workshop"
+    ],
+    "why": "난간 너머 주황빛 가마 — 대장간 · 유리 공방"
    }
   }
  },

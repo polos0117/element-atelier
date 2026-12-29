@@ -7661,6 +7661,99 @@
    "rail_waist",
    "wfeat",
    "glass_wall"
+  ],
+  "weaving_studio": [
+   "stool",
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "smithy_visit": [
+   "stool",
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "doll_hospital": [
+   "stool",
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "wood_shop": [
+   "stool",
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "clock_repair": [
+   "stool",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_public",
+   "upright"
+  ],
+  "glass_workshop": [
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright",
+   "rail_waist"
+  ],
+  "herb_shop": [
+   "stool",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_public",
+   "upright"
+  ],
+  "radio_booth": [
+   "chair",
+   "soft",
+   "table",
+   "glass_wall",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
   ]
  },
  "props": [
@@ -7730,7 +7823,10 @@
     "nation_bridge_holo",
     "nation_spaceport_lounge",
     "nation_pilot_locker",
-    "nation_colony_park"
+    "nation_colony_park",
+    "herb_shop",
+    "listening_room",
+    "clock_repair"
    ]
   },
   {
@@ -7831,7 +7927,8 @@
     "canal_gondola",
     "swan_boat",
     "nation_spaceport_lounge",
-    "nation_pilot_locker"
+    "nation_pilot_locker",
+    "clock_repair"
    ]
   },
   {
@@ -7959,7 +8056,9 @@
     "canal_gondola",
     "tram_stop",
     "nation_skyship",
-    "nation_balloon"
+    "nation_balloon",
+    "smithy_visit",
+    "glass_workshop"
    ]
   },
   {
@@ -8250,7 +8349,9 @@
     "aquarium_tank",
     "gallery_white",
     "campus_lawn",
-    "flower_market"
+    "flower_market",
+    "wood_shop",
+    "glass_workshop"
    ]
   },
   {
@@ -8357,7 +8458,8 @@
     "library_reading",
     "street_diner",
     "street_office",
-    "ryokan_room"
+    "ryokan_room",
+    "herb_shop"
    ]
   },
   {
@@ -8383,7 +8485,10 @@
     "escape_room",
     "nation_orbit_lounge",
     "nation_orbit_cupola",
-    "nation_orbit_berth"
+    "nation_orbit_berth",
+    "herb_shop",
+    "clock_repair",
+    "listening_room"
    ]
   },
   {
@@ -8422,7 +8527,8 @@
     "flower_shop",
     "flower_market",
     "nation_flower",
-    "bike_basket"
+    "bike_basket",
+    "herb_shop"
    ]
   },
   {
@@ -8434,7 +8540,9 @@
     "home_living",
     "train_sleeper",
     "travel_lodge",
-    "home_bedroom"
+    "home_bedroom",
+    "weaving_studio",
+    "doll_hospital"
    ]
   },
   {
@@ -8533,7 +8641,8 @@
     "site_pharmacy",
     "site_perfumery",
     "nation_clockwork_shop",
-    "site_neon_workshop"
+    "site_neon_workshop",
+    "clock_repair"
    ]
   },
   {
@@ -8545,7 +8654,9 @@
     "site_mine",
     "site_kiln",
     "site_mint",
-    "studio_art"
+    "studio_art",
+    "smithy_visit",
+    "wood_shop"
    ]
   },
   {
@@ -8632,7 +8743,8 @@
     "car_wash",
     "site_neon_workshop",
     "nation_airship_deck",
-    "nation_steam_tavern"
+    "nation_steam_tavern",
+    "clock_repair"
    ]
   },
   {
@@ -8704,7 +8816,9 @@
     "site_brewery",
     "nation_hangar",
     "nation_tackroom",
-    "nation_clockwork_shop"
+    "nation_clockwork_shop",
+    "clock_repair",
+    "herb_shop"
    ]
   },
   {
@@ -9623,7 +9737,8 @@
     "nation_clock_gears",
     "nation_diving_bell",
     "nation_inventor_lab",
-    "nation_tube_post"
+    "nation_tube_post",
+    "clock_repair"
    ]
   },
   {
@@ -9765,7 +9880,10 @@
     "#k_work",
     "#worktable",
     "#k_private",
-    "!#water"
+    "!#water",
+    "clock_repair",
+    "doll_hospital",
+    "herb_shop"
    ],
    "eras": [
     "now",
@@ -9877,6 +9995,97 @@
    ],
    "start_median": true,
    "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+  },
+  {
+   "key": "map",
+   "ko": "종이 지도",
+   "en": "a folded paper map",
+   "places": [
+    "@travel",
+    "street_station",
+    "street_market",
+    "travel_airport",
+    "car_kerb",
+    "camper_van",
+    "tram_stop",
+    "bike_riverside",
+    "ferry_terminal",
+    "funicular_car"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "letter",
+   "ko": "편지",
+   "en": "a handwritten letter",
+   "places": [
+    "@home",
+    "street_cafe",
+    "library_reading",
+    "train_sleeper",
+    "travel_lodge",
+    "street_office",
+    "street_diner",
+    "breakfast_corner",
+    "dining_car",
+    "ferry_terminal"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "vinyl",
+   "ko": "레코드판",
+   "en": "a vinyl record",
+   "places": [
+    "home_living",
+    "home_bedroom",
+    "night_jazz",
+    "night_livehouse",
+    "street_shop",
+    "record_shop",
+    "listening_room",
+    "radio_booth"
+   ],
+   "eras": [
+    "now",
+    "site"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "lunchbox",
+   "ko": "2단 도시락",
+   "en": "a two-tier lunchbox",
+   "places": [
+    "home_kitchen",
+    "home_living",
+    "street_park",
+    "campus_lawn",
+    "park_pond",
+    "breakfast_corner",
+    "lecture_hall"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "picnic_basket",
+   "ko": "소풍 바구니",
+   "en": "a picnic basket",
+   "places": [
+    "street_park",
+    "park_pond",
+    "campus_lawn",
+    "travel_coast",
+    "travel_lookout",
+    "lavender_field",
+    "blossom_lane",
+    "ginkgo_avenue",
+    "orchard_pick",
+    "vineyard_rows",
+    "lighthouse_cliff",
+    "sculpture_park"
+   ],
+   "start_median": true
   }
  ],
  "prop_uses": [
@@ -20541,6 +20750,184 @@
    ],
    "note": "2026-12-15 사용자 작업 지시문 「자세-모순-고치기」 C-4 · C-5 — sig_both 의 「오른손 한쪽 · 왼손 다른 쪽」 은 두 손으로 일하는(연주 · 깎기 · 새기기 · 크랭크) 직업컷 글과 부딪혔다. 손 자리는 직업컷 장면 메모(activity)가 정한다",
    "own_only": true
+  },
+  {
+   "key": "map_open",
+   "prop": "map",
+   "grip": {
+    "right": "holds the right edge of the map",
+    "left": "holds the left edge of the map"
+   },
+   "kind": "both",
+   "hands": "both",
+   "zone": "chest",
+   "ko": "지도를 두 손으로 펼친다",
+   "en": "unfolds {prop} in both hands in front of her",
+   "gaze": "down",
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "postures": [
+    "stand",
+    "lean_wall",
+    "lean_rail",
+    "walk",
+    "lean_counter",
+    "sit_chair",
+    "sit_edge",
+    "sit_floor",
+    "sit_lean",
+    "sit_sideways",
+    "step_up"
+   ]
+  },
+  {
+   "key": "letter_read",
+   "prop": "letter",
+   "grip": {
+    "right": "holds the right edge of the page",
+    "left": "holds the left edge of the page"
+   },
+   "kind": "both",
+   "hands": "both",
+   "zone": "chest",
+   "ko": "편지를 두 손으로 읽는다",
+   "en": "reads {prop} held in both hands",
+   "gaze": "down",
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body"
+   ],
+   "postures": [
+    "stand",
+    "lean_wall",
+    "lean_rail",
+    "walk",
+    "lean_counter",
+    "sit_chair",
+    "sit_edge",
+    "sit_floor",
+    "sit_lean",
+    "kneel",
+    "squat",
+    "recline",
+    "lie_side",
+    "lie_front",
+    "sit_sideways",
+    "half_kneel",
+    "step_up"
+   ]
+  },
+  {
+   "key": "vinyl_both",
+   "prop": "vinyl",
+   "grip": {
+    "right": "fingertips on the record edge",
+    "left": "holds the sleeve"
+   },
+   "kind": "both",
+   "hands": "both",
+   "zone": "chest",
+   "ko": "레코드판을 두 손으로 든다",
+   "en": "holds {prop} half out of its sleeve in both hands",
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body"
+   ],
+   "postures": [
+    "stand",
+    "lean_wall",
+    "lean_rail",
+    "walk",
+    "lean_counter",
+    "sit_chair",
+    "sit_edge",
+    "sit_floor",
+    "sit_lean",
+    "kneel",
+    "squat",
+    "recline",
+    "lie_side",
+    "lie_front",
+    "sit_sideways",
+    "half_kneel",
+    "step_up"
+   ]
+  },
+  {
+   "key": "lunchbox_pack",
+   "prop": "lunchbox",
+   "kind": "both",
+   "hands": "both",
+   "zone": "chest",
+   "ko": "도시락에 주먹밥을 담는다",
+   "en": "packs rice balls into {prop}",
+   "grip": {
+    "right": "sets a rice ball in place",
+    "left": "holds the box steady"
+   },
+   "frames": [
+    "face_close",
+    "detail",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "postures": [
+    "stand",
+    "lean_counter",
+    "sit_chair",
+    "sit_edge",
+    "sit_floor",
+    "kneel",
+    "sit_lean",
+    "sit_sideways",
+    "half_kneel"
+   ],
+   "gaze": "at_prop",
+   "needs_any": [
+    "table",
+    "worktable",
+    "rail_waist"
+   ]
+  },
+  {
+   "key": "picnic_unpack",
+   "prop": "picnic_basket",
+   "kind": "both",
+   "hands": "both",
+   "zone": "waist",
+   "ko": "바구니에서 도시락을 꺼낸다",
+   "en": "unpacks sliced fruit from {prop} onto the blanket",
+   "grip": {
+    "right": "lifts out a small container",
+    "left": "holds the basket lid open"
+   },
+   "frames": [
+    "face_close",
+    "detail",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "postures": [
+    "sit_floor",
+    "kneel",
+    "half_kneel"
+   ],
+   "gaze": "at_prop"
   }
  ],
  "outfit_features": {
@@ -64365,6 +64752,428 @@
     "site"
    ],
    "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_loom_thread",
+   "kind": "mishap",
+   "ko": "옷소매에 걸려 방을 가로지른 실 한 가닥",
+   "en": "a loose thread from the loom has caught on her cuff and unspooled halfway across the room — she is holding her wrist up and following the trail back with her eyes",
+   "exprs": [
+    "surprised",
+    "amused",
+    "flustered"
+   ],
+   "places": [
+    "weaving_studio"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_smithy_bell",
+   "kind": "discovery",
+   "ko": "직접 두드린 작은 종의 첫소리",
+   "en": "the little bell she hammered herself has just rung for the first time — she is holding it up by its loop close to her ear, listening until the note fades",
+   "exprs": [
+    "proud",
+    "soft_smile",
+    "curious"
+   ],
+   "places": [
+    "smithy_visit"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_doll_button",
+   "kind": "stillness",
+   "ko": "낡은 곰 인형에 달아 준 새 단추 눈",
+   "en": "she has just finished sewing a new button eye onto an old teddy bear and is holding it out at arm's length, straightening one of its ears",
+   "exprs": [
+    "gentle",
+    "soft_smile",
+    "proud"
+   ],
+   "places": [
+    "doll_hospital"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_wood_ribbon",
+   "kind": "discovery",
+   "ko": "끊기지 않고 말려 나온 대팻밥",
+   "en": "a long curl of wood shaving has come off the plane in one unbroken ribbon — she is holding it up stretched between both hands against the light",
+   "exprs": [
+    "proud",
+    "amused",
+    "curious"
+   ],
+   "places": [
+    "wood_shop"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_clock_chorus",
+   "kind": "mishap",
+   "ko": "한꺼번에 울린 벽시계들",
+   "en": "every clock on the wall has just struck the hour at once — she has flinched with her shoulders up and one hand over an ear, looking around at them all",
+   "exprs": [
+    "surprised",
+    "amused",
+    "half_smile"
+   ],
+   "places": [
+    "clock_repair"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_glass_lopsided",
+   "kind": "craft_fail",
+   "ko": "한쪽으로 기운 유리 장식",
+   "en": "the glass ornament she blew has come out comically lopsided — she is turning it by its stem in the light, one eyebrow raised at it",
+   "exprs": [
+    "amused",
+    "half_smile",
+    "unimpressed"
+   ],
+   "places": [
+    "glass_workshop"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_herb_sneeze",
+   "kind": "mishap",
+   "ko": "약초 서랍 앞에서 나오려는 재채기",
+   "en": "she has leaned too close to an open drawer of ground pepper and is holding back a sneeze, nose wrinkled, one finger pressed under it",
+   "exprs": [
+    "flustered",
+    "amused",
+    "surprised"
+   ],
+   "places": [
+    "herb_shop"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_radio_onair",
+   "kind": "work_moment",
+   "ko": "말하는 도중에 켜진 빨간 불",
+   "en": "the little red lamp above the door has just come on while she was still chatting across the table — she has stopped mid-word with one finger raised, glancing up at the lamp",
+   "exprs": [
+    "surprised",
+    "half_smile",
+    "flustered"
+   ],
+   "places": [
+    "radio_booth"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_beam_bump",
+   "kind": "mishap",
+   "ko": "낮은 문틀에 쿵 부딪친 이마",
+   "en": "she has just bumped her forehead on a low doorway beam and is ducking, rubbing the spot",
+   "world": "a friend winces beside her",
+   "exprs": [
+    "flustered",
+    "mildly_annoyed"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_kite_down",
+   "kind": "encounter",
+   "ko": "나무에 걸린 연 내려 주기",
+   "en": "she has worked a tangled kite free of a tree branch and is handing it down to its grateful owner",
+   "exprs": [
+    "soft_smile",
+    "gentle",
+    "proud"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_cup_save",
+   "kind": "challenge",
+   "ko": "떨어지는 찻잔을 바닥 직전에 받기",
+   "en": "she has lunged and caught a falling teacup an inch above the floor, the tea still splashing in mid-air",
+   "world": "the person who dropped it is frozen with both hands still out",
+   "exprs": [
+    "focused",
+    "surprised",
+    "confident"
+   ],
+   "needs": [
+    "indoor",
+    "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_vending_spill",
+   "kind": "mishap",
+   "ko": "톡 쳤더니 쏟아진 자판기 캔",
+   "en": "she has given a stuck vending machine one light tap and every can inside has come tumbling out at once",
+   "world": "bystanders bend to catch them",
+   "exprs": [
+    "surprised",
+    "flustered"
+   ],
+   "places": [
+    "street_station",
+    "subway_platform",
+    "travel_rural_station",
+    "travel_airport",
+    "ferry_terminal",
+    "street_laundromat",
+    "bowling_lane",
+    "campus_lawn",
+    "street_bus_stop",
+    "pc_bang",
+    "ice_rink",
+    "ballpark_stands"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "eras": [
+    "now",
+    "site"
+   ]
+  },
+  {
+   "key": "cm_strap_doze",
+   "kind": "stillness",
+   "ko": "손잡이 잡고 선 채 졸기",
+   "en": "she has dozed off standing up, still holding the overhead strap, her head drooping onto a stranger's shoulder",
+   "world": "the stranger has frozen stiffly",
+   "exprs": [
+    "sleepy",
+    "calm",
+    "exhausted"
+   ],
+   "needs": [
+    "strap_rail"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_cable_knot",
+   "kind": "mishap",
+   "ko": "주머니에서 엉킨 이어폰 줄 풀기",
+   "en": "her wired earphones have come out of her pocket in a tight knot — she is picking at it with her fingernails, the plug dangling from the tangle",
+   "exprs": [
+    "mildly_annoyed",
+    "focused",
+    "amused"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_vehicle",
+    "k_work"
+   ],
+   "not_has": [
+    "k_water"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "eras": [
+    "now",
+    "site"
+   ]
+  },
+  {
+   "key": "cm_map_upside",
+   "kind": "breakdown",
+   "ko": "펼친 종이 지도를 거꾸로 돌려 보기",
+   "en": "she has stopped at a street corner with a big paper map unfolded wide in both hands, turning it the other way up and glancing at the street sign above her",
+   "exprs": [
+    "pensive",
+    "mildly_annoyed",
+    "determined"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_photo_prints",
+   "kind": "discovery",
+   "ko": "막 찾아온 인화 사진 넘겨 보기",
+   "en": "she is flipping through a freshly developed envelope of paper photos and has stopped at one, holding it a little closer",
+   "exprs": [
+    "nostalgic",
+    "soft_smile",
+    "curious"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_private"
+   ],
+   "not_has": [
+    "k_water",
+    "k_sauna"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "eras": [
+    "now",
+    "site"
+   ]
+  },
+  {
+   "key": "cm_desk_nod",
+   "kind": "work_moment",
+   "ko": "일하다 책상에 볼 대고 잠들기",
+   "en": "she has nodded off over her work, cheek resting on the desk, pencil still in hand",
+   "world": "a coworker's finger is about to tap her shoulder",
+   "exprs": [
+    "sleepy",
+    "exhausted",
+    "calm"
+   ],
+   "needs": [
+    "k_work"
+   ],
+   "needs_any": [
+    "worktable",
+    "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "cm_letter_seal",
+   "kind": "stillness",
+   "ko": "손편지 봉투 봉하기",
+   "en": "she is pressing the flap of a handwritten envelope shut with her thumb, the address written out in her own hand",
+   "exprs": [
+    "gentle",
+    "calm",
+    "wistful"
+   ],
+   "needs": [
+    "table"
+   ],
+   "needs_any": [
+    "k_private",
+    "k_work"
+   ],
+   "frames": [
+    "chest_up",
     "waist_up",
     "three_quarter",
     "full_body",
